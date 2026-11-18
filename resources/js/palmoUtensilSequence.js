@@ -1,0 +1,1043 @@
+// BRIGHT HOME APPLIANCES - Continuous Photorealistic 3D WebGL Showcase Engine
+// Features Studio HDR Environment Map, Procedural Brushed Metal, Hexa Honeycomb & Cast Textures,
+// Real-time PBR Reflections, Contact Ground Shadows, and 90° S.A.S Tri-Ply Metallurgy Cutaway.
+// Supports dynamic scaling, smooth camera damping, and procedural models for S.A.S Kadai, Tawa, Cooker & Fry Pan.
+
+import * as THREE from 'three';
+
+export class PalmoUtensilSequence {
+    constructor() {
+        this.wrapper = document.getElementById('utensil-sequence');
+        this.pinContainer = document.getElementById('utensil-canvas-pin');
+        this.canvas = document.getElementById('palmo-3d-utensil-canvas');
+        if (!this.wrapper || !this.pinContainer || !this.canvas) return;
+
+        this.init();
+    }
+
+    init() {
+        this.scrollProgress = 0;
+        this.targetProgress = 0;
+        this.mouseX = 0;
+        this.mouseY = 0;
+        this.targetMouseX = 0;
+        this.targetMouseY = 0;
+        this.currentProduct = 'kadhai';
+
+        // Read dynamic configuration from admin settings if injected
+        this.baseScaleFactor = (typeof window.MODEL_SCALE_FACTOR === 'number') ? window.MODEL_SCALE_FACTOR : 0.78;
+        this.lerpDamping = (typeof window.MODEL_SMOOTHNESS === 'number') ? window.MODEL_SMOOTHNESS : 0.055;
+
+        // DOM elements
+        this.counterEl = document.getElementById('sequence-counter');
+        this.phaseTitleEl = document.getElementById('sequence-phase-title');
+        this.progressBarEl = document.getElementById('sequence-progress-bar');
+        this.productTitleEl = document.getElementById('sequence-product-title');
+        this.productDescEl = document.getElementById('sequence-product-desc');
+        this.callouts = document.getElementById('utensil-callout-lines');
+        this.coreGlow = document.getElementById('utensil-ambient-glow');
+
+        // Benefits orbiting badges
+        this.badges = [
+            document.getElementById('benefit-badge-1'),
+            document.getElementById('benefit-badge-2'),
+            document.getElementById('benefit-badge-3'),
+            document.getElementById('benefit-badge-4'),
+        ].filter(Boolean);
+
+        // Product metadata dictionary tailored to Bright Home Appliances
+        this.products = {
+            kadhai: {
+                title: 'Bright S.A.S Tri-Ply Deep Kadai (2.6L)',
+                desc: 'Constructed with food grade 304 surgical steel, a high-efficiency 99.5% pure aluminium core, and induction magnetic 430 outer armor. Distributes radiant heat 360° up to the flared rim.',
+                l1: 'Magnetic 430 Induction Armor',
+                l2: '99.5% Pure Aluminium Thermal Core',
+                l3: 'Food Grade 304 Stainless Interior'
+            },
+            tawa: {
+                title: 'Bright Concave Dosa & Roti Tawa (280mm)',
+                desc: '4mm heavy induction base engineered for golden crispy dosas, fluffy phulkas, and parathas with zero center warping and stay-cool ergonomic handle.',
+                l1: 'Precision Lathe Induction Base',
+                l2: '4.0mm Heavy Thermal Alloy Mass',
+                l3: 'Multi-Layer Scratch Resistant Surface'
+            },
+            cooker: {
+                title: 'Bright Tri-Ply Outer Lid Pressure Cooker (3L)',
+                desc: '3-layer encapsulated body cooks up to 40% faster while keeping nutrients intact. Features precision whistle weight, gasket release system, and flame-guarded handles.',
+                l1: 'SS 430 Heavy Induction Bottom',
+                l2: 'Rapid Conduction Aluminium Core',
+                l3: 'Food Grade 304 Non-Reactive Inner'
+            },
+            frypan: {
+                title: 'Bright Hexa-Grid Honeycomb Fry Pan (24cm)',
+                desc: 'Laser-etched stainless steel hexagonal ridges shield recessed German non-stick valleys against scratches. Metal spoon friendly with ergonomic cast hollow handle.',
+                l1: 'Induction Ready Stainless Base',
+                l2: 'Full Clad Thermal Aluminium Core',
+                l3: 'Hexa Protective Laser-Etched Matrix'
+            }
+        };
+
+        // Initialize Photorealistic Three.js Scene
+        this.initWebGL();
+
+        // Event listeners & loops
+        this.initEventListeners();
+        this.initProductTabs();
+        this.onScroll();
+        this.renderLoop();
+    }
+
+    initWebGL() {
+        const width = this.canvas.clientWidth || window.innerWidth;
+        const height = this.canvas.clientHeight || window.innerHeight;
+
+        // 1. Scene
+        this.scene = new THREE.Scene();
+
+        // 2. Camera with natural product lens (38 deg FOV)
+        const aspect = width / height;
+        this.camera = new THREE.PerspectiveCamera(38, aspect, 0.1, 1000);
+        this.camera.position.set(0, 11, 36);
+        this.camera.lookAt(0, 0, 0);
+
+        // 3. High-Fidelity WebGL Renderer
+        this.renderer = new THREE.WebGLRenderer({
+            canvas: this.canvas,
+            alpha: true,
+            antialias: true,
+            powerPreference: 'high-performance'
+        });
+        this.renderer.setSize(width, height);
+        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        this.renderer.shadowMap.enabled = true;
+        this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        this.renderer.toneMappingExposure = 1.45;
+
+        // 4. Photorealistic Studio Environment Map (IBL)
+        this.setupStudioEnvironment();
+
+        // 5. Studio Physical Lighting Rig
+        this.setupLighting();
+
+        // 6. Generate Procedural High-Res Metal Textures
+        this.generateTextures();
+
+        // 7. PBR Materials & High-Fidelity 3D Models
+        this.buildMaterials();
+        this.build3DModels();
+
+        // 8. Ground Contact Shadow
+        this.setupContactShadow();
+
+        // 9. Initial Product
+        this.switch3DProduct('kadhai');
+    }
+
+    setupStudioEnvironment() {
+        const pmremGenerator = new THREE.PMREMGenerator(this.renderer);
+        pmremGenerator.compileEquirectangularShader();
+
+        const canvas = document.createElement('canvas');
+        canvas.width = 1024;
+        canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+
+        // Studio gradient backdrop
+        const grad = ctx.createLinearGradient(0, 0, 0, 512);
+        grad.addColorStop(0, '#2d2824');
+        grad.addColorStop(0.5, '#171513');
+        grad.addColorStop(1, '#0c0b0a');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 1024, 512);
+
+        // Top Main Overhead Softbox (Large diffuse white light panel)
+        const topSoftbox = ctx.createRadialGradient(512, 130, 15, 512, 130, 240);
+        topSoftbox.addColorStop(0, '#ffffff');
+        topSoftbox.addColorStop(0.35, '#fff9f0');
+        topSoftbox.addColorStop(0.7, 'rgba(255, 240, 220, 0.35)');
+        topSoftbox.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = topSoftbox;
+        ctx.fillRect(180, 0, 664, 320);
+
+        // Left Warm Studio Strip Light
+        const leftStrip = ctx.createLinearGradient(120, 0, 220, 0);
+        leftStrip.addColorStop(0, 'rgba(0,0,0,0)');
+        leftStrip.addColorStop(0.5, '#ffd699');
+        leftStrip.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = leftStrip;
+        ctx.fillRect(120, 80, 100, 360);
+
+        // Right Cool Daylight Rim Light
+        const rightStrip = ctx.createLinearGradient(800, 0, 900, 0);
+        rightStrip.addColorStop(0, 'rgba(0,0,0,0)');
+        rightStrip.addColorStop(0.5, '#e6f0ff');
+        rightStrip.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = rightStrip;
+        ctx.fillRect(800, 80, 100, 360);
+
+        const envTexture = new THREE.CanvasTexture(canvas);
+        envTexture.mapping = THREE.EquirectangularReflectionMapping;
+        const envMap = pmremGenerator.fromEquirectangular(envTexture).texture;
+        this.scene.environment = envMap;
+        pmremGenerator.dispose();
+    }
+
+    setupLighting() {
+        const ambient = new THREE.AmbientLight(0xfff6ea, 1.25);
+        this.scene.add(ambient);
+
+        const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+        keyLight.position.set(16, 24, 18);
+        keyLight.castShadow = true;
+        keyLight.shadow.mapSize.width = 1024;
+        keyLight.shadow.mapSize.height = 1024;
+        keyLight.shadow.bias = -0.0005;
+        this.scene.add(keyLight);
+
+        const fillLight = new THREE.DirectionalLight(0xfff0e2, 1.2);
+        fillLight.position.set(-18, 14, 14);
+        this.scene.add(fillLight);
+
+        const rimLight = new THREE.DirectionalLight(0xddeeff, 2.0);
+        rimLight.position.set(0, 18, -20);
+        this.scene.add(rimLight);
+
+        const bounceLight = new THREE.DirectionalLight(0xfff5e6, 0.6);
+        bounceLight.position.set(0, -15, 10);
+        this.scene.add(bounceLight);
+    }
+
+    generateTextures() {
+        this.textures = {};
+
+        // 1. Concentric Radial Brushed Metal Texture
+        const brushCanvas = document.createElement('canvas');
+        brushCanvas.width = 512;
+        brushCanvas.height = 512;
+        const bCtx = brushCanvas.getContext('2d');
+        bCtx.fillStyle = '#808080';
+        bCtx.fillRect(0, 0, 512, 512);
+
+        const cx = 256;
+        const cy = 256;
+        bCtx.lineWidth = 1;
+        for (let r = 2; r < 256; r += 2) {
+            const alpha = 0.08 + Math.random() * 0.14;
+            const shade = Math.random() > 0.5 ? 255 : 0;
+            bCtx.strokeStyle = `rgba(${shade},${shade},${shade},${alpha})`;
+            bCtx.beginPath();
+            bCtx.arc(cx, cy, r, 0, Math.PI * 2);
+            bCtx.stroke();
+        }
+        this.textures.brushedRadial = new THREE.CanvasTexture(brushCanvas);
+        this.textures.brushedRadial.wrapS = THREE.RepeatWrapping;
+        this.textures.brushedRadial.wrapT = THREE.RepeatWrapping;
+
+        // 2. Sand-Cast Grain & Micro-Pitting Normal Map
+        const ironCanvas = document.createElement('canvas');
+        ironCanvas.width = 256;
+        ironCanvas.height = 256;
+        const iCtx = ironCanvas.getContext('2d');
+        const imgData = iCtx.createImageData(256, 256);
+        for (let i = 0; i < imgData.data.length; i += 4) {
+            const noise = Math.floor(115 + Math.random() * 26);
+            imgData.data[i] = noise;
+            imgData.data[i + 1] = noise;
+            imgData.data[i + 2] = 255;
+            imgData.data[i + 3] = 255;
+        }
+        iCtx.putImageData(imgData, 0, 0);
+        this.textures.castIronNormal = new THREE.CanvasTexture(ironCanvas);
+        this.textures.castIronNormal.wrapS = THREE.RepeatWrapping;
+        this.textures.castIronNormal.wrapT = THREE.RepeatWrapping;
+        this.textures.castIronNormal.repeat.set(4, 4);
+
+        // 3. Hexa Honeycomb Pattern Canvas
+        const hexCanvas = document.createElement('canvas');
+        hexCanvas.width = 256;
+        hexCanvas.height = 256;
+        const hCtx = hexCanvas.getContext('2d');
+        hCtx.fillStyle = '#222222';
+        hCtx.fillRect(0, 0, 256, 256);
+        hCtx.strokeStyle = '#cccccc';
+        hCtx.lineWidth = 2;
+        const hexR = 14;
+        for (let y = 0; y < 270; y += hexR * 1.5) {
+            for (let x = 0; x < 270; x += hexR * Math.sqrt(3)) {
+                const ox = (Math.round(y / (hexR * 1.5)) % 2 === 0) ? 0 : (hexR * Math.sqrt(3)) / 2;
+                hCtx.beginPath();
+                for (let a = 0; a < 6; a++) {
+                    const angle = (a * 60) * Math.PI / 180;
+                    const px = (x + ox) + hexR * Math.cos(angle);
+                    const py = y + hexR * Math.sin(angle);
+                    if (a === 0) hCtx.moveTo(px, py);
+                    else hCtx.lineTo(px, py);
+                }
+                hCtx.closePath();
+                hCtx.stroke();
+            }
+        }
+        this.textures.hexaGrid = new THREE.CanvasTexture(hexCanvas);
+        this.textures.hexaGrid.wrapS = THREE.RepeatWrapping;
+        this.textures.hexaGrid.wrapT = THREE.RepeatWrapping;
+        this.textures.hexaGrid.repeat.set(8, 8);
+
+        // 4. Soft Ground Contact Shadow Texture
+        const shadowCanvas = document.createElement('canvas');
+        shadowCanvas.width = 256;
+        shadowCanvas.height = 256;
+        const sCtx = shadowCanvas.getContext('2d');
+        const sGrad = sCtx.createRadialGradient(128, 128, 15, 128, 128, 120);
+        sGrad.addColorStop(0, 'rgba(20, 18, 16, 0.55)');
+        sGrad.addColorStop(0.45, 'rgba(20, 18, 16, 0.25)');
+        sGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        sCtx.fillStyle = sGrad;
+        sCtx.fillRect(0, 0, 256, 256);
+        this.textures.contactShadow = new THREE.CanvasTexture(shadowCanvas);
+    }
+
+    buildMaterials() {
+        this.mats = {
+            // Mirror-Polished 304 Surgical Stainless Steel
+            steelMirrorInner: new THREE.MeshStandardMaterial({
+                color: 0xf5f7fa,
+                metalness: 0.95,
+                roughness: 0.12,
+                envMapIntensity: 2.2,
+                bumpMap: this.textures.brushedRadial,
+                bumpScale: 0.015,
+                side: THREE.DoubleSide
+            }),
+
+            // Brushed Magnetic 430 Stainless Base
+            steelBrushedOuter: new THREE.MeshStandardMaterial({
+                color: 0xdde0e4,
+                metalness: 0.92,
+                roughness: 0.22,
+                envMapIntensity: 1.8,
+                bumpMap: this.textures.brushedRadial,
+                bumpScale: 0.025,
+                side: THREE.DoubleSide
+            }),
+
+            // Vivid 99.5% Pure Aluminum Thermal Core (Glowing Orange)
+            thermalCoreOrange: new THREE.MeshStandardMaterial({
+                color: 0xff6600,
+                emissive: 0xff4800,
+                emissiveIntensity: 0.45,
+                metalness: 0.20,
+                roughness: 0.35,
+                side: THREE.DoubleSide
+            }),
+
+            // Hard Anodized / Cured Finish
+            curedFinish: new THREE.MeshStandardMaterial({
+                color: 0x222426,
+                metalness: 0.70,
+                roughness: 0.40,
+                side: THREE.DoubleSide
+            }),
+
+            // Precision Machined Induction Disc
+            machinedIronRing: new THREE.MeshStandardMaterial({
+                color: 0x9aa0a6,
+                metalness: 0.92,
+                roughness: 0.20,
+                bumpMap: this.textures.brushedRadial,
+                bumpScale: 0.03
+            }),
+
+            // Golden Brass / Accent Metal
+            goldenBrass: new THREE.MeshStandardMaterial({
+                color: 0xd4af37,
+                metalness: 0.90,
+                roughness: 0.22,
+                envMapIntensity: 2.2
+            }),
+
+            // Stay-Cool Cast Handles
+            castHandle: new THREE.MeshStandardMaterial({
+                color: 0xc8cdd2,
+                metalness: 0.92,
+                roughness: 0.28,
+                envMapIntensity: 1.8
+            }),
+
+            // Heat-Resistant Black Bakelite
+            bakeliteHandle: new THREE.MeshStandardMaterial({
+                color: 0x181818,
+                metalness: 0.10,
+                roughness: 0.35
+            }),
+
+            // Laser-Etched Hexa Matrix Material
+            hexaMatrix: new THREE.MeshStandardMaterial({
+                color: 0x3a3c40,
+                metalness: 0.82,
+                roughness: 0.28,
+                map: this.textures.hexaGrid,
+                side: THREE.DoubleSide
+            })
+        };
+    }
+
+    setupContactShadow() {
+        const shadowGeo = new THREE.PlaneGeometry(30, 30);
+        const shadowMat = new THREE.MeshBasicMaterial({
+            map: this.textures.contactShadow,
+            transparent: true,
+            opacity: 0.65,
+            depthWrite: false
+        });
+        this.contactShadowMesh = new THREE.Mesh(shadowGeo, shadowMat);
+        this.contactShadowMesh.rotation.x = -Math.PI / 2;
+        this.contactShadowMesh.position.y = -5.8;
+        this.scene.add(this.contactShadowMesh);
+    }
+
+    build3DModels() {
+        this.models = {};
+
+        // 1. Bright S.A.S Tri-Ply Deep Kadai
+        this.models.kadhai = this.createKadhai3D();
+        this.scene.add(this.models.kadhai);
+
+        // 2. Bright Concave Induction Dosa Tawa
+        this.models.tawa = this.createTawa3D();
+        this.scene.add(this.models.tawa);
+
+        // 3. Bright Tri-Ply Pressure Cooker
+        this.models.cooker = this.createCooker3D();
+        this.scene.add(this.models.cooker);
+
+        // 4. Bright Hexa-Grid Honeycomb Fry Pan
+        this.models.frypan = this.createFrypan3D();
+        this.scene.add(this.models.frypan);
+
+        Object.values(this.models).forEach(m => m.visible = false);
+    }
+
+    /**
+     * 1. 3D BRIGHT S.A.S TRI-PLY DEEP KADHAI
+     */
+    createKadhai3D() {
+        const root = new THREE.Group();
+        root.name = 'kadhai_root';
+
+        const points = [];
+        const steps = 36;
+        const radius = 11.4;
+        const depth = 6.4;
+
+        for (let i = 0; i <= steps; i++) {
+            const t = i / steps;
+            const r = t < 0.3 ? t * 9.5 : 3.2 + Math.pow(t, 0.72) * (radius - 3.2);
+            const y = t < 0.22 ? 0 : Math.pow((t - 0.22) / 0.78, 1.38) * depth;
+            points.push(new THREE.Vector2(r, y));
+        }
+        points.push(new THREE.Vector2(radius + 0.35, depth + 0.15));
+        points.push(new THREE.Vector2(radius + 0.55, depth - 0.12));
+
+        // Full Mesh Group
+        const fullGroup = new THREE.Group();
+        fullGroup.name = 'fullGroup';
+
+        const outerGeo = new THREE.LatheGeometry(points, 72, 0, Math.PI * 2);
+        const outerMesh = new THREE.Mesh(outerGeo, this.mats.steelBrushedOuter);
+        outerMesh.castShadow = true;
+        outerMesh.receiveShadow = true;
+        fullGroup.add(outerMesh);
+
+        const innerPoints = points.map(p => new THREE.Vector2(p.x * 0.965, p.y + 0.28));
+        const innerGeo = new THREE.LatheGeometry(innerPoints, 72, 0, Math.PI * 2);
+        const innerMesh = new THREE.Mesh(innerGeo, this.mats.steelMirrorInner);
+        fullGroup.add(innerMesh);
+
+        // Handles on both sides
+        this.addDeluxeLoopHandle(fullGroup, radius + 0.35, depth * 0.65, 0);
+        this.addDeluxeLoopHandle(fullGroup, radius + 0.35, depth * 0.65, Math.PI);
+
+        // Cutaway Group (90° slice)
+        const cutawayGroup = new THREE.Group();
+        cutawayGroup.name = 'cutawayGroup';
+
+        const startA = Math.PI * 0.25;
+        const sweepA = Math.PI * 1.5;
+
+        const cutOuterGeo = new THREE.LatheGeometry(points, 72, startA, sweepA);
+        const cutOuterMesh = new THREE.Mesh(cutOuterGeo, this.mats.steelBrushedOuter);
+        cutawayGroup.add(cutOuterMesh);
+
+        const corePoints = points.map(p => new THREE.Vector2(p.x * 0.982, p.y + 0.14));
+        const cutCoreGeo = new THREE.LatheGeometry(corePoints, 72, startA, sweepA);
+        const cutCoreMesh = new THREE.Mesh(cutCoreGeo, this.mats.thermalCoreOrange);
+        cutawayGroup.add(cutCoreMesh);
+
+        const cutInnerGeo = new THREE.LatheGeometry(innerPoints, 72, startA, sweepA);
+        const cutInnerMesh = new THREE.Mesh(cutInnerGeo, this.mats.steelMirrorInner);
+        cutawayGroup.add(cutInnerMesh);
+
+        this.addRealisticCutawayCaps(cutawayGroup, points, startA, startA + sweepA);
+        this.addDeluxeLoopHandle(cutawayGroup, radius + 0.35, depth * 0.65, Math.PI);
+
+        root.add(fullGroup);
+        root.add(cutawayGroup);
+
+        fullGroup.visible = true;
+        cutawayGroup.visible = false;
+        return root;
+    }
+
+    /**
+     * 2. 3D BRIGHT CONCAVE INDUCTION DOSA TAWA
+     */
+    createTawa3D() {
+        const root = new THREE.Group();
+        root.name = 'tawa_root';
+
+        const points = [];
+        points.push(new THREE.Vector2(0, 0));
+        points.push(new THREE.Vector2(9.4, 0));
+        points.push(new THREE.Vector2(11.2, 0.45));
+        points.push(new THREE.Vector2(12.0, 1.4));
+        points.push(new THREE.Vector2(12.2, 1.6));
+
+        // Full Mesh
+        const fullGroup = new THREE.Group();
+        fullGroup.name = 'fullGroup';
+        const fullGeo = new THREE.LatheGeometry(points, 72, 0, Math.PI * 2);
+        const fullMesh = new THREE.Mesh(fullGeo, this.mats.curedFinish);
+        fullMesh.castShadow = true;
+        fullMesh.receiveShadow = true;
+        fullGroup.add(fullMesh);
+
+        // Lathe induction ring base
+        const ringGeo = new THREE.RingGeometry(5.0, 9.0, 64);
+        ringGeo.rotateX(Math.PI / 2);
+        const ringMesh = new THREE.Mesh(ringGeo, this.mats.machinedIronRing);
+        ringMesh.position.y = -0.02;
+        fullGroup.add(ringMesh);
+
+        // Handle with flame guard bracket
+        const handleGroup = new THREE.Group();
+        const bracketGeo = new THREE.BoxGeometry(2.4, 0.9, 3.2);
+        const bracketMesh = new THREE.Mesh(bracketGeo, this.mats.castHandle);
+        bracketMesh.position.set(12.4, 1.1, 0);
+        handleGroup.add(bracketMesh);
+
+        const stemGeo = new THREE.CylinderGeometry(0.85, 0.95, 14.0, 32);
+        stemGeo.rotateZ(Math.PI / 2);
+        const stemMesh = new THREE.Mesh(stemGeo, this.mats.bakeliteHandle);
+        stemMesh.position.set(20.4, 1.6, 0);
+        handleGroup.add(stemMesh);
+
+        // Cutaway Mesh
+        const cutawayGroup = new THREE.Group();
+        cutawayGroup.name = 'cutawayGroup';
+        const outerGeo = new THREE.LatheGeometry(points, 72, Math.PI * 0.25, Math.PI * 1.5);
+        const outerMesh = new THREE.Mesh(outerGeo, this.mats.curedFinish);
+        cutawayGroup.add(outerMesh);
+
+        const midPoints = points.map(p => new THREE.Vector2(p.x * 0.98, p.y + 0.08));
+        const midGeo = new THREE.LatheGeometry(midPoints, 72, Math.PI * 0.25, Math.PI * 1.5);
+        const midMesh = new THREE.Mesh(midGeo, this.mats.thermalCoreOrange);
+        cutawayGroup.add(midMesh);
+
+        root.add(fullGroup);
+        root.add(cutawayGroup);
+        root.add(handleGroup);
+
+        fullGroup.visible = true;
+        cutawayGroup.visible = false;
+        return root;
+    }
+
+    /**
+     * 3. 3D BRIGHT TRI-PLY STAINLESS STEEL PRESSURE COOKER
+     */
+    createCooker3D() {
+        const root = new THREE.Group();
+        root.name = 'cooker_root';
+
+        // Cooker Body Lathe Points
+        const bodyPoints = [];
+        bodyPoints.push(new THREE.Vector2(0, 0));
+        bodyPoints.push(new THREE.Vector2(7.2, 0));
+        bodyPoints.push(new THREE.Vector2(8.2, 0.8));
+        bodyPoints.push(new THREE.Vector2(8.4, 7.8));
+        bodyPoints.push(new THREE.Vector2(8.1, 8.2));
+        bodyPoints.push(new THREE.Vector2(8.5, 8.5));
+
+        const fullGroup = new THREE.Group();
+        fullGroup.name = 'fullGroup';
+
+        // Main cylindrical cooker body
+        const bodyGeo = new THREE.LatheGeometry(bodyPoints, 72, 0, Math.PI * 2);
+        const bodyMesh = new THREE.Mesh(bodyGeo, this.mats.steelBrushedOuter);
+        bodyMesh.castShadow = true;
+        fullGroup.add(bodyMesh);
+
+        // Cooker Lid Dome
+        const lidPoints = [];
+        lidPoints.push(new THREE.Vector2(0, 10.4));
+        lidPoints.push(new THREE.Vector2(4.2, 10.0));
+        lidPoints.push(new THREE.Vector2(7.6, 9.1));
+        lidPoints.push(new THREE.Vector2(8.5, 8.5));
+        const lidGeo = new THREE.LatheGeometry(lidPoints, 72, 0, Math.PI * 2);
+        const lidMesh = new THREE.Mesh(lidGeo, this.mats.steelMirrorInner);
+        fullGroup.add(lidMesh);
+
+        // Whistle Valve on top
+        const whistleStemGeo = new THREE.CylinderGeometry(0.35, 0.35, 1.4, 16);
+        const whistleStem = new THREE.Mesh(whistleStemGeo, this.mats.steelMirrorInner);
+        whistleStem.position.set(0, 11.0, 0);
+        fullGroup.add(whistleStem);
+
+        const whistleWeightGeo = new THREE.CylinderGeometry(0.85, 0.85, 1.2, 24);
+        const whistleWeight = new THREE.Mesh(whistleWeightGeo, this.mats.steelBrushedOuter);
+        whistleWeight.position.set(0, 11.8, 0);
+        fullGroup.add(whistleWeight);
+
+        // Cooker Handle (Body + Lid locking handle)
+        const handleGroup = new THREE.Group();
+        const bHandleGeo = new THREE.BoxGeometry(11.0, 1.2, 1.8);
+        const bHandleMesh = new THREE.Mesh(bHandleGeo, this.mats.bakeliteHandle);
+        bHandleMesh.position.set(13.5, 7.8, 0);
+        handleGroup.add(bHandleMesh);
+
+        const lHandleGeo = new THREE.BoxGeometry(10.5, 1.0, 1.6);
+        const lHandleMesh = new THREE.Mesh(lHandleGeo, this.mats.bakeliteHandle);
+        lHandleMesh.position.set(13.2, 9.2, 0);
+        handleGroup.add(lHandleMesh);
+
+        fullGroup.add(handleGroup);
+
+        // Cutaway Group (90° slice)
+        const cutawayGroup = new THREE.Group();
+        cutawayGroup.name = 'cutawayGroup';
+
+        const cutBodyGeo = new THREE.LatheGeometry(bodyPoints, 72, Math.PI * 0.25, Math.PI * 1.5);
+        const cutBodyMesh = new THREE.Mesh(cutBodyGeo, this.mats.steelBrushedOuter);
+        cutawayGroup.add(cutBodyMesh);
+
+        // Internal glowing core
+        const corePoints = bodyPoints.map(p => new THREE.Vector2(p.x * 0.98, p.y + 0.12));
+        const cutCoreGeo = new THREE.LatheGeometry(corePoints, 72, Math.PI * 0.25, Math.PI * 1.5);
+        const cutCoreMesh = new THREE.Mesh(cutCoreGeo, this.mats.thermalCoreOrange);
+        cutawayGroup.add(cutCoreMesh);
+
+        root.add(fullGroup);
+        root.add(cutawayGroup);
+
+        fullGroup.visible = true;
+        cutawayGroup.visible = false;
+        return root;
+    }
+
+    /**
+     * 4. 3D BRIGHT HEXA-GRID HONEYCOMB FRY PAN
+     */
+    createFrypan3D() {
+        const root = new THREE.Group();
+        root.name = 'frypan_root';
+
+        const points = [];
+        points.push(new THREE.Vector2(0, 0));
+        points.push(new THREE.Vector2(8.8, 0));
+        points.push(new THREE.Vector2(10.6, 1.2));
+        points.push(new THREE.Vector2(11.6, 3.6));
+        points.push(new THREE.Vector2(11.8, 3.8));
+
+        const fullGroup = new THREE.Group();
+        fullGroup.name = 'fullGroup';
+
+        const outerGeo = new THREE.LatheGeometry(points, 72, 0, Math.PI * 2);
+        const outerMesh = new THREE.Mesh(outerGeo, this.mats.steelBrushedOuter);
+        outerMesh.castShadow = true;
+        fullGroup.add(outerMesh);
+
+        // Inner Hexa matrix cooking surface
+        const innerPoints = points.map(p => new THREE.Vector2(p.x * 0.97, p.y + 0.2));
+        const innerGeo = new THREE.LatheGeometry(innerPoints, 72, 0, Math.PI * 2);
+        const innerMesh = new THREE.Mesh(innerGeo, this.mats.hexaMatrix);
+        fullGroup.add(innerMesh);
+
+        // Sleek hollow stainless cast handle
+        const handleCurve = new THREE.CubicBezierCurve3(
+            new THREE.Vector3(11.8, 3.6, 0),
+            new THREE.Vector3(16.0, 5.2, 0),
+            new THREE.Vector3(22.0, 6.0, 0),
+            new THREE.Vector3(26.0, 6.2, 0)
+        );
+        const handleGeo = new THREE.TubeGeometry(handleCurve, 24, 0.65, 12, false);
+        const handleMesh = new THREE.Mesh(handleGeo, this.mats.castHandle);
+        fullGroup.add(handleMesh);
+
+        // Cutaway Group
+        const cutawayGroup = new THREE.Group();
+        cutawayGroup.name = 'cutawayGroup';
+
+        const cutOuterGeo = new THREE.LatheGeometry(points, 72, Math.PI * 0.25, Math.PI * 1.5);
+        const cutOuterMesh = new THREE.Mesh(cutOuterGeo, this.mats.steelBrushedOuter);
+        cutawayGroup.add(cutOuterMesh);
+
+        const cutCoreGeo = new THREE.LatheGeometry(innerPoints, 72, Math.PI * 0.25, Math.PI * 1.5);
+        const cutCoreMesh = new THREE.Mesh(cutCoreGeo, this.mats.thermalCoreOrange);
+        cutawayGroup.add(cutCoreMesh);
+
+        root.add(fullGroup);
+        root.add(cutawayGroup);
+
+        fullGroup.visible = true;
+        cutawayGroup.visible = false;
+        return root;
+    }
+
+    addDeluxeLoopHandle(parent, radius, height, angle) {
+        const curve = new THREE.CubicBezierCurve3(
+            new THREE.Vector3(0, 0, -2.6),
+            new THREE.Vector3(3.6, 2.0, -1.9),
+            new THREE.Vector3(3.6, 2.0, 1.9),
+            new THREE.Vector3(0, 0, 2.6)
+        );
+        const tubeGeo = new THREE.TubeGeometry(curve, 32, 0.48, 16, false);
+        const handleMesh = new THREE.Mesh(tubeGeo, this.mats.castHandle);
+
+        const group = new THREE.Group();
+        group.position.set(Math.cos(angle) * radius, height, Math.sin(angle) * radius);
+        group.rotation.y = -angle;
+        group.add(handleMesh);
+
+        const mountGeo = new THREE.BoxGeometry(0.8, 1.4, 6.2);
+        const mountMesh = new THREE.Mesh(mountGeo, this.mats.castHandle);
+        mountMesh.position.set(-0.2, 0, 0);
+        group.add(mountMesh);
+
+        const rivetGeo = new THREE.CylinderGeometry(0.38, 0.38, 0.5, 6);
+        rivetGeo.rotateX(Math.PI / 2);
+        const rivet1 = new THREE.Mesh(rivetGeo, this.mats.goldenBrass);
+        rivet1.position.set(0, 0, -2.2);
+        const rivet2 = new THREE.Mesh(rivetGeo, this.mats.goldenBrass);
+        rivet2.position.set(0, 0, 2.2);
+        group.add(rivet1, rivet2);
+
+        parent.add(group);
+    }
+
+    addRealisticCutawayCaps(parent, points, startAngle, endAngle) {
+        [startAngle, endAngle].forEach(angle => {
+            const vertices = [];
+            for (let i = 0; i < points.length - 1; i++) {
+                const p1 = points[i];
+                const p2 = points[i + 1];
+
+                const x1_o = Math.cos(angle) * p1.x;
+                const z1_o = Math.sin(angle) * p1.x;
+                const y1_o = p1.y;
+
+                const x1_i = Math.cos(angle) * (p1.x * 0.965);
+                const z1_i = Math.sin(angle) * (p1.x * 0.965);
+                const y1_i = p1.y + 0.28;
+
+                const x2_o = Math.cos(angle) * p2.x;
+                const z2_o = Math.sin(angle) * p2.x;
+                const y2_o = p2.y;
+
+                const x2_i = Math.cos(angle) * (p2.x * 0.965);
+                const z2_i = Math.sin(angle) * (p2.x * 0.965);
+                const y2_i = p2.y + 0.28;
+
+                vertices.push(
+                    x1_o, y1_o, z1_o,
+                    x2_o, y2_o, z2_o,
+                    x1_i, y1_i, z1_i,
+                    x2_o, y2_o, z2_o,
+                    x2_i, y2_i, z2_i,
+                    x1_i, y1_i, z1_i
+                );
+            }
+            const geo = new THREE.BufferGeometry();
+            geo.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+            geo.computeVertexNormals();
+
+            const capMesh = new THREE.Mesh(geo, this.mats.thermalCoreOrange);
+            parent.add(capMesh);
+        });
+    }
+
+    switch3DProduct(productKey) {
+        if (!this.models[productKey]) return;
+        this.currentProduct = productKey;
+
+        Object.entries(this.models).forEach(([key, group]) => {
+            group.visible = (key === productKey);
+        });
+
+        const prod = this.products[productKey];
+        if (prod) {
+            if (this.productTitleEl) this.productTitleEl.textContent = prod.title;
+            if (this.productDescEl) this.productDescEl.textContent = prod.desc;
+
+            const p1 = document.getElementById('seq-leader-1-text');
+            const p2 = document.getElementById('seq-leader-2-text');
+            const p3 = document.getElementById('seq-leader-3-text');
+            if (p1) p1.textContent = prod.l1;
+            if (p2) p2.textContent = prod.l2;
+            if (p3) p3.textContent = prod.l3;
+        }
+    }
+
+    initEventListeners() {
+        window.addEventListener('scroll', () => this.onScroll(), { passive: true });
+
+        window.addEventListener('resize', () => {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            this.camera.aspect = width / height;
+            this.camera.updateProjectionMatrix();
+            this.renderer.setSize(width, height);
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            const cx = window.innerWidth / 2;
+            const cy = window.innerHeight / 2;
+            this.targetMouseX = (e.clientX - cx) / cx;
+            this.targetMouseY = (e.clientY - cy) / cy;
+        }, { passive: true });
+
+        window.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) {
+                const cx = window.innerWidth / 2;
+                const cy = window.innerHeight / 2;
+                this.targetMouseX = (e.touches[0].clientX - cx) / cx;
+                this.targetMouseY = (e.touches[0].clientY - cy) / cy;
+            }
+        }, { passive: true });
+    }
+
+    initProductTabs() {
+        const tabs = document.querySelectorAll('[data-sequence-product]');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', (e) => {
+                e.preventDefault();
+                const prodKey = tab.getAttribute('data-sequence-product');
+                this.switch3DProduct(prodKey);
+
+                tabs.forEach(t => {
+                    t.classList.remove('bg-[#ED1C24]', 'text-white', 'font-bold');
+                    t.classList.add('bg-white/40', 'text-[#1A1715]');
+                });
+                tab.classList.remove('bg-white/40', 'text-[#1A1715]');
+                tab.classList.add('bg-[#ED1C24]', 'text-white', 'font-bold');
+            });
+        });
+    }
+
+    onScroll() {
+        const rect = this.wrapper.getBoundingClientRect();
+        const totalScrollable = rect.height - window.innerHeight;
+        if (totalScrollable <= 0) return;
+
+        const scrolled = -rect.top;
+        this.targetProgress = Math.max(0, Math.min(1, scrolled / totalScrollable));
+    }
+
+    renderLoop() {
+        // Silky smooth lerp damping: reads dynamic setting or defaults to 0.055
+        const damping = this.lerpDamping;
+        this.scrollProgress += (this.targetProgress - this.scrollProgress) * damping;
+        this.mouseX += (this.targetMouseX - this.mouseX) * 0.05;
+        this.mouseY += (this.targetMouseY - this.mouseY) * 0.05;
+
+        const p = this.scrollProgress;
+        const time = Date.now() * 0.0015;
+        const isMobile = window.innerWidth < 768;
+
+        // Base scale multiplier: reads dynamic setting or defaults to 0.78
+        const scaleMult = this.baseScaleFactor;
+
+        const activeModel = this.models[this.currentProduct];
+
+        if (activeModel) {
+            const fullGroup = activeModel.getObjectByName('fullGroup');
+            const cutawayGroup = activeModel.getObjectByName('cutawayGroup');
+
+            const mouseTiltX = this.mouseY * 0.12;
+            const mouseTiltY = this.mouseX * 0.18;
+
+            // =========================================================================
+            // PHASE 1: HERO (p: 0.00 -> 0.18)
+            // Smaller, elegant 3D object on the right side with metallic studio glints
+            // =========================================================================
+            if (p < 0.18) {
+                const subP = p / 0.18;
+
+                const startX = isMobile ? 0 : 5.8;
+                const startY = isMobile ? -0.5 : -0.2;
+                const curX = startX * (1 - subP);
+                const curY = startY * (1 - subP);
+
+                activeModel.position.set(curX, curY, 0);
+                activeModel.rotation.x = 0.34 + mouseTiltX + Math.sin(time) * 0.02;
+                activeModel.rotation.y = 0.50 + mouseTiltY + Math.cos(time * 0.8) * 0.04;
+                activeModel.rotation.z = -0.08 * (1 - subP);
+
+                // Reduced scale: ~0.72x
+                const heroScale = (isMobile ? 0.65 : 0.74) * scaleMult;
+                activeModel.scale.setScalar(heroScale);
+
+                if (this.contactShadowMesh) {
+                    this.contactShadowMesh.position.set(curX, -5.8, 0);
+                    this.contactShadowMesh.material.opacity = 0.60;
+                }
+
+                if (fullGroup) fullGroup.visible = true;
+                if (cutawayGroup) cutawayGroup.visible = false;
+                if (this.coreGlow) this.coreGlow.style.opacity = '0';
+                if (this.callouts) this.callouts.style.opacity = '0';
+
+            // =========================================================================
+            // PHASE 2: BENEFITS ORBIT (p: 0.18 -> 0.58)
+            // Centered 3D Cookware; 4 circular badges gracefully orbit around it
+            // =========================================================================
+            } else if (p >= 0.18 && p < 0.58) {
+                const subP = (p - 0.18) / 0.40;
+
+                activeModel.position.set(0, 0, 0);
+                activeModel.rotation.x = 0.38 + mouseTiltX;
+                activeModel.rotation.y = 0.50 + (subP * Math.PI * 1.25) + mouseTiltY;
+                activeModel.rotation.z = Math.sin(subP * Math.PI) * 0.06;
+
+                // Benefits scale: ~0.80x
+                const orbitScale = (isMobile ? 0.70 : 0.80) * scaleMult;
+                activeModel.scale.setScalar(orbitScale);
+
+                if (this.contactShadowMesh) {
+                    this.contactShadowMesh.position.set(0, -5.8, 0);
+                    this.contactShadowMesh.material.opacity = 0.70;
+                }
+
+                if (fullGroup) fullGroup.visible = true;
+                if (cutawayGroup) cutawayGroup.visible = false;
+                if (this.coreGlow) this.coreGlow.style.opacity = `${subP * 0.25}`;
+                if (this.callouts) this.callouts.style.opacity = '0';
+
+                this.animateOrbitingBadges(subP, isMobile);
+
+            // =========================================================================
+            // PHASE 3: 3D CUTAWAY METALLURGY DISSECTION (p: 0.58 -> 1.00)
+            // Cookware slices open in 3D, exposing genuine radiant orange thermal core!
+            // =========================================================================
+            } else {
+                const subP = (p - 0.58) / 0.42;
+
+                activeModel.position.set(0, isMobile ? -0.5 : -0.8, 1.8);
+
+                const targetRotX = 0.48 + mouseTiltX;
+                const targetRotY = 0.68 + mouseTiltY + (subP * 0.20);
+                activeModel.rotation.x = targetRotX;
+                activeModel.rotation.y = targetRotY;
+                activeModel.rotation.z = 0;
+
+                // Cutaway scale: ~0.86x
+                const cutawayScale = (isMobile ? 0.76 : 0.86) * scaleMult;
+                activeModel.scale.setScalar(cutawayScale);
+
+                if (this.contactShadowMesh) {
+                    this.contactShadowMesh.position.set(0, -5.8, 1.8);
+                    this.contactShadowMesh.material.opacity = 0.80;
+                }
+
+                if (fullGroup) fullGroup.visible = (subP < 0.15);
+                if (cutawayGroup) cutawayGroup.visible = (subP >= 0.15);
+
+                if (this.mats && this.mats.thermalCoreOrange) {
+                    this.mats.thermalCoreOrange.emissiveIntensity = 0.42 + Math.sin(time * 3.5) * 0.20;
+                }
+
+                if (this.coreGlow) {
+                    const glowAlpha = 0.40 + subP * 0.40 + Math.sin(time * 2.5) * 0.15;
+                    this.coreGlow.style.opacity = `${glowAlpha}`;
+                }
+
+                if (this.callouts) {
+                    const calloutAlpha = Math.max(0, (subP - 0.20) / 0.5);
+                    this.callouts.style.opacity = `${calloutAlpha}`;
+                    this.callouts.style.transform = `translateY(${Math.max(0, (1 - calloutAlpha) * 15)}px)`;
+                }
+
+                this.hideOrbitingBadges();
+
+                const counterVal = Math.round(subP * 100);
+                if (this.counterEl) {
+                    this.counterEl.textContent = String(counterVal).padStart(3, '0');
+                }
+                if (this.progressBarEl) {
+                    this.progressBarEl.style.width = `${counterVal}%`;
+                }
+
+                if (this.phaseTitleEl) {
+                    if (subP < 0.35) {
+                        this.phaseTitleEl.textContent = 'Whole Cookware';
+                    } else if (subP < 0.75) {
+                        this.phaseTitleEl.textContent = '3D 90° Cutaway Slice';
+                    } else {
+                        this.phaseTitleEl.textContent = 'Radiant Thermal Core';
+                    }
+                }
+            }
+        }
+
+        // Render Photorealistic 3D Scene
+        this.renderer.render(this.scene, this.camera);
+
+        requestAnimationFrame(() => this.renderLoop());
+    }
+
+    animateOrbitingBadges(progress, isMobile) {
+        if (!this.badges || this.badges.length < 4) return;
+
+        const b1 = this.badges[0];
+        const b2 = this.badges[1];
+        const b3 = this.badges[2];
+        const b4 = this.badges[3];
+
+        const xMult = isMobile ? 0.50 : 0.90;
+        const yMult = isMobile ? 0.60 : 0.90;
+
+        // Badge 1 (Top Left)
+        const b1X = (-24 + Math.sin(progress * Math.PI) * 4) * xMult;
+        const b1Y = (-16 + Math.cos(progress * Math.PI * 1.5) * 5) * yMult;
+        const b1Rot = -3 + Math.sin(progress * 4) * 2;
+        b1.style.transform = `translate3d(${b1X}vw, ${b1Y}vh, 0) rotate(${b1Rot}deg)`;
+        b1.style.opacity = `${Math.min(1, progress * 4)}`;
+
+        // Badge 2 (Top Right)
+        const b2X = (24 - Math.cos(progress * Math.PI) * 4) * xMult;
+        const b2Y = (-14 + Math.sin(progress * Math.PI * 1.5) * 5) * yMult;
+        const b2Rot = 3 + Math.cos(progress * 4) * 2;
+        b2.style.transform = `translate3d(${b2X}vw, ${b2Y}vh, 0) rotate(${b2Rot}deg)`;
+        b2.style.opacity = `${Math.min(1, progress * 4)}`;
+
+        // Badge 3 (Bottom Left)
+        const b3X = (-22 + Math.cos(progress * Math.PI) * 3) * xMult;
+        const b3Y = (16 - Math.sin(progress * Math.PI * 1.5) * 4) * yMult;
+        const b3Rot = -2 + Math.sin(progress * 3) * 2;
+        b3.style.transform = `translate3d(${b3X}vw, ${b3Y}vh, 0) rotate(${b3Rot}deg)`;
+        b3.style.opacity = `${Math.min(1, progress * 4)}`;
+
+        // Badge 4 (Bottom Right)
+        const b4X = (22 - Math.sin(progress * Math.PI) * 3) * xMult;
+        const b4Y = (15 + Math.cos(progress * Math.PI * 1.5) * 4) * yMult;
+        const b4Rot = 3 - Math.cos(progress * 3) * 2;
+        b4.style.transform = `translate3d(${b4X}vw, ${b4Y}vh, 0) rotate(${b4Rot}deg)`;
+        b4.style.opacity = `${Math.min(1, progress * 4)}`;
+    }
+
+    hideOrbitingBadges() {
+        this.badges.forEach(b => {
+            if (b) b.style.opacity = '0';
+        });
+    }
+}

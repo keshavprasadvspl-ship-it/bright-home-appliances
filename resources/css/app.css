@@ -1,0 +1,299 @@
+@import 'tailwindcss';
+
+@layer base {
+    :root {
+        --bg-main: #F7F5EE;
+        --bg-warm: #EFECE0;
+        --bg-card: #FFFFFF;
+        --fg-dark: #1A1715;
+        --fg-charcoal: #25221F;
+        --fg-muted: #6E685F;
+        --brass: #C49746;
+        --brass-light: #F4E8C1;
+        --copper: #B85D19;
+        --cast-iron: #22201D;
+        --patina: #4A5B52;
+    }
+
+    body {
+        background-color: var(--bg-main);
+        color: var(--fg-dark);
+        font-family: 'Inter', sans-serif;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+        background-color: #1A1715;
+        color: #F7F5EE;
+    }
+}
+
+/* Custom Typography Utilities */
+.font-khand {
+    font-family: 'Khand', sans-serif;
+}
+
+.font-hand {
+    font-family: 'Patrick Hand', 'Caveat', cursive;
+}
+
+.font-syne {
+    font-family: 'Syne', sans-serif;
+}
+
+.text-title-xl {
+    font-family: 'Khand', sans-serif;
+    font-size: clamp(3rem, 7.5vw, 7.5rem);
+    line-height: 0.88;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+}
+
+.text-title-lg {
+    font-family: 'Khand', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 5rem);
+    line-height: 0.92;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    font-weight: 700;
+}
+
+.text-title-md {
+    font-family: 'Khand', sans-serif;
+    font-size: clamp(1.8rem, 3.2vw, 3.2rem);
+    line-height: 1;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+/* Hand-drawn organic button border matching Palmo */
+.btn-hand-drawn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 2rem;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.35rem;
+    color: var(--fg-dark);
+    cursor: pointer;
+    background: transparent;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+}
+
+.btn-hand-drawn svg.border-path {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    transition: all 0.4s ease;
+}
+
+.btn-hand-drawn:hover {
+    transform: scale(1.04);
+}
+
+.btn-hand-drawn:hover svg.border-path {
+    stroke-width: 3.5;
+}
+
+/* Floating Circular Badge */
+.curved-floating-badge {
+    border-radius: 9999px;
+    border: 3px solid var(--fg-dark);
+    background: #EFECE0;
+    color: var(--fg-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    aspect-ratio: 1 / 1;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+    box-shadow: 4px 6px 0px rgba(26, 23, 21, 0.15);
+}
+
+.curved-floating-badge:hover {
+    transform: translateY(-8px) rotate(-3deg);
+    box-shadow: 8px 12px 0px rgba(26, 23, 21, 0.25);
+}
+
+/* Palmo loader styling */
+#palmo-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-main);
+    transition: opacity 0.8s cubic-bezier(0.65, 0, 0.35, 1), visibility 0.8s;
+}
+
+.loader-curtain-left,
+.loader-curtain-right {
+    position: absolute;
+    top: 0;
+    height: 100vh;
+    width: 50.5%;
+    background-color: #1A1715;
+    transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1);
+    z-index: 1;
+}
+
+.loader-curtain-left {
+    left: 0;
+    transform-origin: left;
+}
+
+.loader-curtain-right {
+    right: 0;
+    transform-origin: right;
+}
+
+.loader-finished .loader-curtain-left {
+    transform: translateX(-100%);
+}
+
+.loader-finished .loader-curtain-right {
+    transform: translateX(100%);
+}
+
+.loader-finished #palmo-loader {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Product Card Clip-Path Expansion (Palmo Flavour cards) */
+.product-showcase-card {
+    position: relative;
+    background: #FFFFFF;
+    border-radius: 1.25rem;
+    overflow: hidden;
+    border: 1px solid rgba(26, 23, 21, 0.08);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+
+.product-showcase-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 30px -10px rgba(26, 23, 21, 0.12);
+}
+
+.product-card-circle-bg {
+    position: absolute;
+    inset: 0;
+    clip-path: circle(0% at 50% 50%);
+    transition: clip-path 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.product-showcase-card:hover .product-card-circle-bg {
+    clip-path: circle(80% at 50% 50%);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #EFECE0;
+}
+::-webkit-scrollbar-thumb {
+    background: #25221F;
+    border-radius: 4px;
+}
+
+/* =========================================================================
+   BRIGHT HOME APPLIANCES — Indian Karchi Custom Cursor Styles
+   ========================================================================= */
+
+@media (pointer: fine) and (hover: hover) {
+    html.karchi-cursor-enabled,
+    html.karchi-cursor-enabled body,
+    html.karchi-cursor-enabled a,
+    html.karchi-cursor-enabled button,
+    html.karchi-cursor-enabled input,
+    html.karchi-cursor-enabled select,
+    html.karchi-cursor-enabled textarea,
+    html.karchi-cursor-enabled [role="button"],
+    html.karchi-cursor-enabled [class*="cursor-"] {
+        cursor: none !important;
+    }
+}
+
+#karchi-cursor-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none !important;
+    user-select: none !important;
+    z-index: 99999999;
+    will-change: transform;
+    opacity: 0;
+    transition: opacity 0.25s ease-out;
+}
+
+#karchi-cursor-wrapper.is-visible {
+    opacity: 1;
+}
+
+.karchi-spoon-body {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 36px;
+    height: 36px;
+    /* Hotspot: Tip of the bowl at (2px, 3px) in SVG */
+    transform-origin: 2px 3px;
+    transition: filter 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, filter;
+    pointer-events: none !important;
+}
+
+/* Hovering on clickable elements: playful scoop tilt & golden aroma glow */
+#karchi-cursor-wrapper.is-hovering .karchi-spoon-body {
+    filter: drop-shadow(0 0 6px rgba(255, 185, 0, 0.8)) drop-shadow(0 0 14px rgba(237, 28, 36, 0.45));
+}
+
+/* Clicking / Stirring Action */
+#karchi-cursor-wrapper.is-stirring .karchi-spoon-body {
+    animation: karchi-stir-cycle 0.44s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@keyframes karchi-stir-cycle {
+    0% {
+        transform: rotate(-12deg) scale(1);
+    }
+    30% {
+        transform: rotate(-36deg) scale(0.9) translate(-3px, 2px);
+    }
+    65% {
+        transform: rotate(20deg) scale(1.06) translate(2px, -2px);
+    }
+    85% {
+        transform: rotate(-8deg) scale(0.98);
+    }
+    100% {
+        transform: rotate(-12deg) scale(1);
+    }
+}
+
+/* Sparkle / Spice Particles on Click */
+.karchi-spice-sparkle {
+    position: fixed;
+    pointer-events: none !important;
+    user-select: none !important;
+    z-index: 99999998;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    will-change: transform, opacity;
+}
+
