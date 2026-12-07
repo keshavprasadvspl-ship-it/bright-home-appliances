@@ -10,6 +10,8 @@ class SiteConfigService
     protected static $productsFile = 'products.json';
     protected static $categoriesFile = 'categories.json';
     protected static $pagesFile = 'pages.json';
+    protected static $seriesFile = 'series.json';
+    protected static $productTypesFile = 'product_types.json';
 
     public static function getSettingsPath(): string
     {
@@ -29,6 +31,16 @@ class SiteConfigService
     public static function getPagesPath(): string
     {
         return storage_path('app/' . self::$pagesFile);
+    }
+
+    public static function getSeriesPath(): string
+    {
+        return storage_path('app/' . self::$seriesFile);
+    }
+
+    public static function getProductTypesPath(): string
+    {
+        return storage_path('app/' . self::$productTypesFile);
     }
 
     /**
@@ -117,6 +129,39 @@ class SiteConfigService
             'why_bullet1' => 'Zero Toxic PFAS / PFOA',
             'why_bullet2' => 'Metal Spoon Safe',
             'why_bullet3' => 'Induction & Gas Friendly',
+
+            // Theme & Appearance Defaults
+            'default_theme' => 'day',
+
+            // Hero Product Showcase & Positioning Controls
+            'hero_layout_position' => 'right',
+            'hero_showcase_image' => '/images/bright_kadai.jpg',
+            'hero_gallery_images' => [
+                '/images/bright_kadai.jpg',
+                '/images/triply_kadhai.jpg',
+                '/images/cast_iron_tawa.jpg',
+                '/images/brass_cookware.jpg',
+            ],
+            'hero_auto_rotate' => true,
+            'hero_rotation_speed' => 4,
+            'hero_image_offset_x' => 0,
+            'hero_image_offset_y' => 0,
+
+            // ISO Certification & Quality Section
+            'iso_number' => 'ISO 9001:2015',
+            'iso_title' => 'ISO 9001:2015 Certified Manufacturing & Food-Grade Metallurgy',
+            'iso_description' => 'Every Bright Home cookware vessel is manufactured under certified quality management controls for raw metal purity, hydraulic cladding bond strength, and safe culinary contact.',
+
+            // Homepage Category Showcase Banners
+            'cat_nonstick_title' => 'Non-Stick Cookware',
+            'cat_nonstick_subtitle' => 'Classic, Gold, Hexa, Unique & Classique series built for effortless low-oil release and everyday Indian cooking.',
+            'cat_nonstick_banner' => '/images/cast_iron_tawa.jpg',
+            'cat_anodised_title' => 'Hard Anodised Cookware',
+            'cat_anodised_subtitle' => 'Thermal-hardened 3.25mm–3.5mm virgin aluminium vessels and pressure cookers engineered for high-flame endurance.',
+            'cat_anodised_banner' => '/images/bright_banner_anodized.jpg',
+            'cat_triply_title' => 'S.A.S Tri-Ply Cookware',
+            'cat_triply_subtitle' => 'Surgical SS 304 interior bonded to a 99.5% pure aluminium core and magnetic SS 430 induction armor.',
+            'cat_triply_banner' => '/images/triply_kadhai.jpg',
         ];
     }
 
@@ -1084,18 +1129,490 @@ class SiteConfigService
     }
 
     /**
-     * Get active products list
+     * Get active products list (automatically enriched for backward compatibility)
      */
     public static function getProducts(): array
     {
         $path = self::getProductsPath();
+        $raw = null;
         if (File::exists($path)) {
             $data = json_decode(File::get($path), true);
             if (is_array($data) && count($data) > 0) {
-                return $data;
+                $raw = $data;
             }
         }
-        return self::getDefaultProducts();
+        if ($raw === null) {
+            $raw = self::getDefaultProducts();
+        }
+
+        return array_values(array_map([self::class, 'enrichProduct'], $raw));
+    }
+
+    /**
+     * Enrich a product record with structured category, subcategory, series,
+     * product_type, certification, coating, and size variant fields without
+     * altering or duplicating existing records.
+     */
+    public static function enrichProduct(array $product): array
+    {
+        $id = (int) ($product['id'] ?? 0);
+        $name = (string) ($product['name'] ?? '');
+        $nameLower = strtolower($name);
+        $matLower = strtolower((string) ($product['material'] ?? ''));
+        $compatLower = strtolower((string) ($product['compatibility'] ?? ''));
+        $rawCat = (string) ($product['category'] ?? 'non-stick');
+
+        // Legacy category slug -> normalized main category + vessel subcategory
+        $legacyMap = [
+            'sas-cookware' => ['category' => 'tri-ply', 'subcategory' => 'kadhai'],
+            'hexa' => ['category' => 'non-stick', 'subcategory' => 'hexa', 'secondary' => ['tri-ply', 'frypan']],
+            'tawa' => ['category' => 'non-stick', 'subcategory' => 'tawa'],
+            'frypan' => ['category' => 'non-stick', 'subcategory' => 'frypan'],
+            'kadhai' => ['category' => 'non-stick', 'subcategory' => 'kadhai'],
+            'appam' => ['category' => 'non-stick', 'subcategory' => 'appam'],
+            'toaster' => ['category' => 'non-stick', 'subcategory' => 'toaster'],
+            'cooker' => ['category' => 'hard-anodised', 'subcategory' => 'cooker'],
+            'mixers' => ['category' => 'mixers', 'subcategory' => 'mixers'],
+            'blenders' => ['category' => 'blenders', 'subcategory' => 'blenders'],
+            'gift-set' => ['category' => 'gift-set', 'subcategory' => 'gift-set'],
+        ];
+
+        $category = $rawCat;
+        $subcategory = $product['subcategory'] ?? null;
+        $secondaryCategories = is_array($product['secondary_categories'] ?? null)
+            ? $product['secondary_categories']
+            : [];
+
+        if (isset($legacyMap[$rawCat])) {
+            $category = $legacyMap[$rawCat]['category'];
+            $subcategory = $subcategory ?: $legacyMap[$rawCat]['subcategory'];
+            foreach (($legacyMap[$rawCat]['secondary'] ?? []) as $sec) {
+                if (!in_array($sec, $secondaryCategories, true)) {
+                    $secondaryCategories[] = $sec;
+                }
+            }
+        }
+
+        // Refine material line classification for legacy records without explicit override
+        if (!in_array($rawCat, ['non-stick', 'hard-anodised', 'tri-ply'], true)) {
+            if (str_contains($nameLower, 'tri-ply') || str_contains($nameLower, 's.a.s') || str_contains($matLower, 'tri-ply')) {
+                if (str_contains($nameLower, 'hexa') || str_contains($matLower, 'hexa')) {
+                    $category = 'non-stick';
+                    if (!in_array('tri-ply', $secondaryCategories, true)) {
+                        $secondaryCategories[] = 'tri-ply';
+                    }
+                } else {
+                    $category = 'tri-ply';
+                }
+            } elseif (str_contains($nameLower, 'hard-anodized') || str_contains($nameLower, 'hard anodised') || str_contains($matLower, 'hard anodized')) {
+                $category = 'hard-anodised';
+            }
+
+            if ($rawCat === 'cooker' && !in_array('cooker', $secondaryCategories, true)) {
+                $secondaryCategories[] = 'cooker';
+            }
+        }
+
+        if (empty($subcategory)) {
+            $subcategory = $category;
+        }
+
+        // Infer series from name/badge if not explicitly set
+        $series = $product['series'] ?? '';
+        if (empty($series)) {
+            if (str_contains($nameLower, 'gold series')) {
+                $series = 'Gold Series';
+            } elseif (str_contains($nameLower, 'hexa')) {
+                $series = 'Hexa Series';
+            } elseif (str_contains($nameLower, 'unique series')) {
+                $series = 'Unique Series';
+            } elseif (str_contains($nameLower, 'classique series')) {
+                $series = 'Classique Series';
+            } elseif (str_contains($nameLower, 's.a.s') || str_contains($nameLower, 'tri-ply')) {
+                $series = 'S.A.S Tri-Ply Series';
+            } elseif (str_contains($nameLower, 'marvel')) {
+                $series = 'Marvel Series';
+            } elseif (str_contains($nameLower, 'popular')) {
+                $series = 'Popular Series';
+            } elseif (str_contains($nameLower, 'appam')) {
+                $series = 'Appam Series';
+            } elseif (str_contains($nameLower, 'toaster')) {
+                $series = 'Toaster Series';
+            } elseif (str_contains($nameLower, 'magic bullet')) {
+                $series = 'Magic Series';
+            } elseif (str_contains($nameLower, 'nutri bullet')) {
+                $series = 'Nutri Series';
+            } elseif (str_contains($nameLower, 'crystal')) {
+                $series = 'Crystal Series';
+            } elseif (str_contains($nameLower, 'turbo')) {
+                $series = 'Turbo Series';
+            } elseif (str_contains($nameLower, 'executive') || $category === 'gift-set') {
+                $series = 'Executive Series';
+            } else {
+                $series = 'Classic Series';
+            }
+        }
+
+        // Infer product_type if not explicitly set
+        $productType = $product['product_type'] ?? '';
+        if (empty($productType)) {
+            if (str_contains($nameLower, 'deep kadai')) {
+                $productType = 'Deep Kadai';
+            } elseif (str_contains($nameLower, 'casserole')) {
+                $productType = 'Casserole';
+            } elseif (str_contains($nameLower, 'handi')) {
+                $productType = 'Handi';
+            } elseif (str_contains($nameLower, 'kadai') || str_contains($nameLower, 'appachetty')) {
+                $productType = 'Kadai';
+            } elseif (str_contains($nameLower, 'concave tawa') || str_contains($nameLower, 'concave dosa')) {
+                $productType = 'Concave Tawa';
+            } elseif (str_contains($nameLower, 'super flat tawa') || str_contains($nameLower, 'flat tawa')) {
+                $productType = 'Flat Tawa';
+            } elseif (str_contains($nameLower, 'dosa tawa')) {
+                $productType = 'Dosa Tawa';
+            } elseif (str_contains($nameLower, 'grill pan')) {
+                $productType = 'Grill Pan';
+            } elseif (str_contains($nameLower, 'fry pan') || str_contains($nameLower, 'saute')) {
+                $productType = 'Fry Pan';
+            } elseif (str_contains($nameLower, 'appam')) {
+                $productType = 'Appam Patra';
+            } elseif (str_contains($nameLower, 'toaster')) {
+                $productType = 'Toaster';
+            } elseif (str_contains($nameLower, 'pressure cooker')) {
+                $productType = 'Pressure Cooker';
+            } elseif (str_contains($nameLower, 'mixer') || str_contains($nameLower, 'magic bullet') || str_contains($nameLower, 'nutri bullet')) {
+                $productType = 'Mixer Grinder';
+            } elseif (str_contains($nameLower, 'blender')) {
+                $productType = 'Hand Blender';
+            } elseif ($category === 'gift-set') {
+                $productType = 'Gift Set';
+            } else {
+                $productType = 'Cookware';
+            }
+        }
+
+        // Induction compatibility flag
+        $inductionCompatible = array_key_exists('induction_compatible', $product)
+            ? (bool) $product['induction_compatible']
+            : (str_contains($compatLower, 'induction') || str_contains($nameLower, 'induction') || str_contains($matLower, 'ss430') || str_contains($matLower, 'tri-ply'));
+
+        // Category display name mapped to main category
+        $catDisplayNames = [
+            'non-stick' => 'Non-Stick',
+            'hard-anodised' => 'Hard Anodised',
+            'tri-ply' => 'Tri-Ply',
+            'cooker' => 'Pressure Cooker',
+            'mixers' => 'Mixers New',
+            'blenders' => 'Blenders New',
+            'gift-set' => 'Gift Set',
+        ];
+        $categoryName = $catDisplayNames[$category] ?? ($product['category_name'] ?? ucfirst($category));
+
+        // Verified ISO & applicable material certifications
+        $isoCertified = array_key_exists('iso_certified', $product) ? (bool) $product['iso_certified'] : true;
+        $certifications = $product['certifications'] ?? [];
+        if (empty($certifications)) {
+            if ($isoCertified) {
+                $certifications[] = 'ISO 9001:2015';
+            }
+            if ($category === 'tri-ply' || in_array('tri-ply', $secondaryCategories, true)) {
+                $certifications[] = 'Food Grade SS 304';
+            }
+            if ($category === 'non-stick') {
+                $certifications[] = 'PFOA-Free Non-Stick';
+            }
+            if ($category === 'hard-anodised') {
+                $certifications[] = 'Virgin Aluminium';
+            }
+            if ($inductionCompatible) {
+                $certifications[] = 'Induction Ready';
+            }
+        }
+
+        // Coating details for coated / non-stick products
+        $coatingDetails = $product['coating_details'] ?? null;
+        if ($coatingDetails === null && $category === 'non-stick') {
+            if ($series === 'Hexa Series') {
+                $coatingDetails = [
+                    'technology' => 'Laser-Etched Hexa Honeycomb Matrix + German Non-Stick Valleys',
+                    'layers_count' => 3,
+                    'pfoa_free' => true,
+                    'metal_spoon_safe' => true,
+                    'summary' => 'Raised stainless steel hexagonal ridges shield the recessed German non-stick coating from metal utensils while preserving easy food release.',
+                ];
+            } elseif ($series === 'Gold Series') {
+                $coatingDetails = [
+                    'technology' => 'Gold Series Multi-Coat Mineral Non-Stick System',
+                    'layers_count' => 3,
+                    'pfoa_free' => true,
+                    'metal_spoon_safe' => false,
+                    'summary' => 'Multi-layered mineral-reinforced non-stick surface over a heavy-gauge aluminium base for smooth dosa and appam release with minimal oil.',
+                ];
+            } else {
+                $coatingDetails = [
+                    'technology' => '3-Layer PFOA-Free Non-Stick Coating',
+                    'layers_count' => 3,
+                    'pfoa_free' => true,
+                    'metal_spoon_safe' => false,
+                    'summary' => 'Bonded primer, mid-coat reinforcement, and smooth release topcoat over virgin aluminium for low-oil cooking and quick cleanup.',
+                ];
+            }
+        }
+
+        $sku = !empty($product['sku'])
+            ? (string) $product['sku']
+            : 'BHA-' . strtoupper(substr(preg_replace('/[^A-Za-z0-9]/', '', $category), 0, 2)) . '-' . str_pad((string) $id, 3, '0', STR_PAD_LEFT);
+
+        // Build size variants from actual product record if not already defined
+        $variants = $product['variants'] ?? [];
+        if (empty($variants) || !is_array($variants)) {
+            $baseSize = (string) ($product['diameter'] ?? 'Standard');
+            $basePrice = (float) ($product['price'] ?? 0);
+            $baseOrig = (float) ($product['original_price'] ?? 0);
+            $baseWeight = (string) ($product['weight'] ?? '');
+            $baseImage = (string) ($product['image'] ?? '/images/bright_kadai.jpg');
+            $baseStock = (bool) ($product['in_stock'] ?? true);
+
+            $variants = [
+                [
+                    'id' => $sku . '-V1',
+                    'size' => $baseSize,
+                    'sku' => $sku,
+                    'price' => $basePrice,
+                    'original_price' => $baseOrig,
+                    'weight' => $baseWeight,
+                    'thickness' => (string) ($product['thickness'] ?? ''),
+                    'image' => $baseImage,
+                    'in_stock' => $baseStock,
+                ],
+            ];
+
+            // Product 18 explicitly advertises "(3L / 5L)" in its title
+            if ($id === 18 && !str_contains(strtolower($baseSize), '5.0')) {
+                $variants[] = [
+                    'id' => $sku . '-5L',
+                    'size' => '5.0 Litre Capacity',
+                    'sku' => $sku . '-5L',
+                    'price' => $basePrice + 700,
+                    'original_price' => $baseOrig > 0 ? $baseOrig + 850 : 0,
+                    'weight' => '2.75 kg',
+                    'thickness' => (string) ($product['thickness'] ?? '3.0 mm Tri-Ply clad'),
+                    'image' => $baseImage,
+                    'in_stock' => $baseStock,
+                ];
+            }
+        }
+
+        $product['category'] = $category;
+        $product['category_name'] = $categoryName;
+        $product['subcategory'] = $subcategory;
+        $product['secondary_categories'] = array_values(array_unique($secondaryCategories));
+        $product['series'] = $series;
+        $product['product_type'] = $productType;
+        $product['sku'] = $sku;
+        $product['induction_compatible'] = $inductionCompatible;
+        $product['iso_certified'] = $isoCertified;
+        $product['certifications'] = array_values(array_unique($certifications));
+        $product['coating_details'] = $coatingDetails;
+        $product['variants'] = array_values($variants);
+
+        return $product;
+    }
+
+    /**
+     * Filter and search products across all categories and series without duplicates
+     */
+    public static function filterAndSearchProducts(array $filters = []): array
+    {
+        $allProducts = self::getProducts();
+
+        $category = trim((string) ($filters['category'] ?? 'all'));
+        $subcategory = trim((string) ($filters['subcategory'] ?? 'all'));
+        $series = trim((string) ($filters['series'] ?? 'all'));
+        $productType = trim((string) ($filters['product_type'] ?? 'all'));
+        $material = trim((string) ($filters['material'] ?? 'all'));
+        $inductionOnly = filter_var($filters['induction'] ?? false, FILTER_VALIDATE_BOOLEAN);
+        $query = trim((string) ($filters['q'] ?? ($filters['search'] ?? '')));
+        $sort = trim((string) ($filters['sort'] ?? ($query !== '' ? 'relevance' : 'featured')));
+
+        // Backward-compatible legacy category aliases
+        if ($category === 'sas-cookware') {
+            $category = 'tri-ply';
+        } elseif ($category === 'induction-base') {
+            $category = 'all';
+            $inductionOnly = true;
+        } elseif ($category === 'kadai-deep') {
+            $category = 'kadhai';
+        }
+
+        $stopWords = ['and', 'or', 'the', 'with', 'for', 'of', 'in', 'a', 'an', '&'];
+        $rawTokens = preg_split('/[\s,\-\/]+/', strtolower($query)) ?: [];
+        $tokens = [];
+        foreach ($rawTokens as $tok) {
+            $tok = trim($tok);
+            if ($tok === '' || in_array($tok, $stopWords, true)) {
+                continue;
+            }
+            // Light singularization for cookware plurals
+            if (strlen($tok) > 4 && str_ends_with($tok, 's')) {
+                $tokens[] = substr($tok, 0, -1);
+            } else {
+                $tokens[] = $tok;
+            }
+        }
+        $tokens = array_values(array_unique($tokens));
+        $queryLower = strtolower($query);
+
+        $seenIds = [];
+        $matched = [];
+
+        foreach ($allProducts as $product) {
+            $pid = $product['id'] ?? null;
+            if ($pid !== null && isset($seenIds[$pid])) {
+                continue;
+            }
+
+            // Category filter (matches primary category, subcategory, or secondary_categories)
+            if ($category !== '' && $category !== 'all') {
+                $pCat = $product['category'] ?? '';
+                $pSub = $product['subcategory'] ?? '';
+                $pSec = $product['secondary_categories'] ?? [];
+                $inCat = ($pCat === $category || $pSub === $category || in_array($category, $pSec, true));
+                if (!$inCat) {
+                    continue;
+                }
+            }
+
+            // Subcategory filter
+            if ($subcategory !== '' && $subcategory !== 'all') {
+                $pSub = $product['subcategory'] ?? '';
+                $pSec = $product['secondary_categories'] ?? [];
+                if ($pSub !== $subcategory && !in_array($subcategory, $pSec, true)) {
+                    continue;
+                }
+            }
+
+            // Series filter
+            if ($series !== '' && $series !== 'all') {
+                $pSeries = $product['series'] ?? '';
+                if (strtolower($pSeries) !== strtolower($series) && \Illuminate\Support\Str::slug($pSeries) !== strtolower($series)) {
+                    continue;
+                }
+            }
+
+            // Product type filter (supports Kadai & Deep grouping)
+            if ($productType !== '' && $productType !== 'all') {
+                $pType = strtolower($product['product_type'] ?? '');
+                $reqType = strtolower($productType);
+                if ($reqType === 'kadai-deep') {
+                    if (!in_array($pType, ['kadai', 'deep kadai', 'casserole', 'handi'], true)) {
+                        continue;
+                    }
+                } elseif ($pType !== $reqType && \Illuminate\Support\Str::slug($pType) !== \Illuminate\Support\Str::slug($reqType)) {
+                    continue;
+                }
+            }
+
+            // Material filter (legacy)
+            if ($material !== '' && $material !== 'all') {
+                if (!str_contains(strtolower($product['material'] ?? ''), strtolower($material))) {
+                    continue;
+                }
+            }
+
+            // Induction filter
+            if ($inductionOnly && empty($product['induction_compatible'])) {
+                continue;
+            }
+
+            // Search scoring across name, product_type, series, category, subcategory, material, subtitle, description, sku
+            $score = 0;
+            if (!empty($tokens)) {
+                $nameText = strtolower($product['name'] ?? '');
+                $typeText = strtolower($product['product_type'] ?? '');
+                $seriesText = strtolower($product['series'] ?? '');
+                $catText = strtolower(($product['category_name'] ?? '') . ' ' . ($product['category'] ?? '') . ' ' . ($product['subcategory'] ?? ''));
+                // Include category display name for subcategory slug (e.g. tawa -> "Tawas and Griddles")
+                if ($product['subcategory'] === 'tawa') {
+                    $catText .= ' tawas and griddles tawa griddle';
+                } elseif ($product['subcategory'] === 'kadhai') {
+                    $catText .= ' kadai deep kadai casserole handi';
+                } elseif ($product['subcategory'] === 'frypan') {
+                    $catText .= ' fry pan saute pan skillet grill';
+                }
+                $extraText = strtolower(($product['subtitle'] ?? '') . ' ' . ($product['material'] ?? '') . ' ' . ($product['description'] ?? '') . ' ' . ($product['sku'] ?? ''));
+
+                $haystack = $nameText . ' ' . $typeText . ' ' . $seriesText . ' ' . $catText . ' ' . $extraText;
+
+                if ($queryLower !== '' && str_contains($nameText, $queryLower)) {
+                    $score += 100;
+                } elseif ($queryLower !== '' && str_contains($haystack, $queryLower)) {
+                    $score += 60;
+                }
+
+                $matchedTokens = 0;
+                foreach ($tokens as $tok) {
+                    $tokenMatched = false;
+                    if (str_contains($nameText, $tok)) {
+                        $score += 30;
+                        $tokenMatched = true;
+                    }
+                    if (str_contains($typeText, $tok)) {
+                        $score += 25;
+                        $tokenMatched = true;
+                    }
+                    if (str_contains($seriesText, $tok)) {
+                        $score += 20;
+                        $tokenMatched = true;
+                    }
+                    if (str_contains($catText, $tok)) {
+                        $score += 15;
+                        $tokenMatched = true;
+                    }
+                    if (str_contains($extraText, $tok)) {
+                        $score += 8;
+                        $tokenMatched = true;
+                    }
+                    if ($tokenMatched) {
+                        $matchedTokens++;
+                    }
+                }
+
+                if ($matchedTokens === 0) {
+                    continue;
+                }
+
+                // Require all meaningful tokens when query isn't a category phrase like "Tawa and Griddles"
+                if (count($tokens) > 1 && $matchedTokens < count($tokens)) {
+                    // Allow OR matching for multi-type phrases like "Tawa Griddles" or "Kadai Handi"
+                    $isCategoryPhrase = str_contains($catText, $tokens[0]) || str_contains($typeText, $tokens[0]);
+                    if (!$isCategoryPhrase && $score < 30) {
+                        continue;
+                    }
+                }
+            }
+
+            if ($pid !== null) {
+                $seenIds[$pid] = true;
+            }
+            $product['_relevance_score'] = $score;
+            $matched[] = $product;
+        }
+
+        // Sorting
+        usort($matched, function ($a, $b) use ($sort) {
+            return match ($sort) {
+                'relevance' => ($b['_relevance_score'] ?? 0) <=> ($a['_relevance_score'] ?? 0)
+                    ?: ($b['rating'] ?? 0) <=> ($a['rating'] ?? 0),
+                'price_asc' => ($a['price'] ?? 0) <=> ($b['price'] ?? 0),
+                'price_desc' => ($b['price'] ?? 0) <=> ($a['price'] ?? 0),
+                'rating' => ($b['rating'] ?? 0) <=> ($a['rating'] ?? 0),
+                'name_asc' => strcasecmp((string) ($a['name'] ?? ''), (string) ($b['name'] ?? '')),
+                default => ($a['id'] ?? 0) <=> ($b['id'] ?? 0),
+            };
+        });
+
+        return array_values($matched);
     }
 
     /**
@@ -1167,38 +1684,72 @@ class SiteConfigService
     }
 
     /**
-     * Default product categories matching brighthomeappliances.in
+     * Default product categories (Non-Stick, Hard Anodised, Tri-Ply + Subcategories & Appliances)
+     * Induction Base is kept hidden from customer-facing nav (handled as a product feature/filter).
      */
     public static function getDefaultCategories(): array
     {
         return [
             [
+                'slug' => 'non-stick',
+                'name' => 'Non-Stick',
+                'icon' => '🍳',
+                'badge' => 'Multi-Series',
+                'description' => 'Classic, Gold, Hexa, Unique & Classique series non-stick cookware across tawas, fry pans, and kadhais.',
+                'parent_slug' => null,
+                'is_featured_home' => true,
+                'is_visible' => true,
+            ],
+            [
+                'slug' => 'hard-anodised',
+                'name' => 'Hard Anodised',
+                'icon' => '🛡️',
+                'badge' => '3.25–3.5mm',
+                'description' => 'Heavy-gauge thermal-hardened aluminium cookware and pressure cookers built for high-flame cooking.',
+                'parent_slug' => null,
+                'is_featured_home' => true,
+                'is_visible' => true,
+            ],
+            [
+                'slug' => 'tri-ply',
+                'name' => 'Tri-Ply',
+                'icon' => '✨',
+                'badge' => 'S.A.S Clad',
+                'description' => 'Surgical SS 304 interior bonded to 99.5% pure aluminium core and SS 430 induction armor.',
+                'parent_slug' => null,
+                'is_featured_home' => true,
+                'is_visible' => true,
+            ],
+            [
                 'slug' => 'tawa',
                 'name' => 'Tawas and Griddles',
-                'icon' => '🍳',
+                'icon' => '🫓',
                 'badge' => 'Heavy Base',
-                'description' => '4mm heavy gauge induction and gas concave/flat griddles and dosa tawas.',
+                'description' => '3mm–4mm heavy gauge concave, dosa, and super flat griddles across Classic & Gold series.',
+                'parent_slug' => 'non-stick',
+                'is_featured_home' => false,
+                'is_visible' => true,
             ],
             [
                 'slug' => 'frypan',
                 'name' => 'Fry Pan & Saute Pan',
-                'icon' => '🍳',
+                'icon' => '🥘',
                 'badge' => 'Multi-Clad',
-                'description' => 'Induction, tapper, grill and saute pans with ergonomic stay-cool handles.',
+                'description' => 'Tapper fry pans, induction fry pans, grill pans, and Hexa honeycomb skillets.',
+                'parent_slug' => 'non-stick',
+                'is_featured_home' => false,
+                'is_visible' => true,
             ],
             [
                 'slug' => 'kadhai',
-                'name' => 'Kadai',
+                'name' => 'Kadai & Deep Cookware',
                 'icon' => '🍲',
                 'badge' => 'Deep Wok',
-                'description' => 'Deep kadai with glass lids, stainless lids, and multi-purpose induction woks.',
-            ],
-            [
-                'slug' => 'sas-cookware',
-                'name' => 'S.A.S Cookware',
-                'icon' => '✨',
-                'badge' => 'Tri-Ply Clad',
-                'description' => 'Surgical 304 Stainless-Aluminium-Stainless Tri-Ply bonded cookware.',
+                'description' => 'Kadai, Deep Kadai, Casserole, Handi, and Appachetty cookware with glass or steel lids.',
+                'parent_slug' => 'non-stick',
+                'is_featured_home' => false,
+                'is_visible' => true,
+                'product_types' => ['Kadai', 'Deep Kadai', 'Casserole', 'Handi'],
             ],
             [
                 'slug' => 'hexa',
@@ -1206,13 +1757,19 @@ class SiteConfigService
                 'icon' => '🔷',
                 'badge' => 'Honeycomb',
                 'description' => 'Laser-etched hexagon stainless steel non-stick matrix fry pans & skillets.',
+                'parent_slug' => 'tri-ply',
+                'is_featured_home' => false,
+                'is_visible' => true,
             ],
             [
                 'slug' => 'appam',
                 'name' => 'Appam Series',
                 'icon' => '🥞',
-                'badge' => '7 & 12 Cavity',
-                'description' => 'Heavy gauge 7 and 12-cavity appam patra and paniyaram pans with lids.',
+                'badge' => '12 Cavity',
+                'description' => 'Heavy gauge 12-cavity appam patra and paniyaram pans with lids.',
+                'parent_slug' => 'non-stick',
+                'is_featured_home' => false,
+                'is_visible' => true,
             ],
             [
                 'slug' => 'toaster',
@@ -1220,41 +1777,59 @@ class SiteConfigService
                 'icon' => '🥪',
                 'badge' => 'Stovetop',
                 'description' => 'Heavy die-cast gas and grill sandwich toasters with locking clasp.',
-            ],
-            [
-                'slug' => 'induction-base',
-                'name' => 'Induction Base',
-                'icon' => '⚡',
-                'badge' => 'Magnetic',
-                'description' => 'Induction compatible cookware series with high-density magnetic bottom plate.',
+                'parent_slug' => 'non-stick',
+                'is_featured_home' => false,
+                'is_visible' => true,
             ],
             [
                 'slug' => 'cooker',
                 'name' => 'Pressure Cooker',
                 'icon' => '💨',
-                'badge' => '3L / 5L / 12L',
-                'description' => 'Outer lid heavy Tri-Ply surgical steel, Marvel, and Popular series pressure cookers.',
+                'badge' => '3L / 5L',
+                'description' => 'Outer lid S.A.S Tri-Ply, Marvel, and Popular series pressure cookers.',
+                'parent_slug' => null,
+                'is_featured_home' => false,
+                'is_visible' => true,
             ],
             [
                 'slug' => 'mixers',
                 'name' => 'Mixers New',
                 'icon' => '🌪️',
-                'badge' => '450W - 750W',
-                'description' => 'Heavy duty 100% copper motor mixer grinders, Magic Bullet, and Nutri Bullet.',
+                'badge' => '450W–550W',
+                'description' => 'Heavy duty copper motor mixer grinders, Magic Bullet, and Nutri Bullet.',
+                'parent_slug' => null,
+                'is_featured_home' => false,
+                'is_visible' => true,
             ],
             [
                 'slug' => 'blenders',
                 'name' => 'Blenders New',
                 'icon' => '🥣',
                 'badge' => 'Immersion',
-                'description' => 'High speed multi-functional stick hand blenders with stainless steel stems.',
+                'description' => 'High-speed stick hand blenders with stainless steel stems.',
+                'parent_slug' => null,
+                'is_featured_home' => false,
+                'is_visible' => true,
             ],
             [
                 'slug' => 'gift-set',
                 'name' => 'Gift Set',
                 'icon' => '🎁',
                 'badge' => 'Festive Sets',
-                'description' => '3-piece and 4-piece coordinated executive cookware sets in premium gift boxes.',
+                'description' => '3-piece coordinated executive cookware sets in premium gift boxes.',
+                'parent_slug' => null,
+                'is_featured_home' => false,
+                'is_visible' => true,
+            ],
+            [
+                'slug' => 'induction-base',
+                'name' => 'Induction Base',
+                'icon' => '⚡',
+                'badge' => 'Legacy',
+                'description' => 'Retired standalone category — induction compatibility is now a product filter across categories.',
+                'parent_slug' => null,
+                'is_featured_home' => false,
+                'is_visible' => false,
             ],
         ];
     }
@@ -1262,26 +1837,241 @@ class SiteConfigService
     /**
      * Get active categories with fallback to defaults and dynamic product counts
      */
-    public static function getCategories(): array
+    public static function getCategories(bool $onlyVisible = false): array
     {
         $path = self::getCategoriesPath();
-        $categories = self::getDefaultCategories();
+        $defaults = self::getDefaultCategories();
+        $categories = $defaults;
 
         if (File::exists($path)) {
             $data = json_decode(File::get($path), true);
             if (is_array($data) && count($data) > 0) {
-                $categories = $data;
+                $existingSlugs = array_column($data, 'slug');
+                $missingCore = array_values(array_filter(
+                    $defaults,
+                    fn($d) => in_array($d['slug'], ['non-stick', 'hard-anodised', 'tri-ply'], true)
+                        && !in_array($d['slug'], $existingSlugs, true)
+                ));
+                $categories = array_merge($missingCore, $data);
             }
         }
 
-        // Attach live product count
+        $defaultsBySlug = [];
+        foreach ($defaults as $d) {
+            $defaultsBySlug[$d['slug']] = $d;
+        }
+
+        // Normalize categories and hide legacy induction-base from customer-facing nav
         $products = self::getProducts();
         foreach ($categories as &$cat) {
             $slug = $cat['slug'] ?? '';
-            $cat['product_count'] = count(array_filter($products, fn($p) => ($p['category'] ?? '') === $slug));
+            $def = $defaultsBySlug[$slug] ?? [];
+            if (!array_key_exists('is_visible', $cat)) {
+                $cat['is_visible'] = $def['is_visible'] ?? ($slug !== 'induction-base');
+            }
+            if (!array_key_exists('parent_slug', $cat)) {
+                $cat['parent_slug'] = $def['parent_slug'] ?? null;
+            }
+            if (!array_key_exists('is_featured_home', $cat)) {
+                $cat['is_featured_home'] = $def['is_featured_home'] ?? false;
+            }
+            if ($slug === 'induction-base') {
+                $cat['is_visible'] = false;
+            }
+
+            $cat['product_count'] = count(array_filter($products, function ($p) use ($slug) {
+                return ($p['category'] ?? '') === $slug
+                    || ($p['subcategory'] ?? '') === $slug
+                    || in_array($slug, $p['secondary_categories'] ?? [], true);
+            }));
+        }
+        unset($cat);
+
+        if ($onlyVisible) {
+            $categories = array_values(array_filter($categories, fn($c) => !empty($c['is_visible'])));
         }
 
         return $categories;
+    }
+
+    /**
+     * Get hierarchical category tree for sidebar and navigation
+     */
+    public static function getCategoryTree(bool $onlyVisible = true): array
+    {
+        $categories = self::getCategories($onlyVisible);
+        $bySlug = [];
+        foreach ($categories as $cat) {
+            $cat['children'] = [];
+            $bySlug[$cat['slug']] = $cat;
+        }
+
+        $tree = [];
+        foreach ($bySlug as $slug => $cat) {
+            $parent = $cat['parent_slug'] ?? null;
+            if ($parent && isset($bySlug[$parent])) {
+                $bySlug[$parent]['children'][] = $cat;
+            } else {
+                $tree[$slug] = $cat;
+            }
+        }
+
+        // Re-sync children arrays on top-level nodes
+        foreach ($tree as $slug => &$node) {
+            $node['children'] = $bySlug[$slug]['children'] ?? [];
+        }
+
+        return array_values($tree);
+    }
+
+    /**
+     * Default product series taxonomy (database/JSON-managed)
+     */
+    public static function getDefaultSeries(): array
+    {
+        return [
+            ['slug' => 'classic-series', 'name' => 'Classic Series', 'category_slug' => 'non-stick', 'badge' => 'Everyday Heavy Gauge'],
+            ['slug' => 'gold-series', 'name' => 'Gold Series', 'category_slug' => 'non-stick', 'badge' => 'Mineral Release'],
+            ['slug' => 'hexa-series', 'name' => 'Hexa Series', 'category_slug' => 'non-stick', 'badge' => 'Laser-Etched Grid'],
+            ['slug' => 'unique-series', 'name' => 'Unique Series', 'category_slug' => 'non-stick', 'badge' => 'Die-Cast & Deep'],
+            ['slug' => 'classique-series', 'name' => 'Classique Series', 'category_slug' => 'non-stick', 'badge' => 'Traditional'],
+            ['slug' => 'sas-tri-ply-series', 'name' => 'S.A.S Tri-Ply Series', 'category_slug' => 'tri-ply', 'badge' => 'SS 304 / Al / SS 430'],
+            ['slug' => 'marvel-series', 'name' => 'Marvel Series', 'category_slug' => 'hard-anodised', 'badge' => '3.5mm Hard Anodised'],
+            ['slug' => 'popular-series', 'name' => 'Popular Series', 'category_slug' => 'hard-anodised', 'badge' => '3.25mm Hard Anodised'],
+            ['slug' => 'appam-series', 'name' => 'Appam Series', 'category_slug' => 'non-stick', 'badge' => '12 Cavity'],
+            ['slug' => 'toaster-series', 'name' => 'Toaster Series', 'category_slug' => 'non-stick', 'badge' => 'Die-Cast'],
+            ['slug' => 'executive-series', 'name' => 'Executive Series', 'category_slug' => 'gift-set', 'badge' => 'Gift Edition'],
+            ['slug' => 'magic-series', 'name' => 'Magic Series', 'category_slug' => 'mixers', 'badge' => '450W'],
+            ['slug' => 'nutri-series', 'name' => 'Nutri Series', 'category_slug' => 'mixers', 'badge' => 'High-Speed'],
+            ['slug' => 'crystal-series', 'name' => 'Crystal Series', 'category_slug' => 'mixers', 'badge' => '550W Copper'],
+            ['slug' => 'turbo-series', 'name' => 'Turbo Series', 'category_slug' => 'blenders', 'badge' => '300W Immersion'],
+        ];
+    }
+
+    public static function getSeries(): array
+    {
+        $path = self::getSeriesPath();
+        $list = self::getDefaultSeries();
+        if (File::exists($path)) {
+            $data = json_decode(File::get($path), true);
+            if (is_array($data) && count($data) > 0) {
+                $list = $data;
+            }
+        }
+        $products = self::getProducts();
+        foreach ($list as &$s) {
+            $sName = strtolower($s['name'] ?? '');
+            $s['product_count'] = count(array_filter($products, fn($p) => strtolower($p['series'] ?? '') === $sName));
+        }
+        return $list;
+    }
+
+    public static function saveSeries(array $data): array
+    {
+        $list = self::getSeries();
+        $slug = !empty($data['slug']) ? \Illuminate\Support\Str::slug($data['slug']) : \Illuminate\Support\Str::slug($data['name']);
+        $data['slug'] = $slug;
+        $found = false;
+        foreach ($list as $k => $item) {
+            if ($item['slug'] === $slug) {
+                $list[$k] = array_merge($item, $data);
+                $found = true;
+                break;
+            }
+        }
+        if (!$found) {
+            $list[] = $data;
+        }
+        self::saveSeriesToFile($list);
+        return $data;
+    }
+
+    public static function deleteSeries(string $slug): bool
+    {
+        $list = self::getSeries();
+        $filtered = array_values(array_filter($list, fn($s) => $s['slug'] !== $slug));
+        return self::saveSeriesToFile($filtered);
+    }
+
+    public static function saveSeriesToFile(array $list): bool
+    {
+        $path = self::getSeriesPath();
+        if (!File::isDirectory(dirname($path))) {
+            File::makeDirectory(dirname($path), 0755, true);
+        }
+        return File::put($path, json_encode($list, JSON_PRETTY_PRINT)) !== false;
+    }
+
+    /**
+     * Default product types taxonomy (Kadai, Deep Kadai, Casserole, Handi, Tawas, etc.)
+     */
+    public static function getDefaultProductTypes(): array
+    {
+        return [
+            ['slug' => 'dosa-tawa', 'name' => 'Dosa Tawa', 'group' => 'tawa'],
+            ['slug' => 'concave-tawa', 'name' => 'Concave Tawa', 'group' => 'tawa'],
+            ['slug' => 'flat-tawa', 'name' => 'Flat Tawa', 'group' => 'tawa'],
+            ['slug' => 'fry-pan', 'name' => 'Fry Pan', 'group' => 'frypan'],
+            ['slug' => 'grill-pan', 'name' => 'Grill Pan', 'group' => 'frypan'],
+            ['slug' => 'kadai', 'name' => 'Kadai', 'group' => 'kadhai'],
+            ['slug' => 'deep-kadai', 'name' => 'Deep Kadai', 'group' => 'kadhai'],
+            ['slug' => 'casserole', 'name' => 'Casserole', 'group' => 'kadhai'],
+            ['slug' => 'handi', 'name' => 'Handi', 'group' => 'kadhai'],
+            ['slug' => 'appam-patra', 'name' => 'Appam Patra', 'group' => 'appam'],
+            ['slug' => 'toaster', 'name' => 'Toaster', 'group' => 'toaster'],
+            ['slug' => 'pressure-cooker', 'name' => 'Pressure Cooker', 'group' => 'cooker'],
+            ['slug' => 'mixer-grinder', 'name' => 'Mixer Grinder', 'group' => 'mixers'],
+            ['slug' => 'hand-blender', 'name' => 'Hand Blender', 'group' => 'blenders'],
+            ['slug' => 'gift-set', 'name' => 'Gift Set', 'group' => 'gift-set'],
+        ];
+    }
+
+    public static function getProductTypes(): array
+    {
+        $path = self::getProductTypesPath();
+        if (File::exists($path)) {
+            $data = json_decode(File::get($path), true);
+            if (is_array($data) && count($data) > 0) {
+                return $data;
+            }
+        }
+        return self::getDefaultProductTypes();
+    }
+
+    public static function saveProductType(array $data): array
+    {
+        $list = self::getProductTypes();
+        $slug = !empty($data['slug']) ? \Illuminate\Support\Str::slug($data['slug']) : \Illuminate\Support\Str::slug($data['name']);
+        $data['slug'] = $slug;
+        $found = false;
+        foreach ($list as $k => $item) {
+            if ($item['slug'] === $slug) {
+                $list[$k] = array_merge($item, $data);
+                $found = true;
+                break;
+            }
+        }
+        if (!$found) {
+            $list[] = $data;
+        }
+        self::saveProductTypesToFile($list);
+        return $data;
+    }
+
+    public static function deleteProductType(string $slug): bool
+    {
+        $list = self::getProductTypes();
+        $filtered = array_values(array_filter($list, fn($t) => $t['slug'] !== $slug));
+        return self::saveProductTypesToFile($filtered);
+    }
+
+    public static function saveProductTypesToFile(array $list): bool
+    {
+        $path = self::getProductTypesPath();
+        if (!File::isDirectory(dirname($path))) {
+            File::makeDirectory(dirname($path), 0755, true);
+        }
+        return File::put($path, json_encode($list, JSON_PRETTY_PRINT)) !== false;
     }
 
     /**
@@ -1829,5 +2619,7 @@ class SiteConfigService
         self::saveProductsToFile(self::getDefaultProducts());
         self::saveCategoriesToFile(self::getDefaultCategories());
         self::savePagesToFile(self::getDefaultPages());
+        self::saveSeriesToFile(self::getDefaultSeries());
+        self::saveProductTypesToFile(self::getDefaultProductTypes());
     }
 }

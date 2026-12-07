@@ -9,6 +9,8 @@ let utensilSequence = null;
 let customKarchiCursor = null;
 
 document.addEventListener('DOMContentLoaded', () => {
+    initThemeSwitcher();
+    initGlobalSearch();
     initPalmoLoader();
     initCartDrawer();
     initInteractiveTawaCanvas();
@@ -21,6 +23,137 @@ document.addEventListener('DOMContentLoaded', () => {
     initHandleCustomizer();
     initCustomKarchiCursor();
 });
+
+/**
+ * 0A. 4-Mode Website Theme Switcher (Day / Night / Bright / Light)
+ */
+function initThemeSwitcher() {
+    const buttons = document.querySelectorAll('[data-theme-option]');
+    if (buttons.length === 0) return;
+
+    const current = document.documentElement.getAttribute('data-theme') || localStorage.getItem('bright_theme') || 'day';
+    applyThemeUI(current);
+
+    buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const theme = btn.getAttribute('data-theme-option');
+            if (!theme) return;
+            window.setBrightTheme(theme);
+        });
+    });
+
+    window.setBrightTheme = async function (theme) {
+        if (!['day', 'night', 'bright', 'light'].includes(theme)) return;
+        document.documentElement.setAttribute('data-theme', theme);
+        try {
+            localStorage.setItem('bright_theme', theme);
+        } catch (e) {}
+        applyThemeUI(theme);
+
+        try {
+            await fetch('/api/theme', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': getCsrfToken()
+                },
+                body: JSON.stringify({ theme })
+            });
+        } catch (e) {}
+    };
+
+    function applyThemeUI(active) {
+        buttons.forEach(btn => {
+            const val = btn.getAttribute('data-theme-option');
+            btn.classList.remove('bg-[#ED1C24]', 'bg-[#FFB900]', 'bg-white', 'text-white', 'text-[#1A1715]', 'text-[#0F172A]', 'shadow-xs');
+            if (val === active) {
+                if (val === 'bright') {
+                    btn.classList.add('bg-[#FFB900]', 'text-[#1A1715]', 'shadow-xs');
+                } else if (val === 'light') {
+                    btn.classList.add('bg-white', 'text-[#0F172A]', 'shadow-xs');
+                } else {
+                    btn.classList.add('bg-[#ED1C24]', 'text-white', 'shadow-xs');
+                }
+            } else {
+                btn.classList.add('text-slate-300');
+            }
+        });
+    }
+}
+
+/**
+ * 0B. Global Header Live Search Across All Series
+ */
+function initGlobalSearch() {
+    const input = document.getElementById('global-search-input');
+    const resultsBox = document.getElementById('global-search-results');
+    if (!input || !resultsBox) return;
+
+    let timer = null;
+
+    input.addEventListener('input', () => {
+        const q = input.value.trim();
+        clearTimeout(timer);
+        if (q.length < 2) {
+            resultsBox.classList.add('hidden');
+            resultsBox.innerHTML = '';
+            return;
+        }
+
+        timer = setTimeout(async () => {
+            try {
+                const res = await fetch(`/api/products?q=${encodeURIComponent(q)}&per_page=6`);
+                const data = await res.json();
+                if (!data.success || !Array.isArray(data.products)) return;
+
+                if (data.products.length === 0) {
+                    resultsBox.innerHTML = `
+                        <div class="p-4 text-center text-xs text-slate-500">
+                            No cookware matched "<strong>${escapeHtml(q)}</strong>". Try "Dosa Tawa", "Kadai", or "Gold Series".
+                        </div>
+                    `;
+                    resultsBox.classList.remove('hidden');
+                    return;
+                }
+
+                const itemsHtml = data.products.map(p => `
+                    <a href="/cookware/${encodeURIComponent(p.slug)}" class="flex items-center gap-3 px-4 py-2.5 hover:bg-red-50/80 border-b border-slate-100 transition-colors">
+                        <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" class="size-11 rounded-lg object-cover bg-slate-50 border border-slate-200 shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-red-100 text-[#ED1C24]">${escapeHtml(p.series || 'Classic Series')}</span>
+                                <span class="text-[10px] text-slate-500 truncate">${escapeHtml(p.category_name || '')}</span>
+                            </div>
+                            <p class="text-xs font-bold text-slate-900 truncate mt-0.5">${escapeHtml(p.name)}</p>
+                        </div>
+                        <span class="text-xs font-bold text-[#1A1715] shrink-0">₹${Number(p.price).toLocaleString('en-IN')}</span>
+                    </a>
+                `).join('');
+
+                resultsBox.innerHTML = `
+                    <div class="px-4 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-[11px] font-semibold text-slate-600">
+                        <span>Matches across all series (${data.total})</span>
+                        <a href="/cookware?q=${encodeURIComponent(q)}" class="text-[#ED1C24] hover:underline">View all →</a>
+                    </div>
+                    ${itemsHtml}
+                `;
+                resultsBox.classList.remove('hidden');
+            } catch (e) {}
+        }, 200);
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('#global-search-form') && !e.target.closest('#global-search-results')) {
+            resultsBox.classList.add('hidden');
+        }
+    });
+
+    function escapeHtml(str) {
+        return String(str ?? '').replace(/[&<>"']/g, m => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+    }
+}
 
 /**
  * Initialize Traditional Indian Karchi (Ladle) Custom Cursor
@@ -366,31 +499,36 @@ function renderCart(cart) {
     if (summaryContainer) summaryContainer.classList.remove('hidden');
 
     if (itemsContainer) {
-        itemsContainer.innerHTML = items.map(item => `
+        itemsContainer.innerHTML = items.map(item => {
+            const key = item.cart_key || item.id;
+            const sizeBadge = item.size ? `<span class="inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded bg-black/5 border border-black/10 mr-1">${item.size}</span>` : '';
+            const seriesText = item.series ? ` • ${item.series}` : '';
+            return `
             <div class="flex gap-4 py-4 border-b border-[#1A1715]/10 items-center">
                 <a href="/cookware/${item.slug}" class="shrink-0 size-20 rounded-xl overflow-hidden bg-[#EFECE0] border border-[#1A1715]/10">
                     <img src="${item.image}" alt="${item.name}" class="size-full object-cover">
                 </a>
                 <div class="flex-1 min-w-0">
-                    <p class="text-xs font-semibold tracking-wider uppercase text-[#C49746]">${item.category}</p>
+                    <p class="text-xs font-semibold tracking-wider uppercase text-[#C49746]">${item.category}${seriesText}</p>
                     <a href="/cookware/${item.slug}" class="text-sm font-bold text-[#1A1715] hover:underline line-clamp-1">${item.name}</a>
-                    <p class="text-xs text-[#6E685F]">${item.weight}</p>
+                    <p class="text-xs text-[#6E685F] mt-0.5">${sizeBadge}${item.weight || ''}</p>
                     <div class="flex items-center justify-between mt-2">
                         <div class="inline-flex items-center border border-[#1A1715]/20 rounded-lg bg-[#F7F5EE]">
-                            <button type="button" onclick="updateCartItem(${item.id}, ${item.quantity - 1})" class="px-2.5 py-0.5 text-sm hover:bg-[#1A1715]/10 rounded-l-lg transition">−</button>
+                            <button type="button" onclick="updateCartItem('${key}', ${item.quantity - 1})" class="px-2.5 py-0.5 text-sm hover:bg-[#1A1715]/10 rounded-l-lg transition cursor-pointer">−</button>
                             <span class="px-2 text-xs font-semibold tabular-nums">${item.quantity}</span>
-                            <button type="button" onclick="updateCartItem(${item.id}, ${item.quantity + 1})" class="px-2.5 py-0.5 text-sm hover:bg-[#1A1715]/10 rounded-r-lg transition">+</button>
+                            <button type="button" onclick="updateCartItem('${key}', ${item.quantity + 1})" class="px-2.5 py-0.5 text-sm hover:bg-[#1A1715]/10 rounded-r-lg transition cursor-pointer">+</button>
                         </div>
                         <div class="text-right">
                             <span class="text-sm font-bold font-khand tracking-tight text-[#1A1715]">₹${(item.price * item.quantity).toLocaleString('en-IN')}</span>
                         </div>
                     </div>
                 </div>
-                <button type="button" onclick="removeCartItem(${item.id})" class="text-[#6E685F] hover:text-red-600 transition p-1" title="Remove item">
+                <button type="button" onclick="removeCartItem('${key}')" class="text-[#6E685F] hover:text-red-600 transition p-1 cursor-pointer" title="Remove item">
                     <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
-        `).join('');
+        `;
+        }).join('');
     }
 
     // Summary numbers
@@ -417,7 +555,7 @@ function renderCart(cart) {
 /**
  * Update Cart Item
  */
-async function updateCartItem(productId, quantity) {
+async function updateCartItem(cartKeyOrProductId, quantity) {
     try {
         const res = await fetch('/api/cart/update', {
             method: 'POST',
@@ -425,7 +563,11 @@ async function updateCartItem(productId, quantity) {
                 'Content-Type': 'application/json',
                 'X-CSRF-TOKEN': getCsrfToken()
             },
-            body: JSON.stringify({ product_id: productId, quantity })
+            body: JSON.stringify({
+                cart_key: String(cartKeyOrProductId),
+                product_id: parseInt(String(cartKeyOrProductId).split(':')[0], 10) || 0,
+                quantity
+            })
         });
         const data = await res.json();
         if (data.success) {
@@ -439,7 +581,7 @@ async function updateCartItem(productId, quantity) {
 /**
  * Remove Cart Item
  */
-async function removeCartItem(productId) {
+async function removeCartItem(cartKeyOrProductId) {
     try {
         const res = await fetch('/api/cart/remove', {
             method: 'POST',
@@ -447,7 +589,10 @@ async function removeCartItem(productId) {
                 'Content-Type': 'application/json',
                 'X-CSRF-TOKEN': getCsrfToken()
             },
-            body: JSON.stringify({ product_id: productId })
+            body: JSON.stringify({
+                cart_key: String(cartKeyOrProductId),
+                product_id: parseInt(String(cartKeyOrProductId).split(':')[0], 10) || 0
+            })
         });
         const data = await res.json();
         if (data.success) {
@@ -460,45 +605,52 @@ async function removeCartItem(productId) {
 }
 
 /**
- * Add To Cart Button Listeners
+ * Add To Cart Button Listeners (supports selected size variant)
  */
 function initAddToCartListeners() {
-    document.querySelectorAll('[data-add-to-cart]').forEach(button => {
-        button.addEventListener('click', async (e) => {
-            e.preventDefault();
-            const productId = button.getAttribute('data-product-id');
-            const qtyInput = document.querySelector(`[data-product-qty="${productId}"]`);
-            const quantity = qtyInput ? parseInt(qtyInput.value) || 1 : 1;
+    document.addEventListener('click', async (e) => {
+        const button = e.target.closest('[data-add-to-cart]');
+        if (!button) return;
+        e.preventDefault();
+        const productId = button.getAttribute('data-product-id');
+        const qtyInput = document.querySelector(`[data-product-qty="${productId}"]`);
+        const quantity = qtyInput ? parseInt(qtyInput.value, 10) || 1 : 1;
+        const variantId = button.getAttribute('data-selected-variant-id') || '';
+        const selectedSize = button.getAttribute('data-selected-size') || '';
 
-            const originalHtml = button.innerHTML;
-            button.disabled = true;
-            button.innerHTML = '<span class="inline-flex items-center gap-1.5"><svg class="animate-spin size-4" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg> Adding...</span>';
+        const originalHtml = button.innerHTML;
+        button.disabled = true;
+        button.innerHTML = '<span class="inline-flex items-center gap-1.5"><svg class="animate-spin size-4" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg> Adding...</span>';
 
-            try {
-                const res = await fetch('/api/cart/add', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-CSRF-TOKEN': getCsrfToken()
-                    },
-                    body: JSON.stringify({ product_id: productId, quantity })
-                });
-                const data = await res.json();
-                if (data.success) {
-                    showToast(data.message, 'success');
-                    renderCart(data.cart);
-                    window.openCartDrawer();
-                } else {
-                    showToast(data.message || 'Error adding item', 'error');
-                }
-            } catch (err) {
-                console.error(err);
-                showToast('Failed to add item', 'error');
-            } finally {
-                button.disabled = false;
-                button.innerHTML = originalHtml;
+        try {
+            const res = await fetch('/api/cart/add', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': getCsrfToken()
+                },
+                body: JSON.stringify({
+                    product_id: productId,
+                    variant_id: variantId,
+                    size: selectedSize,
+                    quantity
+                })
+            });
+            const data = await res.json();
+            if (data.success) {
+                showToast(data.message, 'success');
+                renderCart(data.cart);
+                window.openCartDrawer();
+            } else {
+                showToast(data.message || 'Error adding item', 'error');
             }
-        });
+        } catch (err) {
+            console.error(err);
+            showToast('Failed to add item', 'error');
+        } finally {
+            button.disabled = false;
+            button.innerHTML = originalHtml;
+        }
     });
 }
 

@@ -38,31 +38,61 @@
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div>
                             <div class="flex items-center justify-between mb-1.5">
-                                <label class="text-xs font-semibold text-slate-300 uppercase tracking-wider">Category *</label>
-                                <a href="{{ route('admin.categories') }}" target="_blank" class="text-[10px] text-red-400 hover:text-red-300 underline font-semibold">+ Manage Categories</a>
+                                <label class="text-xs font-semibold text-slate-300 uppercase tracking-wider">Primary Category *</label>
+                                <a href="{{ route('admin.categories') }}" target="_blank" class="text-[10px] text-red-400 hover:text-red-300 underline font-semibold">+ Manage Taxonomy</a>
                             </div>
                             <select name="category" id="categorySelect" required class="w-full px-3.5 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-sm focus:ring-2 focus:ring-red-500 outline-none" onchange="const selected = this.options[this.selectedIndex]; document.getElementById('categoryNameInput').value = selected.getAttribute('data-name') || '';">
-                                @if(empty($categories))
-                                    <option value="kadhai">Kadai & Deep Cookware</option>
-                                    <option value="tawa">Tawas & Griddles</option>
-                                    <option value="cooker">Pressure Cookers</option>
-                                    <option value="appliances">Kitchen Appliances</option>
-                                @else
-                                    @foreach($categories as $cat)
+                                @foreach($categories as $cat)
+                                    @if(($cat['slug'] ?? '') !== 'induction-base')
                                         <option value="{{ $cat['slug'] }}" data-name="{{ $cat['name'] }}" {{ old('category', $product['category'] ?? '') === $cat['slug'] ? 'selected' : '' }}>
                                             {{ $cat['name'] }}
                                         </option>
-                                    @endforeach
-                                @endif
+                                    @endif
+                                @endforeach
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Subcategory / Vessel Group</label>
+                            <select name="subcategory" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-sm focus:ring-2 focus:ring-red-500 outline-none">
+                                @foreach($categories as $subCat)
+                                    @if(($subCat['slug'] ?? '') !== 'induction-base')
+                                        <option value="{{ $subCat['slug'] }}" {{ old('subcategory', $product['subcategory'] ?? '') === $subCat['slug'] ? 'selected' : '' }}>
+                                            {{ $subCat['name'] }} ({{ $subCat['slug'] }})
+                                        </option>
+                                    @endif
+                                @endforeach
                             </select>
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Category Display Label</label>
-                            <input type="text" id="categoryNameInput" name="category_name" value="{{ old('category_name', $product['category_name'] ?? '') }}" placeholder="e.g. Tri-Ply Kadhai" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-sm focus:ring-2 focus:ring-red-500 outline-none">
+                            <input type="text" id="categoryNameInput" name="category_name" value="{{ old('category_name', $product['category_name'] ?? '') }}" placeholder="e.g. Non-Stick, Tri-Ply" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-sm focus:ring-2 focus:ring-red-500 outline-none">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Product Series</label>
+                            <select name="series" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-sm focus:ring-2 focus:ring-red-500 outline-none">
+                                @foreach(($seriesList ?? []) as $ser)
+                                    <option value="{{ $ser['name'] }}" {{ old('series', $product['series'] ?? '') === $ser['name'] ? 'selected' : '' }}>
+                                        {{ $ser['name'] }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Product Type</label>
+                            <select name="product_type" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-sm focus:ring-2 focus:ring-red-500 outline-none">
+                                @foreach(($productTypes ?? []) as $pt)
+                                    <option value="{{ $pt['name'] }}" {{ old('product_type', $product['product_type'] ?? '') === $pt['name'] ? 'selected' : '' }}>
+                                        {{ $pt['name'] }}
+                                    </option>
+                                @endforeach
+                            </select>
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">3D Model Animation Key *</label>
-                            <select name="model_key" required class="w-full px-3.5 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-sm font-mono text-purple-300 font-bold focus:ring-2 focus:ring-red-500 outline-none">
+                            <select name="model_key" required class="w-full px-3.5 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-sm font-mono text-purple-300 font-bold focus:ring-2 focus:ring-red-500 outline-none">
                                 <option value="kadhai" {{ old('model_key', $product['model_key'] ?? '') === 'kadhai' ? 'selected' : '' }}>kadhai (S.A.S Deep Kadai 3D)</option>
                                 <option value="tawa" {{ old('model_key', $product['model_key'] ?? '') === 'tawa' ? 'selected' : '' }}>tawa (Concave / Flat Dosa Tawa 3D)</option>
                                 <option value="cooker" {{ old('model_key', $product['model_key'] ?? '') === 'cooker' ? 'selected' : '' }}>cooker (Tri-Ply Pressure Cooker 3D)</option>
@@ -71,7 +101,27 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <!-- Secondary Category Mapping (No Duplicate Products Needed) -->
+                    <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2">
+                        <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider">Additional Category Appearances (Optional — Avoids Duplicate Products)</label>
+                        <div class="flex flex-wrap gap-3 text-xs text-slate-300">
+                            @php $secCats = old('secondary_categories', $product['secondary_categories'] ?? []); @endphp
+                            @foreach($categories as $sCat)
+                                @if(($sCat['slug'] ?? '') !== 'induction-base')
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                        <input type="checkbox" name="secondary_categories[]" value="{{ $sCat['slug'] }}" {{ in_array($sCat['slug'], $secCats, true) ? 'checked' : '' }} class="accent-red-600 rounded">
+                                        <span>{{ $sCat['name'] }}</span>
+                                    </label>
+                                @endif
+                            @endforeach
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Base SKU</label>
+                            <input type="text" name="sku" value="{{ old('sku', $product['sku'] ?? '') }}" placeholder="e.g. BHA-TP-001" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white font-mono text-xs focus:ring-2 focus:ring-red-500 outline-none">
+                        </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Selling Price (₹) *</label>
                             <input type="number" step="1" name="price" required value="{{ old('price', $product['price'] ?? 2450) }}" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white font-bold text-sm focus:ring-2 focus:ring-red-500 outline-none">
@@ -110,9 +160,118 @@
                     </div>
                 </div>
 
-                <div class="mt-4">
-                    <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Stove Compatibility</label>
-                    <input type="text" name="compatibility" value="{{ old('compatibility', $product['compatibility'] ?? 'Gas, Induction, Ceramic, Electric') }}" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-sm focus:ring-2 focus:ring-red-500 outline-none">
+                <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Stove Compatibility</label>
+                        <input type="text" name="compatibility" value="{{ old('compatibility', $product['compatibility'] ?? 'Gas, Induction, Ceramic, Electric') }}" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-sm focus:ring-2 focus:ring-red-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Certifications (Comma Separated)</label>
+                        @php $certStr = implode(', ', $product['certifications'] ?? ['ISO 9001:2015']); @endphp
+                        <input type="text" name="certifications_raw" value="{{ old('certifications_raw', $certStr) }}" placeholder="ISO 9001:2015, Food Grade SS 304, PFOA-Free Non-Stick" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs focus:ring-2 focus:ring-red-500 outline-none">
+                    </div>
+                </div>
+
+                <div class="mt-4 flex flex-wrap gap-6 text-xs text-slate-200">
+                    <label class="inline-flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" name="induction_compatible" value="1" {{ old('induction_compatible', $product['induction_compatible'] ?? false) ? 'checked' : '' }} class="size-4 accent-amber-500 rounded">
+                        <span class="font-semibold">⚡ Induction Compatible</span>
+                    </label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" name="iso_certified" value="1" {{ old('iso_certified', $product['iso_certified'] ?? true) ? 'checked' : '' }} class="size-4 accent-emerald-500 rounded">
+                        <span class="font-semibold">✓ ISO 9001:2015 Certified</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Size Variants Manager -->
+            <div>
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                    <div>
+                        <h3 class="font-bold text-lg text-white">Product Sizes & Variants</h3>
+                        <p class="text-xs text-slate-400">Define available sizes (e.g., 24 cm, 26 cm, 28 cm, 30 cm, 3L, 5L) with SKU, price, and weight.</p>
+                    </div>
+                    <button type="button" id="add-variant-row" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">
+                        + Add Size Variant
+                    </button>
+                </div>
+
+                <div id="variants-repeater" class="space-y-3">
+                    @php
+                        $vList = !empty($product['variants']) && is_array($product['variants']) ? $product['variants'] : [[
+                            'size' => $product['diameter'] ?? '24 cm',
+                            'sku' => $product['sku'] ?? '',
+                            'price' => $product['price'] ?? 1450,
+                            'original_price' => $product['original_price'] ?? 1890,
+                            'weight' => $product['weight'] ?? '1.2 kg',
+                            'thickness' => $product['thickness'] ?? '3.0 mm',
+                            'image' => $product['image'] ?? '',
+                            'in_stock' => true,
+                        ]];
+                    @endphp
+                    @foreach($vList as $vIdx => $vRow)
+                        <div class="variant-row grid grid-cols-2 sm:grid-cols-6 gap-2.5 p-3 rounded-xl bg-slate-900 border border-slate-800 items-end">
+                            <div>
+                                <label class="text-[10px] text-slate-400 uppercase block mb-1">Size *</label>
+                                <input type="text" name="variant_size[]" value="{{ $vRow['size'] ?? '' }}" placeholder="26 cm" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white">
+                            </div>
+                            <div>
+                                <label class="text-[10px] text-slate-400 uppercase block mb-1">SKU</label>
+                                <input type="text" name="variant_sku[]" value="{{ $vRow['sku'] ?? '' }}" placeholder="BHA-26" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-mono text-white">
+                            </div>
+                            <div>
+                                <label class="text-[10px] text-slate-400 uppercase block mb-1">Price (₹)</label>
+                                <input type="number" name="variant_price[]" value="{{ $vRow['price'] ?? '' }}" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white font-bold">
+                            </div>
+                            <div>
+                                <label class="text-[10px] text-slate-400 uppercase block mb-1">MRP (₹)</label>
+                                <input type="number" name="variant_original_price[]" value="{{ $vRow['original_price'] ?? '' }}" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-300">
+                            </div>
+                            <div>
+                                <label class="text-[10px] text-slate-400 uppercase block mb-1">Weight</label>
+                                <input type="text" name="variant_weight[]" value="{{ $vRow['weight'] ?? '' }}" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white">
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <input type="hidden" name="variant_thickness[]" value="{{ $vRow['thickness'] ?? ($product['thickness'] ?? '3.0 mm') }}">
+                                <input type="hidden" name="variant_image[]" value="{{ $vRow['image'] ?? ($product['image'] ?? '') }}">
+                                <select name="variant_in_stock[]" class="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-[11px] text-emerald-300">
+                                    <option value="1" {{ ($vRow['in_stock'] ?? true) ? 'selected' : '' }}>In Stock</option>
+                                    <option value="0" {{ ($vRow['in_stock'] ?? true) ? '' : 'selected' }}>Out</option>
+                                </select>
+                                <button type="button" onclick="this.closest('.variant-row').remove()" class="ml-auto px-2 py-1 rounded bg-red-950 hover:bg-red-900 text-red-300 text-[10px] font-bold cursor-pointer">✕</button>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+
+            <!-- Non-Stick Coating Details (Optional) -->
+            <div>
+                <h3 class="font-bold text-lg text-white border-b border-slate-800 pb-3 mb-4">Coating Technology Details (For Non-Stick / Coated Cookware)</h3>
+                @php $coat = $product['coating_details'] ?? []; @endphp
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Coating Technology Name</label>
+                        <input type="text" name="coating_technology" value="{{ old('coating_technology', $coat['technology'] ?? '') }}" placeholder="e.g. 3-Layer PFOA-Free Non-Stick Coating" class="w-full px-3.5 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Coating Layers</label>
+                        <input type="number" name="coating_layers_count" min="1" max="10" value="{{ old('coating_layers_count', $coat['layers_count'] ?? 3) }}" class="w-full px-3.5 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs">
+                    </div>
+                    <div class="sm:col-span-3">
+                        <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Coating Summary & Benefits</label>
+                        <input type="text" name="coating_summary" value="{{ old('coating_summary', $coat['summary'] ?? '') }}" class="w-full px-3.5 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs">
+                    </div>
+                </div>
+                <div class="mt-3 flex flex-wrap gap-6 text-xs text-slate-200">
+                    <label class="inline-flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" name="coating_pfoa_free" value="1" {{ !empty($coat['pfoa_free']) ? 'checked' : '' }} class="size-4 accent-emerald-500 rounded">
+                        <span>PFOA-Free Certified</span>
+                    </label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" name="coating_metal_spoon_safe" value="1" {{ !empty($coat['metal_spoon_safe']) ? 'checked' : '' }} class="size-4 accent-amber-500 rounded">
+                        <span>Metal Spoon Safe (e.g. Hexa)</span>
+                    </label>
                 </div>
             </div>
 
@@ -227,4 +386,48 @@
         </div>
     </form>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const addBtn = document.getElementById('add-variant-row');
+    const repeater = document.getElementById('variants-repeater');
+    if (addBtn && repeater) {
+        addBtn.addEventListener('click', () => {
+            const idx = repeater.querySelectorAll('.variant-row').length;
+            const row = document.createElement('div');
+            row.className = 'variant-row grid grid-cols-2 sm:grid-cols-6 gap-2.5 p-3 rounded-xl bg-slate-900 border border-slate-800 items-end';
+            row.innerHTML = `
+                <div>
+                    <label class="text-[10px] text-slate-400 uppercase block mb-1">Size *</label>
+                    <input type="text" name="variant_size[]" placeholder="28 cm" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white">
+                </div>
+                <div>
+                    <label class="text-[10px] text-slate-400 uppercase block mb-1">SKU</label>
+                    <input type="text" name="variant_sku[]" placeholder="BHA-28" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-mono text-white">
+                </div>
+                <div>
+                    <label class="text-[10px] text-slate-400 uppercase block mb-1">Price (₹)</label>
+                    <input type="number" name="variant_price[]" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white font-bold">
+                </div>
+                <div>
+                    <label class="text-[10px] text-slate-400 uppercase block mb-1">MRP (₹)</label>
+                    <input type="number" name="variant_original_price[]" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-300">
+                </div>
+                <div>
+                    <label class="text-[10px] text-slate-400 uppercase block mb-1">Weight</label>
+                    <input type="text" name="variant_weight[]" value="1.3 kg" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white">
+                </div>
+                <div class="flex items-center gap-2">
+                    <select name="variant_in_stock[]" class="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-[11px] text-emerald-300">
+                        <option value="1" selected>In Stock</option>
+                        <option value="0">Out</option>
+                    </select>
+                    <button type="button" onclick="this.closest('.variant-row').remove()" class="ml-auto px-2 py-1 rounded bg-red-950 hover:bg-red-900 text-red-300 text-[10px] font-bold cursor-pointer">✕</button>
+                </div>
+            `;
+            repeater.appendChild(row);
+        });
+    }
+});
+</script>
 @endsection

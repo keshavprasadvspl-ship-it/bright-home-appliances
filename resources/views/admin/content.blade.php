@@ -21,7 +21,7 @@
     </div>
 
     <!-- Master Content Form -->
-    <form action="{{ route('admin.content.update') }}" method="POST" class="space-y-8">
+    <form action="{{ route('admin.content.update') }}" method="POST" enctype="multipart/form-data" class="space-y-8">
         @csrf
 
         <!-- 1. Hero Banner & Feature Bullets -->
@@ -58,6 +58,106 @@
                         <span class="text-[11px] text-slate-400 block mb-1">Bullet 3</span>
                         <input type="text" name="hero_bullet_3" value="{{ old('hero_bullet_3', $settings['hero_bullet_3'] ?? 'Magnetic induction base — Gas, Induction & Dishwasher ready') }}" class="w-full px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white focus:outline-none focus:border-red-500">
                     </div>
+                </div>
+            </div>
+
+            <!-- Hero Product Showcase Image, Positioning & Rotation Controls -->
+            <div class="pt-4 border-t border-slate-800 space-y-4">
+                <div>
+                    <h5 class="text-sm font-bold text-amber-400 uppercase tracking-wider">Hero Product Showcase, Positioning & Rotation</h5>
+                    <p class="text-xs text-slate-400">Configure hero cookware photography, alignment position, rotation speed, and X/Y placement offsets.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-300 mb-1.5">Showcase Layout Position</label>
+                        <select name="hero_layout_position" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white">
+                            <option value="right" {{ ($settings['hero_layout_position'] ?? 'right') === 'right' ? 'selected' : '' }}>Right of Headline (Default)</option>
+                            <option value="left" {{ ($settings['hero_layout_position'] ?? '') === 'left' ? 'selected' : '' }}>Left of Headline</option>
+                            <option value="center" {{ ($settings['hero_layout_position'] ?? '') === 'center' ? 'selected' : '' }}>Balanced Split</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-300 mb-1.5">Primary Hero Image URL</label>
+                        <input type="text" name="hero_showcase_image" value="{{ old('hero_showcase_image', $settings['hero_showcase_image'] ?? '/images/bright_kadai.jpg') }}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-mono text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-300 mb-1.5">Or Upload Hero Image</label>
+                        <input type="file" name="hero_showcase_file" accept="image/*" class="w-full text-xs text-slate-400 file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-slate-700 file:text-white">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
+                    <div class="flex items-center gap-2 pt-3">
+                        <input type="checkbox" name="hero_auto_rotate" id="hero_auto_rotate" value="1" {{ !empty($settings['hero_auto_rotate']) ? 'checked' : '' }} class="size-4 accent-red-600 rounded">
+                        <label for="hero_auto_rotate" class="text-xs font-semibold text-white">Enable Auto-Rotation</label>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-300 mb-1">Rotation Speed (1–12)</label>
+                        <input type="number" name="hero_rotation_speed" min="0" max="12" value="{{ old('hero_rotation_speed', $settings['hero_rotation_speed'] ?? 4) }}" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-300 mb-1">Horizontal Offset X (px)</label>
+                        <input type="number" name="hero_image_offset_x" min="-200" max="200" value="{{ old('hero_image_offset_x', $settings['hero_image_offset_x'] ?? 0) }}" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-300 mb-1">Vertical Offset Y (px)</label>
+                        <input type="number" name="hero_image_offset_y" min="-200" max="200" value="{{ old('hero_image_offset_y', $settings['hero_image_offset_y'] ?? 0) }}" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-300 mb-1.5">Hero Multi-Angle Gallery URLs (One per line)</label>
+                    @php
+                        $heroGalText = is_array($settings['hero_gallery_images'] ?? null)
+                            ? implode("\n", $settings['hero_gallery_images'])
+                            : "/images/bright_kadai.jpg\n/images/triply_kadhai.jpg\n/images/cast_iron_tawa.jpg\n/images/brass_cookware.jpg";
+                    @endphp
+                    <textarea name="hero_gallery_raw" rows="3" class="w-full px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs font-mono text-white">{{ old('hero_gallery_raw', $heroGalText) }}</textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1B. Homepage Category Banners & ISO Certification -->
+        <div class="bg-[#1E293B] rounded-2xl border border-slate-800 p-6 md:p-8 space-y-6 shadow-sm">
+            <div class="border-b border-slate-800 pb-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-red-400 block mb-1">Homepage Category Sections & ISO</span>
+                <h4 class="text-lg font-bold text-white">Non-Stick, Hard Anodised & Tri-Ply Banners + ISO Certification</h4>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-4 rounded-xl bg-slate-800/70 border border-slate-700/60 space-y-2">
+                    <span class="text-xs font-bold text-red-400">1. Non-Stick Banner</span>
+                    <input type="text" name="cat_nonstick_title" value="{{ old('cat_nonstick_title', $settings['cat_nonstick_title'] ?? 'Non-Stick Cookware') }}" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white" placeholder="Title">
+                    <input type="text" name="cat_nonstick_banner" value="{{ old('cat_nonstick_banner', $settings['cat_nonstick_banner'] ?? '/images/cast_iron_tawa.jpg') }}" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono text-white" placeholder="Banner URL">
+                    <textarea name="cat_nonstick_subtitle" rows="2" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-300">{{ old('cat_nonstick_subtitle', $settings['cat_nonstick_subtitle'] ?? '') }}</textarea>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-800/70 border border-slate-700/60 space-y-2">
+                    <span class="text-xs font-bold text-slate-300">2. Hard Anodised Banner</span>
+                    <input type="text" name="cat_anodised_title" value="{{ old('cat_anodised_title', $settings['cat_anodised_title'] ?? 'Hard Anodised Cookware') }}" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white" placeholder="Title">
+                    <input type="text" name="cat_anodised_banner" value="{{ old('cat_anodised_banner', $settings['cat_anodised_banner'] ?? '/images/bright_banner_anodized.jpg') }}" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono text-white" placeholder="Banner URL">
+                    <textarea name="cat_anodised_subtitle" rows="2" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-300">{{ old('cat_anodised_subtitle', $settings['cat_anodised_subtitle'] ?? '') }}</textarea>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-800/70 border border-slate-700/60 space-y-2">
+                    <span class="text-xs font-bold text-amber-400">3. Tri-Ply Banner</span>
+                    <input type="text" name="cat_triply_title" value="{{ old('cat_triply_title', $settings['cat_triply_title'] ?? 'S.A.S Tri-Ply Cookware') }}" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white" placeholder="Title">
+                    <input type="text" name="cat_triply_banner" value="{{ old('cat_triply_banner', $settings['cat_triply_banner'] ?? '/images/triply_kadhai.jpg') }}" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono text-white" placeholder="Banner URL">
+                    <textarea name="cat_triply_subtitle" rows="2" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-300">{{ old('cat_triply_subtitle', $settings['cat_triply_subtitle'] ?? '') }}</textarea>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-slate-800">
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-300 mb-1.5">ISO Standard Number</label>
+                    <input type="text" name="iso_number" value="{{ old('iso_number', $settings['iso_number'] ?? 'ISO 9001:2015') }}" class="w-full px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white">
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-xs font-semibold uppercase text-slate-300 mb-1.5">ISO Section Headline</label>
+                    <input type="text" name="iso_title" value="{{ old('iso_title', $settings['iso_title'] ?? '') }}" class="w-full px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white">
+                </div>
+                <div class="md:col-span-3">
+                    <label class="block text-xs font-semibold uppercase text-slate-300 mb-1.5">ISO Quality Description</label>
+                    <textarea name="iso_description" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-slate-300">{{ old('iso_description', $settings['iso_description'] ?? '') }}</textarea>
                 </div>
             </div>
         </div>

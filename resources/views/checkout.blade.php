@@ -115,7 +115,9 @@
                                 <img src="{{ asset($item['image']) }}" alt="{{ $item['name'] }}" class="size-12 rounded-lg object-cover bg-[#EFECE0] shrink-0 border border-[#1A1715]/10">
                                 <div class="min-w-0">
                                     <span class="font-bold text-[#1A1715] block truncate">{{ $item['name'] }}</span>
-                                    <span class="text-[#6E685F]">Qty: {{ $item['quantity'] }}</span>
+                                    <span class="text-[#6E685F]">
+                                        @if(!empty($item['size'])) Size: {{ $item['size'] }} • @endif Qty: {{ $item['quantity'] }}
+                                    </span>
                                 </div>
                             </div>
                             <span class="font-khand font-bold text-sm text-[#1A1715] shrink-0">₹{{ number_format($item['price'] * $item['quantity']) }}</span>

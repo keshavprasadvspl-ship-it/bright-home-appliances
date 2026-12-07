@@ -60,6 +60,7 @@ class AdminController extends Controller
             'about_mission' => 'nullable|string|max:500',
             'logo_url' => 'nullable|string|max:255',
             'emblem_url' => 'nullable|string|max:255',
+            'default_theme' => 'nullable|string|in:day,night,bright,light',
         ]);
 
         // Handle uploaded logo if provided
@@ -76,13 +77,15 @@ class AdminController extends Controller
     }
 
     /**
-     * Category Management View
+     * Category, Series & Product Type Management View
      */
     public function categories()
     {
-        $categories = SiteConfigService::getCategories();
+        $categories = SiteConfigService::getCategories(false);
+        $seriesList = SiteConfigService::getSeries();
+        $productTypes = SiteConfigService::getProductTypes();
         $settings = SiteConfigService::getSettings();
-        return view('admin.categories', compact('categories', 'settings'));
+        return view('admin.categories', compact('categories', 'seriesList', 'productTypes', 'settings'));
     }
 
     /**
@@ -96,11 +99,14 @@ class AdminController extends Controller
             'icon' => 'nullable|string|max:10',
             'badge' => 'nullable|string|max:50',
             'description' => 'nullable|string|max:300',
+            'parent_slug' => 'nullable|string|max:100',
         ]);
 
         if (empty($validated['slug'])) {
             $validated['slug'] = \Illuminate\Support\Str::slug($validated['name']);
         }
+        $validated['parent_slug'] = !empty($validated['parent_slug']) ? $validated['parent_slug'] : null;
+        $validated['is_visible'] = $request->has('is_visible');
 
         SiteConfigService::saveCategory($validated);
 
@@ -114,6 +120,65 @@ class AdminController extends Controller
     {
         SiteConfigService::deleteCategory($slug);
         return redirect()->route('admin.categories')->with('success', 'Category removed successfully.');
+    }
+
+    /**
+     * Store or Update Series
+     */
+    public function storeSeries(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:100',
+            'slug' => 'nullable|string|max:100',
+            'category_slug' => 'nullable|string|max:100',
+            'badge' => 'nullable|string|max:80',
+        ]);
+
+        if (empty($validated['slug'])) {
+            $validated['slug'] = \Illuminate\Support\Str::slug($validated['name']);
+        }
+
+        SiteConfigService::saveSeries($validated);
+
+        return redirect()->route('admin.categories')->with('success', 'Series "' . $validated['name'] . '" saved successfully!');
+    }
+
+    /**
+     * Delete Series
+     */
+    public function deleteSeries($slug)
+    {
+        SiteConfigService::deleteSeries($slug);
+        return redirect()->route('admin.categories')->with('success', 'Series removed successfully.');
+    }
+
+    /**
+     * Store or Update Product Type
+     */
+    public function storeProductType(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:100',
+            'slug' => 'nullable|string|max:100',
+            'group' => 'nullable|string|max:50',
+        ]);
+
+        if (empty($validated['slug'])) {
+            $validated['slug'] = \Illuminate\Support\Str::slug($validated['name']);
+        }
+
+        SiteConfigService::saveProductType($validated);
+
+        return redirect()->route('admin.categories')->with('success', 'Product type "' . $validated['name'] . '" saved successfully!');
+    }
+
+    /**
+     * Delete Product Type
+     */
+    public function deleteProductType($slug)
+    {
+        SiteConfigService::deleteProductType($slug);
+        return redirect()->route('admin.categories')->with('success', 'Product type removed successfully.');
     }
 
     /**
@@ -185,11 +250,52 @@ class AdminController extends Controller
             'coupon_code' => 'nullable|string|max:30',
             'coupon_discount' => 'nullable|numeric|min:0|max:100',
             'warranty_years' => 'nullable|numeric|min:1|max:100',
+
+            // Hero Product Showcase, Positioning & Rotation
+            'hero_layout_position' => 'nullable|string|in:right,left,center',
+            'hero_showcase_image' => 'nullable|string|max:300',
+            'hero_gallery_raw' => 'nullable|string|max:2000',
+            'hero_rotation_speed' => 'nullable|numeric|min:0|max:12',
+            'hero_image_offset_x' => 'nullable|numeric|min:-200|max:200',
+            'hero_image_offset_y' => 'nullable|numeric|min:-200|max:200',
+
+            // ISO Certification Section
+            'iso_number' => 'nullable|string|max:60',
+            'iso_title' => 'nullable|string|max:150',
+            'iso_description' => 'nullable|string|max:500',
+
+            // Homepage Category Banners
+            'cat_nonstick_title' => 'nullable|string|max:120',
+            'cat_nonstick_subtitle' => 'nullable|string|max:300',
+            'cat_nonstick_banner' => 'nullable|string|max:300',
+            'cat_anodised_title' => 'nullable|string|max:120',
+            'cat_anodised_subtitle' => 'nullable|string|max:300',
+            'cat_anodised_banner' => 'nullable|string|max:300',
+            'cat_triply_title' => 'nullable|string|max:120',
+            'cat_triply_subtitle' => 'nullable|string|max:300',
+            'cat_triply_banner' => 'nullable|string|max:300',
         ]);
+
+        $validated['hero_auto_rotate'] = $request->has('hero_auto_rotate');
+
+        if ($request->hasFile('hero_showcase_file')) {
+            $file = $request->file('hero_showcase_file');
+            $fileName = 'hero_showcase_' . time() . '.' . $file->getClientOriginalExtension();
+            $file->move(public_path('images'), $fileName);
+            $validated['hero_showcase_image'] = '/images/' . $fileName;
+        }
+
+        if (isset($validated['hero_gallery_raw'])) {
+            $lines = array_values(array_filter(array_map('trim', explode("\n", str_replace("\r", "", $validated['hero_gallery_raw'])))));
+            if (!empty($lines)) {
+                $validated['hero_gallery_images'] = $lines;
+            }
+            unset($validated['hero_gallery_raw']);
+        }
 
         SiteConfigService::saveSettings($validated);
 
-        return redirect()->route('admin.content')->with('success', 'Frontend content and section texts updated successfully!');
+        return redirect()->route('admin.content')->with('success', 'Frontend content, hero showcase & section texts updated successfully!');
     }
 
     /**
@@ -274,9 +380,11 @@ class AdminController extends Controller
     public function createProduct()
     {
         $settings = SiteConfigService::getSettings();
-        $categories = SiteConfigService::getCategories();
+        $categories = SiteConfigService::getCategories(false);
+        $seriesList = SiteConfigService::getSeries();
+        $productTypes = SiteConfigService::getProductTypes();
         $product = null;
-        return view('admin.products.form', compact('settings', 'categories', 'product'));
+        return view('admin.products.form', compact('settings', 'categories', 'seriesList', 'productTypes', 'product'));
     }
 
     /**
@@ -300,8 +408,10 @@ class AdminController extends Controller
             return redirect()->route('admin.products')->with('error', 'Product not found.');
         }
         $settings = SiteConfigService::getSettings();
-        $categories = SiteConfigService::getCategories();
-        return view('admin.products.form', compact('settings', 'categories', 'product'));
+        $categories = SiteConfigService::getCategories(false);
+        $seriesList = SiteConfigService::getSeries();
+        $productTypes = SiteConfigService::getProductTypes();
+        return view('admin.products.form', compact('settings', 'categories', 'seriesList', 'productTypes', 'product'));
     }
 
     /**
@@ -344,6 +454,12 @@ class AdminController extends Controller
             'subtitle' => 'nullable|string|max:200',
             'category' => 'required|string|max:50',
             'category_name' => 'nullable|string|max:50',
+            'subcategory' => 'nullable|string|max:50',
+            'secondary_categories' => 'nullable|array',
+            'secondary_categories.*' => 'string|max:50',
+            'series' => 'nullable|string|max:80',
+            'product_type' => 'nullable|string|max:80',
+            'sku' => 'nullable|string|max:60',
             'material' => 'nullable|string|max:100',
             'price' => 'required|numeric|min:0',
             'original_price' => 'nullable|numeric|min:0',
@@ -359,6 +475,10 @@ class AdminController extends Controller
             'benefits_raw' => 'nullable|string',
             'layers_raw' => 'nullable|string',
             'gallery_raw' => 'nullable|string',
+            'certifications_raw' => 'nullable|string',
+            'coating_technology' => 'nullable|string|max:150',
+            'coating_layers_count' => 'nullable|integer|min:1|max:10',
+            'coating_summary' => 'nullable|string|max:500',
             'in_stock' => 'nullable|boolean',
         ]);
 
@@ -451,12 +571,69 @@ class AdminController extends Controller
             $categoryName = ucfirst($validated['category']);
         }
 
+        // Certifications list
+        $certifications = [];
+        if (!empty($validated['certifications_raw'])) {
+            $certifications = array_values(array_filter(array_map('trim', explode(',', $validated['certifications_raw']))));
+        }
+
+        // Coating details (for Non-Stick / coated products)
+        $coatingDetails = null;
+        if (!empty($validated['coating_technology']) || !empty($validated['coating_summary'])) {
+            $coatingDetails = [
+                'technology' => $validated['coating_technology'] ?? 'Multi-Layer Non-Stick Coating',
+                'layers_count' => (int) ($validated['coating_layers_count'] ?? 3),
+                'pfoa_free' => $request->has('coating_pfoa_free'),
+                'metal_spoon_safe' => $request->has('coating_metal_spoon_safe'),
+                'summary' => $validated['coating_summary'] ?? '',
+            ];
+        }
+
+        // Variants / Sizes Repeater
+        $variants = [];
+        $vSizes = $request->input('variant_size', []);
+        $vSkus = $request->input('variant_sku', []);
+        $vPrices = $request->input('variant_price', []);
+        $vOrigPrices = $request->input('variant_original_price', []);
+        $vWeights = $request->input('variant_weight', []);
+        $vThickness = $request->input('variant_thickness', []);
+        $vImages = $request->input('variant_image', []);
+        $vStocks = $request->input('variant_in_stock', []);
+
+        if (is_array($vSizes)) {
+            foreach ($vSizes as $idx => $sizeLabel) {
+                $sizeTrim = trim((string) $sizeLabel);
+                if ($sizeTrim === '') {
+                    continue;
+                }
+                $vSku = trim((string) ($vSkus[$idx] ?? ''));
+                $vPrice = is_numeric($vPrices[$idx] ?? null) ? (float) $vPrices[$idx] : (float) $validated['price'];
+                $vOrig = is_numeric($vOrigPrices[$idx] ?? null) ? (float) $vOrigPrices[$idx] : (float) ($validated['original_price'] ?: $vPrice * 1.25);
+                $variants[] = [
+                    'id' => ($vSku ?: $slug) . '-v' . ($idx + 1),
+                    'size' => $sizeTrim,
+                    'sku' => $vSku ?: strtoupper(substr($slug, 0, 8)) . '-' . ($idx + 1),
+                    'price' => $vPrice,
+                    'original_price' => $vOrig,
+                    'weight' => trim((string) ($vWeights[$idx] ?? ($validated['weight'] ?? '1.2 kg'))),
+                    'thickness' => trim((string) ($vThickness[$idx] ?? ($validated['thickness'] ?? '2.5 mm'))),
+                    'image' => trim((string) ($vImages[$idx] ?? $primaryImage)) ?: $primaryImage,
+                    'in_stock' => isset($vStocks[$idx]) ? ((string) $vStocks[$idx] === '1') : true,
+                ];
+            }
+        }
+
         return [
             'name' => $validated['name'],
             'slug' => $slug,
             'subtitle' => $validated['subtitle'] ?? '',
             'category' => $validated['category'],
             'category_name' => $categoryName,
+            'subcategory' => !empty($validated['subcategory']) ? $validated['subcategory'] : $validated['category'],
+            'secondary_categories' => array_values($validated['secondary_categories'] ?? []),
+            'series' => $validated['series'] ?? 'Classic Series',
+            'product_type' => $validated['product_type'] ?? 'Cookware',
+            'sku' => $validated['sku'] ?? '',
             'material' => $validated['material'] ?? 'Stainless Steel',
             'price' => (float) $validated['price'],
             'original_price' => (float) ($validated['original_price'] ?: $validated['price'] * 1.25),
@@ -466,10 +643,15 @@ class AdminController extends Controller
             'image' => $primaryImage,
             'images' => array_values(array_unique($images)),
             'model_key' => $validated['model_key'],
-            'diameter' => $validated['diameter'] ?? 'Standard Size',
+            'diameter' => !empty($variants[0]['size']) ? $variants[0]['size'] : ($validated['diameter'] ?? 'Standard Size'),
             'weight' => $validated['weight'] ?? '1.2 kg',
             'thickness' => $validated['thickness'] ?? '2.5 mm',
             'compatibility' => $validated['compatibility'] ?? 'Gas, Induction, Ceramic',
+            'induction_compatible' => $request->has('induction_compatible'),
+            'iso_certified' => $request->has('iso_certified'),
+            'certifications' => $certifications,
+            'coating_details' => $coatingDetails,
+            'variants' => $variants,
             'description' => $validated['description'],
             'benefits' => $benefits,
             'layers' => $layers,

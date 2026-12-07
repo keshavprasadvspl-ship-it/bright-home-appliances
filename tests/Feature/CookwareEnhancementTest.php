@@ -1,0 +1,152 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Services\SiteConfigService;
+use Tests\TestCase;
+
+class CookwareEnhancementTest extends TestCase
+{
+    public function test_homepage_renders_core_sections_themes_and_hides_induction_base_nav(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertStatus(200);
+        $response->assertSee('Non-Stick Cookware');
+        $response->assertSee('Hard Anodised Cookware');
+        $response->assertSee('S.A.S Tri-Ply Cookware');
+        $response->assertSee('ISO 9001:2015');
+        $response->assertSee('Tri-Ply 3-Layer Clad');
+        $response->assertSee('Non-Stick Coating Stack');
+        $response->assertSee('data-theme-option="night"', false);
+        $response->assertSee('data-theme-option="bright"', false);
+        $response->assertSee('data-theme-option="light"', false);
+        $response->assertDontSee('?category=induction-base');
+        $response->assertDontSee('category=induction-base');
+    }
+
+    public function test_theme_persistence_api_accepts_valid_themes_and_rejects_invalid(): void
+    {
+        $ok = $this->postJson('/api/theme', ['theme' => 'night']);
+        $ok->assertStatus(200)
+            ->assertJson(['success' => true, 'theme' => 'night'])
+            ->assertCookie('bright_theme', 'night');
+
+        $bad = $this->postJson('/api/theme', ['theme' => 'invalid-theme']);
+        $bad->assertStatus(422);
+    }
+
+    public function test_catalog_sidebar_excludes_induction_base_and_legacy_url_filters_induction_products(): void
+    {
+        $catalog = $this->get('/cookware');
+        $catalog->assertStatus(200);
+        $catalog->assertSee('catalog-sidebar', false);
+        $catalog->assertSee('Non-Stick');
+        $catalog->assertSee('Hard Anodised');
+        $catalog->assertSee('Tri-Ply');
+        $catalog->assertDontSee('data-filter-cat="induction-base"', false);
+
+        $legacy = $this->get('/cookware?category=induction-base');
+        $legacy->assertStatus(200);
+        $legacy->assertSee('Induction Compatible Filter Active');
+    }
+
+    public function test_category_listing_combines_all_series_for_non_stick_hard_anodised_and_tri_ply(): void
+    {
+        $nonStick = $this->getJson('/api/products?category=non-stick&per_page=50')->assertStatus(200)->json();
+        $nonStickSeries = array_unique(array_column($nonStick['products'], 'series'));
+        $this->assertGreaterThanOrEqual(4, count($nonStickSeries));
+        $this->assertContains('Classic Series', $nonStickSeries);
+        $this->assertContains('Gold Series', $nonStickSeries);
+        $this->assertContains('Hexa Series', $nonStickSeries);
+        $this->assertContains('Unique Series', $nonStickSeries);
+
+        $hardAnodised = $this->getJson('/api/products?category=hard-anodised&per_page=50')->assertStatus(200)->json();
+        $haSeries = array_unique(array_column($hardAnodised['products'], 'series'));
+        $this->assertContains('Marvel Series', $haSeries);
+        $this->assertContains('Popular Series', $haSeries);
+
+        $triPly = $this->getJson('/api/products?category=tri-ply&per_page=50')->assertStatus(200)->json();
+        $tpSeries = array_unique(array_column($triPly['products'], 'series'));
+        $this->assertContains('S.A.S Tri-Ply Series', $tpSeries);
+        $this->assertContains('Hexa Series', $tpSeries);
+    }
+
+    public function test_global_search_across_all_series_returns_unique_results(): void
+    {
+        $tawaGriddles = $this->getJson('/api/products?q=Tawa+and+Griddles&per_page=50')->assertStatus(200)->json();
+        $this->assertGreaterThanOrEqual(4, $tawaGriddles['total']);
+        $ids = array_column($tawaGriddles['products'], 'id');
+        $this->assertSame(count($ids), count(array_unique($ids)));
+
+        $dosaTawa = $this->getJson('/api/products?q=Dosa+Tawa&per_page=50')->assertStatus(200)->json();
+        $this->assertGreaterThanOrEqual(3, $dosaTawa['total']);
+        $dosaSeries = array_unique(array_column($dosaTawa['products'], 'series'));
+        $this->assertContains('Classic Series', $dosaSeries);
+        $this->assertContains('Gold Series', $dosaSeries);
+
+        $dosaIds = array_column($dosaTawa['products'], 'id');
+        $this->assertSame(count($dosaIds), count(array_unique($dosaIds)));
+    }
+
+    public function test_kadai_and_deep_grouping_and_product_detail_sizes_and_cart_flow(): void
+    {
+        $kadaiGroup = $this->getJson('/api/products?product_type=kadai-deep&per_page=50')->assertStatus(200)->json();
+        $this->assertGreaterThanOrEqual(5, $kadaiGroup['total']);
+
+        // Product with 2 sizes (3L / 5L)
+        $detail = $this->get('/cookware/bright-triply-stainless-steel-pressure-cooker');
+        $detail->assertStatus(200);
+        $detail->assertSee('3.0 Litre Capacity');
+        $detail->assertSee('5.0 Litre Capacity');
+        $detail->assertSee('ISO 9001:2015');
+
+        // Non-Stick product detail shows coating technology card
+        $nsDetail = $this->get('/cookware/bright-concave-dosa-tawa-induction-base');
+        $nsDetail->assertStatus(200);
+        $nsDetail->assertSee('Non-Stick Coating Technology');
+        $nsDetail->assertSee('PFOA-Free');
+
+        // Product API
+        $this->getJson('/api/products/bright-sas-triply-deep-kadai')
+            ->assertStatus(200)
+            ->assertJsonPath('product.category', 'tri-ply');
+
+        // Add specific variant to cart and verify
+        $product = SiteConfigService::findProduct('bright-triply-stainless-steel-pressure-cooker');
+        $secondVariant = $product['variants'][1];
+
+        $addRes = $this->postJson('/api/cart/add', [
+            'product_id' => $product['id'],
+            'variant_id' => $secondVariant['id'],
+            'size' => $secondVariant['size'],
+            'quantity' => 2,
+        ]);
+        $addRes->assertStatus(200)->assertJson(['success' => true]);
+        $cart = $addRes->json('cart');
+        $this->assertEquals(2, $cart['item_count']);
+        $cartKey = $product['id'] . ':' . $secondVariant['id'];
+        $this->assertEquals('5.0 Litre Capacity', $cart['items'][$cartKey]['size']);
+
+        // Cart page renders selected variant size & SKU
+        $cartPage = $this->get('/cart');
+        $cartPage->assertStatus(200);
+        $cartPage->assertSee('5.0 Litre Capacity');
+    }
+
+    public function test_admin_pages_render_without_errors_when_authenticated(): void
+    {
+        $user = new \App\Models\User([
+            'name' => 'Test Admin',
+            'email' => 'admin@brighthome.in',
+        ]);
+
+        $this->actingAs($user);
+        $this->get('/admin')->assertStatus(200);
+        $this->get('/admin/settings')->assertStatus(200)->assertSee('Default Storefront Theme');
+        $this->get('/admin/content')->assertStatus(200)->assertSee('Hero Product Showcase, Positioning & Rotation', false);
+        $this->get('/admin/categories')->assertStatus(200)->assertSee('Product Series Manager')->assertSee('Product Types Manager');
+        $this->get('/admin/products')->assertStatus(200);
+        $this->get('/admin/products/1/edit')->assertStatus(200)->assertSee('Product Sizes & Variants', false);
+    }
+}

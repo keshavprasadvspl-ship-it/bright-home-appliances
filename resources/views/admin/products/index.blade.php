@@ -55,6 +55,14 @@
                                 <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">
                                     {{ $p['category_name'] ?? ucfirst($p['category'] ?? '') }}
                                 </span>
+                                <div class="text-[11px] text-amber-300 mt-1 font-semibold">
+                                    {{ $p['series'] ?? 'Classic Series' }} • {{ $p['product_type'] ?? 'Cookware' }}
+                                </div>
+                                <div class="text-[10px] text-slate-400 mt-0.5">
+                                    {{ count($p['variants'] ?? []) ?: 1 }} size(s)
+                                    @if(!empty($p['induction_compatible'])) • ⚡ Induction @endif
+                                    @if(!empty($p['iso_certified'])) • ISO @endif
+                                </div>
                             </td>
                             <td class="py-3.5 px-4">
                                 <div class="font-bold text-white text-base">₹{{ number_format($p['price']) }}</div>

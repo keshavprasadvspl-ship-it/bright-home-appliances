@@ -31,6 +31,11 @@ Route::get('/checkout', [CookwareController::class, 'checkout'])->name('checkout
 Route::post('/checkout', [CookwareController::class, 'processCheckout'])->name('checkout.process');
 Route::get('/order-confirmation', [CookwareController::class, 'orderConfirmation'])->name('order.confirmation');
 
+// Catalog & Product JSON APIs
+Route::get('/api/products', [CookwareController::class, 'apiProducts'])->name('api.products');
+Route::get('/api/products/{slug}', [CookwareController::class, 'apiProductShow'])->name('api.products.show');
+Route::post('/api/theme', [CookwareController::class, 'setTheme'])->name('api.theme');
+
 // Cart API endpoints
 Route::get('/api/cart', [CartController::class, 'getJson'])->name('cart.json');
 Route::post('/api/cart/add', [CartController::class, 'add'])->name('cart.add');
@@ -62,10 +67,14 @@ Route::prefix('admin')->middleware(AdminAuthMiddleware::class)->group(function (
     Route::post('/pages/{slug}', [AdminController::class, 'updatePage'])->name('admin.pages.update');
     Route::post('/pages/{slug}/reset', [AdminController::class, 'resetPage'])->name('admin.pages.reset');
 
-    // Category management
+    // Category, Series & Product Type management
     Route::get('/categories', [AdminController::class, 'categories'])->name('admin.categories');
     Route::post('/categories', [AdminController::class, 'storeCategory'])->name('admin.categories.store');
     Route::post('/categories/{slug}/delete', [AdminController::class, 'deleteCategory'])->name('admin.categories.delete');
+    Route::post('/series', [AdminController::class, 'storeSeries'])->name('admin.series.store');
+    Route::post('/series/{slug}/delete', [AdminController::class, 'deleteSeries'])->name('admin.series.delete');
+    Route::post('/product-types', [AdminController::class, 'storeProductType'])->name('admin.product-types.store');
+    Route::post('/product-types/{slug}/delete', [AdminController::class, 'deleteProductType'])->name('admin.product-types.delete');
 
     // Product management
     Route::get('/products', [AdminController::class, 'products'])->name('admin.products');

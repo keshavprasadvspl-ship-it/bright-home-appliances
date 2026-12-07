@@ -30,24 +30,35 @@
             <!-- Items Column -->
             <div class="lg:col-span-7 space-y-4">
                 <div class="p-6 rounded-3xl bg-white border border-[#1A1715]/10 shadow-sm divide-y divide-[#1A1715]/10">
-                    @foreach ($cart['items'] as $item)
+                    @foreach ($cart['items'] as $cartKey => $item)
+                        @php $itemKey = $item['cart_key'] ?? $cartKey; @endphp
                         <div class="py-6 first:pt-0 last:pb-0 flex gap-6 items-center">
                             <a href="{{ route('product.show', $item['slug']) }}" class="size-24 rounded-2xl overflow-hidden bg-[#EFECE0] shrink-0 border border-[#1A1715]/10">
                                 <img src="{{ asset($item['image']) }}" alt="{{ $item['name'] }}" class="size-full object-cover">
                             </a>
 
                             <div class="flex-1 min-w-0">
-                                <span class="text-xs font-khand uppercase tracking-widest text-[#C49746] font-bold block">{{ $item['category'] }}</span>
+                                <span class="text-xs font-khand uppercase tracking-widest text-[#C49746] font-bold block">
+                                    {{ $item['category'] }} @if(!empty($item['series'])) • {{ $item['series'] }} @endif
+                                </span>
                                 <a href="{{ route('product.show', $item['slug']) }}" class="font-khand text-xl font-bold uppercase text-[#1A1715] hover:underline block leading-tight">
                                     {{ $item['name'] }}
                                 </a>
-                                <p class="text-xs text-[#6E685F] mt-0.5">{{ $item['weight'] }}</p>
+                                <p class="text-xs text-[#6E685F] mt-0.5">
+                                    @if(!empty($item['size']))
+                                        <span class="inline-block px-2 py-0.5 rounded bg-black/5 border border-black/10 font-semibold mr-1">{{ $item['size'] }}</span>
+                                    @endif
+                                    @if(!empty($item['sku']))
+                                        <span class="font-mono text-[11px] mr-1">SKU: {{ $item['sku'] }}</span>
+                                    @endif
+                                    {{ $item['weight'] ?? '' }}
+                                </p>
 
                                 <div class="flex items-center justify-between mt-4">
                                     <div class="inline-flex items-center border border-[#1A1715]/20 rounded-lg bg-[#F7F5EE]">
-                                        <button type="button" onclick="updateCartItem({{ $item['id'] }}, {{ $item['quantity'] - 1 }}); window.location.reload();" class="px-3 py-1 text-sm hover:bg-[#1A1715]/10 rounded-l-lg transition cursor-pointer">−</button>
+                                        <button type="button" onclick="updateCartItem('{{ $itemKey }}', {{ $item['quantity'] - 1 }}).then(() => window.location.reload());" class="px-3 py-1 text-sm hover:bg-[#1A1715]/10 rounded-l-lg transition cursor-pointer">−</button>
                                         <span class="px-3 text-sm font-semibold tabular-nums">{{ $item['quantity'] }}</span>
-                                        <button type="button" onclick="updateCartItem({{ $item['id'] }}, {{ $item['quantity'] + 1 }}); window.location.reload();" class="px-3 py-1 text-sm hover:bg-[#1A1715]/10 rounded-r-lg transition cursor-pointer">+</button>
+                                        <button type="button" onclick="updateCartItem('{{ $itemKey }}', {{ $item['quantity'] + 1 }}).then(() => window.location.reload());" class="px-3 py-1 text-sm hover:bg-[#1A1715]/10 rounded-r-lg transition cursor-pointer">+</button>
                                     </div>
 
                                     <div class="text-right">
@@ -56,7 +67,7 @@
                                 </div>
                             </div>
 
-                            <button type="button" onclick="removeCartItem({{ $item['id'] }}); window.location.reload();" class="text-[#6E685F] hover:text-red-600 transition p-2 cursor-pointer" title="Remove item">
+                            <button type="button" onclick="removeCartItem('{{ $itemKey }}').then(() => window.location.reload());" class="text-[#6E685F] hover:text-red-600 transition p-2 cursor-pointer" title="Remove item">
                                 <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                             </button>
                         </div>

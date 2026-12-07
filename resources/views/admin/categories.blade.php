@@ -33,9 +33,9 @@
                 <thead class="bg-slate-800/60 text-xs uppercase tracking-wider text-slate-400 border-b border-slate-800">
                     <tr>
                         <th class="py-3 px-6">Category</th>
-                        <th class="py-3 px-6">Slug (Key)</th>
+                        <th class="py-3 px-6">Slug / Parent</th>
+                        <th class="py-3 px-6">Visibility</th>
                         <th class="py-3 px-6">Badge Tag</th>
-                        <th class="py-3 px-6">Description</th>
                         <th class="py-3 px-6 text-center">Products</th>
                         <th class="py-3 px-6 text-right">Actions</th>
                     </tr>
@@ -51,6 +51,16 @@
                             </td>
                             <td class="py-4 px-6 font-mono text-xs text-slate-400">
                                 <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700/60">{{ $cat['slug'] }}</span>
+                                @if(!empty($cat['parent_slug']))
+                                    <span class="block text-[10px] text-amber-400 mt-1">↳ Child of: {{ $cat['parent_slug'] }}</span>
+                                @endif
+                            </td>
+                            <td class="py-4 px-6 text-xs">
+                                @if(!empty($cat['is_visible']))
+                                    <span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-semibold">Visible</span>
+                                @else
+                                    <span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700 font-semibold">Hidden</span>
+                                @endif
                             </td>
                             <td class="py-4 px-6">
                                 @if (!empty($cat['badge']))
@@ -60,9 +70,6 @@
                                 @else
                                     <span class="text-xs text-slate-500">—</span>
                                 @endif
-                            </td>
-                            <td class="py-4 px-6 text-xs text-slate-400 max-w-xs truncate">
-                                {{ $cat['description'] ?? 'No description provided.' }}
                             </td>
                             <td class="py-4 px-6 text-center">
                                 <span class="px-2.5 py-0.5 rounded-full text-xs font-bold {{ ($cat['product_count'] ?? 0) > 0 ? 'bg-emerald-950 text-emerald-400 border border-emerald-500/20' : 'bg-slate-800 text-slate-500' }}">
@@ -121,7 +128,17 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-300 mb-1.5">Parent Category (Nested)</label>
+                    <select id="cat-parent" name="parent_slug" class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white focus:outline-none focus:border-red-500">
+                        <option value="">Top-Level Category</option>
+                        @foreach($categories as $pCat)
+                            <option value="{{ $pCat['slug'] }}">{{ $pCat['name'] }} ({{ $pCat['slug'] }})</option>
+                        @endforeach
+                    </select>
+                </div>
+
                 <div>
                     <label class="block text-xs font-semibold uppercase text-slate-300 mb-1.5">Badge Tag (Optional)</label>
                     <input type="text" id="cat-badge" name="badge" placeholder="e.g. Heavy Duty, Bestseller, 3-Ply" class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-red-500">
@@ -133,12 +150,103 @@
                 </div>
             </div>
 
+            <div class="flex items-center gap-2">
+                <input type="checkbox" id="cat-visible" name="is_visible" value="1" checked class="size-4 accent-red-600 rounded cursor-pointer">
+                <label for="cat-visible" class="text-xs font-semibold text-slate-200 cursor-pointer">Show in Customer-Facing Navigation & Sidebar</label>
+            </div>
+
             <div class="pt-2 flex items-center justify-end gap-3">
                 <button type="submit" id="cat-submit-btn" class="px-6 py-2.5 bg-red-600 hover:bg-red-500 text-white font-semibold text-xs uppercase tracking-wider rounded-xl transition-colors shadow-md cursor-pointer">
                     Save Category
                 </button>
             </div>
         </form>
+    </div>
+
+    <!-- Product Series Manager -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-[#1E293B] rounded-2xl border border-slate-800 p-6 space-y-5 shadow-sm">
+            <div class="border-b border-slate-800 pb-3">
+                <h4 class="font-bold text-lg text-white">Product Series Manager ({{ count($seriesList ?? []) }})</h4>
+                <p class="text-xs text-slate-400">Manage series like Classic Series, Gold Series, Hexa Series, S.A.S Tri-Ply Series.</p>
+            </div>
+
+            <div class="max-h-72 overflow-y-auto divide-y divide-slate-800">
+                @foreach(($seriesList ?? []) as $ser)
+                    <div class="py-2.5 flex items-center justify-between gap-3 text-xs">
+                        <div>
+                            <span class="font-bold text-white">{{ $ser['name'] }}</span>
+                            <span class="text-slate-400 ml-1">({{ $ser['product_count'] ?? 0 }} products)</span>
+                            @if(!empty($ser['badge']))
+                                <span class="ml-2 px-2 py-0.5 rounded bg-slate-800 text-amber-300 text-[10px]">{{ $ser['badge'] }}</span>
+                            @endif
+                        </div>
+                        <form action="{{ route('admin.series.delete', $ser['slug']) }}" method="POST" onsubmit="return confirm('Delete series {{ $ser['name'] }}?');">
+                            @csrf
+                            <button type="submit" class="px-2.5 py-1 rounded bg-red-950 hover:bg-red-900 text-red-300 text-[11px] font-semibold cursor-pointer">Delete</button>
+                        </form>
+                    </div>
+                @endforeach
+            </div>
+
+            <form action="{{ route('admin.series.store') }}" method="POST" class="pt-3 border-t border-slate-800 space-y-3">
+                @csrf
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <input type="text" name="name" required placeholder="Series Name (e.g. Royal Series)" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+                    <select name="category_slug" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+                        @foreach($categories as $c)
+                            <option value="{{ $c['slug'] }}">{{ $c['name'] }}</option>
+                        @endforeach
+                    </select>
+                    <input type="text" name="badge" placeholder="Tag (e.g. Heavy Base)" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+                </div>
+                <button type="submit" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-bold cursor-pointer">+ Add / Update Series</button>
+            </form>
+        </div>
+
+        <!-- Product Types Manager -->
+        <div class="bg-[#1E293B] rounded-2xl border border-slate-800 p-6 space-y-5 shadow-sm">
+            <div class="border-b border-slate-800 pb-3">
+                <h4 class="font-bold text-lg text-white">Product Types Manager ({{ count($productTypes ?? []) }})</h4>
+                <p class="text-xs text-slate-400">Manage product types including Kadai, Deep Kadai, Casserole, Handi, Dosa Tawa.</p>
+            </div>
+
+            <div class="max-h-72 overflow-y-auto divide-y divide-slate-800">
+                @foreach(($productTypes ?? []) as $pt)
+                    <div class="py-2.5 flex items-center justify-between gap-3 text-xs">
+                        <div>
+                            <span class="font-bold text-white">{{ $pt['name'] }}</span>
+                            @if(!empty($pt['group']))
+                                <span class="ml-2 px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[10px]">group: {{ $pt['group'] }}</span>
+                            @endif
+                        </div>
+                        <form action="{{ route('admin.product-types.delete', $pt['slug']) }}" method="POST" onsubmit="return confirm('Delete product type {{ $pt['name'] }}?');">
+                            @csrf
+                            <button type="submit" class="px-2.5 py-1 rounded bg-red-950 hover:bg-red-900 text-red-300 text-[11px] font-semibold cursor-pointer">Delete</button>
+                        </form>
+                    </div>
+                @endforeach
+            </div>
+
+            <form action="{{ route('admin.product-types.store') }}" method="POST" class="pt-3 border-t border-slate-800 space-y-3">
+                @csrf
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input type="text" name="name" required placeholder="Type Name (e.g. Casserole)" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+                    <select name="group" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+                        <option value="kadhai">Kadai & Deep Group (kadhai)</option>
+                        <option value="tawa">Tawas & Griddles (tawa)</option>
+                        <option value="frypan">Fry & Saute Pan (frypan)</option>
+                        <option value="appam">Appam Series (appam)</option>
+                        <option value="toaster">Toaster Series (toaster)</option>
+                        <option value="cooker">Pressure Cooker (cooker)</option>
+                        <option value="mixers">Mixers (mixers)</option>
+                        <option value="blenders">Blenders (blenders)</option>
+                        <option value="gift-set">Gift Set (gift-set)</option>
+                    </select>
+                </div>
+                <button type="submit" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-bold cursor-pointer">+ Add / Update Product Type</button>
+            </form>
+        </div>
     </div>
 
 </div>
@@ -150,6 +258,8 @@
         document.getElementById('cat-icon').value = cat.icon || '';
         document.getElementById('cat-badge').value = cat.badge || '';
         document.getElementById('cat-desc').value = cat.description || '';
+        document.getElementById('cat-parent').value = cat.parent_slug || '';
+        document.getElementById('cat-visible').checked = cat.is_visible !== false;
         document.getElementById('form-heading').textContent = 'Edit Category: ' + (cat.name || '');
         document.getElementById('cat-submit-btn').textContent = 'Update Category';
         document.getElementById('reset-form-btn').classList.remove('hidden');
@@ -162,6 +272,8 @@
         document.getElementById('cat-icon').value = '';
         document.getElementById('cat-badge').value = '';
         document.getElementById('cat-desc').value = '';
+        document.getElementById('cat-parent').value = '';
+        document.getElementById('cat-visible').checked = true;
         document.getElementById('form-heading').textContent = 'Create New Category';
         document.getElementById('cat-submit-btn').textContent = 'Save Category';
         document.getElementById('reset-form-btn').classList.add('hidden');

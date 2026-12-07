@@ -1,105 +1,488 @@
 @extends('layouts.app')
 
-@section('title', 'Cookware & Appliances Catalog — ' . ($settings['site_name'] ?? 'Bright Home Appliances'))
-@section('meta_desc', 'Explore Bright Home Appliances catalog: S.A.S Tri-Ply Kadai, Induction Tawas, Outer Lid Pressure Cookers, and Non-Stick Cookware.')
+@section('title', ($searchQuery !== '' ? 'Search: ' . $searchQuery : ($selectedCategory !== 'all' ? ucwords(str_replace('-', ' ', $selectedCategory)) : 'All Cookware & Appliances')) . ' — ' . ($settings['brand_name'] ?? 'Bright Home Appliances'))
+@section('meta_desc', 'Browse Bright Home Appliances Non-Stick, Hard Anodised, S.A.S Tri-Ply cookware, Tawas & Griddles, Kadai & Deep cookware, and Pressure Cookers across all series.')
 
 @section('content')
-<div class="w-full max-w-[1600px] mx-auto px-3 sm:px-4 md:px-5 py-8 md:py-10">
-    
-    <!-- Header -->
-    <div class="text-center max-w-3xl mx-auto mb-8">
-        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2 text-white" style="background-color: var(--primary-color);">
-            ✨ Certified BIS & Food-Grade Standard
-        </span>
-        <h1 class="text-title-lg text-[#1A1715]">ALL PRODUCTS & COOKWARE</h1>
-        <p class="font-sans text-sm md:text-base text-[#6E685F] mt-1.5">
-            Engineered with high-grade Stainless Steel, pure aluminium thermal cores, and precision magnetic induction bases for superior everyday cooking.
-        </p>
-    </div>
+<div class="w-full max-w-[1600px] mx-auto px-3 sm:px-4 md:px-5 py-6 md:py-10">
 
-    <!-- Category Filters Dynamic -->
-    <div class="flex flex-wrap items-center justify-center gap-2 md:gap-2.5 mb-10">
-        <a href="{{ route('catalog') }}" class="px-4 py-2 rounded-full font-khand text-sm md:text-base uppercase tracking-wider font-semibold transition-all shadow-xs {{ $selectedCategory === 'all' && $selectedMaterial === 'all' ? 'text-white shadow-md' : 'bg-[#EFECE0] text-[#1A1715] hover:bg-white' }}" style="{{ $selectedCategory === 'all' && $selectedMaterial === 'all' ? 'background-color: var(--primary-color);' : '' }}">
-            All Products ({{ $allProductsCount }})
-        </a>
-        @if(!empty($categories))
-            @foreach($categories as $cat)
-                <a href="{{ route('catalog', ['category' => $cat['slug']]) }}" class="px-4 py-2 rounded-full font-khand text-sm md:text-base uppercase tracking-wider font-semibold transition-all shadow-xs {{ $selectedCategory === $cat['slug'] ? 'text-white shadow-md' : 'bg-[#EFECE0] text-[#1A1715] hover:bg-white' }}" style="{{ $selectedCategory === $cat['slug'] ? 'background-color: var(--primary-color);' : '' }}">
-                    {{ $cat['icon'] ?? '✨' }} {{ $cat['name'] }}
-                </a>
-            @endforeach
-        @endif
-    </div>
-
-    <!-- Products Grid -->
-    @if (count($products) === 0)
-        <div class="text-center py-20 bg-white rounded-3xl border border-[#1A1715]/10 max-w-md mx-auto shadow-sm">
-            <span class="text-4xl block mb-2">🔍</span>
-            <p class="font-khand text-2xl uppercase font-bold text-[#1A1715]">No items match this filter</p>
-            <p class="text-xs text-[#6E685F] mt-1 mb-4">Try selecting "All Products" to browse the full catalog.</p>
-            <a href="{{ route('catalog') }}" class="inline-block px-6 py-2.5 rounded-full text-white font-khand uppercase tracking-wider font-bold transition-all hover:opacity-90 shadow-md" style="background-color: var(--primary-color);">
-                View Full Catalog
-            </a>
+    <!-- Top Catalog Header & Global Search Bar -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-6 border-b border-black/10 mb-6">
+        <div class="space-y-2 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-white bg-[#ED1C24]">
+                    ✓ ISO 9001:2015 Certified
+                </span>
+                @if($inductionOnly)
+                    <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-800 border border-amber-500/30">
+                        ⚡ Induction Compatible Filter Active
+                    </span>
+                @endif
+            </div>
+            <h1 id="catalog-page-title" class="text-title-lg text-[#1A1715]">
+                @if($searchQuery !== '')
+                    SEARCH: "{{ strtoupper($searchQuery) }}"
+                @elseif($selectedCategory !== 'all')
+                    @php
+                        $activeCatObj = collect($categories)->firstWhere('slug', $selectedCategory);
+                    @endphp
+                    {{ strtoupper($activeCatObj['name'] ?? str_replace('-', ' ', $selectedCategory)) }}
+                @else
+                    ALL COOKWARE & APPLIANCES
+                @endif
+            </h1>
+            <p class="text-xs sm:text-sm text-[#4C5462] leading-relaxed">
+                Explore complete cookware lines across Classic, Gold, Hexa, Unique, Marvel, and S.A.S Tri-Ply series. Filter by category, vessel type, series, or induction compatibility.
+            </p>
         </div>
-    @else
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-5">
-            @foreach ($products as $product)
-                <div class="product-showcase-card flex flex-col justify-between group bg-white rounded-2xl overflow-hidden border border-[#1A1715]/10 shadow-sm hover:shadow-xl transition-all">
-                    <div class="relative w-full aspect-square bg-[#EFECE0] p-6 overflow-hidden flex items-center justify-center">
-                        <div class="product-card-circle-bg" style="background-color: {{ $product['accent_color'] ?? '#ED1C24' }}; opacity: 0.12;"></div>
-                        <img src="{{ asset($product['image']) }}" alt="{{ $product['name'] }}" class="relative z-10 size-full object-cover rounded-xl transform group-hover:scale-108 transition-transform duration-500 shadow-md">
-                        
-                        <div class="absolute top-4 left-4 z-20 flex flex-col gap-1.5">
-                            <span class="px-2.5 py-1 rounded-md text-white font-khand text-xs uppercase tracking-wider font-bold shadow-xs" style="background-color: var(--primary-color);">
-                                {{ $product['badge'] ?? 'Featured' }}
-                            </span>
-                            @if (!empty($product['accent_tag']))
-                                <span class="px-2 py-0.5 rounded-md bg-white/90 backdrop-blur-xs text-[#1A1715] text-[10px] font-bold border border-black/5">
-                                    {{ $product['accent_tag'] }}
-                                </span>
-                            @endif
-                        </div>
 
-                        @if (!empty($product['model_key']))
-                            <div class="absolute bottom-3 right-3 z-20">
-                                <span class="px-2 py-0.5 rounded-full bg-black/60 text-white backdrop-blur-xs text-[10px] font-mono flex items-center gap-1">
-                                    <span class="size-1.5 rounded-full bg-emerald-400 animate-pulse"></span> 3D Ready
-                                </span>
-                            </div>
-                        @endif
-                    </div>
+        <!-- Inline Catalog Search & Sort Controls -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+            <form action="{{ route('catalog') }}" method="GET" id="catalog-search-form" class="relative flex-1 sm:w-72">
+                @if($selectedCategory !== 'all')
+                    <input type="hidden" name="category" value="{{ $selectedCategory }}">
+                @endif
+                @if($inductionOnly)
+                    <input type="hidden" name="induction" value="1">
+                @endif
+                <input
+                    type="search"
+                    name="q"
+                    id="catalog-search-input"
+                    value="{{ $searchQuery }}"
+                    placeholder="Search Tawa, Dosa Tawa, Kadai, Gold..."
+                    class="w-full pl-9 pr-20 py-2.5 rounded-xl border border-black/15 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#ED1C24]"
+                >
+                <svg class="size-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <button type="submit" class="absolute right-1.5 top-1/2 -translate-y-1/2 px-3 py-1 rounded-lg bg-[#ED1C24] text-white text-xs font-bold uppercase cursor-pointer hover:bg-red-700">
+                    Search
+                </button>
+            </form>
 
-                    <div class="p-6 flex-1 flex flex-col justify-between bg-white">
-                        <div>
-                            <span class="text-xs uppercase font-khand tracking-widest font-bold block mb-1" style="color: var(--primary-color);">
-                                {{ $product['category_name'] ?? 'Cookware' }} • {{ $product['weight'] ?? '' }}
-                            </span>
-                            <h3 class="font-khand text-2xl font-bold uppercase leading-tight text-[#1A1715]">
-                                <a href="{{ route('product.show', $product['slug']) }}" class="hover:underline">
-                                    {{ $product['name'] }}
-                                </a>
-                            </h3>
-                            <p class="text-xs text-[#6E685F] mt-1.5 line-clamp-2">
-                                {{ $product['subtitle'] ?? '' }}
-                            </p>
-                        </div>
+            <!-- Sort Dropdown -->
+            <select id="catalog-sort-select" aria-label="Sort products" class="px-3.5 py-2.5 rounded-xl border border-black/15 bg-white text-xs sm:text-sm font-semibold text-[#1A1715] focus:outline-none focus:ring-2 focus:ring-[#ED1C24] cursor-pointer">
+                <option value="featured" {{ $sortBy === 'featured' ? 'selected' : '' }}>Sort: Featured</option>
+                <option value="relevance" {{ $sortBy === 'relevance' ? 'selected' : '' }}>Sort: Relevance</option>
+                <option value="price_asc" {{ $sortBy === 'price_asc' ? 'selected' : '' }}>Price: Low to High</option>
+                <option value="price_desc" {{ $sortBy === 'price_desc' ? 'selected' : '' }}>Price: High to Low</option>
+                <option value="rating" {{ $sortBy === 'rating' ? 'selected' : '' }}>Top Rated</option>
+                <option value="name_asc" {{ $sortBy === 'name_asc' ? 'selected' : '' }}>Name: A to Z</option>
+            </select>
 
-                        <div class="pt-4 mt-6 border-t border-[#1A1715]/10 flex items-center justify-between">
-                            <div>
-                                <span class="font-khand text-2xl font-bold text-[#1A1715]">₹{{ number_format($product['price'] ?? 0) }}</span>
-                                @if (!empty($product['original_price']))
-                                    <span class="text-xs text-[#6E685F] line-through ml-1.5">₹{{ number_format($product['original_price']) }}</span>
-                                @endif
-                            </div>
-                            <a href="{{ route('product.show', $product['slug']) }}" class="px-4 py-2 text-white text-xs font-khand uppercase tracking-wider font-bold rounded-lg transition-all cursor-pointer shadow-xs active:scale-95 hover:opacity-90" style="background-color: var(--primary-color);">
-                                View Details →
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            @endforeach
+            <!-- Mobile Filter Sidebar Toggle -->
+            <button type="button" id="mobile-sidebar-toggle" class="lg:hidden px-4 py-2.5 rounded-xl bg-[#1A1715] text-white text-xs font-heading font-bold uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer">
+                <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
+                <span>Categories & Filters</span>
+            </button>
+        </div>
+    </div>
+
+    @if(!empty($legacyInductionRedirectNotice))
+        <div class="mb-6 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2">
+            <span>⚡ Induction compatibility is now a feature filter across <strong>Non-Stick</strong>, <strong>Hard Anodised</strong>, and <strong>Tri-Ply</strong> cookware. Showing all induction-ready products.</span>
+            <a href="{{ route('catalog') }}" class="font-bold text-[#ED1C24] hover:underline">Clear Filter</a>
         </div>
     @endif
 
+    <!-- Main 2-Column Layout: Left Category Sidebar + Right Product Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+        <!-- LEFT SIDEBAR: Responsive Collapsible Category & Filter Navigation -->
+        <aside id="catalog-sidebar" class="hidden lg:block lg:col-span-3 space-y-5 lg:sticky lg:top-28">
+            <div class="rounded-2xl bg-white border border-black/10 shadow-sm overflow-hidden">
+                <div class="p-4 border-b border-black/10 flex items-center justify-between bg-[#EFECE0]">
+                    <h2 class="font-heading text-base font-extrabold uppercase tracking-wider text-[#1A1715]">Categories</h2>
+                    <button type="button" id="mobile-sidebar-close" class="lg:hidden text-xs font-bold text-[#ED1C24] cursor-pointer">Done ✕</button>
+                </div>
+
+                <nav class="p-2.5 space-y-1 text-xs sm:text-sm" aria-label="Product Category Navigation">
+                    <!-- All Products -->
+                    <a href="{{ route('catalog') }}" data-filter-cat="all" class="catalog-cat-link flex items-center justify-between px-3 py-2.5 rounded-xl font-bold transition-all {{ $selectedCategory === 'all' && !$inductionOnly && $searchQuery === '' ? 'bg-[#ED1C24] text-white shadow-sm' : 'text-[#1A1715] hover:bg-black/5' }}">
+                        <span>All Cookware & Appliances</span>
+                        <span class="text-[11px] px-2 py-0.5 rounded-full {{ $selectedCategory === 'all' && !$inductionOnly && $searchQuery === '' ? 'bg-white/20 text-white' : 'bg-black/5 text-slate-500' }}">{{ $allProductsCount }}</span>
+                    </a>
+
+                    <!-- Hierarchical Category Tree (Customer-Facing Only — Induction Base Excluded) -->
+                    @foreach($categoryTree as $node)
+                        @php
+                            $isActiveNode = ($selectedCategory === $node['slug']);
+                            $hasActiveChild = collect($node['children'] ?? [])->contains(fn($ch) => $ch['slug'] === $selectedCategory);
+                        @endphp
+                        <div class="space-y-1 pt-0.5">
+                            <a href="{{ route('catalog', ['category' => $node['slug']]) }}" data-filter-cat="{{ $node['slug'] }}" class="catalog-cat-link flex items-center justify-between px-3 py-2 rounded-xl font-bold transition-all {{ $isActiveNode ? 'bg-[#ED1C24] text-white shadow-sm' : ($hasActiveChild ? 'bg-red-50 text-[#ED1C24]' : 'text-[#1A1715] hover:bg-black/5') }}">
+                                <span class="flex items-center gap-2 truncate">
+                                    <span>{{ $node['icon'] ?? '🍳' }}</span>
+                                    <span class="truncate">{{ $node['name'] }}</span>
+                                </span>
+                                <span class="text-[11px] px-2 py-0.5 rounded-full shrink-0 {{ $isActiveNode ? 'bg-white/20 text-white' : 'bg-black/5 text-slate-500' }}">{{ $node['product_count'] ?? 0 }}</span>
+                            </a>
+
+                            @if(!empty($node['children']))
+                                <div class="pl-4 ml-3 border-l-2 border-black/10 space-y-0.5">
+                                    @foreach($node['children'] as $child)
+                                        @php $isChildActive = ($selectedCategory === $child['slug']); @endphp
+                                        <a href="{{ route('catalog', ['category' => $child['slug']]) }}" data-filter-cat="{{ $child['slug'] }}" class="catalog-cat-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all {{ $isChildActive ? 'bg-[#ED1C24] text-white shadow-xs' : 'text-[#4C5462] hover:bg-black/5 hover:text-[#1A1715]' }}">
+                                            <span class="truncate">{{ $child['name'] }}</span>
+                                            <span class="text-[10px] opacity-75 shrink-0">{{ $child['product_count'] ?? 0 }}</span>
+                                        </a>
+                                    @endforeach
+                                </div>
+                            @endif
+                        </div>
+                    @endforeach
+                </nav>
+            </div>
+
+            <!-- Induction Compatibility Feature Filter -->
+            <div class="rounded-2xl bg-white border border-black/10 p-4 shadow-sm space-y-3">
+                <h3 class="font-heading text-sm font-extrabold uppercase tracking-wider text-[#1A1715]">Stove & Feature Filter</h3>
+                <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#EFECE0] border border-black/10 cursor-pointer hover:border-[#ED1C24] transition-colors">
+                    <div class="flex items-center gap-2.5">
+                        <input type="checkbox" id="filter-induction-checkbox" {{ $inductionOnly ? 'checked' : '' }} class="size-4 accent-[#ED1C24] rounded cursor-pointer">
+                        <div>
+                            <span class="text-xs font-bold text-[#1A1715] block">⚡ Induction Compatible</span>
+                            <span class="text-[10px] text-[#4C5462]">Works on Induction & Gas</span>
+                        </div>
+                    </div>
+                    <span class="text-[11px] font-bold text-[#ED1C24]">{{ $inductionCount }}</span>
+                </label>
+            </div>
+
+            <!-- Series Filter Box -->
+            <div class="rounded-2xl bg-white border border-black/10 p-4 shadow-sm space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-heading text-sm font-extrabold uppercase tracking-wider text-[#1A1715]">Filter by Series</h3>
+                    @if($selectedSeries !== 'all')
+                        <button type="button" data-filter-series="all" class="text-[11px] font-bold text-[#ED1C24] hover:underline cursor-pointer">Reset</button>
+                    @endif
+                </div>
+                <div class="flex flex-wrap gap-1.5" id="sidebar-series-list">
+                    <button type="button" data-filter-series="all" class="catalog-series-btn px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition-all {{ $selectedSeries === 'all' ? 'bg-[#1A1715] text-white' : 'bg-[#EFECE0] text-[#1A1715] hover:bg-black/10' }}">
+                        All Series
+                    </button>
+                    @foreach($seriesCounts as $sName => $sCount)
+                        @php $isSActive = (strtolower($selectedSeries) === strtolower($sName) || \Illuminate\Support\Str::slug($sName) === strtolower($selectedSeries)); @endphp
+                        <button type="button" data-filter-series="{{ $sName }}" class="catalog-series-btn px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition-all {{ $isSActive ? 'bg-[#ED1C24] text-white' : 'bg-[#EFECE0] text-[#1A1715] hover:bg-black/10' }}">
+                            {{ $sName }} ({{ $sCount }})
+                        </button>
+                    @endforeach
+                </div>
+            </div>
+
+            <!-- Kadai & Deep + Product Type Grouping Filter -->
+            <div class="rounded-2xl bg-white border border-black/10 p-4 shadow-sm space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-heading text-sm font-extrabold uppercase tracking-wider text-[#1A1715]">Product Type</h3>
+                    @if($selectedProductType !== 'all')
+                        <button type="button" data-filter-type="all" class="text-[11px] font-bold text-[#ED1C24] hover:underline cursor-pointer">Reset</button>
+                    @endif
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-filter-type="all" class="catalog-type-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer {{ $selectedProductType === 'all' ? 'bg-[#1A1715] text-white' : 'bg-[#EFECE0] text-[#1A1715]' }}">All</button>
+                    <button type="button" data-filter-type="kadai-deep" class="catalog-type-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer {{ $selectedProductType === 'kadai-deep' ? 'bg-[#ED1C24] text-white' : 'bg-[#EFECE0] text-[#1A1715]' }}">Kadai & Deep Group</button>
+                    @foreach($productTypeCounts as $ptName => $ptCount)
+                        @php $isPtActive = (strtolower($selectedProductType) === strtolower($ptName)); @endphp
+                        <button type="button" data-filter-type="{{ $ptName }}" class="catalog-type-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer {{ $isPtActive ? 'bg-[#ED1C24] text-white' : 'bg-[#EFECE0] text-[#1A1715]' }}">
+                            {{ $ptName }} ({{ $ptCount }})
+                        </button>
+                    @endforeach
+                </div>
+            </div>
+        </aside>
+
+        <!-- RIGHT MAIN AREA: Active Filter Chips, Multi-Series Summary & Product Grid -->
+        <div class="lg:col-span-9 space-y-5">
+
+            <!-- Status & Active Filters Summary Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-white border border-black/10 shadow-xs">
+                <div class="text-xs sm:text-sm text-[#4C5462]">
+                    Showing <strong id="catalog-count-label" class="text-[#1A1715]">{{ $totalFiltered }}</strong> matching products
+                    @if($searchQuery !== '')
+                        for <strong class="text-[#ED1C24]">"{{ $searchQuery }}"</strong> across all series
+                    @endif
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                    @if($selectedCategory !== 'all' || $selectedSeries !== 'all' || $selectedProductType !== 'all' || $inductionOnly || $searchQuery !== '')
+                        <a href="{{ route('catalog') }}" class="px-3 py-1 rounded-full bg-red-50 text-[#ED1C24] font-bold hover:bg-[#ED1C24] hover:text-white transition-colors">
+                            ✕ Clear All Filters
+                        </a>
+                    @endif
+                </div>
+            </div>
+
+            <!-- Multi-Series Breakdown (when viewing search results or multi-series category) -->
+            @if(!empty($groupedBySeries) && count($groupedBySeries) > 1 && $searchQuery !== '')
+                <div class="p-4 rounded-2xl bg-[#EFECE0] border border-black/10 space-y-2">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-[#1A1715] block">Matching Results Found Across {{ count($groupedBySeries) }} Series:</span>
+                    <div class="flex flex-wrap gap-2">
+                        @foreach($groupedBySeries as $sLabel => $sItems)
+                            <button type="button" data-filter-series="{{ $sLabel }}" class="catalog-series-btn px-3 py-1 rounded-full bg-white text-[#1A1715] hover:bg-[#ED1C24] hover:text-white text-xs font-bold border border-black/10 cursor-pointer transition-colors">
+                                {{ $sLabel }} ({{ count($sItems) }})
+                            </button>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+
+            <!-- Products Grid Container (dynamically updated via AJAX or SSR) -->
+            <div id="catalog-products-container">
+                @if (count($products) === 0)
+                    <div class="text-center py-16 bg-white rounded-3xl border border-black/10 shadow-sm px-6">
+                        <span class="text-4xl block mb-2">🔍</span>
+                        <p class="font-heading text-2xl uppercase font-bold text-[#1A1715]">No cookware matches these filters</p>
+                        <p class="text-xs sm:text-sm text-[#4C5462] mt-1 mb-5">Try clearing your search or selecting "All Cookware & Appliances" to explore every series.</p>
+                        <a href="{{ route('catalog') }}" class="inline-block px-6 py-2.5 rounded-xl bg-[#ED1C24] text-white font-heading uppercase tracking-wider font-bold text-xs shadow-md hover:bg-red-700 transition-colors">
+                            View Full Catalog
+                        </a>
+                    </div>
+                @else
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-5">
+                        @foreach ($products as $product)
+                            @include('partials.product-card', ['product' => $product])
+                        @endforeach
+                    </div>
+
+                    @if($paginator->hasPages())
+                        <div class="mt-8 pt-6 border-t border-black/10 flex justify-center">
+                            {{ $paginator->links() }}
+                        </div>
+                    @endif
+                @endif
+            </div>
+
+        </div>
+    </div>
+
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const sidebar = document.getElementById('catalog-sidebar');
+    const mobToggle = document.getElementById('mobile-sidebar-toggle');
+    const mobClose = document.getElementById('mobile-sidebar-close');
+    const sortSelect = document.getElementById('catalog-sort-select');
+    const inductionBox = document.getElementById('filter-induction-checkbox');
+    const searchInput = document.getElementById('catalog-search-input');
+    const searchForm = document.getElementById('catalog-search-form');
+    const container = document.getElementById('catalog-products-container');
+    const countLabel = document.getElementById('catalog-count-label');
+    const pageTitle = document.getElementById('catalog-page-title');
+
+    if (mobToggle && sidebar) {
+        mobToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('hidden');
+        });
+    }
+    if (mobClose && sidebar) {
+        mobClose.addEventListener('click', () => {
+            sidebar.classList.add('hidden');
+        });
+    }
+
+    const state = {
+        category: @json($selectedCategory),
+        series: @json($selectedSeries),
+        product_type: @json($selectedProductType),
+        induction: @json($inductionOnly),
+        q: @json($searchQuery),
+        sort: @json($sortBy),
+        page: 1,
+    };
+
+    function buildQueryString() {
+        const params = new URLSearchParams();
+        if (state.category && state.category !== 'all') params.set('category', state.category);
+        if (state.series && state.series !== 'all') params.set('series', state.series);
+        if (state.product_type && state.product_type !== 'all') params.set('product_type', state.product_type);
+        if (state.induction) params.set('induction', '1');
+        if (state.q) params.set('q', state.q);
+        if (state.sort && state.sort !== 'featured') params.set('sort', state.sort);
+        if (state.page > 1) params.set('page', String(state.page));
+        return params.toString();
+    }
+
+    async function fetchAndRenderCatalog(pushUrl = true) {
+        const qs = buildQueryString();
+        const url = '/api/products' + (qs ? '?' + qs : '');
+        if (pushUrl) {
+            history.replaceState(null, '', '/cookware' + (qs ? '?' + qs : ''));
+        }
+
+        try {
+            const res = await fetch(url);
+            const data = await res.json();
+            if (!data.success) return;
+
+            if (countLabel) countLabel.textContent = data.total;
+            if (pageTitle) {
+                if (state.q) {
+                    pageTitle.textContent = `SEARCH: "${state.q.toUpperCase()}"`;
+                } else if (state.category !== 'all') {
+                    pageTitle.textContent = state.category.replace(/-/g, ' ').toUpperCase();
+                } else {
+                    pageTitle.textContent = 'ALL COOKWARE & APPLIANCES';
+                }
+            }
+
+            if (data.products.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16 bg-white rounded-3xl border border-black/10 shadow-sm px-6">
+                        <span class="text-4xl block mb-2">🔍</span>
+                        <p class="font-heading text-2xl uppercase font-bold text-[#1A1715]">No cookware matches these filters</p>
+                        <p class="text-xs sm:text-sm text-[#4C5462] mt-1 mb-5">Try clearing your search or selecting "All Cookware & Appliances".</p>
+                        <a href="/cookware" class="inline-block px-6 py-2.5 rounded-xl bg-[#ED1C24] text-white font-heading uppercase tracking-wider font-bold text-xs shadow-md">View Full Catalog</a>
+                    </div>
+                `;
+                return;
+            }
+
+            const cardsHtml = data.products.map(p => renderProductCard(p)).join('');
+            const paginationHtml = data.last_page > 1 ? renderPagination(data.current_page, data.last_page) : '';
+            container.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-5">${cardsHtml}</div>${paginationHtml}`;
+        } catch (e) {
+            console.error(e);
+        }
+    }
+
+    function esc(s) {
+        return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function renderProductCard(p) {
+        const variantCount = Array.isArray(p.variants) && p.variants.length ? p.variants.length : 1;
+        const sizeLabel = variantCount > 1 ? `${variantCount} Sizes Available` : esc(p.diameter || 'Standard');
+        const origHtml = (p.original_price && p.original_price > p.price)
+            ? `<span class="text-xs text-slate-400 line-through ml-1">₹${Number(p.original_price).toLocaleString('en-IN')}</span>` : '';
+        const isoBadge = p.iso_certified ? `<span class="px-2 py-0.5 rounded-md bg-emerald-700/90 text-white text-[9px] font-bold uppercase tracking-wider">ISO 9001</span>` : '';
+        const indBadge = p.induction_compatible ? `<span class="px-2 py-0.5 rounded-md bg-amber-500/95 text-[#1A1715] text-[9px] font-bold uppercase tracking-wider">⚡ Induction</span>` : '';
+
+        return `
+        <div class="product-showcase-card flex flex-col justify-between bg-white rounded-2xl border border-black/10 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+            <div class="relative w-full aspect-square bg-[#EFECE0] p-4 sm:p-5 overflow-hidden flex items-center justify-center">
+                <a href="/cookware/${esc(p.slug)}" class="relative z-10 size-full flex items-center justify-center">
+                    <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" class="size-full object-contain rounded-xl transform group-hover:scale-105 transition-transform duration-500">
+                </a>
+                <div class="absolute top-3 left-3 z-20 flex flex-col gap-1 items-start">
+                    ${p.series ? `<span class="px-2.5 py-0.5 rounded-md bg-[#1A1715]/90 text-[#FFB900] text-[10px] uppercase tracking-wider font-bold">${esc(p.series)}</span>` : ''}
+                    ${p.badge ? `<span class="px-2.5 py-0.5 rounded-md bg-[#ED1C24] text-white text-[10px] uppercase tracking-wider font-bold">${esc(p.badge)}</span>` : ''}
+                </div>
+                <div class="absolute top-3 right-3 z-20 flex flex-col gap-1 items-end">${isoBadge}${indBadge}</div>
+                <div class="absolute bottom-2.5 left-3 z-20">
+                    <span class="px-2 py-0.5 rounded-full bg-white/90 text-[#1A1715] text-[10px] font-semibold border border-black/10">${sizeLabel}</span>
+                </div>
+            </div>
+            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between bg-white">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="text-[11px] uppercase tracking-widest text-[#ED1C24] font-bold truncate">${esc(p.category_name || p.category)}</span>
+                        <span class="text-[10px] font-semibold text-slate-500 shrink-0">${esc(p.product_type || '')}</span>
+                    </div>
+                    <h3 class="font-heading text-base sm:text-lg font-bold uppercase leading-snug text-[#1A1715] line-clamp-2 min-h-[2.6rem]">
+                        <a href="/cookware/${esc(p.slug)}" class="hover:text-[#ED1C24] transition-colors">${esc(p.name)}</a>
+                    </h3>
+                    <p class="text-xs text-[#4C5462] mt-1 line-clamp-2 leading-relaxed">${esc(p.subtitle || p.description)}</p>
+                </div>
+                <div class="pt-3.5 mt-3.5 border-t border-black/10 flex items-center justify-between gap-2">
+                    <div>
+                        <span class="font-heading text-xl font-bold text-[#1A1715]">₹${Number(p.price).toLocaleString('en-IN')}</span>
+                        ${origHtml}
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <a href="/cookware/${esc(p.slug)}" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-[#1A1715] text-xs uppercase tracking-wider font-bold rounded-lg transition-colors">Sizes</a>
+                        <button type="button" data-add-to-cart data-product-id="${p.id}" class="px-3 py-1.5 bg-[#1A1715] hover:bg-[#ED1C24] text-white text-xs uppercase tracking-wider font-bold rounded-lg transition-colors cursor-pointer">+ Bag</button>
+                    </div>
+                </div>
+            </div>
+        </div>`;
+    }
+
+    function renderPagination(current, last) {
+        let btns = '';
+        for (let i = 1; i <= last; i++) {
+            btns += `<button type="button" data-ajax-page="${i}" class="px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${i === current ? 'bg-[#ED1C24] text-white' : 'bg-white border border-black/15 text-[#1A1715] hover:bg-black/5'}">${i}</button>`;
+        }
+        return `<div class="mt-8 pt-6 border-t border-black/10 flex items-center justify-center gap-2">${btns}</div>`;
+    }
+
+    // Bind dynamic sidebar category links
+    document.querySelectorAll('.catalog-cat-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            state.category = link.getAttribute('data-filter-cat') || 'all';
+            state.series = 'all';
+            state.product_type = 'all';
+            state.page = 1;
+            document.querySelectorAll('.catalog-cat-link').forEach(el => {
+                el.classList.remove('bg-[#ED1C24]', 'text-white', 'shadow-sm', 'shadow-xs');
+            });
+            link.classList.add('bg-[#ED1C24]', 'text-white', 'shadow-sm');
+            fetchAndRenderCatalog(true);
+            if (window.innerWidth < 1024 && sidebar) sidebar.classList.add('hidden');
+        });
+    });
+
+    document.addEventListener('click', (e) => {
+        const sBtn = e.target.closest('[data-filter-series]');
+        if (sBtn) {
+            state.series = sBtn.getAttribute('data-filter-series') || 'all';
+            state.page = 1;
+            document.querySelectorAll('[data-filter-series]').forEach(b => {
+                b.classList.remove('bg-[#ED1C24]', 'bg-[#1A1715]', 'text-white');
+                b.classList.add('bg-[#EFECE0]', 'text-[#1A1715]');
+            });
+            sBtn.classList.remove('bg-[#EFECE0]', 'text-[#1A1715]');
+            sBtn.classList.add('bg-[#ED1C24]', 'text-white');
+            fetchAndRenderCatalog(true);
+            return;
+        }
+
+        const tBtn = e.target.closest('[data-filter-type]');
+        if (tBtn) {
+            state.product_type = tBtn.getAttribute('data-filter-type') || 'all';
+            state.page = 1;
+            document.querySelectorAll('[data-filter-type]').forEach(b => {
+                b.classList.remove('bg-[#ED1C24]', 'bg-[#1A1715]', 'text-white');
+                b.classList.add('bg-[#EFECE0]', 'text-[#1A1715]');
+            });
+            tBtn.classList.remove('bg-[#EFECE0]', 'text-[#1A1715]');
+            tBtn.classList.add('bg-[#ED1C24]', 'text-white');
+            fetchAndRenderCatalog(true);
+            return;
+        }
+
+        const pBtn = e.target.closest('[data-ajax-page]');
+        if (pBtn) {
+            state.page = parseInt(pBtn.getAttribute('data-ajax-page'), 10) || 1;
+            fetchAndRenderCatalog(true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    });
+
+    if (inductionBox) {
+        inductionBox.addEventListener('change', () => {
+            state.induction = inductionBox.checked;
+            state.page = 1;
+            fetchAndRenderCatalog(true);
+        });
+    }
+
+    if (sortSelect) {
+        sortSelect.addEventListener('change', () => {
+            state.sort = sortSelect.value;
+            state.page = 1;
+            fetchAndRenderCatalog(true);
+        });
+    }
+
+    if (searchForm && searchInput) {
+        searchForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            state.q = searchInput.value.trim();
+            state.page = 1;
+            fetchAndRenderCatalog(true);
+        });
+    }
+});
+</script>
 @endsection

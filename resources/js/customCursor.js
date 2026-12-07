@@ -37,7 +37,7 @@ export class CustomKarchiCursor {
         this.lastMoveTime = Date.now();
         this.rafId = null;
 
-        // Check user's saved cursor preference (default is 'fork', user can toggle to 'default')
+        // Check user's saved cursor preference (default is 'utensil', user can toggle to 'default')
         const savedPref = localStorage.getItem('bright_cursor_mode');
         this.isEnabled = savedPref !== 'default';
 
@@ -71,55 +71,51 @@ export class CustomKarchiCursor {
         wrapper.id = 'karchi-cursor-wrapper';
         wrapper.setAttribute('aria-hidden', 'true');
 
-        // Detailed SVG of Culinary Stainless-Steel Fork with 4 Tines & Brass Heirloom Accent
+        // Detailed SVG of Culinary Stainless-Steel Slotted Tawa Spatula / Turner with Brass Collar
         wrapper.innerHTML = `
             <div id="karchi-spoon" class="karchi-spoon-body">
                 <svg width="36" height="36" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <defs>
-                        <filter id="fork-shadow-filter" x="-35%" y="-35%" width="170%" height="170%">
-                            <feDropShadow dx="1.5" dy="2.2" stdDeviation="1.6" flood-color="#000000" flood-opacity="0.48"/>
+                        <filter id="spatula-shadow-filter" x="-35%" y="-35%" width="170%" height="170%">
+                            <feDropShadow dx="1.5" dy="2.2" stdDeviation="1.6" flood-color="#000000" flood-opacity="0.45"/>
                         </filter>
-                        <linearGradient id="fork-ss-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <linearGradient id="spatula-ss-grad" x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" stop-color="#FFFFFF" />
-                            <stop offset="25%" stop-color="#F1F5F9" />
-                            <stop offset="50%" stop-color="#94A3B8" />
-                            <stop offset="75%" stop-color="#E2E8F0" />
+                            <stop offset="30%" stop-color="#E2E8F0" />
+                            <stop offset="65%" stop-color="#94A3B8" />
                             <stop offset="100%" stop-color="#475569" />
                         </linearGradient>
-                        <linearGradient id="fork-brass-collar" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#F59E0B" />
+                        <linearGradient id="spatula-brass-collar" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#FFB900" />
                             <stop offset="50%" stop-color="#D97706" />
                             <stop offset="100%" stop-color="#92400E" />
                         </linearGradient>
+                        <linearGradient id="spatula-handle-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#292524" />
+                            <stop offset="50%" stop-color="#44403C" />
+                            <stop offset="100%" stop-color="#1C1917" />
+                        </linearGradient>
                     </defs>
-                    <g filter="url(#fork-shadow-filter)" transform="translate(-1, -6) rotate(-42 16 16)">
-                        <!-- Ergonomic Stainless Steel Handle -->
-                        <path d="M 17 26 L 15 48 C 15 52 17 55 20 55 C 23 55 25 52 25 48 L 23 26 Z" fill="url(#fork-ss-grad)" stroke="#334155" stroke-width="0.8"/>
-                        <!-- Center Handle Specular Ridge -->
-                        <path d="M 20 28 L 20 52" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" opacity="0.9"/>
-                        <!-- Hanging Eyelet Hole -->
-                        <circle cx="20" cy="51" r="1.5" fill="#F8F8F4" stroke="#475569" stroke-width="0.5"/>
-                        <!-- Brass Accent Collar Ring -->
-                        <rect x="17" y="24" width="6" height="2.5" rx="0.6" fill="url(#fork-brass-collar)"/>
-
-                        <!-- Fork Head Base / Curved Bridge -->
-                        <path d="M 11 16 C 11 22 17 25 20 25 C 23 25 29 22 29 16 C 27 20 23 21 20 21 C 17 21 13 20 11 16 Z" fill="url(#fork-ss-grad)" stroke="#334155" stroke-width="0.8"/>
-
-                        <!-- 4 Sharp Parallel Tines (Prongs) -->
-                        <!-- Tine 1 (Primary Pointer Hotspot) -->
-                        <path d="M 11 2 L 12 17 C 12 18 13.5 18 13.5 17 L 12.6 2 C 12.6 1.4 11 1.4 11 2 Z" fill="url(#fork-ss-grad)" stroke="#334155" stroke-width="0.7"/>
-                        
-                        <!-- Tine 2 (Inner Left) -->
-                        <path d="M 16 2 L 16.5 17 C 16.5 18 18 18 18 17 L 17.6 2 C 17.6 1.4 16 1.4 16 2 Z" fill="url(#fork-ss-grad)" stroke="#334155" stroke-width="0.7"/>
-
-                        <!-- Tine 3 (Inner Right) -->
-                        <path d="M 22 2 L 22 17 C 22 18 23.5 18 23.5 17 L 23.6 2 C 23.6 1.4 22 1.4 22 2 Z" fill="url(#fork-ss-grad)" stroke="#334155" stroke-width="0.7"/>
-
-                        <!-- Tine 4 (Rightmost) -->
-                        <path d="M 27 2 L 26.5 17 C 26.5 18 28 18 28 17 L 28.6 2 C 28.6 1.4 27 1.4 27 2 Z" fill="url(#fork-ss-grad)" stroke="#334155" stroke-width="0.7"/>
-
-                        <!-- Hotspot Point Gleam on Tine 1 -->
-                        <circle cx="11.8" cy="2" r="1.1" fill="#FFFFFF"/>
+                    <g filter="url(#spatula-shadow-filter)" transform="translate(-1, -5) rotate(-40 16 16)">
+                        <!-- Slotted Stainless Steel Spatula Blade -->
+                        <path d="M 10 3 L 28 3 C 29.5 3 30.5 4.2 30.2 5.8 L 27.6 22 C 27.2 24.5 24 26 19 26 C 14 26 10.8 24.5 10.4 22 L 7.8 5.8 C 7.5 4.2 8.5 3 10 3 Z" fill="url(#spatula-ss-grad)" stroke="#334155" stroke-width="0.9"/>
+                        <!-- Beveled Front Tawa Edge Highlight -->
+                        <path d="M 10.5 4.2 L 27.5 4.2" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/>
+                        <!-- Culinary Turner Slots -->
+                        <rect x="13" y="7.5" width="2.2" height="12.5" rx="1.1" fill="#1E293B" opacity="0.72"/>
+                        <rect x="17.9" y="7" width="2.2" height="13.5" rx="1.1" fill="#1E293B" opacity="0.72"/>
+                        <rect x="22.8" y="7.5" width="2.2" height="12.5" rx="1.1" fill="#1E293B" opacity="0.72"/>
+                        <!-- Neck & Brass Heirloom Collar -->
+                        <path d="M 17 26 L 17 31 L 21 31 L 21 26 Z" fill="url(#spatula-ss-grad)" stroke="#334155" stroke-width="0.7"/>
+                        <rect x="16" y="30.5" width="6" height="2.6" rx="0.8" fill="url(#spatula-brass-collar)"/>
+                        <!-- Ergonomic Stay-Cool Handle -->
+                        <path d="M 16.5 33 L 15.5 51 C 15.5 54 17 56 19 56 C 21 56 22.5 54 22.5 51 L 21.5 33 Z" fill="url(#spatula-handle-grad)" stroke="#0F172A" stroke-width="0.8"/>
+                        <!-- Steel Rivets & Hanging Loop -->
+                        <circle cx="19" cy="38" r="1.1" fill="#E2E8F0"/>
+                        <circle cx="19" cy="44" r="1.1" fill="#E2E8F0"/>
+                        <circle cx="19" cy="51.5" r="1.4" fill="#F8F8F4" stroke="#94A3B8" stroke-width="0.6"/>
+                        <!-- Lead Tip Hotspot Gleam -->
+                        <circle cx="10.2" cy="3.6" r="1.2" fill="#FFFFFF"/>
                     </g>
                 </svg>
             </div>
@@ -167,7 +163,7 @@ export class CustomKarchiCursor {
 
     enableCursor(save = true) {
         this.isEnabled = true;
-        if (save) localStorage.setItem('bright_cursor_mode', 'fork');
+        if (save) localStorage.setItem('bright_cursor_mode', 'utensil');
         document.documentElement.classList.add('karchi-cursor-enabled');
         if (this.wrapper) {
             this.wrapper.style.display = 'block';
@@ -199,15 +195,19 @@ export class CustomKarchiCursor {
             const labelEl = btn.querySelector('#cursor-toggle-label, [data-cursor-label]');
 
             if (this.isEnabled) {
-                if (iconEl) iconEl.textContent = '🍴';
-                if (labelEl) labelEl.textContent = 'Fork Cursor';
-                btn.setAttribute('title', 'Currently using Culinary Fork cursor. Click to switch to Default Mouse Pointer.');
+                if (iconEl) {
+                    iconEl.innerHTML = `<svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-1.5 9.5a2 2 0 0 1-2 1.5h-3a2 2 0 0 1-2-1.5L7 3z"/><path d="M10.5 6.5v4M13.5 6.5v4"/><path d="M12 14v7"/></svg>`;
+                }
+                if (labelEl) labelEl.textContent = 'Spatula Cursor';
+                btn.setAttribute('title', 'Currently using Culinary Spatula cursor. Click to switch to Default Mouse Pointer.');
                 btn.classList.add('bg-white/15', 'text-white');
                 btn.classList.remove('bg-amber-500/20', 'text-amber-300');
             } else {
-                if (iconEl) iconEl.textContent = '🖱️';
+                if (iconEl) {
+                    iconEl.innerHTML = `<svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l7.07 17 2.51-7.39L21 11.07z"/></svg>`;
+                }
                 if (labelEl) labelEl.textContent = 'Default Cursor';
-                btn.setAttribute('title', 'Currently using standard mouse pointer. Click to switch to Culinary Fork cursor.');
+                btn.setAttribute('title', 'Currently using standard mouse pointer. Click to switch to Culinary Spatula cursor.');
                 btn.classList.remove('bg-white/15', 'text-white');
                 btn.classList.add('bg-amber-500/20', 'text-amber-300');
             }

@@ -1,11 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full scroll-smooth antialiased">
+<html lang="en" data-theme="{{ $activeTheme ?? 'day' }}" class="h-full scroll-smooth antialiased">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', ($settings['brand_name'] ?? 'Bright Home Appliances') . ' — S.A.S Tri-Ply Cookware, Tawas & Pressure Cookers')</title>
     <meta name="description" content="@yield('meta_desc', ($settings['brand_tagline'] ?? 'Trust, Quality & Innovation in Indian Kitchens') . ' — Stainless-Aluminium-Stainless Tri-Ply kadhais, induction dosa tawas, and heavy duty cookers.')">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231A1715'/%3E%3Ccircle cx='28' cy='32' r='16' fill='none' stroke='%23ED1C24' stroke-width='4'/%3E%3Ccircle cx='28' cy='32' r='9' fill='%23FFB900' opacity='0.9'/%3E%3Cpath d='M44 32h12' stroke='%23FFFFFF' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+
+    <!-- Zero-flash persisted theme initialization -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('bright_theme');
+                if (saved && ['day', 'night', 'bright', 'light'].indexOf(saved) !== -1) {
+                    document.documentElement.setAttribute('data-theme', saved);
+                }
+            } catch (e) {}
+        })();
+    </script>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,9 +44,24 @@
             --model-scale: {{ $settings['model_scale'] ?? 0.78 }};
         }
 
+        [data-theme="night"] {
+            --bg-color: #0D0C0B;
+            --text-color: #F5F2EB;
+        }
+
+        [data-theme="bright"] {
+            --bg-color: #FFFBF2;
+            --text-color: #1A120E;
+        }
+
+        [data-theme="light"] {
+            --bg-color: #FFFFFF;
+            --text-color: #0F172A;
+        }
+
         body {
-            background-color: var(--bg-color) !important;
-            color: var(--text-color) !important;
+            background-color: var(--bg-main, var(--bg-color));
+            color: var(--fg-dark, var(--text-color));
             font-family: var(--font-body) !important;
         }
 
@@ -95,16 +123,34 @@
                 <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#ED1C24] text-white uppercase tracking-wider shrink-0">Official Store</span>
                 <span class="text-slate-200 truncate">{{ $settings['announcement'] ?? 'Free Shipping Across India on Orders Above ₹999 | 5-Year Replacement Warranty' }}</span>
             </div>
-            <div class="hidden md:flex items-center gap-5 shrink-0 text-slate-300 text-xs">
-                <span>📞 <a href="tel:{{ $settings['phone'] ?? '+919322233356' }}" class="hover:text-white">{{ $settings['phone'] ?? '+91 9322233356' }}</a></span>
-                
-                <!-- Cursor Preference Switcher: Culinary Fork vs Default Mouse Pointer -->
-                <button type="button" id="cursor-toggle-btn" class="px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-[#ED1C24] text-white text-[11px] font-semibold transition-all flex items-center gap-1.5 cursor-pointer shadow-sm border border-white/15 hover:border-transparent active:scale-95" title="Switch between Culinary Fork cursor and standard mouse pointer">
-                    <span id="cursor-toggle-icon">🍴</span>
-                    <span id="cursor-toggle-label">Fork Cursor</span>
+            <div class="flex items-center gap-2 md:gap-3 shrink-0 text-slate-300 text-xs">
+                <span class="hidden lg:inline">📞 <a href="tel:{{ $settings['phone'] ?? '+919322233356' }}" class="hover:text-white">{{ $settings['phone'] ?? '+91 9322233356' }}</a></span>
+
+                <!-- 4-Mode Theme Selector (Day / Night / Bright / Light) -->
+                <div class="inline-flex items-center gap-0.5 p-0.5 rounded-full bg-white/10 border border-white/15" role="group" aria-label="Website Theme Selector">
+                    <button type="button" data-theme-option="day" class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide transition-all cursor-pointer {{ ($activeTheme ?? 'day') === 'day' ? 'bg-[#ED1C24] text-white shadow-xs' : 'text-slate-300 hover:text-white' }}" title="Day Mode (Warm Porcelain)">
+                        ☀ Day
+                    </button>
+                    <button type="button" data-theme-option="night" class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide transition-all cursor-pointer {{ ($activeTheme ?? 'day') === 'night' ? 'bg-[#ED1C24] text-white shadow-xs' : 'text-slate-300 hover:text-white' }}" title="Night Mode (Dark Theme)">
+                        🌙 Night
+                    </button>
+                    <button type="button" data-theme-option="bright" class="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide transition-all cursor-pointer {{ ($activeTheme ?? 'day') === 'bright' ? 'bg-[#FFB900] text-[#1A1715] shadow-xs' : 'text-slate-300 hover:text-white' }}" title="Bright Color Theme">
+                        🔥 Bright
+                    </button>
+                    <button type="button" data-theme-option="light" class="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide transition-all cursor-pointer {{ ($activeTheme ?? 'day') === 'light' ? 'bg-white text-[#0F172A] shadow-xs' : 'text-slate-300 hover:text-white' }}" title="Light Minimal Theme">
+                        ✨ Light
+                    </button>
+                </div>
+
+                <!-- Cursor Preference Switcher: Kitchen Spatula Turner vs Default Mouse Pointer -->
+                <button type="button" id="cursor-toggle-btn" class="hidden md:flex px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-[#ED1C24] text-white text-[11px] font-semibold transition-all items-center gap-1.5 cursor-pointer shadow-sm border border-white/15 hover:border-transparent active:scale-95" title="Switch between Culinary Spatula cursor and standard mouse pointer">
+                    <span id="cursor-toggle-icon" class="inline-flex items-center">
+                        <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-1.5 9.5a2 2 0 0 1-2 1.5h-3a2 2 0 0 1-2-1.5L7 3z"/><path d="M10.5 6.5v4M13.5 6.5v4"/><path d="M12 14v7"/></svg>
+                    </span>
+                    <span id="cursor-toggle-label">Spatula Cursor</span>
                 </button>
 
-                <a href="{{ route('admin.dashboard') }}" class="px-2.5 py-0.5 rounded bg-white/10 hover:bg-[#ED1C24] text-white text-[11px] font-semibold transition-colors flex items-center gap-1">
+                <a href="{{ route('admin.dashboard') }}" class="hidden md:flex px-2.5 py-0.5 rounded bg-white/10 hover:bg-[#ED1C24] text-white text-[11px] font-semibold transition-colors items-center gap-1">
                     <svg class="size-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                     <span>Admin Panel</span>
                 </a>
@@ -113,19 +159,27 @@
     </div>
 
     <!-- 3. Sticky Navigation Bar -->
-    <header class="sticky top-7 left-0 w-full z-900 transition-all duration-300 px-3 sm:px-4 md:px-5 py-3 md:py-3.5 flex items-center justify-between pointer-events-auto backdrop-blur-md bg-white/90 border-b border-black/5 shadow-sm">
-        <div class="w-full max-w-[1600px] mx-auto flex items-center justify-between">
-            <!-- Logo (Clean brand logo only, no cluttered text) -->
+    <header class="theme-header sticky top-7 left-0 w-full z-900 transition-all duration-300 px-3 sm:px-4 md:px-5 py-2.5 md:py-3 flex flex-col gap-2 pointer-events-auto backdrop-blur-md border-b shadow-sm">
+        <div class="w-full max-w-[1600px] mx-auto flex items-center justify-between gap-3">
+            <!-- Brand Logo + Kitchen Utensil Icon -->
             <a href="{{ route('home') }}" class="group flex items-center gap-2 shrink-0" aria-label="Bright Home Appliances">
-                <img src="{{ asset($settings['logo_url'] ?? '/images/bright_logo.png') }}" alt="{{ $settings['brand_name'] ?? 'Bright Home' }}" class="h-9 md:h-11 w-auto object-contain group-hover:scale-105 transition-transform duration-300">
+                <span class="size-9 md:size-10 rounded-xl bg-[#ED1C24]/10 border border-[#ED1C24]/25 flex items-center justify-center text-[#ED1C24] group-hover:bg-[#ED1C24] group-hover:text-white transition-all duration-300 shrink-0" title="Bright Cookware Craft">
+                    <!-- Kitchen Tawa & Spatula Icon -->
+                    <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="10" cy="12" r="7"/>
+                        <circle cx="10" cy="12" r="3" opacity="0.5"/>
+                        <path d="M17 12h5"/>
+                        <path d="M8 7.5l4-4" stroke-width="1.6"/>
+                    </svg>
+                </span>
+                <img src="{{ asset($settings['logo_url'] ?? '/images/bright_logo.png') }}" alt="{{ $settings['brand_name'] ?? 'Bright Home' }}" class="h-8 md:h-10 w-auto object-contain group-hover:scale-105 transition-transform duration-300">
             </a>
 
-            <!-- Desktop Navigation Links - Exact Match to brighthomeappliances.in -->
-            <nav class="hidden lg:flex items-center gap-4 xl:gap-6 text-[13px] font-semibold tracking-wide uppercase font-heading">
-                <!-- 1. Home -->
+            <!-- Desktop Navigation Links (Data-Driven Categories — Induction Base Removed) -->
+            <nav class="hidden xl:flex items-center gap-4 text-[12.5px] font-semibold tracking-wide uppercase font-heading">
                 <a href="{{ route('home') }}" class="transition-colors hover:text-[#ED1C24] py-1 {{ request()->routeIs('home') ? 'text-[#ED1C24] font-bold border-b-2 border-[#ED1C24]' : 'text-slate-800' }}">Home</a>
 
-                <!-- 2. About Us (Dropdown) -->
+                <!-- About Us Dropdown -->
                 <div class="relative group">
                     <a href="{{ route('about.profile') }}" class="flex items-center gap-1 transition-colors hover:text-[#ED1C24] py-2 text-slate-800 {{ request()->routeIs('about.*') ? 'text-[#ED1C24] font-bold' : '' }}">
                         <span>About Us</span>
@@ -134,84 +188,100 @@
                     <div class="absolute left-0 top-full pt-1.5 w-52 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-950">
                         <div class="bg-white rounded-xl shadow-2xl border border-black/10 py-1.5 overflow-hidden text-xs normal-case font-sans">
                             <a href="{{ route('about.profile') }}" class="block px-4 py-2 hover:bg-red-50 hover:text-[#ED1C24] text-slate-700 font-medium transition-colors border-b border-slate-100">Company Profile</a>
-                            <a href="{{ route('about.quality') }}" class="block px-4 py-2 hover:bg-red-50 hover:text-[#ED1C24] text-slate-700 font-medium transition-colors border-b border-slate-100">Quality & R&D</a>
+                            <a href="{{ route('about.quality') }}" class="block px-4 py-2 hover:bg-red-50 hover:text-[#ED1C24] text-slate-700 font-medium transition-colors border-b border-slate-100">Quality, ISO & R&D</a>
                             <a href="{{ route('about.team') }}" class="block px-4 py-2 hover:bg-red-50 hover:text-[#ED1C24] text-slate-700 font-medium transition-colors border-b border-slate-100">Our Team</a>
                             <a href="{{ route('about.portfolio') }}" class="block px-4 py-2 hover:bg-red-50 hover:text-[#ED1C24] text-slate-700 font-medium transition-colors">Product Portfolio</a>
                         </div>
                     </div>
                 </div>
 
-                <!-- 3. All Products -->
+                <!-- All Products -->
                 <a href="{{ route('catalog') }}" class="transition-colors hover:text-[#ED1C24] py-1 {{ request()->routeIs('catalog') && !request()->has('category') ? 'text-[#ED1C24] font-bold border-b-2 border-[#ED1C24]' : 'text-slate-800' }}">All Products</a>
 
-                <!-- 4. Cookware (Dropdown) -->
+                <!-- Cookware Mega Dropdown (Non-Stick, Hard Anodised, Tri-Ply + Subcategories) -->
                 <div class="relative group">
-                    <a href="{{ route('catalog') }}?category=kadhai" class="flex items-center gap-1 transition-colors hover:text-[#ED1C24] py-2 text-slate-800 {{ in_array(request()->input('category'), ['tawa', 'frypan', 'kadhai', 'sas-cookware', 'hexa', 'appam', 'toaster', 'induction-base']) ? 'text-[#ED1C24] font-bold' : '' }}">
+                    <a href="{{ route('catalog', ['category' => 'non-stick']) }}" class="flex items-center gap-1 transition-colors hover:text-[#ED1C24] py-2 text-slate-800 {{ in_array(request()->input('category'), ['non-stick', 'hard-anodised', 'tri-ply', 'tawa', 'frypan', 'kadhai', 'hexa', 'appam', 'toaster']) ? 'text-[#ED1C24] font-bold' : '' }}">
                         <span>Cookware</span>
                         <svg class="size-3 text-slate-400 group-hover:text-[#ED1C24] group-hover:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
                     </a>
-                    <div class="absolute left-0 top-full pt-1.5 w-60 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-950">
-                        <div class="bg-white rounded-xl shadow-2xl border border-black/10 py-1.5 overflow-hidden text-xs normal-case font-sans">
-                            <a href="{{ route('catalog') }}?category=tawa" class="block px-4 py-2 hover:bg-red-50 hover:text-[#ED1C24] text-slate-700 font-medium transition-colors border-b border-slate-100">Tawas and Griddles</a>
-                            <a href="{{ route('catalog') }}?category=frypan" class="block px-4 py-2 hover:bg-red-50 hover:text-[#ED1C24] text-slate-700 font-medium transition-colors border-b border-slate-100">Fry Pan & Saute Pan</a>
-                            <a href="{{ route('catalog') }}?category=kadhai" class="block px-4 py-2 hover:bg-red-50 hover:text-[#ED1C24] text-slate-700 font-medium transition-colors border-b border-slate-100">Kadai</a>
-                            <a href="{{ route('catalog') }}?category=sas-cookware" class="block px-4 py-2 hover:bg-red-50 hover:text-[#ED1C24] text-slate-700 font-medium transition-colors border-b border-slate-100">S.A.S Cookware</a>
-                            <a href="{{ route('catalog') }}?category=hexa" class="block px-4 py-2 hover:bg-red-50 hover:text-[#ED1C24] text-slate-700 font-medium transition-colors border-b border-slate-100">Hexa Cookware</a>
-                            <a href="{{ route('catalog') }}?category=appam" class="block px-4 py-2 hover:bg-red-50 hover:text-[#ED1C24] text-slate-700 font-medium transition-colors border-b border-slate-100">Appam Series</a>
-                            <a href="{{ route('catalog') }}?category=toaster" class="block px-4 py-2 hover:bg-red-50 hover:text-[#ED1C24] text-slate-700 font-medium transition-colors border-b border-slate-100">Toaster Series</a>
-                            <a href="{{ route('catalog') }}?category=induction-base" class="block px-4 py-2 hover:bg-red-50 hover:text-[#ED1C24] text-slate-700 font-medium transition-colors">Induction Base</a>
+                    <div class="absolute left-0 top-full pt-1.5 w-72 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-950">
+                        <div class="bg-white rounded-2xl shadow-2xl border border-black/10 p-2 overflow-hidden text-xs normal-case font-sans space-y-1">
+                            <div class="px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#ED1C24]">Core Cookware Lines</div>
+                            @foreach(collect($categories)->whereIn('slug', ['non-stick', 'hard-anodised', 'tri-ply']) as $coreCat)
+                                <a href="{{ route('catalog', ['category' => $coreCat['slug']]) }}" class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-red-50 hover:text-[#ED1C24] text-slate-800 font-bold transition-colors">
+                                    <span>{{ $coreCat['icon'] ?? '✨' }} {{ $coreCat['name'] }}</span>
+                                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">{{ $coreCat['product_count'] ?? 0 }}</span>
+                                </a>
+                            @endforeach
+                            <div class="border-t border-slate-100 my-1 pt-1 px-3 text-[10px] font-bold uppercase tracking-widest text-slate-400">By Vessel Type</div>
+                            @foreach(collect($categories)->whereIn('slug', ['tawa', 'frypan', 'kadhai', 'hexa', 'appam', 'toaster']) as $subCat)
+                                <a href="{{ route('catalog', ['category' => $subCat['slug']]) }}" class="flex items-center justify-between px-3 py-1.5 rounded-lg hover:bg-red-50 hover:text-[#ED1C24] text-slate-700 font-medium transition-colors">
+                                    <span>{{ $subCat['name'] }}</span>
+                                    <span class="text-[10px] text-slate-400">{{ $subCat['product_count'] ?? 0 }}</span>
+                                </a>
+                            @endforeach
                         </div>
                     </div>
                 </div>
 
-                <!-- 5. Cookers (Dropdown) -->
+                <!-- Cookers -->
+                <a href="{{ route('catalog', ['category' => 'cooker']) }}" class="transition-colors hover:text-[#ED1C24] py-1 {{ request()->input('category') === 'cooker' ? 'text-[#ED1C24] font-bold border-b-2 border-[#ED1C24]' : 'text-slate-800' }}">Cookers</a>
+
+                <!-- Kitchen Appliances Dropdown -->
                 <div class="relative group">
-                    <a href="{{ route('catalog') }}?category=cooker" class="flex items-center gap-1 transition-colors hover:text-[#ED1C24] py-2 text-slate-800 {{ request()->input('category') === 'cooker' ? 'text-[#ED1C24] font-bold' : '' }}">
-                        <span>Cookers</span>
+                    <a href="{{ route('catalog', ['category' => 'mixers']) }}" class="flex items-center gap-1 transition-colors hover:text-[#ED1C24] py-2 text-slate-800 {{ in_array(request()->input('category'), ['mixers', 'blenders']) ? 'text-[#ED1C24] font-bold' : '' }}">
+                        <span>Appliances</span>
                         <svg class="size-3 text-slate-400 group-hover:text-[#ED1C24] group-hover:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
                     </a>
                     <div class="absolute left-0 top-full pt-1.5 w-52 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-950">
                         <div class="bg-white rounded-xl shadow-2xl border border-black/10 py-1.5 overflow-hidden text-xs normal-case font-sans">
-                            <a href="{{ route('catalog') }}?category=cooker" class="block px-4 py-2 hover:bg-red-50 hover:text-[#ED1C24] text-slate-700 font-medium transition-colors">Pressure Cooker</a>
+                            @foreach(collect($categories)->whereIn('slug', ['mixers', 'blenders', 'gift-set']) as $appCat)
+                                <a href="{{ route('catalog', ['category' => $appCat['slug']]) }}" class="flex items-center justify-between px-4 py-2 hover:bg-red-50 hover:text-[#ED1C24] text-slate-700 font-medium transition-colors border-b border-slate-100 last:border-b-0">
+                                    <span>{{ $appCat['name'] }}</span>
+                                    <span class="text-[10px] text-slate-400">{{ $appCat['product_count'] ?? 0 }}</span>
+                                </a>
+                            @endforeach
                         </div>
                     </div>
                 </div>
 
-                <!-- 6. Kitchen Appliances (Dropdown) -->
-                <div class="relative group">
-                    <a href="{{ route('catalog') }}?category=mixers" class="flex items-center gap-1 transition-colors hover:text-[#ED1C24] py-2 text-slate-800 {{ in_array(request()->input('category'), ['mixers', 'blenders', 'appliances']) ? 'text-[#ED1C24] font-bold' : '' }}">
-                        <span>Kitchen Appliances</span>
-                        <svg class="size-3 text-slate-400 group-hover:text-[#ED1C24] group-hover:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
-                    </a>
-                    <div class="absolute left-0 top-full pt-1.5 w-52 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-950">
-                        <div class="bg-white rounded-xl shadow-2xl border border-black/10 py-1.5 overflow-hidden text-xs normal-case font-sans">
-                            <a href="{{ route('catalog') }}?category=mixers" class="block px-4 py-2 hover:bg-red-50 hover:text-[#ED1C24] text-slate-700 font-medium transition-colors border-b border-slate-100">Mixers New</a>
-                            <a href="{{ route('catalog') }}?category=blenders" class="block px-4 py-2 hover:bg-red-50 hover:text-[#ED1C24] text-slate-700 font-medium transition-colors">Blenders New</a>
-                        </div>
-                    </div>
-                </div>
+                <a href="{{ route('contact') }}" class="transition-colors hover:text-[#ED1C24] py-1 {{ request()->routeIs('contact') ? 'text-[#ED1C24] font-bold border-b-2 border-[#ED1C24]' : 'text-slate-800' }}">Contact</a>
 
-                <!-- 7. Gift Set -->
-                <a href="{{ route('catalog') }}?category=gift-set" class="transition-colors hover:text-[#ED1C24] py-1 {{ request()->input('category') === 'gift-set' ? 'text-[#ED1C24] font-bold border-b-2 border-[#ED1C24]' : 'text-slate-800' }}">Gift Set</a>
-
-                <!-- 8. Contact Us -->
-                <a href="{{ route('contact') }}" class="transition-colors hover:text-[#ED1C24] py-1 {{ request()->routeIs('contact') ? 'text-[#ED1C24] font-bold border-b-2 border-[#ED1C24]' : 'text-slate-800' }}">Contact Us</a>
-
-                <!-- 9. Bulk Order (Official highlighted red button from brighthomeappliances.in #menu-item-6408) -->
                 <a href="{{ route('bulk.order') }}" class="px-3 py-1.5 rounded-lg bg-[#ED1C24] hover:bg-red-700 text-white font-bold transition-all shadow-xs {{ request()->routeIs('bulk.order') ? 'ring-2 ring-red-400' : '' }}">
                     Bulk Order
                 </a>
             </nav>
 
+            <!-- Global Search Bar (Desktop) -->
+            <div class="hidden md:block relative flex-1 max-w-xs xl:max-w-sm">
+                <form action="{{ route('catalog') }}" method="GET" class="relative" id="global-search-form">
+                    <input
+                        type="search"
+                        name="q"
+                        id="global-search-input"
+                        value="{{ request('q', '') }}"
+                        autocomplete="off"
+                        placeholder="Search Dosa Tawa, Kadai, Gold Series..."
+                        class="w-full pl-9 pr-10 py-2 rounded-xl border border-black/15 bg-black/5 text-xs font-medium placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#ED1C24] focus:bg-white focus:text-slate-900 transition-all"
+                    >
+                    <svg class="size-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <button type="submit" class="absolute right-1.5 top-1/2 -translate-y-1/2 px-2 py-1 rounded-lg bg-[#ED1C24] text-white text-[10px] font-bold uppercase cursor-pointer hover:bg-red-700">
+                        Go
+                    </button>
+                </form>
+                <!-- Live Search Dropdown -->
+                <div id="global-search-results" class="hidden absolute left-0 right-0 top-full mt-2 bg-white rounded-2xl shadow-2xl border border-black/10 overflow-hidden z-960 max-h-96 overflow-y-auto"></div>
+            </div>
+
             <!-- Right Side Actions -->
-            <div class="flex items-center gap-2.5 md:gap-3">
+            <div class="flex items-center gap-2 shrink-0">
                 <!-- Admin direct button -->
-                <a href="{{ route('admin.dashboard') }}" title="Admin Panel" class="size-9 md:size-10 rounded-xl bg-slate-100 hover:bg-[#ED1C24] text-slate-700 hover:text-white flex items-center justify-center transition-colors shadow-xs">
+                <a href="{{ route('admin.dashboard') }}" title="Admin Panel" class="size-9 rounded-xl bg-slate-100 hover:bg-[#ED1C24] text-slate-700 hover:text-white flex items-center justify-center transition-colors shadow-xs">
                     <svg class="size-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                 </a>
 
                 <!-- Cart / Bag Trigger -->
-                <button type="button" data-open-cart aria-label="Open Cart Bag" class="group relative size-9 md:size-10 rounded-xl bg-[#1A1715] text-white flex items-center justify-center transition-all duration-300 hover:bg-[#ED1C24] cursor-pointer shadow-xs active:scale-95">
+                <button type="button" data-open-cart aria-label="Open Cart Bag" class="group relative size-9 rounded-xl bg-[#1A1715] text-white flex items-center justify-center transition-all duration-300 hover:bg-[#ED1C24] cursor-pointer shadow-xs active:scale-95">
                     <svg class="size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
                         <line x1="3" y1="6" x2="21" y2="6"/>
@@ -222,8 +292,8 @@
                     </span>
                 </button>
 
-                <!-- Fullscreen Menu Toggle (Palmo-Style) -->
-                <button type="button" id="nav-menu-toggle" aria-expanded="false" aria-label="Toggle navigation menu" class="relative px-3.5 py-1.5 bg-[#1A1715] text-white rounded-xl font-heading text-sm uppercase tracking-wider font-semibold cursor-pointer overflow-hidden transition-colors hover:bg-[#ED1C24] active:scale-95">
+                <!-- Fullscreen Menu Toggle -->
+                <button type="button" id="nav-menu-toggle" aria-expanded="false" aria-label="Toggle navigation menu" class="relative px-3.5 py-1.5 bg-[#1A1715] text-white rounded-xl font-heading text-xs sm:text-sm uppercase tracking-wider font-semibold cursor-pointer overflow-hidden transition-colors hover:bg-[#ED1C24] active:scale-95">
                     <span class="grid">
                         <span class="menu-open-text col-start-1 row-start-1 transition-all duration-300 transform translate-y-0 opacity-100">Menu</span>
                         <span class="menu-close-text col-start-1 row-start-1 transition-all duration-300 transform translate-y-full opacity-0 text-[#FFB900]">Close</span>
@@ -231,6 +301,13 @@
                 </button>
             </div>
         </div>
+
+        <!-- Mobile Search Row -->
+        <form action="{{ route('catalog') }}" method="GET" class="md:hidden w-full relative">
+            <input type="search" name="q" value="{{ request('q', '') }}" placeholder="Search cookware across all series..." class="w-full pl-9 pr-14 py-2 rounded-xl border border-black/15 bg-black/5 text-xs focus:outline-none focus:ring-2 focus:ring-[#ED1C24]">
+            <svg class="size-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <button type="submit" class="absolute right-1.5 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-[#ED1C24] text-white text-[10px] font-bold uppercase">Search</button>
+        </form>
     </header>
 
     <!-- 4. Fullscreen Menu Overlay -->
@@ -260,18 +337,30 @@
                 All Products Catalog
             </a>
 
-            <!-- Cookware Group -->
+            <!-- Cookware Group (Induction Base Removed; Core Categories Added) -->
             <div class="space-y-1.5">
-                <span class="text-xs uppercase font-mono tracking-widest text-[#ED1C24] font-bold block">Cookware Series</span>
-                <div class="pl-3 border-l border-white/20 grid grid-cols-2 gap-x-4 gap-y-1 text-sm md:text-base">
-                    <a href="{{ route('catalog') }}?category=tawa" data-menu-link class="hover:text-[#ED1C24] transition-colors">Tawas & Griddles</a>
-                    <a href="{{ route('catalog') }}?category=frypan" data-menu-link class="hover:text-[#ED1C24] transition-colors">Fry & Saute Pan</a>
-                    <a href="{{ route('catalog') }}?category=kadhai" data-menu-link class="hover:text-[#ED1C24] transition-colors">Kadai</a>
-                    <a href="{{ route('catalog') }}?category=sas-cookware" data-menu-link class="hover:text-[#ED1C24] transition-colors">S.A.S Cookware</a>
-                    <a href="{{ route('catalog') }}?category=hexa" data-menu-link class="hover:text-[#ED1C24] transition-colors">Hexa Cookware</a>
-                    <a href="{{ route('catalog') }}?category=appam" data-menu-link class="hover:text-[#ED1C24] transition-colors">Appam Series</a>
-                    <a href="{{ route('catalog') }}?category=toaster" data-menu-link class="hover:text-[#ED1C24] transition-colors">Toaster Series</a>
-                    <a href="{{ route('catalog') }}?category=induction-base" data-menu-link class="hover:text-[#ED1C24] transition-colors">Induction Base</a>
+                <span class="text-xs uppercase font-mono tracking-widest text-[#ED1C24] font-bold block">Cookware Categories</span>
+                <div class="pl-3 border-l border-white/20 grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1.5 text-sm md:text-base">
+                    <a href="{{ route('catalog', ['category' => 'non-stick']) }}" data-menu-link class="hover:text-[#ED1C24] transition-colors font-semibold text-white">Non-Stick</a>
+                    <a href="{{ route('catalog', ['category' => 'hard-anodised']) }}" data-menu-link class="hover:text-[#ED1C24] transition-colors font-semibold text-white">Hard Anodised</a>
+                    <a href="{{ route('catalog', ['category' => 'tri-ply']) }}" data-menu-link class="hover:text-[#ED1C24] transition-colors font-semibold text-white">Tri-Ply</a>
+                    <a href="{{ route('catalog', ['category' => 'tawa']) }}" data-menu-link class="hover:text-[#ED1C24] transition-colors">Tawas & Griddles</a>
+                    <a href="{{ route('catalog', ['category' => 'frypan']) }}" data-menu-link class="hover:text-[#ED1C24] transition-colors">Fry & Saute Pan</a>
+                    <a href="{{ route('catalog', ['category' => 'kadhai']) }}" data-menu-link class="hover:text-[#ED1C24] transition-colors">Kadai & Deep</a>
+                    <a href="{{ route('catalog', ['category' => 'hexa']) }}" data-menu-link class="hover:text-[#ED1C24] transition-colors">Hexa Cookware</a>
+                    <a href="{{ route('catalog', ['category' => 'appam']) }}" data-menu-link class="hover:text-[#ED1C24] transition-colors">Appam Series</a>
+                    <a href="{{ route('catalog', ['category' => 'toaster']) }}" data-menu-link class="hover:text-[#ED1C24] transition-colors">Toaster Series</a>
+                </div>
+            </div>
+
+            <!-- Theme Selector Inside Menu -->
+            <div class="space-y-1.5 pt-1">
+                <span class="text-xs uppercase font-mono tracking-widest text-[#FFB900] font-bold block">Website Theme</span>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" data-theme-option="day" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-[#ED1C24] text-xs font-bold cursor-pointer">☀ Day</button>
+                    <button type="button" data-theme-option="night" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-[#ED1C24] text-xs font-bold cursor-pointer">🌙 Night</button>
+                    <button type="button" data-theme-option="bright" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-[#FFB900] hover:text-black text-xs font-bold cursor-pointer">🔥 Bright</button>
+                    <button type="button" data-theme-option="light" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white hover:text-black text-xs font-bold cursor-pointer">✨ Light</button>
                 </div>
             </div>
 
@@ -416,13 +505,15 @@
 
                 <!-- Cookware Categories -->
                 <div>
-                    <h4 class="font-heading text-xl uppercase font-bold text-[#ED1C24] tracking-wider mb-4">Product Series</h4>
+                    <h4 class="font-heading text-xl uppercase font-bold text-[#ED1C24] tracking-wider mb-4">Cookware Categories</h4>
                     <ul class="space-y-2.5 text-sm text-slate-300">
-                        <li><a href="{{ route('catalog') }}?category=kadhai" class="hover:text-[#ED1C24] transition-colors">S.A.S Tri-Ply Kadai Series</a></li>
-                        <li><a href="{{ route('catalog') }}?category=tawa" class="hover:text-[#ED1C24] transition-colors">Concave & Flat Dosa Tawas</a></li>
-                        <li><a href="{{ route('catalog') }}?category=cooker" class="hover:text-[#ED1C24] transition-colors">Outer Lid Pressure Cookers</a></li>
-                        <li><a href="{{ route('catalog') }}?category=kadhai" class="hover:text-[#ED1C24] transition-colors">Hexa Honeycomb Cookware</a></li>
-                        <li><a href="{{ route('catalog') }}?category=appliances" class="hover:text-[#ED1C24] transition-colors">Heavy Duty Mixer Grinders</a></li>
+                        <li><a href="{{ route('catalog', ['category' => 'non-stick']) }}" class="hover:text-[#ED1C24] transition-colors">Non-Stick Cookware</a></li>
+                        <li><a href="{{ route('catalog', ['category' => 'hard-anodised']) }}" class="hover:text-[#ED1C24] transition-colors">Hard Anodised Series</a></li>
+                        <li><a href="{{ route('catalog', ['category' => 'tri-ply']) }}" class="hover:text-[#ED1C24] transition-colors">S.A.S Tri-Ply Cookware</a></li>
+                        <li><a href="{{ route('catalog', ['category' => 'tawa']) }}" class="hover:text-[#ED1C24] transition-colors">Tawas & Griddles</a></li>
+                        <li><a href="{{ route('catalog', ['category' => 'kadhai']) }}" class="hover:text-[#ED1C24] transition-colors">Kadai & Deep Cookware</a></li>
+                        <li><a href="{{ route('catalog', ['category' => 'cooker']) }}" class="hover:text-[#ED1C24] transition-colors">Pressure Cookers</a></li>
+                        <li><a href="{{ route('catalog', ['category' => 'mixers']) }}" class="hover:text-[#ED1C24] transition-colors">Mixers & Blenders</a></li>
                     </ul>
                 </div>
 

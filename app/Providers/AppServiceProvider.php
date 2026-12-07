@@ -24,8 +24,22 @@ class AppServiceProvider extends ServiceProvider
         }
 
         \Illuminate\Support\Facades\View::composer('*', function ($view) {
-            $view->with('settings', \App\Services\SiteConfigService::getSettings());
-            $view->with('categories', \App\Services\SiteConfigService::getCategories());
+            $settings = \App\Services\SiteConfigService::getSettings();
+            $visibleCategories = \App\Services\SiteConfigService::getCategories(true);
+            $categoryTree = \App\Services\SiteConfigService::getCategoryTree(true);
+            $seriesList = \App\Services\SiteConfigService::getSeries();
+            $cookieTheme = request()->cookie('bright_theme');
+            $sessionTheme = session('ui_theme');
+            $allowedThemes = ['day', 'night', 'bright', 'light'];
+            $activeTheme = in_array($sessionTheme, $allowedThemes, true)
+                ? $sessionTheme
+                : (in_array($cookieTheme, $allowedThemes, true) ? $cookieTheme : ($settings['default_theme'] ?? 'day'));
+
+            $view->with('settings', $settings);
+            $view->with('categories', $visibleCategories);
+            $view->with('categoryTree', $categoryTree);
+            $view->with('seriesList', $seriesList);
+            $view->with('activeTheme', $activeTheme);
         });
     }
 }

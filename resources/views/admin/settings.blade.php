@@ -76,14 +76,28 @@
                     </div>
 
                     <!-- Text Dark Color -->
-                    <div class="p-4 rounded-xl bg-slate-850 border border-slate-800 sm:col-span-2">
+                    <div class="p-4 rounded-xl bg-slate-850 border border-slate-800">
                         <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
                             Body Text Dark Color
                         </label>
-                        <div class="flex items-center gap-3 max-w-sm">
+                        <div class="flex items-center gap-3">
                             <input type="color" id="text_color_picker" value="{{ $settings['text_color'] ?? '#1A1715' }}" class="size-11 rounded-lg border-0 cursor-pointer bg-transparent shrink-0">
                             <input type="text" name="text_color" id="text_color" value="{{ $settings['text_color'] ?? '#1A1715' }}" class="flex-1 px-3.5 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white font-mono text-sm uppercase focus:ring-2 focus:ring-red-500 outline-none">
                         </div>
+                    </div>
+
+                    <!-- Default Storefront UI Theme -->
+                    <div class="p-4 rounded-xl bg-slate-850 border border-slate-800">
+                        <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                            Default Storefront Theme
+                        </label>
+                        <select name="default_theme" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-sm focus:ring-2 focus:ring-red-500 outline-none">
+                            <option value="day" {{ ($settings['default_theme'] ?? 'day') === 'day' ? 'selected' : '' }}>☀ Day Mode (Warm Porcelain)</option>
+                            <option value="night" {{ ($settings['default_theme'] ?? '') === 'night' ? 'selected' : '' }}>🌙 Night Mode (Dark Theme)</option>
+                            <option value="bright" {{ ($settings['default_theme'] ?? '') === 'bright' ? 'selected' : '' }}>🔥 Bright Color Theme</option>
+                            <option value="light" {{ ($settings['default_theme'] ?? '') === 'light' ? 'selected' : '' }}>✨ Light Minimal Theme</option>
+                        </select>
+                        <span class="text-[11px] text-slate-400 mt-1.5 block">Visitors can switch themes anytime in the header bar.</span>
                     </div>
                 </div>
             </div>

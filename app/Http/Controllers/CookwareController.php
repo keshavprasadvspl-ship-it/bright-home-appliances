@@ -23,31 +23,207 @@ class CookwareController extends Controller
         $products = self::getProducts();
         $heroProduct = $products[0] ?? null;
         $triplyProduct = $products[1] ?? ($products[0] ?? null);
-        
-        return view('home', compact('products', 'heroProduct', 'triplyProduct'));
+
+        $nonStickProducts = SiteConfigService::filterAndSearchProducts(['category' => 'non-stick']);
+        $hardAnodisedProducts = SiteConfigService::filterAndSearchProducts(['category' => 'hard-anodised']);
+        $triPlyProducts = SiteConfigService::filterAndSearchProducts(['category' => 'tri-ply']);
+
+        return view('home', compact(
+            'products',
+            'heroProduct',
+            'triplyProduct',
+            'nonStickProducts',
+            'hardAnodisedProducts',
+            'triPlyProducts'
+        ));
     }
 
     /**
-     * Catalog
+     * Catalog with Category Sidebar, Multi-Series Filtering, Global Search & Pagination
      */
     public function catalog(Request $request)
     {
         $allProducts = self::getProducts();
-        $selectedCategory = $request->query('category', 'all');
-        $selectedMaterial = $request->query('material', 'all');
+        $selectedCategory = trim((string) $request->query('category', 'all'));
+        $selectedSubcategory = trim((string) $request->query('subcategory', 'all'));
+        $selectedSeries = trim((string) $request->query('series', 'all'));
+        $selectedProductType = trim((string) $request->query('product_type', 'all'));
+        $selectedMaterial = trim((string) $request->query('material', 'all'));
+        $inductionOnly = $request->boolean('induction', false);
+        $searchQuery = trim((string) $request->query('q', $request->query('search', '')));
+        $sortBy = trim((string) $request->query('sort', $searchQuery !== '' ? 'relevance' : 'featured'));
 
-        $products = array_filter($allProducts, function ($p) use ($selectedCategory, $selectedMaterial) {
-            $matchCat = ($selectedCategory === 'all' || ($p['category'] ?? '') === $selectedCategory);
-            $matchMat = ($selectedMaterial === 'all' || strtolower($p['material'] ?? '') === strtolower($selectedMaterial));
-            return $matchCat && $matchMat;
-        });
+        // Legacy URL compatibility: ?category=induction-base maps to induction feature filter
+        $legacyInductionRedirectNotice = false;
+        if ($selectedCategory === 'induction-base') {
+            $selectedCategory = 'all';
+            $inductionOnly = true;
+            $legacyInductionRedirectNotice = true;
+        } elseif ($selectedCategory === 'sas-cookware') {
+            $selectedCategory = 'tri-ply';
+        } elseif ($selectedCategory === 'kadai-deep') {
+            $selectedCategory = 'kadhai';
+        }
+
+        $filtered = SiteConfigService::filterAndSearchProducts([
+            'category' => $selectedCategory,
+            'subcategory' => $selectedSubcategory,
+            'series' => $selectedSeries,
+            'product_type' => $selectedProductType,
+            'material' => $selectedMaterial,
+            'induction' => $inductionOnly,
+            'q' => $searchQuery,
+            'sort' => $sortBy,
+        ]);
+
+        // Compute series & product-type facets for the active category (or entire catalog)
+        $facetPool = SiteConfigService::filterAndSearchProducts([
+            'category' => $selectedCategory,
+            'subcategory' => $selectedSubcategory,
+            'q' => $searchQuery,
+        ]);
+
+        $seriesCounts = [];
+        $productTypeCounts = [];
+        $inductionCount = 0;
+        foreach ($facetPool as $item) {
+            $s = $item['series'] ?? 'Classic Series';
+            $seriesCounts[$s] = ($seriesCounts[$s] ?? 0) + 1;
+            $pt = $item['product_type'] ?? 'Cookware';
+            $productTypeCounts[$pt] = ($productTypeCounts[$pt] ?? 0) + 1;
+            if (!empty($item['induction_compatible'])) {
+                $inductionCount++;
+            }
+        }
+        ksort($seriesCounts);
+        ksort($productTypeCounts);
+
+        // Group results by Series for multi-series clarity (especially in search & main category views)
+        $groupedBySeries = [];
+        foreach ($filtered as $item) {
+            $s = $item['series'] ?? 'Classic Series';
+            $groupedBySeries[$s][] = $item;
+        }
+
+        // Paginate cleanly (12 per page) while preserving query parameters
+        $perPage = max(6, min(48, (int) $request->query('per_page', 12)));
+        $currentPage = max(1, (int) $request->query('page', 1));
+        $totalFiltered = count($filtered);
+        $pagedItems = array_slice($filtered, ($currentPage - 1) * $perPage, $perPage);
+        $paginator = new \Illuminate\Pagination\LengthAwarePaginator(
+            $pagedItems,
+            $totalFiltered,
+            $perPage,
+            $currentPage,
+            [
+                'path' => $request->url(),
+                'query' => $request->query(),
+            ]
+        );
 
         return view('catalog', [
-            'products' => array_values($products),
+            'products' => $pagedItems,
+            'paginator' => $paginator,
+            'totalFiltered' => $totalFiltered,
+            'groupedBySeries' => $groupedBySeries,
             'selectedCategory' => $selectedCategory,
+            'selectedSubcategory' => $selectedSubcategory,
+            'selectedSeries' => $selectedSeries,
+            'selectedProductType' => $selectedProductType,
             'selectedMaterial' => $selectedMaterial,
+            'inductionOnly' => $inductionOnly,
+            'legacyInductionRedirectNotice' => $legacyInductionRedirectNotice,
+            'searchQuery' => $searchQuery,
+            'sortBy' => $sortBy,
+            'seriesCounts' => $seriesCounts,
+            'productTypeCounts' => $productTypeCounts,
+            'inductionCount' => $inductionCount,
             'allProductsCount' => count($allProducts),
         ]);
+    }
+
+    /**
+     * JSON Product Listing & Global Search API
+     */
+    public function apiProducts(Request $request)
+    {
+        $category = trim((string) $request->query('category', 'all'));
+        $inductionOnly = $request->boolean('induction', false);
+        if ($category === 'induction-base') {
+            $category = 'all';
+            $inductionOnly = true;
+        } elseif ($category === 'sas-cookware') {
+            $category = 'tri-ply';
+        } elseif ($category === 'kadai-deep') {
+            $category = 'kadhai';
+        }
+
+        $q = trim((string) $request->query('q', $request->query('search', '')));
+        $filtered = SiteConfigService::filterAndSearchProducts([
+            'category' => $category,
+            'subcategory' => $request->query('subcategory', 'all'),
+            'series' => $request->query('series', 'all'),
+            'product_type' => $request->query('product_type', 'all'),
+            'material' => $request->query('material', 'all'),
+            'induction' => $inductionOnly,
+            'q' => $q,
+            'sort' => $request->query('sort', $q !== '' ? 'relevance' : 'featured'),
+        ]);
+
+        $perPage = max(1, min(50, (int) $request->query('per_page', 12)));
+        $page = max(1, (int) $request->query('page', 1));
+        $total = count($filtered);
+        $items = array_slice($filtered, ($page - 1) * $perPage, $perPage);
+
+        $seriesCounts = [];
+        foreach ($filtered as $item) {
+            $s = $item['series'] ?? 'Classic Series';
+            $seriesCounts[$s] = ($seriesCounts[$s] ?? 0) + 1;
+        }
+
+        return response()->json([
+            'success' => true,
+            'total' => $total,
+            'per_page' => $perPage,
+            'current_page' => $page,
+            'last_page' => max(1, (int) ceil($total / $perPage)),
+            'series_counts' => $seriesCounts,
+            'products' => array_values($items),
+        ]);
+    }
+
+    /**
+     * JSON Single Product Detail & Variants API
+     */
+    public function apiProductShow($slug)
+    {
+        $product = SiteConfigService::findProduct($slug);
+        if (!$product) {
+            return response()->json(['success' => false, 'message' => 'Cookware not found'], 404);
+        }
+
+        return response()->json([
+            'success' => true,
+            'product' => $product,
+        ]);
+    }
+
+    /**
+     * Persist User UI Theme Preference (Day, Night, Bright, Light)
+     */
+    public function setTheme(Request $request)
+    {
+        $validated = $request->validate([
+            'theme' => 'required|string|in:day,night,bright,light',
+        ]);
+
+        $theme = $validated['theme'];
+        $request->session()->put('ui_theme', $theme);
+
+        return response()->json([
+            'success' => true,
+            'theme' => $theme,
+        ])->cookie('bright_theme', $theme, 60 * 24 * 365);
     }
 
     /**
@@ -62,11 +238,32 @@ class CookwareController extends Controller
             abort(404, 'Cookware not found');
         }
 
-        $related = array_filter($products, function ($p) use ($product) {
-            return ($p['id'] ?? null) !== ($product['id'] ?? null);
-        });
+        // Complementary products prioritizing same category or subcategory
+        $related = array_values(array_filter($products, function ($p) use ($product) {
+            return ($p['id'] ?? null) !== ($product['id'] ?? null)
+                && (($p['category'] ?? '') === ($product['category'] ?? '') || ($p['subcategory'] ?? '') === ($product['subcategory'] ?? ''));
+        }));
+        if (count($related) < 3) {
+            $fallback = array_values(array_filter($products, fn($p) => ($p['id'] ?? null) !== ($product['id'] ?? null)));
+            foreach ($fallback as $fb) {
+                if (!collect($related)->contains('id', $fb['id'])) {
+                    $related[] = $fb;
+                }
+                if (count($related) >= 6) {
+                    break;
+                }
+            }
+        }
+        $related = array_slice($related, 0, 6);
 
-        return view('product', compact('product', 'related'));
+        // Other products of similar type across different series for comparison
+        $seriesAlternatives = array_values(array_filter($products, function ($p) use ($product) {
+            return ($p['id'] ?? null) !== ($product['id'] ?? null)
+                && ($p['subcategory'] ?? '') === ($product['subcategory'] ?? '')
+                && ($p['series'] ?? '') !== ($product['series'] ?? '');
+        }));
+
+        return view('product', compact('product', 'related', 'seriesAlternatives'));
     }
 
     /**

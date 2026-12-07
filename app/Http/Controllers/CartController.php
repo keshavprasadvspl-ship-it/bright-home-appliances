@@ -98,6 +98,8 @@ class CartController extends Controller
     public function add(Request $request)
     {
         $productId = (int) $request->input('product_id');
+        $variantId = trim((string) $request->input('variant_id', ''));
+        $selectedSize = trim((string) $request->input('size', ''));
         $quantity = max(1, (int) $request->input('quantity', 1));
 
         $products = CookwareController::getProducts();
@@ -107,21 +109,54 @@ class CartController extends Controller
             return response()->json(['success' => false, 'message' => 'Cookware not found'], 404);
         }
 
+        // Resolve selected variant (or default first variant)
+        $variants = $product['variants'] ?? [];
+        $matchedVariant = null;
+        if (!empty($variants)) {
+            foreach ($variants as $v) {
+                if ($variantId !== '' && ($v['id'] ?? '') === $variantId) {
+                    $matchedVariant = $v;
+                    break;
+                }
+                if ($selectedSize !== '' && strcasecmp((string) ($v['size'] ?? ''), $selectedSize) === 0) {
+                    $matchedVariant = $v;
+                    break;
+                }
+            }
+            if (!$matchedVariant) {
+                $matchedVariant = $variants[0];
+            }
+        }
+
+        $resolvedVariantId = $matchedVariant['id'] ?? ($variantId ?: 'default');
+        $resolvedSize = $matchedVariant['size'] ?? ($selectedSize ?: ($product['diameter'] ?? 'Standard'));
+        $resolvedSku = $matchedVariant['sku'] ?? ($product['sku'] ?? '');
+        $resolvedPrice = (float) ($matchedVariant['price'] ?? $product['price'] ?? 0);
+        $resolvedOrigPrice = (float) ($matchedVariant['original_price'] ?? $product['original_price'] ?? 0);
+        $resolvedImage = $matchedVariant['image'] ?? ($product['image'] ?? '/images/bright_kadai.jpg');
+        $resolvedWeight = $matchedVariant['weight'] ?? ($product['weight'] ?? '');
+
+        $cartKey = $productId . ':' . $resolvedVariantId;
         $cart = $this->getCart($request);
 
-        if (isset($cart['items'][$productId])) {
-            $cart['items'][$productId]['quantity'] += $quantity;
+        if (isset($cart['items'][$cartKey])) {
+            $cart['items'][$cartKey]['quantity'] += $quantity;
         } else {
-            $cart['items'][$productId] = [
+            $cart['items'][$cartKey] = [
+                'cart_key' => $cartKey,
                 'id' => $product['id'],
+                'variant_id' => $resolvedVariantId,
+                'size' => $resolvedSize,
+                'sku' => $resolvedSku,
+                'series' => $product['series'] ?? '',
                 'slug' => $product['slug'],
                 'name' => $product['name'],
                 'category' => $product['category_name'],
-                'price' => $product['price'],
-                'original_price' => $product['original_price'],
-                'image' => $product['image'],
+                'price' => $resolvedPrice,
+                'original_price' => $resolvedOrigPrice,
+                'image' => $resolvedImage,
                 'quantity' => $quantity,
-                'weight' => $product['weight'],
+                'weight' => $resolvedWeight,
             ];
         }
 
@@ -130,7 +165,7 @@ class CartController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => "{$product['name']} added to your bag",
+            'message' => "{$product['name']} ({$resolvedSize}) added to your bag",
             'cart' => $cart
         ]);
     }
@@ -140,15 +175,28 @@ class CartController extends Controller
      */
     public function update(Request $request)
     {
+        $cartKey = trim((string) $request->input('cart_key', ''));
         $productId = (int) $request->input('product_id');
         $quantity = (int) $request->input('quantity');
 
         $cart = $this->getCart($request);
+        $targetKey = $cartKey;
 
-        if ($quantity <= 0) {
-            unset($cart['items'][$productId]);
-        } elseif (isset($cart['items'][$productId])) {
-            $cart['items'][$productId]['quantity'] = $quantity;
+        if ($targetKey === '' || !isset($cart['items'][$targetKey])) {
+            foreach ($cart['items'] as $k => $item) {
+                if ((string) $k === (string) $productId || (int) ($item['id'] ?? 0) === $productId) {
+                    $targetKey = (string) $k;
+                    break;
+                }
+            }
+        }
+
+        if ($targetKey !== '' && isset($cart['items'][$targetKey])) {
+            if ($quantity <= 0) {
+                unset($cart['items'][$targetKey]);
+            } else {
+                $cart['items'][$targetKey]['quantity'] = $quantity;
+            }
         }
 
         $this->calculateCart($cart);
@@ -165,11 +213,22 @@ class CartController extends Controller
      */
     public function remove(Request $request)
     {
+        $cartKey = trim((string) $request->input('cart_key', ''));
         $productId = (int) $request->input('product_id');
         $cart = $this->getCart($request);
 
-        if (isset($cart['items'][$productId])) {
-            unset($cart['items'][$productId]);
+        $targetKey = $cartKey;
+        if ($targetKey === '' || !isset($cart['items'][$targetKey])) {
+            foreach ($cart['items'] as $k => $item) {
+                if ((string) $k === (string) $productId || (int) ($item['id'] ?? 0) === $productId) {
+                    $targetKey = (string) $k;
+                    break;
+                }
+            }
+        }
+
+        if ($targetKey !== '' && isset($cart['items'][$targetKey])) {
+            unset($cart['items'][$targetKey]);
         }
 
         $this->calculateCart($cart);
