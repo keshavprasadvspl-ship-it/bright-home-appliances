@@ -64,8 +64,63 @@
             <!-- Hero Product Showcase Image, Positioning & Rotation Controls -->
             <div class="pt-4 border-t border-slate-800 space-y-4">
                 <div>
-                    <h5 class="text-sm font-bold text-amber-400 uppercase tracking-wider">Hero Product Showcase, Positioning & Rotation</h5>
-                    <p class="text-xs text-slate-400">Configure hero cookware photography, alignment position, rotation speed, and X/Y placement offsets.</p>
+                    <h5 class="text-sm font-bold text-amber-400 uppercase tracking-wider">Default Home Screen Product, Hero Showcase & Section Visibility</h5>
+                    <p class="text-xs text-slate-400">Choose which product is featured by default on the home screen, configure hero alignment/rotation, and show or hide homepage sections.</p>
+                </div>
+
+                <!-- Default Home Product Selector -->
+                <div class="p-4 rounded-xl bg-slate-900/70 border border-amber-500/30">
+                    <label class="block text-xs font-semibold uppercase text-amber-300 mb-1.5">★ Default Home Screen Featured Product (Hero & 3D Showcase)</label>
+                    <select name="default_home_product_id" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white font-semibold">
+                        @foreach(($products ?? []) as $hp)
+                            <option value="{{ $hp['id'] }}" {{ (int) ($settings['default_home_product_id'] ?? 9) === (int) $hp['id'] ? 'selected' : '' }}>
+                                {{ $hp['name'] }} ({{ $hp['series'] ?? 'Classic' }} • {{ $hp['model_key'] ?? 'kadhai' }})
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <!-- Show / Hide Homepage Sections -->
+                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2.5">
+                    <span class="block text-xs font-semibold uppercase text-slate-300">Which Sections Show on Home Screen</span>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 text-xs text-slate-200">
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" name="show_hero_showcase" value="1" {{ ($settings['show_hero_showcase'] ?? true) ? 'checked' : '' }} class="accent-red-600 rounded">
+                            <span>Hero Product Box</span>
+                        </label>
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" name="show_3d_sequence" value="1" {{ ($settings['show_3d_sequence'] ?? true) ? 'checked' : '' }} class="accent-red-600 rounded">
+                            <span>3D Dissection Sequence</span>
+                        </label>
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" name="show_nonstick_section" value="1" {{ ($settings['show_nonstick_section'] ?? true) ? 'checked' : '' }} class="accent-red-600 rounded">
+                            <span>Non-Stick Category</span>
+                        </label>
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" name="show_anodised_section" value="1" {{ ($settings['show_anodised_section'] ?? true) ? 'checked' : '' }} class="accent-red-600 rounded">
+                            <span>Hard Anodised Category</span>
+                        </label>
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" name="show_triply_section" value="1" {{ ($settings['show_triply_section'] ?? true) ? 'checked' : '' }} class="accent-red-600 rounded">
+                            <span>Tri-Ply Category</span>
+                        </label>
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" name="show_layer_section" value="1" {{ ($settings['show_layer_section'] ?? true) ? 'checked' : '' }} class="accent-red-600 rounded">
+                            <span>Layer Visualizations</span>
+                        </label>
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" name="show_iso_section" value="1" {{ ($settings['show_iso_section'] ?? true) ? 'checked' : '' }} class="accent-red-600 rounded">
+                            <span>ISO Quality Section</span>
+                        </label>
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" name="show_vision_section" value="1" {{ ($settings['show_vision_section'] ?? true) ? 'checked' : '' }} class="accent-red-600 rounded">
+                            <span>Vision & Mission</span>
+                        </label>
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" name="show_catalog_section" value="1" {{ ($settings['show_catalog_section'] ?? true) ? 'checked' : '' }} class="accent-red-600 rounded">
+                            <span>Signature Products Grid</span>
+                        </label>
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">

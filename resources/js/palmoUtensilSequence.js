@@ -22,7 +22,8 @@ export class PalmoUtensilSequence {
         this.mouseY = 0;
         this.targetMouseX = 0;
         this.targetMouseY = 0;
-        this.currentProduct = 'kadhai';
+        const requestedDefault = (typeof window.DEFAULT_3D_PRODUCT === 'string') ? window.DEFAULT_3D_PRODUCT : 'frypan';
+        this.currentProduct = ['kadhai', 'tawa', 'cooker', 'frypan'].includes(requestedDefault) ? requestedDefault : 'frypan';
 
         // Read dynamic configuration from admin settings if injected
         this.baseScaleFactor = (typeof window.MODEL_SCALE_FACTOR === 'number') ? window.MODEL_SCALE_FACTOR : 0.78;
@@ -130,8 +131,8 @@ export class PalmoUtensilSequence {
         // 8. Ground Contact Shadow
         this.setupContactShadow();
 
-        // 9. Initial Product
-        this.switch3DProduct('kadhai');
+        // 9. Initial Product (Defaults to Bright Hexa-Grid Honeycomb Fry Pan or Admin-selected Default)
+        this.switch3DProduct(this.currentProduct);
     }
 
     setupStudioEnvironment() {
@@ -819,6 +820,15 @@ export class PalmoUtensilSequence {
     initProductTabs() {
         const tabs = document.querySelectorAll('[data-sequence-product]');
         tabs.forEach(tab => {
+            const tabKey = tab.getAttribute('data-sequence-product');
+            if (tabKey === this.currentProduct) {
+                tab.classList.remove('bg-white/40', 'text-[#1A1715]');
+                tab.classList.add('bg-[#ED1C24]', 'text-white', 'font-bold');
+            } else {
+                tab.classList.remove('bg-[#ED1C24]', 'text-white', 'font-bold');
+                tab.classList.add('bg-white/40', 'text-[#1A1715]');
+            }
+
             tab.addEventListener('click', (e) => {
                 e.preventDefault();
                 const prodKey = tab.getAttribute('data-sequence-product');

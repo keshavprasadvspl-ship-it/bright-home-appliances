@@ -20,22 +20,35 @@ class CookwareController extends Controller
      */
     public function index()
     {
-        $products = self::getProducts();
-        $heroProduct = $products[0] ?? null;
-        $triplyProduct = $products[1] ?? ($products[0] ?? null);
+        $defaultHomeProduct = SiteConfigService::getDefaultHomeProduct();
+        $defaultModelKey = $defaultHomeProduct['model_key'] ?? 'frypan';
+        $homeProducts = SiteConfigService::filterAndSearchProducts(['home_only' => true]);
 
-        $nonStickProducts = SiteConfigService::filterAndSearchProducts(['category' => 'non-stick']);
-        $hardAnodisedProducts = SiteConfigService::filterAndSearchProducts(['category' => 'hard-anodised']);
-        $triPlyProducts = SiteConfigService::filterAndSearchProducts(['category' => 'tri-ply']);
+        // Place the default home screen product first in the showcase grid
+        if ($defaultHomeProduct) {
+            $homeProducts = array_values(array_merge(
+                [$defaultHomeProduct],
+                array_filter($homeProducts, fn($p) => ($p['id'] ?? null) !== ($defaultHomeProduct['id'] ?? null))
+            ));
+        }
 
-        return view('home', compact(
-            'products',
-            'heroProduct',
-            'triplyProduct',
-            'nonStickProducts',
-            'hardAnodisedProducts',
-            'triPlyProducts'
-        ));
+        $heroProduct = $defaultHomeProduct ?? ($homeProducts[0] ?? null);
+        $triplyProduct = $homeProducts[1] ?? ($homeProducts[0] ?? null);
+
+        $nonStickProducts = SiteConfigService::filterAndSearchProducts(['category' => 'non-stick', 'home_only' => true]);
+        $hardAnodisedProducts = SiteConfigService::filterAndSearchProducts(['category' => 'hard-anodised', 'home_only' => true]);
+        $triPlyProducts = SiteConfigService::filterAndSearchProducts(['category' => 'tri-ply', 'home_only' => true]);
+
+        return view('home', [
+            'products' => $homeProducts,
+            'heroProduct' => $heroProduct,
+            'triplyProduct' => $triplyProduct,
+            'defaultHomeProduct' => $defaultHomeProduct,
+            'defaultModelKey' => $defaultModelKey,
+            'nonStickProducts' => $nonStickProducts,
+            'hardAnodisedProducts' => $hardAnodisedProducts,
+            'triPlyProducts' => $triPlyProducts,
+        ]);
     }
 
     /**

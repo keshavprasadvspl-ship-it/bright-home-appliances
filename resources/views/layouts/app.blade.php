@@ -86,6 +86,7 @@
         window.MODEL_SMOOTHNESS = {{ $settings['transition_smoothness'] ?? 0.055 }};
         window.BRAND_PRIMARY = '{{ $settings['primary_color'] ?? '#ED1C24' }}';
         window.BRAND_ACCENT = '{{ $settings['accent_color'] ?? '#FFB900' }}';
+        window.DEFAULT_3D_PRODUCT = '{{ $defaultModelKey ?? 'frypan' }}';
     </script>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])

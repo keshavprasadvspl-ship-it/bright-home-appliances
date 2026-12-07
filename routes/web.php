@@ -83,6 +83,8 @@ Route::prefix('admin')->middleware(AdminAuthMiddleware::class)->group(function (
     Route::get('/products/{id}/edit', [AdminController::class, 'editProduct'])->name('admin.products.edit');
     Route::post('/products/{id}', [AdminController::class, 'updateProduct'])->name('admin.products.update');
     Route::post('/products/{id}/delete', [AdminController::class, 'deleteProduct'])->name('admin.products.delete');
+    Route::post('/products/{id}/make-default', [AdminController::class, 'makeDefaultProduct'])->name('admin.products.make-default');
+    Route::post('/products/{id}/toggle-visibility', [AdminController::class, 'toggleProductVisibility'])->name('admin.products.toggle-visibility');
     
     // Reset to official defaults
     Route::post('/reset-defaults', [AdminController::class, 'resetDefaults'])->name('admin.reset.defaults');

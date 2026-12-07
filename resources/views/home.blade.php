@@ -61,31 +61,36 @@
                 <!-- Hero Content + Configurable Interactive Product Showcase -->
                 @php
                     $heroPos = $settings['hero_layout_position'] ?? 'right';
-                    $heroImg = $settings['hero_showcase_image'] ?? '/images/bright_kadai.jpg';
-                    $heroGallery = !empty($settings['hero_gallery_images']) && is_array($settings['hero_gallery_images'])
-                        ? $settings['hero_gallery_images']
-                        : ['/images/bright_kadai.jpg', '/images/triply_kadhai.jpg', '/images/cast_iron_tawa.jpg', '/images/brass_cookware.jpg'];
+                    $featuredProd = $defaultHomeProduct ?? ($heroProduct ?? null);
+                    $heroImg = $featuredProd['image'] ?? ($settings['hero_showcase_image'] ?? '/images/bright_banner_gold.jpg');
+                    $heroGallery = !empty($featuredProd['images']) && is_array($featuredProd['images'])
+                        ? $featuredProd['images']
+                        : (!empty($settings['hero_gallery_images']) && is_array($settings['hero_gallery_images'])
+                            ? $settings['hero_gallery_images']
+                            : ['/images/bright_banner_gold.jpg', '/images/bright_kadai.jpg', '/images/triply_kadhai.jpg', '/images/cast_iron_tawa.jpg']);
                     $heroAutoRotate = !empty($settings['hero_auto_rotate']);
                     $heroRotSpeed = (int) ($settings['hero_rotation_speed'] ?? 4);
                     $heroOffX = (int) ($settings['hero_image_offset_x'] ?? 0);
                     $heroOffY = (int) ($settings['hero_image_offset_y'] ?? 0);
+                    $showHeroShowcase = $settings['show_hero_showcase'] ?? true;
+                    $activeModelKey = $defaultModelKey ?? ($featuredProd['model_key'] ?? 'frypan');
                 @endphp
 
                 <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center pt-4 md:pt-6">
                     <!-- Hero Copy Column -->
-                    <div class="{{ $heroPos === 'left' ? 'lg:col-span-6 lg:order-2' : ($heroPos === 'center' ? 'lg:col-span-7' : 'lg:col-span-7 lg:order-1') }} max-w-2xl">
+                    <div class="{{ $showHeroShowcase ? ($heroPos === 'left' ? 'lg:col-span-6 lg:order-2' : ($heroPos === 'center' ? 'lg:col-span-7' : 'lg:col-span-7 lg:order-1')) : 'lg:col-span-12' }} max-w-2xl">
                         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 text-xs font-semibold text-[#ED1C24] mb-4">
                             <span class="size-2 rounded-full bg-[#ED1C24] animate-ping"></span>
-                            <span>{{ $settings['brand_tagline'] ?? 'Trust, Quality & Innovation in Indian Kitchens' }}</span>
+                            <span>{{ $featuredProd['series'] ?? ($settings['brand_tagline'] ?? 'Trust, Quality & Innovation in Indian Kitchens') }}</span>
                         </div>
 
                         <h1 class="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-extrabold uppercase leading-[0.95] tracking-tight text-[#1A1715]">
                             {{ $settings['banner_title'] ?? 'WELCOME TO BRIGHT' }} <br>
-                            <span class="text-[#ED1C24]">S.A.S TRI-PLY CLAD.</span>
+                            <span class="text-[#ED1C24]">{{ strtoupper($featuredProd['name'] ?? 'S.A.S TRI-PLY CLAD.') }}</span>
                         </h1>
 
                         <p class="mt-4 text-base md:text-lg text-[#4C5462] font-medium leading-relaxed max-w-xl">
-                            {{ $settings['banner_subtitle'] ?? 'Engineered For Healthier, Faster Indian Cooking with S.A.S Tri-Ply Cladding' }}.
+                            {{ $featuredProd['subtitle'] ?? ($settings['banner_subtitle'] ?? 'Engineered For Healthier, Faster Indian Cooking with S.A.S Tri-Ply Cladding') }}.
                         </p>
 
                         <div class="mt-4 space-y-2 font-semibold text-sm md:text-base text-slate-800">
@@ -111,6 +116,7 @@
                         </div>
                     </div>
 
+                    @if($showHeroShowcase)
                     <!-- Interactive Hero Cookware Product Visualizer & Rotator -->
                     <div class="{{ $heroPos === 'left' ? 'lg:col-span-6 lg:order-1' : ($heroPos === 'center' ? 'lg:col-span-5' : 'lg:col-span-5 lg:order-2') }} w-full flex justify-center">
                         <div id="hero-product-showcase"
@@ -118,16 +124,18 @@
                              style="transform: translate({{ $heroOffX }}px, {{ $heroOffY }}px);"
                              data-auto-rotate="{{ $heroAutoRotate ? '1' : '0' }}"
                              data-rotate-speed="{{ $heroRotSpeed }}">
-                            <div class="flex items-center justify-between text-[11px] font-heading uppercase tracking-wider">
-                                <span class="px-2.5 py-0.5 rounded-full bg-[#ED1C24]/10 text-[#ED1C24] font-bold">Interactive Product View</span>
-                                <span id="hero-angle-readout" class="font-mono text-slate-500 font-semibold">0° Angle</span>
+                            <div class="flex items-center justify-between text-[11px] font-heading uppercase tracking-wider gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full bg-[#ED1C24]/10 text-[#ED1C24] font-bold truncate">
+                                    {{ $featuredProd['series'] ?? 'Featured Cookware' }}
+                                </span>
+                                <span id="hero-angle-readout" class="font-mono text-slate-500 font-semibold shrink-0">0° Angle</span>
                             </div>
 
                             <!-- Rotatable Product Stage -->
                             <div class="relative aspect-4/3 rounded-2xl bg-[#EFECE0] overflow-hidden flex items-center justify-center p-4 border border-black/5" style="perspective: 900px;">
                                 <img id="hero-showcase-img"
                                      src="{{ asset($heroImg) }}"
-                                     alt="Bright Cookware Showcase"
+                                     alt="{{ $featuredProd['name'] ?? 'Bright Cookware Showcase' }}"
                                      class="max-h-full max-w-full object-contain rounded-xl shadow-lg transition-transform duration-200 will-change-transform"
                                      style="transform: rotateY(0deg) rotate(0deg);">
 
@@ -138,6 +146,23 @@
                                     <button type="button" id="hero-rotate-right" class="size-8 rounded-lg bg-[#1A1715]/85 hover:bg-[#ED1C24] text-white text-xs font-bold flex items-center justify-center cursor-pointer transition-colors" title="Rotate Right">↻</button>
                                 </div>
                             </div>
+
+                            <!-- Default Featured Product Bar -->
+                            @if($featuredProd)
+                                <div class="flex items-center justify-between gap-2 pt-1 border-t border-black/10">
+                                    <div class="min-w-0">
+                                        <a href="{{ route('product.show', $featuredProd['slug']) }}" class="text-xs font-bold text-[#1A1715] hover:text-[#ED1C24] truncate block">
+                                            {{ $featuredProd['name'] }}
+                                        </a>
+                                        <span class="text-xs font-heading font-extrabold text-[#ED1C24]">₹{{ number_format($featuredProd['price'] ?? 0) }}</span>
+                                        <span class="text-[10px] text-slate-500 ml-1">{{ $featuredProd['diameter'] ?? '' }}</span>
+                                    </div>
+                                    <div class="flex items-center gap-1.5 shrink-0">
+                                        <a href="{{ route('product.show', $featuredProd['slug']) }}" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#1A1715] text-[10px] font-bold uppercase">View</a>
+                                        <button type="button" data-add-to-cart data-product-id="{{ $featuredProd['id'] }}" class="px-2.5 py-1 rounded-lg bg-[#ED1C24] hover:bg-red-700 text-white text-[10px] font-bold uppercase cursor-pointer">+ Bag</button>
+                                    </div>
+                                </div>
+                            @endif
 
                             <!-- Angle Scrubber + Thumbnail Strip -->
                             <div class="space-y-2">
@@ -155,6 +180,7 @@
                             </div>
                         </div>
                     </div>
+                    @endif
                 </div>
 
                 <!-- Hero Bottom Details & CTAs -->
@@ -164,12 +190,12 @@
                             Experience cookware engineered with metallurgical precision. 5-year replacement guarantee on all S.A.S Tri-Ply kadhais, dosa tawas, and cookers.
                         </p>
                         <div class="mt-4 flex flex-wrap items-center gap-3">
-                            <a href="{{ route('catalog') }}" class="px-6 py-3 rounded-xl bg-[#ED1C24] hover:bg-red-700 text-white font-bold text-sm transition-all shadow-lg shadow-red-600/30 flex items-center gap-2 active:scale-95">
-                                <span>Shop S.A.S Collection</span>
+                            <a href="{{ $featuredProd ? route('product.show', $featuredProd['slug']) : route('catalog') }}" class="px-6 py-3 rounded-xl bg-[#ED1C24] hover:bg-red-700 text-white font-bold text-sm transition-all shadow-lg shadow-red-600/30 flex items-center gap-2 active:scale-95">
+                                <span>Explore {{ $featuredProd['name'] ?? 'Collection' }}</span>
                                 <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                             </a>
-                            <a href="{{ route('admin.dashboard') }}" class="px-4 py-3 rounded-xl bg-slate-900 hover:bg-black text-white font-semibold text-xs transition-colors flex items-center gap-1.5 shadow-sm">
-                                <span>⚙ Theme Controls</span>
+                            <a href="{{ route('catalog') }}" class="px-4 py-3 rounded-xl bg-slate-900 hover:bg-black text-white font-semibold text-xs transition-colors flex items-center gap-1.5 shadow-sm">
+                                <span>Browse Full Catalog</span>
                             </a>
                         </div>
                     </div>
@@ -249,26 +275,26 @@
                     <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 max-w-[1600px] mx-auto w-full z-20">
                         <div>
                             <h2 id="sequence-product-title" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#1A1715] uppercase leading-none">
-                                Bright S.A.S Tri-Ply Deep Kadai (2.6L)
+                                {{ $featuredProd['name'] ?? 'Bright Hexa-Grid Honeycomb Fry Pan (24cm)' }}
                             </h2>
                             <p id="sequence-product-desc" class="mt-2 w-full max-w-lg text-xs md:text-sm text-[#4C5462] font-medium leading-relaxed">
-                                Constructed with food grade 304 surgical steel, a high-efficiency 99.5% pure aluminium core, and induction magnetic 430 outer armor. Distributes radiant heat 360° up to the flared rim.
+                                {{ $featuredProd['description'] ?? 'Laser-etched stainless steel hexagonal ridges shield recessed German non-stick valleys against scratches. Metal spoon friendly with ergonomic cast hollow handle.' }}
                             </p>
                         </div>
 
                         <!-- Product Switcher Tabs -->
                         <div class="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-white/80 backdrop-blur-md border border-black/10 shadow-sm">
-                            <button type="button" data-sequence-product="kadhai" class="px-3.5 py-1.5 rounded-xl font-heading text-xs md:text-sm uppercase tracking-wider font-bold transition-all bg-[#ED1C24] text-white cursor-pointer shadow-sm">
+                            <button type="button" data-sequence-product="frypan" class="px-3.5 py-1.5 rounded-xl font-heading text-xs md:text-sm uppercase tracking-wider transition-all cursor-pointer shadow-sm {{ $activeModelKey === 'frypan' ? 'bg-[#ED1C24] text-white font-bold' : 'bg-white/40 text-[#1A1715] hover:bg-white font-semibold' }}">
+                                ✨ Hexa Honeycomb
+                            </button>
+                            <button type="button" data-sequence-product="kadhai" class="px-3.5 py-1.5 rounded-xl font-heading text-xs md:text-sm uppercase tracking-wider transition-all cursor-pointer {{ $activeModelKey === 'kadhai' ? 'bg-[#ED1C24] text-white font-bold shadow-sm' : 'bg-white/40 text-[#1A1715] hover:bg-white font-semibold' }}">
                                 🍲 Tri-Ply Kadai
                             </button>
-                            <button type="button" data-sequence-product="tawa" class="px-3.5 py-1.5 rounded-xl font-heading text-xs md:text-sm uppercase tracking-wider font-semibold transition-all bg-white/40 text-[#1A1715] hover:bg-white cursor-pointer">
+                            <button type="button" data-sequence-product="tawa" class="px-3.5 py-1.5 rounded-xl font-heading text-xs md:text-sm uppercase tracking-wider transition-all cursor-pointer {{ $activeModelKey === 'tawa' ? 'bg-[#ED1C24] text-white font-bold shadow-sm' : 'bg-white/40 text-[#1A1715] hover:bg-white font-semibold' }}">
                                 🍳 Dosa Tawa
                             </button>
-                            <button type="button" data-sequence-product="cooker" class="px-3.5 py-1.5 rounded-xl font-heading text-xs md:text-sm uppercase tracking-wider font-semibold transition-all bg-white/40 text-[#1A1715] hover:bg-white cursor-pointer">
+                            <button type="button" data-sequence-product="cooker" class="px-3.5 py-1.5 rounded-xl font-heading text-xs md:text-sm uppercase tracking-wider transition-all cursor-pointer {{ $activeModelKey === 'cooker' ? 'bg-[#ED1C24] text-white font-bold shadow-sm' : 'bg-white/40 text-[#1A1715] hover:bg-white font-semibold' }}">
                                 💨 Pressure Cooker
-                            </button>
-                            <button type="button" data-sequence-product="frypan" class="px-3.5 py-1.5 rounded-xl font-heading text-xs md:text-sm uppercase tracking-wider font-semibold transition-all bg-white/40 text-[#1A1715] hover:bg-white cursor-pointer">
-                                ✨ Hexa Honeycomb
                             </button>
                         </div>
                     </div>
@@ -313,8 +339,8 @@
     <!--    (1. Non-Stick, 2. Hard Anodised, 3. Tri-Ply)                           -->
     <!-- ========================================================================= -->
     @php
-        $homeSections = [
-            [
+        $homeSections = array_values(array_filter([
+            !empty($settings['show_nonstick_section'] ?? true) ? [
                 'slug' => 'non-stick',
                 'eyebrow' => 'Classic • Gold • Hexa • Unique Series',
                 'title' => $settings['cat_nonstick_title'] ?? 'Non-Stick Cookware',
@@ -323,8 +349,8 @@
                 'accent' => '#ED1C24',
                 'items' => array_slice($nonStickProducts ?? [], 0, 4),
                 'total' => count($nonStickProducts ?? []),
-            ],
-            [
+            ] : null,
+            !empty($settings['show_anodised_section'] ?? true) ? [
                 'slug' => 'hard-anodised',
                 'eyebrow' => 'Marvel • Popular • Induction Series',
                 'title' => $settings['cat_anodised_title'] ?? 'Hard Anodised Cookware',
@@ -333,8 +359,8 @@
                 'accent' => '#4C5462',
                 'items' => array_slice($hardAnodisedProducts ?? [], 0, 4),
                 'total' => count($hardAnodisedProducts ?? []),
-            ],
-            [
+            ] : null,
+            !empty($settings['show_triply_section'] ?? true) ? [
                 'slug' => 'tri-ply',
                 'eyebrow' => 'S.A.S Tri-Ply • Hexa Tri-Ply Series',
                 'title' => $settings['cat_triply_title'] ?? 'S.A.S Tri-Ply Cookware',
@@ -343,10 +369,11 @@
                 'accent' => '#FFB900',
                 'items' => array_slice($triPlyProducts ?? [], 0, 4),
                 'total' => count($triPlyProducts ?? []),
-            ],
-        ];
+            ] : null,
+        ]));
     @endphp
 
+    @if(count($homeSections) > 0)
     <section id="category-showcases" class="w-full py-12 md:py-16 px-3 sm:px-4 md:px-5 space-y-14">
         <div class="w-full max-w-[1600px] mx-auto space-y-14">
             @foreach($homeSections as $sec)
@@ -388,10 +415,12 @@
             @endforeach
         </div>
     </section>
+    @endif
 
     <!-- ========================================================================= -->
     <!-- 5. INTERACTIVE PRODUCT LAYER VISUALIZATION (Tri-Ply & Non-Stick Coating)  -->
     <!-- ========================================================================= -->
+    @if(!empty($settings['show_layer_section'] ?? true))
     <section id="layer-visualization" class="w-full py-12 md:py-16 px-3 sm:px-4 md:px-5 bg-white border-y border-black/10">
         <div class="w-full max-w-[1600px] mx-auto space-y-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -527,10 +556,12 @@
             </div>
         </div>
     </section>
+    @endif
 
     <!-- ========================================================================= -->
     <!-- 6. ISO CERTIFICATION & PRODUCT QUALITY SECTION                            -->
     <!-- ========================================================================= -->
+    @if(!empty($settings['show_iso_section'] ?? true))
     <section id="iso-quality" class="w-full py-12 md:py-16 px-3 sm:px-4 md:px-5">
         <div class="w-full max-w-[1600px] mx-auto rounded-3xl bg-[#1A1715] text-white p-8 md:p-12 border border-white/10 shadow-2xl">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -578,8 +609,10 @@
             </div>
         </div>
     </section>
+    @endif
 
     <!-- 7. Official Brand Vision & Mission Section (From brighthomeappliances.in) -->
+    @if(!empty($settings['show_vision_section'] ?? true))
     <section class="relative bg-[#1A1715] text-white py-14 md:py-16 px-3 sm:px-4 md:px-5 w-full overflow-hidden">
         <div class="max-w-[1600px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
             <div class="space-y-4">
@@ -606,8 +639,10 @@
             </div>
         </div>
     </section>
+    @endif
 
     <!-- 5. Cookware Collection Showcase (Explore All Products) -->
+    @if(!empty($settings['show_catalog_section'] ?? true))
     <section id="catalog" class="w-full py-12 md:py-16 px-3 sm:px-4 md:px-5">
         <div class="w-full max-w-[1600px] mx-auto">
             
@@ -630,6 +665,7 @@
 
         </div>
     </section>
+    @endif
 
     <!-- 6. Features & Metallurgy Section -->
     <section class="w-full py-14 md:py-16 px-3 sm:px-4 md:px-5 bg-white border-t border-black/10">

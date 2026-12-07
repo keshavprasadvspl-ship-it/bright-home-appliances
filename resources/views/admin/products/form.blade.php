@@ -367,9 +367,23 @@
                     @endif
                 </div>
 
-                <div class="mt-4 flex items-center gap-2">
-                    <input type="checkbox" name="in_stock" id="in_stock" value="1" {{ old('in_stock', $product['in_stock'] ?? true) ? 'checked' : '' }} class="size-4 rounded accent-red-600 cursor-pointer">
-                    <label for="in_stock" class="text-xs font-semibold text-white cursor-pointer">Available In Stock for Purchase</label>
+                <div class="mt-4 flex flex-wrap items-center gap-6">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" name="in_stock" id="in_stock" value="1" {{ old('in_stock', $product['in_stock'] ?? true) ? 'checked' : '' }} class="size-4 rounded accent-red-600 cursor-pointer">
+                        <span class="text-xs font-semibold text-white">Available In Stock for Purchase</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" name="is_visible" value="1" {{ old('is_visible', $product['is_visible'] ?? true) ? 'checked' : '' }} class="size-4 rounded accent-blue-500 cursor-pointer">
+                        <span class="text-xs font-semibold text-blue-300">Show on Storefront (Catalog & Search)</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" name="show_on_home" value="1" {{ old('show_on_home', $product['show_on_home'] ?? true) ? 'checked' : '' }} class="size-4 rounded accent-emerald-500 cursor-pointer">
+                        <span class="text-xs font-semibold text-emerald-300">Show on Home Screen</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" name="make_default" value="1" {{ ((int) ($settings['default_home_product_id'] ?? 9) === (int) ($product['id'] ?? 0)) ? 'checked' : '' }} class="size-4 rounded accent-amber-500 cursor-pointer">
+                        <span class="text-xs font-semibold text-amber-300">★ Make Default on Home Screen</span>
+                    </label>
                 </div>
             </div>
 

@@ -187,7 +187,8 @@ class AdminController extends Controller
     public function content()
     {
         $settings = SiteConfigService::getSettings();
-        return view('admin.content', compact('settings'));
+        $products = SiteConfigService::getProducts();
+        return view('admin.content', compact('settings', 'products'));
     }
 
     /**
@@ -196,6 +197,7 @@ class AdminController extends Controller
     public function updateContent(Request $request)
     {
         $validated = $request->validate([
+            'default_home_product_id' => 'nullable|integer|min:1',
             // Hero
             'banner_title' => 'required|string|max:120',
             'banner_subtitle' => 'required|string|max:300',
@@ -277,6 +279,15 @@ class AdminController extends Controller
         ]);
 
         $validated['hero_auto_rotate'] = $request->has('hero_auto_rotate');
+        $validated['show_hero_showcase'] = $request->has('show_hero_showcase');
+        $validated['show_3d_sequence'] = $request->has('show_3d_sequence');
+        $validated['show_nonstick_section'] = $request->has('show_nonstick_section');
+        $validated['show_anodised_section'] = $request->has('show_anodised_section');
+        $validated['show_triply_section'] = $request->has('show_triply_section');
+        $validated['show_layer_section'] = $request->has('show_layer_section');
+        $validated['show_iso_section'] = $request->has('show_iso_section');
+        $validated['show_vision_section'] = $request->has('show_vision_section');
+        $validated['show_catalog_section'] = $request->has('show_catalog_section');
 
         if ($request->hasFile('hero_showcase_file')) {
             $file = $request->file('hero_showcase_file');
@@ -393,7 +404,11 @@ class AdminController extends Controller
     public function storeProduct(Request $request)
     {
         $data = $this->extractProductData($request);
-        SiteConfigService::saveProduct($data);
+        $saved = SiteConfigService::saveProduct($data);
+
+        if ($request->has('make_default') && !empty($saved['id'])) {
+            SiteConfigService::setDefaultHomeProduct((int) $saved['id']);
+        }
 
         return redirect()->route('admin.products')->with('success', 'Product added successfully to catalog!');
     }
@@ -423,7 +438,60 @@ class AdminController extends Controller
         $data['id'] = (int) $id;
         SiteConfigService::saveProduct($data);
 
+        if ($request->has('make_default')) {
+            SiteConfigService::setDefaultHomeProduct((int) $id);
+        }
+
         return redirect()->route('admin.products')->with('success', 'Product updated successfully!');
+    }
+
+    /**
+     * Make Product Default on Home Screen
+     */
+    public function makeDefaultProduct($id)
+    {
+        $product = SiteConfigService::findProduct($id);
+        if (!$product) {
+            return redirect()->route('admin.products')->with('error', 'Product not found.');
+        }
+
+        // Ensure default product is visible on both storefront and home
+        SiteConfigService::saveProduct([
+            'id' => (int) $id,
+            'is_visible' => true,
+            'show_on_home' => true,
+        ]);
+        SiteConfigService::setDefaultHomeProduct((int) $id);
+
+        return redirect()->route('admin.products')->with('success', '"' . $product['name'] . '" is now the default product on the Home screen!');
+    }
+
+    /**
+     * Toggle Product Visibility (show_on_home or is_visible)
+     */
+    public function toggleProductVisibility(Request $request, $id)
+    {
+        $product = SiteConfigService::findProduct($id);
+        if (!$product) {
+            return redirect()->route('admin.products')->with('error', 'Product not found.');
+        }
+
+        $field = $request->input('field', 'show_on_home');
+        if (!in_array($field, ['show_on_home', 'is_visible'], true)) {
+            $field = 'show_on_home';
+        }
+
+        $newVal = empty($product[$field]);
+        SiteConfigService::saveProduct([
+            'id' => (int) $id,
+            $field => $newVal,
+        ]);
+
+        $label = $field === 'show_on_home'
+            ? ($newVal ? 'shown on Home screen' : 'hidden from Home screen')
+            : ($newVal ? 'visible on storefront' : 'hidden from storefront');
+
+        return redirect()->route('admin.products')->with('success', '"' . $product['name'] . '" is now ' . $label . '.');
     }
 
     /**
@@ -658,6 +726,8 @@ class AdminController extends Controller
             'rating' => 4.9,
             'reviews_count' => rand(120, 450),
             'in_stock' => $request->has('in_stock'),
+            'is_visible' => $request->has('is_visible'),
+            'show_on_home' => $request->has('show_on_home'),
         ];
     }
 }

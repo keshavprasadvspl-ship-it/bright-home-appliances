@@ -29,7 +29,7 @@
                         <th class="py-4 px-4 font-semibold">Image & Product</th>
                         <th class="py-4 px-4 font-semibold">Category</th>
                         <th class="py-4 px-4 font-semibold">Price</th>
-                        <th class="py-4 px-4 font-semibold">3D Model</th>
+                        <th class="py-4 px-4 font-semibold">Home Default & Visibility</th>
                         <th class="py-4 px-4 font-semibold">Stock</th>
                         <th class="py-4 px-4 font-semibold text-right">Actions</th>
                     </tr>
@@ -71,10 +71,43 @@
                                 @endif
                             </td>
                             <td class="py-3.5 px-4">
-                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-purple-500/10 text-purple-300 border border-purple-500/20 font-mono">
-                                    <span class="size-2 rounded-full bg-purple-400"></span>
-                                    {{ $p['model_key'] ?? 'kadhai' }}
-                                </span>
+                                @php
+                                    $isDefaultHome = (int) ($settings['default_home_product_id'] ?? 9) === (int) ($p['id'] ?? 0);
+                                    $showOnHome = !empty($p['show_on_home'] ?? true);
+                                    $isVisible = !empty($p['is_visible'] ?? true);
+                                @endphp
+                                <div class="flex flex-col gap-1.5 items-start">
+                                    @if($isDefaultHome)
+                                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                                            ★ Default on Home
+                                        </span>
+                                    @else
+                                        <form action="{{ route('admin.products.make-default', $p['id']) }}" method="POST" class="inline">
+                                            @csrf
+                                            <button type="submit" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-amber-600 text-slate-300 hover:text-white border border-slate-700 transition-colors cursor-pointer">
+                                                ☆ Make Default
+                                            </button>
+                                        </form>
+                                    @endif
+
+                                    <div class="flex items-center gap-1.5">
+                                        <form action="{{ route('admin.products.toggle-visibility', $p['id']) }}" method="POST" class="inline">
+                                            @csrf
+                                            <input type="hidden" name="field" value="show_on_home">
+                                            <button type="submit" class="px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer border transition-colors {{ $showOnHome ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30 hover:bg-emerald-500/25' : 'bg-slate-800 text-slate-400 border-slate-700 hover:text-white' }}" title="Toggle whether this product appears on the Home screen">
+                                                Home: {{ $showOnHome ? 'Show' : 'Hide' }}
+                                            </button>
+                                        </form>
+
+                                        <form action="{{ route('admin.products.toggle-visibility', $p['id']) }}" method="POST" class="inline">
+                                            @csrf
+                                            <input type="hidden" name="field" value="is_visible">
+                                            <button type="submit" class="px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer border transition-colors {{ $isVisible ? 'bg-blue-500/15 text-blue-300 border-blue-500/30 hover:bg-blue-500/25' : 'bg-rose-950/60 text-rose-300 border-rose-500/30' }}" title="Toggle storefront catalog visibility">
+                                                Store: {{ $isVisible ? 'Show' : 'Hide' }}
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
                             </td>
                             <td class="py-3.5 px-4">
                                 @if($p['in_stock'] ?? true)

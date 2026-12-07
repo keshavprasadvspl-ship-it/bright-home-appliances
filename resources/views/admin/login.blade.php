@@ -101,7 +101,7 @@
                             <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
                                 <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"/></svg>
                             </div>
-                            <input type="email" id="admin-email" name="email" value="{{ old('email', 'admin@brighthome.in') }}" required autofocus placeholder="admin@brighthome.in" class="w-full pl-10 pr-4 py-3 bg-[#24211D] border border-white/10 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#ED1C24] focus:ring-1 focus:ring-[#ED1C24] transition-all">
+                            <input type="email" id="admin-email" name="email" value="{{ old('email') }}" required autofocus placeholder="admin@brighthome.in" class="w-full pl-10 pr-4 py-3 bg-[#24211D] border border-white/10 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#ED1C24] focus:ring-1 focus:ring-[#ED1C24] transition-all">
                         </div>
                     </div>
 
@@ -114,7 +114,7 @@
                             <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
                                 <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
                             </div>
-                            <input type="password" id="admin-password" name="password" value="adminpassword" required placeholder="••••••••••••" class="w-full pl-10 pr-11 py-3 bg-[#24211D] border border-white/10 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#ED1C24] focus:ring-1 focus:ring-[#ED1C24] transition-all">
+                            <input type="password" id="admin-password" name="password" value="" required placeholder="Enter admin password" class="w-full pl-10 pr-11 py-3 bg-[#24211D] border border-white/10 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#ED1C24] focus:ring-1 focus:ring-[#ED1C24] transition-all">
                             
                             <!-- Toggle Password Visibility -->
                             <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-white cursor-pointer" aria-label="Toggle password view">
@@ -123,16 +123,12 @@
                         </div>
                     </div>
 
-                    <!-- Remember & Hint -->
+                    <!-- Remember -->
                     <div class="flex items-center justify-between text-xs pt-1">
                         <label class="flex items-center gap-2 cursor-pointer select-none text-slate-300">
                             <input type="checkbox" name="remember" checked class="size-4 rounded bg-[#24211D] border-white/20 text-[#ED1C24] focus:ring-0 cursor-pointer">
                             <span>Keep me signed in</span>
                         </label>
-
-                        <button type="button" onclick="fillDefaultCredentials()" class="text-[#FFB900] hover:underline font-mono text-[11px] cursor-pointer">
-                            Auto-Fill Credentials
-                        </button>
                     </div>
 
                     <!-- Submit Button -->
@@ -144,24 +140,6 @@
                     </div>
                 </form>
 
-                <!-- Credentials Info Badge -->
-                <div class="mt-6 pt-5 border-t border-white/10 text-xs text-slate-400 space-y-2">
-                    <div class="flex items-center justify-between">
-                        <span class="font-semibold text-slate-300 uppercase tracking-wider text-[11px]">Default Admin Access</span>
-                        <span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-500/20 text-[10px] font-mono">Ready to Use</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-black/40 border border-white/5 font-mono text-[11px] space-y-1 text-slate-300">
-                        <div class="flex items-center justify-between">
-                            <span class="text-slate-500">Email:</span>
-                            <span class="text-white select-all">admin@brighthome.in</span>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-slate-500">Password:</span>
-                            <span class="text-[#FFB900] select-all">adminpassword</span>
-                        </div>
-                    </div>
-                </div>
-
             </div>
 
         </div>
@@ -172,7 +150,7 @@
         <span>© {{ date('Y') }} {{ $settings['brand_name'] ?? 'Bright Home Appliances' }} • All Administrative Privileges Reserved</span>
     </footer>
 
-    <!-- Password toggle & fill script -->
+    <!-- Password toggle script -->
     <script>
         function togglePasswordVisibility() {
             const pwdInput = document.getElementById('admin-password');
@@ -181,11 +159,6 @@
             } else {
                 pwdInput.type = 'password';
             }
-        }
-
-        function fillDefaultCredentials() {
-            document.getElementById('admin-email').value = 'admin@brighthome.in';
-            document.getElementById('admin-password').value = 'adminpassword';
         }
     </script>
 </body>

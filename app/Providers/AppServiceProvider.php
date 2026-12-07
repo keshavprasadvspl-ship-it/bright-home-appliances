@@ -35,11 +35,16 @@ class AppServiceProvider extends ServiceProvider
                 ? $sessionTheme
                 : (in_array($cookieTheme, $allowedThemes, true) ? $cookieTheme : ($settings['default_theme'] ?? 'day'));
 
+            $defaultHomeProduct = \App\Services\SiteConfigService::getDefaultHomeProduct();
+            $defaultModelKey = $defaultHomeProduct['model_key'] ?? 'frypan';
+
             $view->with('settings', $settings);
             $view->with('categories', $visibleCategories);
             $view->with('categoryTree', $categoryTree);
             $view->with('seriesList', $seriesList);
             $view->with('activeTheme', $activeTheme);
+            $view->with('defaultHomeProduct', $defaultHomeProduct);
+            $view->with('defaultModelKey', $defaultModelKey);
         });
     }
 }

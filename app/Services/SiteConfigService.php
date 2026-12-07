@@ -132,15 +132,27 @@ class SiteConfigService
 
             // Theme & Appearance Defaults
             'default_theme' => 'day',
+            'default_home_product_id' => 9, // Bright Hexa-Grid Honeycomb Fry Pan (24cm)
+
+            // Homepage Section Visibility Controls (Show / Hide)
+            'show_hero_showcase' => true,
+            'show_3d_sequence' => true,
+            'show_nonstick_section' => true,
+            'show_anodised_section' => true,
+            'show_triply_section' => true,
+            'show_layer_section' => true,
+            'show_iso_section' => true,
+            'show_vision_section' => true,
+            'show_catalog_section' => true,
 
             // Hero Product Showcase & Positioning Controls
             'hero_layout_position' => 'right',
-            'hero_showcase_image' => '/images/bright_kadai.jpg',
+            'hero_showcase_image' => '/images/bright_banner_gold.jpg',
             'hero_gallery_images' => [
+                '/images/bright_banner_gold.jpg',
                 '/images/bright_kadai.jpg',
                 '/images/triply_kadhai.jpg',
                 '/images/cast_iron_tawa.jpg',
-                '/images/brass_cookware.jpg',
             ],
             'hero_auto_rotate' => true,
             'hero_rotation_speed' => 4,
@@ -1415,8 +1427,57 @@ class SiteConfigService
         $product['certifications'] = array_values(array_unique($certifications));
         $product['coating_details'] = $coatingDetails;
         $product['variants'] = array_values($variants);
+        $product['is_visible'] = array_key_exists('is_visible', $product) ? (bool) $product['is_visible'] : true;
+        $product['show_on_home'] = array_key_exists('show_on_home', $product) ? (bool) $product['show_on_home'] : true;
 
         return $product;
+    }
+
+    /**
+     * Get the default featured product for the Home screen
+     */
+    public static function getDefaultHomeProduct(): ?array
+    {
+        $settings = self::getSettings();
+        $defaultId = (int) ($settings['default_home_product_id'] ?? 9);
+        $products = self::getProducts();
+
+        foreach ($products as $p) {
+            if ((int) ($p['id'] ?? 0) === $defaultId && !empty($p['is_visible'])) {
+                return $p;
+            }
+        }
+        foreach ($products as $p) {
+            if (($p['slug'] ?? '') === 'bright-hexa-grid-honeycomb-fry-pan' && !empty($p['is_visible'])) {
+                return $p;
+            }
+        }
+        foreach ($products as $p) {
+            if (!empty($p['is_visible'])) {
+                return $p;
+            }
+        }
+        return $products[0] ?? null;
+    }
+
+    /**
+     * Set default home screen product by ID
+     */
+    public static function setDefaultHomeProduct(int $productId): bool
+    {
+        $product = self::findProduct($productId);
+        if (!$product) {
+            return false;
+        }
+        $gallery = !empty($product['images']) && is_array($product['images'])
+            ? $product['images']
+            : [$product['image'] ?? '/images/bright_banner_gold.jpg'];
+
+        return self::saveSettings([
+            'default_home_product_id' => (int) $product['id'],
+            'hero_showcase_image' => $product['image'] ?? ($gallery[0] ?? '/images/bright_banner_gold.jpg'),
+            'hero_gallery_images' => $gallery,
+        ]);
     }
 
     /**
@@ -1434,6 +1495,8 @@ class SiteConfigService
         $inductionOnly = filter_var($filters['induction'] ?? false, FILTER_VALIDATE_BOOLEAN);
         $query = trim((string) ($filters['q'] ?? ($filters['search'] ?? '')));
         $sort = trim((string) ($filters['sort'] ?? ($query !== '' ? 'relevance' : 'featured')));
+        $includeHidden = filter_var($filters['include_hidden'] ?? false, FILTER_VALIDATE_BOOLEAN);
+        $homeOnly = filter_var($filters['home_only'] ?? false, FILTER_VALIDATE_BOOLEAN);
 
         // Backward-compatible legacy category aliases
         if ($category === 'sas-cookware') {
@@ -1469,6 +1532,13 @@ class SiteConfigService
         foreach ($allProducts as $product) {
             $pid = $product['id'] ?? null;
             if ($pid !== null && isset($seenIds[$pid])) {
+                continue;
+            }
+
+            if (!$includeHidden && empty($product['is_visible'])) {
+                continue;
+            }
+            if ($homeOnly && empty($product['show_on_home'])) {
                 continue;
             }
 

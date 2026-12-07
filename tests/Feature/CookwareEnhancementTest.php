@@ -12,6 +12,8 @@ class CookwareEnhancementTest extends TestCase
         $response = $this->get('/');
 
         $response->assertStatus(200);
+        $response->assertSee('Bright Hexa-Grid Honeycomb Fry Pan');
+        $response->assertSee("window.DEFAULT_3D_PRODUCT = 'frypan'", false);
         $response->assertSee('Non-Stick Cookware');
         $response->assertSee('Hard Anodised Cookware');
         $response->assertSee('S.A.S Tri-Ply Cookware');
@@ -144,9 +146,23 @@ class CookwareEnhancementTest extends TestCase
         $this->actingAs($user);
         $this->get('/admin')->assertStatus(200);
         $this->get('/admin/settings')->assertStatus(200)->assertSee('Default Storefront Theme');
-        $this->get('/admin/content')->assertStatus(200)->assertSee('Hero Product Showcase, Positioning & Rotation', false);
+        $this->get('/admin/content')->assertStatus(200)->assertSee('Default Home Screen Featured Product')->assertSee('Which Sections Show on Home Screen');
         $this->get('/admin/categories')->assertStatus(200)->assertSee('Product Series Manager')->assertSee('Product Types Manager');
-        $this->get('/admin/products')->assertStatus(200);
+        $this->get('/admin/products')->assertStatus(200)->assertSee('Default on Home');
         $this->get('/admin/products/1/edit')->assertStatus(200)->assertSee('Product Sizes & Variants', false);
+
+        // Test Make Default & Toggle Visibility endpoints (and restore cleanly)
+        $this->post('/admin/products/1/make-default')->assertRedirect('/admin/products');
+        $this->get('/')->assertSee("window.DEFAULT_3D_PRODUCT = 'kadhai'", false);
+        $this->post('/admin/products/9/make-default')->assertRedirect('/admin/products');
+        $this->get('/')->assertSee("window.DEFAULT_3D_PRODUCT = 'frypan'", false);
+
+        // Toggle show_on_home off then back on
+        $this->post('/admin/products/25/toggle-visibility', ['field' => 'show_on_home'])->assertRedirect('/admin/products');
+        $p25Hidden = SiteConfigService::findProduct(25);
+        $this->assertFalse($p25Hidden['show_on_home']);
+        $this->post('/admin/products/25/toggle-visibility', ['field' => 'show_on_home'])->assertRedirect('/admin/products');
+        $p25Shown = SiteConfigService::findProduct(25);
+        $this->assertTrue($p25Shown['show_on_home']);
     }
 }
