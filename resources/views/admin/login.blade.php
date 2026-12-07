@@ -20,7 +20,7 @@
         }
     </style>
 </head>
-<body class="min-h-full bg-[#0F0E0D] text-slate-100 flex flex-col justify-between font-sans selection:bg-[#ED1C24] selection:text-white relative overflow-x-hidden">
+<body class="admin-body min-h-full bg-[#0F0E0D] text-slate-100 flex flex-col justify-between font-sans selection:bg-[#ED1C24] selection:text-white relative overflow-x-hidden">
 
     <!-- Background Ambient Glow -->
     <div class="fixed inset-0 pointer-events-none z-0">

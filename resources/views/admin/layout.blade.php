@@ -21,7 +21,7 @@
         }
     </style>
 </head>
-<body class="min-h-full flex flex-col md:flex-row bg-[#0F172A] text-slate-200 font-sans">
+<body class="admin-body min-h-full flex flex-col md:flex-row bg-[#0F172A] text-slate-200 font-sans">
 
     <!-- Sidebar Navigation -->
     <aside class="w-full md:w-72 bg-[#1E293B] border-r border-slate-800 flex flex-col shrink-0">

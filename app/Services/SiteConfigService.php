@@ -135,7 +135,7 @@ class SiteConfigService
             'default_home_product_id' => 9, // Bright Hexa-Grid Honeycomb Fry Pan (24cm)
 
             // Homepage Section Visibility Controls (Show / Hide)
-            'show_hero_showcase' => true,
+            'show_hero_showcase' => false,
             'show_3d_sequence' => true,
             'show_nonstick_section' => true,
             'show_anodised_section' => true,

@@ -55,132 +55,50 @@
         <!-- Scroll Content Track (Absolute top-0, overlays text and interactions across the 620vh) -->
         <div class="absolute top-0 left-0 w-full h-fit pointer-events-auto z-10">
             
-            <!-- SECTION 1: HERO (h-screen) -->
-            <section id="Hero" class="min-h-screen w-full px-3 sm:px-4 md:px-5 bg-transparent flex flex-col justify-between py-6 md:py-8 relative max-w-[1600px] mx-auto">
-                
-                <!-- Hero Content + Configurable Interactive Product Showcase -->
+            <!-- SECTION 1: HERO -->
+            <section id="Hero" class="min-h-[calc(100vh-92px)] w-full px-3 sm:px-4 md:px-5 bg-transparent flex flex-col justify-between py-4 md:py-6 relative max-w-[1600px] mx-auto">
+
                 @php
-                    $heroPos = $settings['hero_layout_position'] ?? 'right';
                     $featuredProd = $defaultHomeProduct ?? ($heroProduct ?? null);
-                    $heroImg = $featuredProd['image'] ?? ($settings['hero_showcase_image'] ?? '/images/bright_banner_gold.jpg');
-                    $heroGallery = !empty($featuredProd['images']) && is_array($featuredProd['images'])
-                        ? $featuredProd['images']
-                        : (!empty($settings['hero_gallery_images']) && is_array($settings['hero_gallery_images'])
-                            ? $settings['hero_gallery_images']
-                            : ['/images/bright_banner_gold.jpg', '/images/bright_kadai.jpg', '/images/triply_kadhai.jpg', '/images/cast_iron_tawa.jpg']);
-                    $heroAutoRotate = !empty($settings['hero_auto_rotate']);
-                    $heroRotSpeed = (int) ($settings['hero_rotation_speed'] ?? 4);
-                    $heroOffX = (int) ($settings['hero_image_offset_x'] ?? 0);
-                    $heroOffY = (int) ($settings['hero_image_offset_y'] ?? 0);
-                    $showHeroShowcase = $settings['show_hero_showcase'] ?? true;
                     $activeModelKey = $defaultModelKey ?? ($featuredProd['model_key'] ?? 'frypan');
                 @endphp
 
-                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center pt-4 md:pt-6">
-                    <!-- Hero Copy Column -->
-                    <div class="{{ $showHeroShowcase ? ($heroPos === 'left' ? 'lg:col-span-6 lg:order-2' : ($heroPos === 'center' ? 'lg:col-span-7' : 'lg:col-span-7 lg:order-1')) : 'lg:col-span-12' }} max-w-2xl">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 text-xs font-semibold text-[#ED1C24] mb-4">
-                            <span class="size-2 rounded-full bg-[#ED1C24] animate-ping"></span>
-                            <span>{{ $featuredProd['series'] ?? ($settings['brand_tagline'] ?? 'Trust, Quality & Innovation in Indian Kitchens') }}</span>
+                <div class="relative z-10 max-w-2xl pt-2 md:pt-4">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 text-xs font-semibold text-[#ED1C24] mb-3">
+                        <span class="size-2 rounded-full bg-[#ED1C24] animate-ping"></span>
+                        <span>{{ $featuredProd['series'] ?? ($settings['brand_tagline'] ?? 'Trust, Quality & Innovation in Indian Kitchens') }}</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold uppercase leading-[0.95] tracking-tight text-[#1A1715]">
+                        {{ $settings['banner_title'] ?? 'WELCOME TO BRIGHT' }} <br>
+                        <span class="text-[#ED1C24]">{{ strtoupper($featuredProd['name'] ?? 'S.A.S TRI-PLY CLAD.') }}</span>
+                    </h1>
+
+                    <p class="mt-3 text-sm md:text-base text-[#4C5462] font-medium leading-relaxed max-w-xl">
+                        {{ $featuredProd['subtitle'] ?? ($settings['banner_subtitle'] ?? 'Engineered For Healthier, Faster Indian Cooking with S.A.S Tri-Ply Cladding') }}.
+                    </p>
+
+                    <div class="mt-3.5 space-y-1.5 font-semibold text-xs sm:text-sm md:text-base text-slate-800">
+                        <div class="flex items-center gap-2">
+                            <span class="text-[#ED1C24] font-bold">✓</span>
+                            <span>{{ $settings['hero_bullet_1'] ?? 'Food Grade SS 304 cooking surface — 100% reaction-free' }}</span>
                         </div>
-
-                        <h1 class="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-extrabold uppercase leading-[0.95] tracking-tight text-[#1A1715]">
-                            {{ $settings['banner_title'] ?? 'WELCOME TO BRIGHT' }} <br>
-                            <span class="text-[#ED1C24]">{{ strtoupper($featuredProd['name'] ?? 'S.A.S TRI-PLY CLAD.') }}</span>
-                        </h1>
-
-                        <p class="mt-4 text-base md:text-lg text-[#4C5462] font-medium leading-relaxed max-w-xl">
-                            {{ $featuredProd['subtitle'] ?? ($settings['banner_subtitle'] ?? 'Engineered For Healthier, Faster Indian Cooking with S.A.S Tri-Ply Cladding') }}.
-                        </p>
-
-                        <div class="mt-4 space-y-2 font-semibold text-sm md:text-base text-slate-800">
-                            <div class="flex items-center gap-2">
-                                <span class="text-[#ED1C24] font-bold">✓</span>
-                                <span>{{ $settings['hero_bullet_1'] ?? 'Food Grade SS 304 cooking surface — 100% reaction-free' }}</span>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <span class="text-[#ED1C24] font-bold">✓</span>
-                                <span>{{ $settings['hero_bullet_2'] ?? '99.5% pure aluminium thermal core — 25% faster heat, zero hotspots' }}</span>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <span class="text-[#ED1C24] font-bold">✓</span>
-                                <span>{{ $settings['hero_bullet_3'] ?? 'Magnetic induction base — Gas, Induction & Dishwasher ready' }}</span>
-                            </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[#ED1C24] font-bold">✓</span>
+                            <span>{{ $settings['hero_bullet_2'] ?? '99.5% pure aluminium thermal core — 25% faster heat, zero hotspots' }}</span>
                         </div>
-
-                        <!-- Category Quick Pills -->
-                        <div class="mt-5 flex flex-wrap items-center gap-2">
-                            <a href="{{ route('catalog', ['category' => 'non-stick']) }}" class="px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-[#ED1C24] hover:text-white text-[#1A1715] text-xs font-bold uppercase tracking-wider border border-black/10 shadow-xs transition-all">Non-Stick</a>
-                            <a href="{{ route('catalog', ['category' => 'hard-anodised']) }}" class="px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-[#ED1C24] hover:text-white text-[#1A1715] text-xs font-bold uppercase tracking-wider border border-black/10 shadow-xs transition-all">Hard Anodised</a>
-                            <a href="{{ route('catalog', ['category' => 'tri-ply']) }}" class="px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-[#ED1C24] hover:text-white text-[#1A1715] text-xs font-bold uppercase tracking-wider border border-black/10 shadow-xs transition-all">S.A.S Tri-Ply</a>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[#ED1C24] font-bold">✓</span>
+                            <span>{{ $settings['hero_bullet_3'] ?? 'Magnetic induction base — Gas, Induction & Dishwasher ready' }}</span>
                         </div>
                     </div>
 
-                    @if($showHeroShowcase)
-                    <!-- Interactive Hero Cookware Product Visualizer & Rotator -->
-                    <div class="{{ $heroPos === 'left' ? 'lg:col-span-6 lg:order-1' : ($heroPos === 'center' ? 'lg:col-span-5' : 'lg:col-span-5 lg:order-2') }} w-full flex justify-center">
-                        <div id="hero-product-showcase"
-                             class="w-full max-w-md rounded-3xl bg-white/85 backdrop-blur-md border border-black/10 shadow-2xl p-4 sm:p-5 space-y-3 pointer-events-auto transition-transform duration-300"
-                             style="transform: translate({{ $heroOffX }}px, {{ $heroOffY }}px);"
-                             data-auto-rotate="{{ $heroAutoRotate ? '1' : '0' }}"
-                             data-rotate-speed="{{ $heroRotSpeed }}">
-                            <div class="flex items-center justify-between text-[11px] font-heading uppercase tracking-wider gap-2">
-                                <span class="px-2.5 py-0.5 rounded-full bg-[#ED1C24]/10 text-[#ED1C24] font-bold truncate">
-                                    {{ $featuredProd['series'] ?? 'Featured Cookware' }}
-                                </span>
-                                <span id="hero-angle-readout" class="font-mono text-slate-500 font-semibold shrink-0">0° Angle</span>
-                            </div>
-
-                            <!-- Rotatable Product Stage -->
-                            <div class="relative aspect-4/3 rounded-2xl bg-[#EFECE0] overflow-hidden flex items-center justify-center p-4 border border-black/5" style="perspective: 900px;">
-                                <img id="hero-showcase-img"
-                                     src="{{ asset($heroImg) }}"
-                                     alt="{{ $featuredProd['name'] ?? 'Bright Cookware Showcase' }}"
-                                     class="max-h-full max-w-full object-contain rounded-xl shadow-lg transition-transform duration-200 will-change-transform"
-                                     style="transform: rotateY(0deg) rotate(0deg);">
-
-                                <!-- Quick Reposition / Rotate Controls -->
-                                <div class="absolute bottom-2.5 right-2.5 flex items-center gap-1.5">
-                                    <button type="button" id="hero-rotate-left" class="size-8 rounded-lg bg-[#1A1715]/85 hover:bg-[#ED1C24] text-white text-xs font-bold flex items-center justify-center cursor-pointer transition-colors" title="Rotate Left">↺</button>
-                                    <button type="button" id="hero-rotate-toggle" class="px-2.5 h-8 rounded-lg bg-[#1A1715]/85 hover:bg-[#ED1C24] text-white text-[10px] font-bold uppercase tracking-wider cursor-pointer transition-colors">{{ $heroAutoRotate ? 'Pause' : 'Auto 360°' }}</button>
-                                    <button type="button" id="hero-rotate-right" class="size-8 rounded-lg bg-[#1A1715]/85 hover:bg-[#ED1C24] text-white text-xs font-bold flex items-center justify-center cursor-pointer transition-colors" title="Rotate Right">↻</button>
-                                </div>
-                            </div>
-
-                            <!-- Default Featured Product Bar -->
-                            @if($featuredProd)
-                                <div class="flex items-center justify-between gap-2 pt-1 border-t border-black/10">
-                                    <div class="min-w-0">
-                                        <a href="{{ route('product.show', $featuredProd['slug']) }}" class="text-xs font-bold text-[#1A1715] hover:text-[#ED1C24] truncate block">
-                                            {{ $featuredProd['name'] }}
-                                        </a>
-                                        <span class="text-xs font-heading font-extrabold text-[#ED1C24]">₹{{ number_format($featuredProd['price'] ?? 0) }}</span>
-                                        <span class="text-[10px] text-slate-500 ml-1">{{ $featuredProd['diameter'] ?? '' }}</span>
-                                    </div>
-                                    <div class="flex items-center gap-1.5 shrink-0">
-                                        <a href="{{ route('product.show', $featuredProd['slug']) }}" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#1A1715] text-[10px] font-bold uppercase">View</a>
-                                        <button type="button" data-add-to-cart data-product-id="{{ $featuredProd['id'] }}" class="px-2.5 py-1 rounded-lg bg-[#ED1C24] hover:bg-red-700 text-white text-[10px] font-bold uppercase cursor-pointer">+ Bag</button>
-                                    </div>
-                                </div>
-                            @endif
-
-                            <!-- Angle Scrubber + Thumbnail Strip -->
-                            <div class="space-y-2">
-                                <div class="flex items-center gap-2">
-                                    <span class="text-[10px] font-bold uppercase text-slate-500 shrink-0">Angle</span>
-                                    <input type="range" id="hero-angle-slider" min="-180" max="180" value="0" class="w-full accent-[#ED1C24] cursor-pointer h-1.5">
-                                </div>
-                                <div class="flex items-center gap-2 overflow-x-auto pb-0.5">
-                                    @foreach($heroGallery as $gIdx => $gImg)
-                                        <button type="button" data-hero-thumb="{{ asset($gImg) }}" class="hero-thumb-btn size-12 rounded-xl overflow-hidden border-2 p-0.5 bg-white shrink-0 cursor-pointer transition-all {{ $gIdx === 0 ? 'border-[#ED1C24] ring-2 ring-red-400/40' : 'border-slate-200 opacity-80 hover:opacity-100' }}">
-                                            <img src="{{ asset($gImg) }}" alt="Angle {{ $gIdx + 1 }}" class="size-full object-cover rounded-lg">
-                                        </button>
-                                    @endforeach
-                                </div>
-                            </div>
-                        </div>
+                    <!-- Category Quick Pills -->
+                    <div class="mt-4 flex flex-wrap items-center gap-2">
+                        <a href="{{ route('catalog', ['category' => 'non-stick']) }}" class="px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-[#ED1C24] hover:text-white text-[#1A1715] text-xs font-bold uppercase tracking-wider border border-black/10 shadow-xs transition-all">Non-Stick</a>
+                        <a href="{{ route('catalog', ['category' => 'hard-anodised']) }}" class="px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-[#ED1C24] hover:text-white text-[#1A1715] text-xs font-bold uppercase tracking-wider border border-black/10 shadow-xs transition-all">Hard Anodised</a>
+                        <a href="{{ route('catalog', ['category' => 'tri-ply']) }}" class="px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-[#ED1C24] hover:text-white text-[#1A1715] text-xs font-bold uppercase tracking-wider border border-black/10 shadow-xs transition-all">S.A.S Tri-Ply</a>
                     </div>
-                    @endif
                 </div>
 
                 <!-- Hero Bottom Details & CTAs -->
