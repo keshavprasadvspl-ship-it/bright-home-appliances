@@ -909,18 +909,18 @@ export class PalmoUtensilSequence {
 
             // =========================================================================
             // PHASE 2: BENEFITS ORBIT (p: 0.18 -> 0.58)
-            // Centered 3D Cookware; 4 circular badges gracefully orbit around it
+            // Centered slightly lower so top headline stays 100% unobstructed
             // =========================================================================
             } else if (p >= 0.18 && p < 0.58) {
                 const subP = (p - 0.18) / 0.40;
 
-                activeModel.position.set(0, 0, 0);
+                activeModel.position.set(0, isMobile ? -1.2 : -1.5, 0);
                 activeModel.rotation.x = 0.38 + mouseTiltX;
                 activeModel.rotation.y = 0.50 + (subP * Math.PI * 1.25) + mouseTiltY;
                 activeModel.rotation.z = Math.sin(subP * Math.PI) * 0.06;
 
-                // Benefits scale: ~0.80x
-                const orbitScale = (isMobile ? 0.70 : 0.80) * scaleMult;
+                // Benefits scale: ~0.76x
+                const orbitScale = (isMobile ? 0.66 : 0.76) * scaleMult;
                 activeModel.scale.setScalar(orbitScale);
 
                 if (this.contactShadowMesh) {
@@ -1013,33 +1013,34 @@ export class PalmoUtensilSequence {
         const b3 = this.badges[2];
         const b4 = this.badges[3];
 
-        const xMult = isMobile ? 0.50 : 0.90;
-        const yMult = isMobile ? 0.60 : 0.90;
+        const xMult = isMobile ? 0.55 : 1.0;
+        const yMult = isMobile ? 0.65 : 1.0;
 
-        // Badge 1 (Top Left)
-        const b1X = (-24 + Math.sin(progress * Math.PI) * 4) * xMult;
-        const b1Y = (-16 + Math.cos(progress * Math.PI * 1.5) * 5) * yMult;
+        // Positioned inside top-[30vh]..bottom-8 container so top headline is NEVER overlapped
+        // Badge 1 (Upper Left of pan)
+        const b1X = (-26 + Math.sin(progress * Math.PI) * 3) * xMult;
+        const b1Y = (-6 + Math.cos(progress * Math.PI * 1.5) * 3.5) * yMult;
         const b1Rot = -3 + Math.sin(progress * 4) * 2;
         b1.style.transform = `translate3d(${b1X}vw, ${b1Y}vh, 0) rotate(${b1Rot}deg)`;
         b1.style.opacity = `${Math.min(1, progress * 4)}`;
 
-        // Badge 2 (Top Right)
-        const b2X = (24 - Math.cos(progress * Math.PI) * 4) * xMult;
-        const b2Y = (-14 + Math.sin(progress * Math.PI * 1.5) * 5) * yMult;
+        // Badge 2 (Upper Right of pan)
+        const b2X = (26 - Math.cos(progress * Math.PI) * 3) * xMult;
+        const b2Y = (-6 + Math.sin(progress * Math.PI * 1.5) * 3.5) * yMult;
         const b2Rot = 3 + Math.cos(progress * 4) * 2;
         b2.style.transform = `translate3d(${b2X}vw, ${b2Y}vh, 0) rotate(${b2Rot}deg)`;
         b2.style.opacity = `${Math.min(1, progress * 4)}`;
 
-        // Badge 3 (Bottom Left)
-        const b3X = (-22 + Math.cos(progress * Math.PI) * 3) * xMult;
-        const b3Y = (16 - Math.sin(progress * Math.PI * 1.5) * 4) * yMult;
+        // Badge 3 (Lower Left of pan)
+        const b3X = (-24 + Math.cos(progress * Math.PI) * 3) * xMult;
+        const b3Y = (14 - Math.sin(progress * Math.PI * 1.5) * 3.5) * yMult;
         const b3Rot = -2 + Math.sin(progress * 3) * 2;
         b3.style.transform = `translate3d(${b3X}vw, ${b3Y}vh, 0) rotate(${b3Rot}deg)`;
         b3.style.opacity = `${Math.min(1, progress * 4)}`;
 
-        // Badge 4 (Bottom Right)
-        const b4X = (22 - Math.sin(progress * Math.PI) * 3) * xMult;
-        const b4Y = (15 + Math.cos(progress * Math.PI * 1.5) * 4) * yMult;
+        // Badge 4 (Lower Right of pan)
+        const b4X = (24 - Math.sin(progress * Math.PI) * 3) * xMult;
+        const b4Y = (14 + Math.cos(progress * Math.PI * 1.5) * 3.5) * yMult;
         const b4Rot = 3 - Math.cos(progress * 3) * 2;
         b4.style.transform = `translate3d(${b4X}vw, ${b4Y}vh, 0) rotate(${b4Rot}deg)`;
         b4.style.opacity = `${Math.min(1, progress * 4)}`;
