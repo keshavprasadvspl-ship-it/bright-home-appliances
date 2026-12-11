@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\User;
 use App\Services\SiteConfigService;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class AdminController extends Controller
 {
@@ -14,14 +17,30 @@ class AdminController extends Controller
     {
         $settings = SiteConfigService::getSettings();
         $products = SiteConfigService::getProducts();
-        
+
         $categories = [];
         foreach ($products as $p) {
             $cat = $p['category'] ?? 'other';
             $categories[$cat] = ($categories[$cat] ?? 0) + 1;
         }
 
-        return view('admin.dashboard', compact('settings', 'products', 'categories'));
+        $orders = SiteConfigService::getOrders();
+        $inquiries = SiteConfigService::getBulkInquiries();
+        $contacts = SiteConfigService::getContacts();
+        $warranties = SiteConfigService::getWarranties();
+        $coupons = SiteConfigService::getCoupons();
+        $deployLogs = SiteConfigService::getDeployLogs();
+
+        $stats = [
+            'orders_count' => count($orders),
+            'pending_orders' => count(array_filter($orders, fn ($o) => ($o['status'] ?? 'pending') === 'pending')),
+            'inquiries_count' => count($inquiries) + count($contacts),
+            'warranties_count' => count($warranties),
+            'active_coupons' => count(array_filter($coupons, fn ($c) => !empty($c['is_active']))),
+            'latest_deploy' => $deployLogs[0] ?? null,
+        ];
+
+        return view('admin.dashboard', compact('settings', 'products', 'categories', 'stats'));
     }
 
     /**
@@ -61,6 +80,8 @@ class AdminController extends Controller
             'logo_url' => 'nullable|string|max:255',
             'emblem_url' => 'nullable|string|max:255',
             'default_theme' => 'nullable|string|in:day,night,bright,light',
+            'free_shipping_min' => 'nullable|numeric|min:0',
+            'warranty_years' => 'nullable|integer|min:1|max:25',
         ]);
 
         // Handle uploaded logo if provided
@@ -71,7 +92,8 @@ class AdminController extends Controller
             $validated['logo_url'] = '/images/' . $fileName;
         }
 
-        SiteConfigService::saveSettings($validated);
+        $merged = array_merge(SiteConfigService::getSettings(), array_filter($validated, fn ($v) => $v !== null));
+        SiteConfigService::saveSettings($merged);
 
         return redirect()->route('admin.settings')->with('success', 'Theme & Website settings saved successfully! Live preview updated.');
     }
@@ -729,5 +751,349 @@ class AdminController extends Controller
             'is_visible' => $request->has('is_visible'),
             'show_on_home' => $request->has('show_on_home'),
         ];
+    }
+
+    /**
+     * Orders, Bulk Inquiries, Contacts & Warranties CRM
+     */
+    public function orders()
+    {
+        $orders = SiteConfigService::getOrders();
+        $bulkInquiries = SiteConfigService::getBulkInquiries();
+        $contacts = SiteConfigService::getContacts();
+        $warranties = SiteConfigService::getWarranties();
+
+        return view('admin.orders', compact('orders', 'bulkInquiries', 'contacts', 'warranties'));
+    }
+
+    public function updateOrderStatus(Request $request, string $orderNumber)
+    {
+        $validated = $request->validate([
+            'status' => 'required|string|in:pending,confirmed,shipped,delivered,cancelled',
+        ]);
+
+        SiteConfigService::updateOrderStatus($orderNumber, $validated['status']);
+
+        return redirect()->route('admin.orders')->with('success', "Order {$orderNumber} status updated to " . ucfirst($validated['status']) . '.');
+    }
+
+    public function exportOrdersCsv()
+    {
+        $orders = SiteConfigService::getOrders();
+        $headers = [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => 'attachment; filename="bright-home-orders-' . date('Y-m-d') . '.csv"',
+        ];
+
+        $callback = function () use ($orders) {
+            $out = fopen('php://output', 'w');
+            fputcsv($out, ['Order Number', 'Date', 'Customer Name', 'Email', 'Phone', 'City', 'State', 'Payment Method', 'Subtotal', 'Discount', 'Shipping', 'Total', 'Status', 'Items']);
+            foreach ($orders as $order) {
+                $cust = $order['customer'] ?? [];
+                $items = collect($order['items'] ?? [])->map(fn ($i) => ($i['name'] ?? 'Item') . ' x' . ($i['quantity'] ?? 1))->implode('; ');
+                fputcsv($out, [
+                    $order['order_number'] ?? '',
+                    $order['date'] ?? '',
+                    trim(($cust['first_name'] ?? '') . ' ' . ($cust['last_name'] ?? '')),
+                    $cust['email'] ?? '',
+                    $cust['phone'] ?? '',
+                    $cust['city'] ?? '',
+                    $cust['state'] ?? '',
+                    $order['payment_method'] ?? '',
+                    $order['subtotal'] ?? 0,
+                    $order['discount'] ?? 0,
+                    $order['shipping'] ?? 0,
+                    $order['total'] ?? 0,
+                    $order['status'] ?? 'pending',
+                    $items,
+                ]);
+            }
+            fclose($out);
+        };
+
+        return response()->stream($callback, 200, $headers);
+    }
+
+    public function updateBulkInquiryStatus(Request $request, string $id)
+    {
+        $validated = $request->validate([
+            'status' => 'required|string|in:new,quoted,closed',
+        ]);
+
+        SiteConfigService::updateBulkInquiryStatus($id, $validated['status']);
+
+        return redirect()->route('admin.orders')->with('success', 'Bulk inquiry status updated.');
+    }
+
+    public function deleteContact(string $id)
+    {
+        SiteConfigService::deleteContact($id);
+        return redirect()->route('admin.orders')->with('success', 'Contact message deleted.');
+    }
+
+    /**
+     * Coupons & Shipping Threshold Manager
+     */
+    public function coupons()
+    {
+        $coupons = SiteConfigService::getCoupons();
+        $settings = SiteConfigService::getSettings();
+        return view('admin.coupons', compact('coupons', 'settings'));
+    }
+
+    public function storeCoupon(Request $request)
+    {
+        $validated = $request->validate([
+            'code' => 'required|string|max:32',
+            'type' => 'required|string|in:percent,flat',
+            'value' => 'required|numeric|min:1',
+            'min_order' => 'nullable|numeric|min:0',
+            'description' => 'nullable|string|max:200',
+        ]);
+
+        SiteConfigService::saveCoupon([
+            'code' => strtoupper(trim($validated['code'])),
+            'type' => $validated['type'],
+            'value' => (float) $validated['value'],
+            'min_order' => (float) ($validated['min_order'] ?? 0),
+            'is_active' => $request->has('is_active'),
+            'description' => $validated['description'] ?? '',
+        ]);
+
+        return redirect()->route('admin.coupons')->with('success', 'Promo coupon saved.');
+    }
+
+    public function updateShippingThreshold(Request $request)
+    {
+        $validated = $request->validate([
+            'free_shipping_min' => 'required|numeric|min:0',
+        ]);
+
+        $settings = SiteConfigService::getSettings();
+        $settings['free_shipping_min'] = (float) $validated['free_shipping_min'];
+        SiteConfigService::saveSettings($settings);
+
+        return redirect()->route('admin.coupons')->with('success', 'Free shipping threshold updated.');
+    }
+
+    public function deleteCoupon(string $code)
+    {
+        SiteConfigService::deleteCoupon($code);
+        return redirect()->route('admin.coupons')->with('success', 'Coupon deleted.');
+    }
+
+    /**
+     * Culinary Recipes Manager
+     */
+    public function recipes()
+    {
+        $recipes = SiteConfigService::getRecipes();
+        return view('admin.recipes', compact('recipes'));
+    }
+
+    public function storeRecipe(Request $request)
+    {
+        $validated = $request->validate([
+            'id' => 'nullable|integer',
+            'title' => 'required|string|max:160',
+            'cookware' => 'required|string|max:160',
+            'prep_time' => 'nullable|string|max:80',
+            'cook_time' => 'nullable|string|max:80',
+            'difficulty' => 'nullable|string|max:80',
+            'image' => 'nullable|string|max:255',
+            'description' => 'required|string',
+            'ingredients' => 'nullable|string',
+            'steps' => 'nullable|string',
+        ]);
+
+        $ingredients = array_values(array_filter(array_map('trim', explode("\n", (string) ($validated['ingredients'] ?? '')))));
+        $steps = array_values(array_filter(array_map('trim', explode("\n", (string) ($validated['steps'] ?? '')))));
+
+        SiteConfigService::saveRecipe([
+            'id' => $validated['id'] ?? null,
+            'title' => $validated['title'],
+            'cookware' => $validated['cookware'],
+            'prep_time' => $validated['prep_time'] ?: '15 mins',
+            'cook_time' => $validated['cook_time'] ?: '15 mins',
+            'difficulty' => $validated['difficulty'] ?: 'Classic Indian',
+            'image' => $validated['image'] ?: '/images/bright_kadai.jpg',
+            'description' => $validated['description'],
+            'ingredients' => $ingredients,
+            'steps' => $steps,
+        ]);
+
+        return redirect()->route('admin.recipes')->with('success', 'Recipe saved cleanly.');
+    }
+
+    public function deleteRecipe(int $id)
+    {
+        SiteConfigService::deleteRecipe($id);
+        return redirect()->route('admin.recipes')->with('success', 'Recipe removed.');
+    }
+
+    /**
+     * Media Library for public/images
+     */
+    public function media()
+    {
+        $imageDir = public_path('images');
+        $files = [];
+        $protectedNames = [
+            'bright_logo.jpg',
+            'bright_logo_header.jpg',
+            'bright_kadai.jpg',
+            'cast_iron_skillet.jpg',
+            'cast_iron_tawa.jpg',
+            'tri_ply_cooker.jpg',
+            'bright_banner_main.jpg',
+            'bright_banner_nonstick.jpg',
+            'bright_banner_anodized.jpg',
+            'bright_banner_triply.jpg',
+        ];
+
+        if (is_dir($imageDir)) {
+            foreach (scandir($imageDir) as $entry) {
+                if ($entry === '.' || $entry === '..') {
+                    continue;
+                }
+                $full = $imageDir . DIRECTORY_SEPARATOR . $entry;
+                if (!is_file($full)) {
+                    continue;
+                }
+                $ext = strtolower(pathinfo($entry, PATHINFO_EXTENSION));
+                if (!in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif', 'svg'], true)) {
+                    continue;
+                }
+                $files[] = [
+                    'name' => $entry,
+                    'url' => '/images/' . $entry,
+                    'size' => filesize($full),
+                    'modified' => date('d M Y, h:i A', filemtime($full)),
+                    'protected' => in_array($entry, $protectedNames, true),
+                ];
+            }
+        }
+
+        usort($files, fn ($a, $b) => strcmp($a['name'], $b['name']));
+
+        return view('admin.media', compact('files'));
+    }
+
+    public function uploadMedia(Request $request)
+    {
+        $request->validate([
+            'image_file' => 'required|image|mimes:jpg,jpeg,png,webp,gif,svg|max:5120',
+            'custom_name' => 'nullable|string|max:80',
+        ]);
+
+        $file = $request->file('image_file');
+        $ext = strtolower($file->getClientOriginalExtension());
+        $base = trim((string) $request->input('custom_name', ''));
+        $slugBase = $base !== '' ? \Illuminate\Support\Str::slug($base, '_') : \Illuminate\Support\Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME), '_');
+        $filename = ($slugBase ?: 'media') . '_' . time() . '.' . $ext;
+
+        $file->move(public_path('images'), $filename);
+
+        return redirect()->route('admin.media')->with('success', 'Uploaded /images/' . $filename);
+    }
+
+    public function deleteMedia(Request $request)
+    {
+        $filename = basename((string) $request->input('filename', ''));
+        $protectedNames = [
+            'bright_logo.jpg',
+            'bright_logo_header.jpg',
+            'bright_kadai.jpg',
+            'cast_iron_skillet.jpg',
+            'cast_iron_tawa.jpg',
+            'tri_ply_cooker.jpg',
+            'bright_banner_main.jpg',
+            'bright_banner_nonstick.jpg',
+            'bright_banner_anodized.jpg',
+            'bright_banner_triply.jpg',
+        ];
+
+        if ($filename === '' || in_array($filename, $protectedNames, true)) {
+            return redirect()->route('admin.media')->with('error', 'Core brand assets are protected and cannot be deleted.');
+        }
+
+        $target = public_path('images' . DIRECTORY_SEPARATOR . $filename);
+        if (is_file($target)) {
+            unlink($target);
+            return redirect()->route('admin.media')->with('success', "Deleted {$filename} from media library.");
+        }
+
+        return redirect()->route('admin.media')->with('error', 'Media file not found.');
+    }
+
+    /**
+     * Admin Account Security & Team Users
+     */
+    public function account()
+    {
+        $currentUser = Auth::user();
+        try {
+            $users = User::orderBy('id')->get();
+        } catch (\Throwable $e) {
+            $users = collect();
+        }
+
+        return view('admin.account', compact('currentUser', 'users'));
+    }
+
+    public function updateAccount(Request $request)
+    {
+        $user = Auth::user();
+        $validated = $request->validate([
+            'name' => 'required|string|max:120',
+            'email' => 'required|email|max:160|unique:users,email,' . $user->id,
+            'current_password' => 'nullable|string',
+            'new_password' => 'nullable|string|min:6|confirmed',
+        ]);
+
+        if (!empty($validated['new_password'])) {
+            if (!empty($validated['current_password']) && !Hash::check($validated['current_password'], $user->password)) {
+                return redirect()->route('admin.account')->with('error', 'Current password did not match.');
+            }
+            $user->password = Hash::make($validated['new_password']);
+        }
+
+        $user->name = $validated['name'];
+        $user->email = $validated['email'];
+        $user->save();
+
+        return redirect()->route('admin.account')->with('success', 'Your administrator profile has been updated.');
+    }
+
+    public function storeAdminUser(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:120',
+            'email' => 'required|email|max:160|unique:users,email',
+            'password' => 'required|string|min:6',
+        ]);
+
+        User::create([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'password' => Hash::make($validated['password']),
+        ]);
+
+        return redirect()->route('admin.account')->with('success', 'New administrator account created.');
+    }
+
+    public function deleteAdminUser(int $id)
+    {
+        if (Auth::id() === $id) {
+            return redirect()->route('admin.account')->with('error', 'You cannot delete the currently signed-in administrator account.');
+        }
+
+        $target = User::find($id);
+        if (!$target) {
+            return redirect()->route('admin.account')->with('error', 'User not found.');
+        }
+
+        $target->delete();
+        return redirect()->route('admin.account')->with('success', 'Administrator user removed.');
     }
 }

@@ -1,0 +1,104 @@
+@extends('admin.layout')
+
+@section('title', 'Coupons & Shipping Manager')
+@section('page_title', 'Promo Coupons & Shipping Rules')
+
+@section('content')
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- Create Coupon & Shipping Rule -->
+    <div class="space-y-6">
+        <div class="p-6 rounded-2xl bg-[#1E293B] border border-slate-800">
+            <h3 class="text-base font-bold text-white mb-4">Add or Update Promo Coupon</h3>
+            <form action="{{ route('admin.coupons.store') }}" method="POST" class="space-y-3">
+                @csrf
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Coupon Code</label>
+                    <input type="text" name="code" placeholder="e.g. FESTIVE15" required class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm uppercase font-mono text-white">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Discount Type</label>
+                        <select name="type" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+                            <option value="percent">Percentage (%)</option>
+                            <option value="flat">Flat Amount (Rs.)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Value</label>
+                        <input type="number" step="0.01" name="value" placeholder="15" required class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Minimum Order Subtotal (Rs.)</label>
+                    <input type="number" step="1" name="min_order" value="0" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Description</label>
+                    <input type="text" name="description" placeholder="15% off festive kitchenware upgrade" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+                </div>
+                <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer pt-1">
+                    <input type="checkbox" name="is_active" value="1" checked class="rounded bg-slate-800 border-slate-700 text-red-600">
+                    <span>Active in Storefront Checkout</span>
+                </label>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-semibold cursor-pointer">
+                    Save Coupon
+                </button>
+            </form>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[#1E293B] border border-slate-800">
+            <h3 class="text-base font-bold text-white mb-2">Free Shipping Threshold</h3>
+            <p class="text-xs text-slate-400 mb-4">Orders above this amount receive complimentary shipping in Cart &amp; Checkout.</p>
+            <form action="{{ route('admin.coupons.shipping') }}" method="POST" class="flex gap-2">
+                @csrf
+                <input type="number" name="free_shipping_min" value="{{ $settings['free_shipping_min'] ?? 999 }}" min="0" class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+                <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold cursor-pointer">
+                    Save
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Active Coupons List -->
+    <div class="lg:col-span-2 p-6 rounded-2xl bg-[#1E293B] border border-slate-800">
+        <h3 class="text-base font-bold text-white mb-4">Configured Promo Codes ({{ count($coupons) }})</h3>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+                <thead class="text-slate-400 border-b border-slate-800">
+                    <tr>
+                        <th class="py-2.5 pr-4">Code</th>
+                        <th class="py-2.5 pr-4">Discount</th>
+                        <th class="py-2.5 pr-4">Min Order</th>
+                        <th class="py-2.5 pr-4">Status</th>
+                        <th class="py-2.5 pr-4">Description</th>
+                        <th class="py-2.5">Action</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/70">
+                    @foreach($coupons as $c)
+                        <tr>
+                            <td class="py-3 pr-4 font-mono font-bold text-white">{{ $c['code'] }}</td>
+                            <td class="py-3 pr-4 text-emerald-300 font-semibold">
+                                {{ ($c['type'] ?? 'percent') === 'percent' ? ($c['value'] . '% OFF') : ('Rs. ' . number_format((float) $c['value']) . ' OFF') }}
+                            </td>
+                            <td class="py-3 pr-4 text-slate-300">Rs. {{ number_format((float) ($c['min_order'] ?? 0)) }}</td>
+                            <td class="py-3 pr-4">
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold {{ !empty($c['is_active']) ? 'bg-emerald-500/15 text-emerald-300' : 'bg-slate-800 text-slate-400' }}">
+                                    {{ !empty($c['is_active']) ? 'ACTIVE' : 'DISABLED' }}
+                                </span>
+                            </td>
+                            <td class="py-3 pr-4 text-slate-400">{{ $c['description'] ?? '' }}</td>
+                            <td class="py-3">
+                                <form action="{{ route('admin.coupons.delete', $c['code']) }}" method="POST" onsubmit="return confirm('Delete coupon {{ $c['code'] }}?');">
+                                    @csrf
+                                    <button type="submit" class="text-red-400 hover:text-red-300 cursor-pointer">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+@endsection

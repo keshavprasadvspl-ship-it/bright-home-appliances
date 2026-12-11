@@ -35,8 +35,50 @@
                     </svg>
                     <span>Add Product</span>
                 </a>
+                <a href="{{ route('admin.deploy') }}" class="px-4 py-2.5 rounded-xl bg-slate-700/80 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition-colors border border-slate-600 flex items-center gap-2">
+                    <span>Git Deploy &amp; Backup</span>
+                </a>
             </div>
         </div>
+    </div>
+
+    <!-- Operations & Git Quick Bar -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a href="{{ route('admin.orders') }}" class="p-4 rounded-2xl bg-[#1E293B] border border-slate-800 hover:border-slate-700 transition-colors flex items-center justify-between">
+            <div>
+                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Customer Orders</span>
+                <span class="text-2xl font-extrabold text-white mt-1 block">{{ $stats['orders_count'] ?? 0 }}</span>
+                <span class="text-xs text-amber-400 mt-0.5 block">{{ $stats['pending_orders'] ?? 0 }} pending</span>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-semibold">Manage →</span>
+        </a>
+
+        <a href="{{ route('admin.orders') }}" class="p-4 rounded-2xl bg-[#1E293B] border border-slate-800 hover:border-slate-700 transition-colors flex items-center justify-between">
+            <div>
+                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Leads &amp; Warranties</span>
+                <span class="text-2xl font-extrabold text-white mt-1 block">{{ $stats['inquiries_count'] ?? 0 }}</span>
+                <span class="text-xs text-emerald-400 mt-0.5 block">{{ $stats['warranties_count'] ?? 0 }} warranties</span>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-semibold">View →</span>
+        </a>
+
+        <a href="{{ route('admin.coupons') }}" class="p-4 rounded-2xl bg-[#1E293B] border border-slate-800 hover:border-slate-700 transition-colors flex items-center justify-between">
+            <div>
+                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Active Coupons</span>
+                <span class="text-2xl font-extrabold text-white mt-1 block">{{ $stats['active_coupons'] ?? 0 }}</span>
+                <span class="text-xs text-slate-400 mt-0.5 block">Free ship ≥ Rs. {{ $settings['free_shipping_min'] ?? 999 }}</span>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-semibold">Edit →</span>
+        </a>
+
+        <a href="{{ route('admin.deploy') }}" class="p-4 rounded-2xl bg-[#1E293B] border border-slate-800 hover:border-slate-700 transition-colors flex items-center justify-between">
+            <div>
+                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Git Branch ({{ $settings['git_branch'] ?? 'main' }})</span>
+                <span class="text-lg font-extrabold text-emerald-400 mt-1 block font-mono">{{ $stats['latest_deploy']['commit'] ?? 'Ready' }}</span>
+                <span class="text-xs text-slate-400 mt-0.5 block truncate max-w-[160px]">{{ $stats['latest_deploy']['timestamp'] ?? 'No deploy logged' }}</span>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-lg bg-red-600/20 text-red-300 border border-red-500/30 font-semibold">Deploy →</span>
+        </a>
     </div>
 
     <!-- Metric Cards Grid -->

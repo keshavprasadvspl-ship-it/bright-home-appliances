@@ -1,3 +1,4 @@
+@php($settings = $settings ?? \App\Services\SiteConfigService::getSettings())
 <!DOCTYPE html>
 <html lang="en" class="h-full bg-slate-900 text-slate-100 antialiased">
 <head>
@@ -90,6 +91,53 @@
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                 </svg>
                 <span>Add New Product</span>
+            </a>
+
+            <div class="pt-3 pb-1 px-3.5 text-[10px] font-bold uppercase tracking-wider text-slate-500">Storefront Operations</div>
+
+            <a href="{{ route('admin.orders') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all {{ request()->routeIs('admin.orders') ? 'bg-red-600 text-white font-semibold shadow-lg shadow-red-600/30' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                <svg class="size-4.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+                <span>Orders &amp; Inquiries</span>
+                <span class="ml-auto text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-bold">{{ count(\App\Services\SiteConfigService::getOrders()) }}</span>
+            </a>
+
+            <a href="{{ route('admin.coupons') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all {{ request()->routeIs('admin.coupons') ? 'bg-red-600 text-white font-semibold shadow-lg shadow-red-600/30' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                <svg class="size-4.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                </svg>
+                <span>Coupons &amp; Shipping</span>
+            </a>
+
+            <a href="{{ route('admin.recipes') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all {{ request()->routeIs('admin.recipes') ? 'bg-red-600 text-white font-semibold shadow-lg shadow-red-600/30' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                <svg class="size-4.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+                <span>Heirloom Recipes</span>
+            </a>
+
+            <a href="{{ route('admin.media') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all {{ request()->routeIs('admin.media') ? 'bg-red-600 text-white font-semibold shadow-lg shadow-red-600/30' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                <svg class="size-4.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>Media Library</span>
+            </a>
+
+            <div class="pt-3 pb-1 px-3.5 text-[10px] font-bold uppercase tracking-wider text-slate-500">System &amp; Deployment</div>
+
+            <a href="{{ route('admin.deploy') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all {{ request()->routeIs('admin.deploy') ? 'bg-red-600 text-white font-semibold shadow-lg shadow-red-600/30' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                <svg class="size-4.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>Git Deploy &amp; Cache</span>
+            </a>
+
+            <a href="{{ route('admin.account') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all {{ request()->routeIs('admin.account') ? 'bg-red-600 text-white font-semibold shadow-lg shadow-red-600/30' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                <svg class="size-4.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+                <span>Account &amp; Security</span>
             </a>
         </nav>
 

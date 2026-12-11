@@ -44,7 +44,11 @@ Route::post('/api/cart/remove', [CartController::class, 'remove'])->name('cart.r
 Route::post('/api/coupon/apply', [CartController::class, 'applyCoupon'])->name('coupon.apply');
 
 use App\Http\Controllers\AdminAuthController;
+use App\Http\Controllers\AdminDeployController;
 use App\Http\Middleware\AdminAuthMiddleware;
+
+// Automated Git Deploy Webhook (verified via secret signature/token)
+Route::post('/api/deploy/webhook', [AdminDeployController::class, 'webhook'])->name('deploy.webhook');
 
 // Admin Authentication Routes (Public)
 Route::get('/admin/login', [AdminAuthController::class, 'showLoginForm'])->name('admin.login');
@@ -88,4 +92,41 @@ Route::prefix('admin')->middleware(AdminAuthMiddleware::class)->group(function (
     
     // Reset to official defaults
     Route::post('/reset-defaults', [AdminController::class, 'resetDefaults'])->name('admin.reset.defaults');
+
+    // Orders, Bulk Inquiries, Contacts & Warranties CRM
+    Route::get('/orders', [AdminController::class, 'orders'])->name('admin.orders');
+    Route::post('/orders/{orderNumber}/status', [AdminController::class, 'updateOrderStatus'])->name('admin.orders.status');
+    Route::get('/orders/export', [AdminController::class, 'exportOrdersCsv'])->name('admin.orders.export');
+    Route::post('/bulk-inquiries/{id}/status', [AdminController::class, 'updateBulkInquiryStatus'])->name('admin.bulk.status');
+    Route::post('/contacts/{id}/delete', [AdminController::class, 'deleteContact'])->name('admin.contacts.delete');
+
+    // Coupons & Shipping Threshold
+    Route::get('/coupons', [AdminController::class, 'coupons'])->name('admin.coupons');
+    Route::post('/coupons', [AdminController::class, 'storeCoupon'])->name('admin.coupons.store');
+    Route::post('/coupons/shipping', [AdminController::class, 'updateShippingThreshold'])->name('admin.coupons.shipping');
+    Route::post('/coupons/{code}/delete', [AdminController::class, 'deleteCoupon'])->name('admin.coupons.delete');
+
+    // Culinary Recipes
+    Route::get('/recipes', [AdminController::class, 'recipes'])->name('admin.recipes');
+    Route::post('/recipes', [AdminController::class, 'storeRecipe'])->name('admin.recipes.store');
+    Route::post('/recipes/{id}/delete', [AdminController::class, 'deleteRecipe'])->name('admin.recipes.delete');
+
+    // Media Library
+    Route::get('/media', [AdminController::class, 'media'])->name('admin.media');
+    Route::post('/media/upload', [AdminController::class, 'uploadMedia'])->name('admin.media.upload');
+    Route::post('/media/delete', [AdminController::class, 'deleteMedia'])->name('admin.media.delete');
+
+    // Git Deploy, Artisan Caches, Maintenance & Backup Center
+    Route::get('/deploy', [AdminDeployController::class, 'index'])->name('admin.deploy');
+    Route::post('/deploy/config', [AdminDeployController::class, 'saveConfig'])->name('admin.deploy.config');
+    Route::post('/deploy/pull', [AdminDeployController::class, 'pullDeploy'])->name('admin.deploy.pull');
+    Route::post('/deploy/artisan', [AdminDeployController::class, 'runArtisan'])->name('admin.deploy.artisan');
+    Route::get('/backup/download', [AdminDeployController::class, 'downloadBackup'])->name('admin.backup.download');
+    Route::post('/backup/restore', [AdminDeployController::class, 'restoreBackup'])->name('admin.backup.restore');
+
+    // Admin Account & Team Users
+    Route::get('/account', [AdminController::class, 'account'])->name('admin.account');
+    Route::post('/account', [AdminController::class, 'updateAccount'])->name('admin.account.update');
+    Route::post('/account/users', [AdminController::class, 'storeAdminUser'])->name('admin.account.users.store');
+    Route::post('/account/users/{id}/delete', [AdminController::class, 'deleteAdminUser'])->name('admin.account.users.delete');
 });

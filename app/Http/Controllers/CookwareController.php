@@ -300,77 +300,7 @@ class CookwareController extends Controller
      */
     public function recipes()
     {
-        $recipes = [
-            [
-                'title' => 'The 60-Second Crispy Paper Roast Dosa',
-                'cookware' => 'Bright Concave Dosa & Roti Tawa (Induction Base)',
-                'prep_time' => '12 hrs fermentation',
-                'cook_time' => '3 mins',
-                'difficulty' => 'Master Technique',
-                'image' => '/images/cast_iron_tawa.jpg',
-                'description' => 'The definitive guide to achieving hotel-grade golden, paper-crisp dosas on heavy gauge induction tawa with pure gingelly oil.',
-                'ingredients' => [
-                    '3 cups Idli Rice (parboiled)',
-                    '1 cup Whole Urad Dal (white)',
-                    '1 tbsp Fenugreek seeds (methi)',
-                    'Rock salt to taste',
-                    'A2 Desi Cow Ghee or Cold-pressed Gingelly Oil'
-                ],
-                'steps' => [
-                    'Heat your Bright Induction Tawa on medium-high flame until a drop of water sizzles and dances.',
-                    'Rub the tawa lightly with half a cut onion dipped in cold-pressed oil.',
-                    'Pour a ladle of smooth fermented batter in the center. In swift, continuous spiral circles, spread outwards.',
-                    'Drizzle 1 tsp of pure cow ghee around the rim and across the surface.',
-                    'Watch the batter turn amber gold. Roll into a crisp restaurant-style golden cone.'
-                ]
-            ],
-            [
-                'title' => 'Slow-Simmered Kadai Paneer in S.A.S Tri-Ply',
-                'cookware' => 'Bright S.A.S Tri-Ply Deep Kadai with Glass Lid',
-                'prep_time' => '15 mins',
-                'cook_time' => '20 mins',
-                'difficulty' => 'Classic Indian',
-                'image' => '/images/bright_kadai.jpg',
-                'description' => 'Experience the rich, aromatic depth of slow-roasted spices and paneer cubes cooked evenly without scorching in edge-to-edge tri-ply clad.',
-                'ingredients' => [
-                    '250g Malai Paneer cubes',
-                    '2 Large Tomatoes pureed',
-                    '1 Bell Pepper & Onion cubed',
-                    '2 tbsp Fresh Kadai Masala (coriander, cumin, red chilies)',
-                    '1 tbsp Kasuri Methi and fresh cream'
-                ],
-                'steps' => [
-                    'Heat 2 tbsp oil in the Bright S.A.S Tri-Ply Kadai on medium flame.',
-                    'Roast coarsely crushed whole spices until deeply aromatic; the aluminium core prevents spices from burning.',
-                    'Add tomato puree and ginger-garlic paste. Cook until glossy oil separates naturally.',
-                    'Toss in crunchy capsicum and soft paneer cubes. Simmer covered with the glass lid for 5 minutes.',
-                    'Finish with crushed kasuri methi and ginger juliennes.'
-                ]
-            ],
-            [
-                'title' => 'Fragrant Awadhi Dum Biryani in Tri-Ply Pressure Cooker',
-                'cookware' => 'Bright Tri-Ply Stainless Steel Pressure Cooker 3L',
-                'prep_time' => '30 mins marination',
-                'cook_time' => '15 mins cooker time',
-                'difficulty' => 'Celebration Feast',
-                'image' => '/images/bright_banner_anodized.jpg',
-                'description' => 'Cook succulent basmati rice and marinated vegetables under sealed pressure with zero burning thanks to the 3-layer encapsulated thermal bottom.',
-                'ingredients' => [
-                    '2 cups Aged Basmati Rice (soaked 30 mins)',
-                    '1.5 cups Diced Mixed Vegetables & Fried Onions (Birista)',
-                    '1/2 cup Hung Curd & Biryani Masala',
-                    'A pinch of Saffron steeped in warm milk',
-                    '2 tbsp Pure Cow Ghee & Mint leaves'
-                ],
-                'steps' => [
-                    'Heat ghee in the Bright Tri-Ply Cooker, temper with whole cinnamon, cardamom, and cloves.',
-                    'Layer the spiced marinated vegetables, topped with half-cooked basmati rice and saffron milk.',
-                    'Lock the outer lid securely with the precision whistle weight in place.',
-                    'Cook on high flame for 1 whistle, then reduce to lowest simmer for 6 minutes.',
-                    'Allow natural steam release. Open to reveal perfectly separated, aromatic grains.'
-                ]
-            ]
-        ];
+        $recipes = SiteConfigService::getRecipes();
 
         return view('recipes', compact('recipes'));
     }
@@ -404,6 +334,7 @@ class CookwareController extends Controller
                 'issued_at' => date('d M Y'),
                 'foundry_signature' => 'Quality Assurance Officer, Bright Home Appliances',
             ];
+            SiteConfigService::saveWarranty($certificate);
         }
 
         return view('warranty', compact('registered', 'certificate'));
@@ -457,7 +388,9 @@ class CookwareController extends Controller
             'date' => date('d M Y, h:i A'),
             'estimated_delivery' => date('d M Y', strtotime('+3 days')),
             'payment_method' => $data['payment_method'],
+            'status' => 'pending',
         ];
+        SiteConfigService::saveOrder($order);
 
         // Clear cart
         $request->session()->forget('cart');
@@ -528,12 +461,13 @@ class CookwareController extends Controller
      */
     public function submitContact(Request $request)
     {
-        $request->validate([
+        $data = $request->validate([
             'name' => 'required|string|max:100',
             'phone' => 'required|string|max:50',
             'email' => 'required|email|max:100',
             'message' => 'required|string',
         ]);
+        SiteConfigService::saveContact($data);
 
         return redirect()->route('contact')->with('success', 'Thank you! Your message has been received. Our team will contact you shortly.');
     }
@@ -551,13 +485,15 @@ class CookwareController extends Controller
      */
     public function submitBulkOrder(Request $request)
     {
-        $request->validate([
+        $data = $request->validate([
             'company' => 'required|string|max:100',
             'name' => 'required|string|max:100',
             'phone' => 'required|string|max:50',
             'email' => 'required|email|max:100',
             'quantity' => 'required|string',
         ]);
+        $data['notes'] = trim((string) $request->input('message', $request->input('notes', '')));
+        SiteConfigService::saveBulkInquiry($data);
 
         return redirect()->route('bulk.order')->with('success', 'Thank you for your bulk inquiry! Our institutional sales team will prepare a tailored quotation within 24 hours.');
     }

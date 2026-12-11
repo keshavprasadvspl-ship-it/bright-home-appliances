@@ -165,4 +165,57 @@ class CookwareEnhancementTest extends TestCase
         $p25Shown = SiteConfigService::findProduct(25);
         $this->assertTrue($p25Shown['show_on_home']);
     }
+
+    public function test_admin_operations_deploy_coupons_recipes_media_and_backup(): void
+    {
+        $this->artisan('migrate');
+
+        $user = new \App\Models\User([
+            'name' => 'Test Admin',
+            'email' => 'admin@brighthome.in',
+        ]);
+        $this->actingAs($user);
+
+        // New Admin views render cleanly
+        $this->get('/admin/orders')->assertStatus(200)->assertSee('Customer Orders');
+        $this->get('/admin/coupons')->assertStatus(200)->assertSee('Promo Coupons & Shipping Rules');
+        $this->get('/admin/recipes')->assertStatus(200)->assertSee('Culinary Recipes & Guides Manager');
+        $this->get('/admin/media')->assertStatus(200)->assertSee('Image & Media Asset Library');
+        $this->get('/admin/deploy')->assertStatus(200)->assertSee('Git Deploy, Cache & Backup Center');
+        $this->get('/admin/account')->assertStatus(200)->assertSee('Administrator Account & Team Access');
+
+        // Downloads
+        $this->get('/admin/orders/export')->assertStatus(200)->assertHeader('content-type', 'text/csv; charset=utf-8');
+        $this->get('/admin/backup/download')->assertStatus(200)->assertHeader('content-type', 'application/json');
+
+        // Dynamic coupon CRUD + CartController integration
+        $this->post('/admin/coupons', [
+            'code' => 'TESTSAVE20',
+            'type' => 'flat',
+            'value' => 200,
+            'min_order' => 1000,
+            'is_active' => '1',
+            'description' => 'Temporary test coupon',
+        ])->assertRedirect('/admin/coupons');
+
+        $this->postJson('/api/cart/add', ['product_id' => 9, 'quantity' => 1])->assertStatus(200);
+        $couponRes = $this->postJson('/api/coupon/apply', ['code' => 'TESTSAVE20']);
+        $couponRes->assertStatus(200)->assertJson(['success' => true]);
+        $this->assertEquals(200, $couponRes->json('cart.discount'));
+
+        $this->post('/admin/coupons/TESTSAVE20/delete')->assertRedirect('/admin/coupons');
+
+        // Webhook authorization enforcement
+        $origSettings = SiteConfigService::getSettings();
+        $this->post('/admin/deploy/config', [
+            'git_remote' => 'origin',
+            'git_branch' => 'main',
+            'deploy_webhook_secret' => 'test-secret-123',
+        ])->assertRedirect('/admin/deploy');
+
+        $this->postJson('/api/deploy/webhook', ['token' => 'wrong-token'])->assertStatus(401);
+
+        // Restore original webhook secret setting
+        SiteConfigService::saveSettings($origSettings);
+    }
 }

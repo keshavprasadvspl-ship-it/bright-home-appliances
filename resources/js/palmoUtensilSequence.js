@@ -29,6 +29,12 @@ export class PalmoUtensilSequence {
         this.baseScaleFactor = (typeof window.MODEL_SCALE_FACTOR === 'number') ? window.MODEL_SCALE_FACTOR : 0.78;
         this.lerpDamping = (typeof window.MODEL_SMOOTHNESS === 'number') ? window.MODEL_SMOOTHNESS : 0.055;
 
+        // Section wrappers for exact DOM-aligned sticky phases
+        this.benefitsEl = document.getElementById('benefits');
+        this.sequenceEl = document.getElementById('sequence-animation');
+        this.benefitsStartP = 0.17;
+        this.cutawayStartP = 0.54;
+
         // DOM elements
         this.counterEl = document.getElementById('sequence-counter');
         this.phaseTitleEl = document.getElementById('sequence-phase-title');
@@ -849,6 +855,11 @@ export class PalmoUtensilSequence {
         const totalScrollable = rect.height - window.innerHeight;
         if (totalScrollable <= 0) return;
 
+        if (this.benefitsEl && this.sequenceEl) {
+            this.benefitsStartP = Math.max(0.08, Math.min(0.35, this.benefitsEl.offsetTop / totalScrollable));
+            this.cutawayStartP = Math.max(this.benefitsStartP + 0.15, Math.min(0.75, this.sequenceEl.offsetTop / totalScrollable));
+        }
+
         const scrolled = -rect.top;
         this.targetProgress = Math.max(0, Math.min(1, scrolled / totalScrollable));
     }
@@ -861,6 +872,8 @@ export class PalmoUtensilSequence {
         this.mouseY += (this.targetMouseY - this.mouseY) * 0.05;
 
         const p = this.scrollProgress;
+        const pBenefits = this.benefitsStartP || 0.17;
+        const pCutaway = this.cutawayStartP || 0.54;
         const time = Date.now() * 0.0015;
         const isMobile = window.innerWidth < 768;
 
@@ -877,14 +890,14 @@ export class PalmoUtensilSequence {
             const mouseTiltY = this.mouseX * 0.18;
 
             // =========================================================================
-            // PHASE 1: HERO (p: 0.00 -> 0.18)
+            // PHASE 1: HERO (p: 0.00 -> pBenefits)
             // Smaller, elegant 3D object on the right side with metallic studio glints
             // =========================================================================
-            if (p < 0.18) {
-                const subP = p / 0.18;
+            if (p < pBenefits) {
+                const subP = p / Math.max(0.01, pBenefits);
 
-                const startX = isMobile ? 0 : 5.8;
-                const startY = isMobile ? -0.5 : -0.2;
+                const startX = isMobile ? 0 : 5.6;
+                const startY = isMobile ? -0.4 : -0.15;
                 const curX = startX * (1 - subP);
                 const curY = startY * (1 - subP);
 
@@ -893,8 +906,8 @@ export class PalmoUtensilSequence {
                 activeModel.rotation.y = 0.50 + mouseTiltY + Math.cos(time * 0.8) * 0.04;
                 activeModel.rotation.z = -0.08 * (1 - subP);
 
-                // Reduced scale: ~0.72x
-                const heroScale = (isMobile ? 0.65 : 0.74) * scaleMult;
+                // Proportional scale so hero content stays clean
+                const heroScale = (isMobile ? 0.58 : 0.68) * scaleMult;
                 activeModel.scale.setScalar(heroScale);
 
                 if (this.contactShadowMesh) {
@@ -908,19 +921,18 @@ export class PalmoUtensilSequence {
                 if (this.callouts) this.callouts.style.opacity = '0';
 
             // =========================================================================
-            // PHASE 2: BENEFITS ORBIT (p: 0.18 -> 0.58)
+            // PHASE 2: BENEFITS ORBIT (p: pBenefits -> pCutaway)
             // Centered slightly lower so top headline stays 100% unobstructed
             // =========================================================================
-            } else if (p >= 0.18 && p < 0.58) {
-                const subP = (p - 0.18) / 0.40;
+            } else if (p >= pBenefits && p < pCutaway) {
+                const subP = (p - pBenefits) / Math.max(0.01, pCutaway - pBenefits);
 
-                activeModel.position.set(0, isMobile ? -1.2 : -1.5, 0);
+                activeModel.position.set(0, isMobile ? -0.9 : -1.2, 0);
                 activeModel.rotation.x = 0.38 + mouseTiltX;
                 activeModel.rotation.y = 0.50 + (subP * Math.PI * 1.25) + mouseTiltY;
                 activeModel.rotation.z = Math.sin(subP * Math.PI) * 0.06;
 
-                // Benefits scale: ~0.76x
-                const orbitScale = (isMobile ? 0.66 : 0.76) * scaleMult;
+                const orbitScale = (isMobile ? 0.60 : 0.70) * scaleMult;
                 activeModel.scale.setScalar(orbitScale);
 
                 if (this.contactShadowMesh) {
@@ -936,26 +948,26 @@ export class PalmoUtensilSequence {
                 this.animateOrbitingBadges(subP, isMobile);
 
             // =========================================================================
-            // PHASE 3: 3D CUTAWAY METALLURGY DISSECTION (p: 0.58 -> 1.00)
-            // Cookware slices open in 3D, exposing genuine radiant orange thermal core!
+            // PHASE 3: 3D CUTAWAY METALLURGY DISSECTION (p: pCutaway -> 1.00)
+            // Holds steady in Section 3 across extended scroll while exposing radiant core!
             // =========================================================================
             } else {
-                const subP = (p - 0.58) / 0.42;
+                const subP = (p - pCutaway) / Math.max(0.01, 1 - pCutaway);
 
-                activeModel.position.set(0, isMobile ? -0.5 : -0.8, 1.8);
+                activeModel.position.set(0, isMobile ? -0.2 : -0.35, 1.4);
 
                 const targetRotX = 0.48 + mouseTiltX;
-                const targetRotY = 0.68 + mouseTiltY + (subP * 0.20);
+                const targetRotY = 0.68 + mouseTiltY + (subP * 0.25);
                 activeModel.rotation.x = targetRotX;
                 activeModel.rotation.y = targetRotY;
                 activeModel.rotation.z = 0;
 
-                // Cutaway scale: ~0.86x
-                const cutawayScale = (isMobile ? 0.76 : 0.86) * scaleMult;
+                // Reduced cutaway scale so top description & bottom switcher bar never overlap
+                const cutawayScale = (isMobile ? 0.65 : 0.74) * scaleMult;
                 activeModel.scale.setScalar(cutawayScale);
 
                 if (this.contactShadowMesh) {
-                    this.contactShadowMesh.position.set(0, -5.8, 1.8);
+                    this.contactShadowMesh.position.set(0, -5.8, 1.4);
                     this.contactShadowMesh.material.opacity = 0.80;
                 }
 

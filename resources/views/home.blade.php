@@ -5,80 +5,80 @@
 @section('content')
 
     <!-- ========================================================================= -->
-    <!-- PALMO-AUTHENTIC 3D UTENSIL SEQUENCE (620vh continuous sticky scrollytelling) -->
-    <!-- Encompasses Hero -> Benefits Orbit -> 3D Cutaway Metallurgy Dissection -->
+    <!-- PALMO-AUTHENTIC 3D UTENSIL SEQUENCE (Continuous sticky scrollytelling)      -->
+    <!-- Encompasses Hero -> Benefits Orbit -> 3D Cutaway Metallurgy Dissection   -->
     <!-- ========================================================================= -->
-    <div id="utensil-sequence" class="relative w-full z-1" style="height: 620vh;">
+    <div id="utensil-sequence" class="relative w-full z-1">
         
-        <!-- Pinned Utensil 3D WebGL Canvas Stage (Sticky Top 0, pinned across all 620vh) -->
-        <div id="utensil-canvas-pin" class="sticky top-0 left-0 w-full h-screen z-2 pointer-events-none flex items-center justify-center overflow-hidden">
+        <!-- Pinned Utensil 3D WebGL Canvas Stage (Sticky Top 0 across all sequence sections) -->
+        <div id="utensil-canvas-pin" class="sticky top-0 left-0 w-full h-screen z-2 pointer-events-none flex items-center justify-center overflow-hidden" style="margin-bottom: -100vh;">
             
             <!-- WebGL 3D Canvas Rendering the Cookware Object -->
             <canvas id="palmo-3d-utensil-canvas" class="size-full block pointer-events-none"></canvas>
 
             <!-- Ambient Thermal Core Glow (pulses during 3D cutaway dissection) -->
-            <div id="utensil-ambient-glow" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] md:w-[620px] h-[340px] md:h-[620px] rounded-full bg-gradient-to-tr from-red-600/30 via-amber-500/20 to-transparent blur-3xl pointer-events-none transition-opacity duration-700 opacity-0"></div>
+            <div id="utensil-ambient-glow" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] md:w-[520px] h-[300px] md:h-[520px] rounded-full bg-gradient-to-tr from-red-600/25 via-amber-500/15 to-transparent blur-3xl pointer-events-none transition-opacity duration-700 opacity-0"></div>
 
-            <!-- High-Precision SVG Leader Lines & Callout Points (Tracking the 3D model, clear of header & tabs) -->
+            <!-- High-Precision SVG Leader Lines & Callout Points (Tracking the 3D model, clear of header & bottom tabs) -->
             <svg id="utensil-callout-lines" class="hidden md:block absolute inset-0 size-full pointer-events-none z-20 transition-all duration-300 opacity-0" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid meet">
                 <!-- Leader Line 1: Outer Induction Base (Bottom-Left margin) -->
                 <g class="transition-all duration-300">
-                    <line x1="330" y1="515" x2="505" y2="445" stroke="#ED1C24" stroke-width="2.2" stroke-dasharray="5,5" />
-                    <circle cx="505" cy="445" r="6" fill="#FFFFFF" stroke="#ED1C24" stroke-width="2.5" />
-                    <circle cx="330" cy="515" r="4.5" fill="#ED1C24" />
-                    <text x="55" y="510" fill="var(--fg-dark, #1A1715)" font-family="'Raleway', sans-serif" font-weight="800" font-size="16" letter-spacing="0.5">{{ $settings['layer_1_title'] ?? 'LAYER 1: INDUCTION 430 ARMOR' }}</text>
-                    <text id="seq-leader-1-text" x="55" y="530" fill="var(--fg-muted, #4C5462)" font-family="sans-serif" font-size="12.5">{{ $settings['layer_1_desc'] ?? 'Magnetic 430 stainless steel armor' }}</text>
+                    <line x1="340" y1="470" x2="510" y2="415" stroke="#ED1C24" stroke-width="2" stroke-dasharray="5,5" />
+                    <circle cx="510" cy="415" r="5.5" fill="#FFFFFF" stroke="#ED1C24" stroke-width="2.5" />
+                    <circle cx="340" cy="470" r="4" fill="#ED1C24" />
+                    <text x="70" y="465" fill="var(--fg-dark, #1A1715)" font-family="'Raleway', sans-serif" font-weight="800" font-size="13.5" letter-spacing="0.4">{{ $settings['layer_1_title'] ?? 'LAYER 1: INDUCTION 430 ARMOR' }}</text>
+                    <text id="seq-leader-1-text" x="70" y="483" fill="var(--fg-muted, #4C5462)" font-family="sans-serif" font-size="11">{{ $settings['layer_1_desc'] ?? 'Magnetic 430 stainless steel armor' }}</text>
                 </g>
 
                 <!-- Leader Line 2: Orange Aluminum Thermal Core (Mid-Left margin, clear of 3D pan) -->
                 <g class="transition-all duration-300">
-                    <line x1="330" y1="355" x2="485" y2="355" stroke="#FF5A1F" stroke-width="2.2" stroke-dasharray="5,5" />
-                    <circle cx="485" cy="355" r="8" fill="#FF5A1F" stroke="#FFFFFF" stroke-width="2" class="animate-ping" style="animation-duration: 2s;" />
-                    <circle cx="485" cy="355" r="6" fill="#FFFFFF" stroke="#FF5A1F" stroke-width="2.5" />
-                    <circle cx="330" cy="355" r="4.5" fill="#FF5A1F" />
-                    <text x="55" y="350" fill="#FF5A1F" font-family="'Raleway', sans-serif" font-weight="800" font-size="16" letter-spacing="0.5">{{ $settings['layer_2_title'] ?? 'LAYER 2: 99.5% PURE AL CORE' }}</text>
-                    <text id="seq-leader-2-text" x="55" y="370" fill="var(--fg-muted, #4C5462)" font-family="sans-serif" font-size="12.5">{{ $settings['layer_2_desc'] ?? 'Orange aluminum thermal core' }}</text>
+                    <line x1="340" y1="345" x2="490" y2="345" stroke="#FF5A1F" stroke-width="2" stroke-dasharray="5,5" />
+                    <circle cx="490" cy="345" r="7.5" fill="#FF5A1F" stroke="#FFFFFF" stroke-width="2" class="animate-ping" style="animation-duration: 2s;" />
+                    <circle cx="490" cy="345" r="5.5" fill="#FFFFFF" stroke="#FF5A1F" stroke-width="2.5" />
+                    <circle cx="340" cy="345" r="4" fill="#FF5A1F" />
+                    <text x="70" y="340" fill="#FF5A1F" font-family="'Raleway', sans-serif" font-weight="800" font-size="13.5" letter-spacing="0.4">{{ $settings['layer_2_title'] ?? 'LAYER 2: 99.5% PURE AL CORE' }}</text>
+                    <text id="seq-leader-2-text" x="70" y="358" fill="var(--fg-muted, #4C5462)" font-family="sans-serif" font-size="11">{{ $settings['layer_2_desc'] ?? 'Orange aluminum thermal core' }}</text>
                 </g>
 
-                <!-- Leader Line 3: Inner Surgical Steel Food Contact (Right margin, well below switcher tabs) -->
+                <!-- Leader Line 3: Inner Surgical Steel Food Contact (Right margin, balanced centered zone) -->
                 <g class="transition-all duration-300">
-                    <line x1="875" y1="340" x2="705" y2="365" stroke="var(--fg-dark, #1A1715)" stroke-width="2.2" stroke-dasharray="5,5" />
-                    <circle cx="705" cy="365" r="6" fill="#FFFFFF" stroke="var(--fg-dark, #1A1715)" stroke-width="2.5" />
-                    <circle cx="875" cy="340" r="4.5" fill="var(--fg-dark, #1A1715)" />
-                    <text x="890" y="335" fill="var(--fg-dark, #1A1715)" font-family="'Raleway', sans-serif" font-weight="800" font-size="16" letter-spacing="0.5">{{ $settings['layer_3_title'] ?? 'LAYER 3: FOOD GRADE 304' }}</text>
-                    <text id="seq-leader-3-text" x="890" y="355" fill="var(--fg-muted, #4C5462)" font-family="sans-serif" font-size="12.5">{{ $settings['layer_3_desc'] ?? 'Hygienic, zero-reaction steel' }}</text>
+                    <line x1="860" y1="345" x2="700" y2="365" stroke="var(--fg-dark, #1A1715)" stroke-width="2" stroke-dasharray="5,5" />
+                    <circle cx="700" cy="365" r="5.5" fill="#FFFFFF" stroke="var(--fg-dark, #1A1715)" stroke-width="2.5" />
+                    <circle cx="860" cy="345" r="4" fill="var(--fg-dark, #1A1715)" />
+                    <text x="875" y="340" fill="var(--fg-dark, #1A1715)" font-family="'Raleway', sans-serif" font-weight="800" font-size="13.5" letter-spacing="0.4">{{ $settings['layer_3_title'] ?? 'LAYER 3: FOOD GRADE 304' }}</text>
+                    <text id="seq-leader-3-text" x="875" y="358" fill="var(--fg-muted, #4C5462)" font-family="sans-serif" font-size="11">{{ $settings['layer_3_desc'] ?? 'Hygienic, zero-reaction steel' }}</text>
                 </g>
             </svg>
 
         </div>
 
-        <!-- Scroll Content Track (Absolute top-0, overlays text and interactions across the 620vh) -->
-        <div class="absolute top-0 left-0 w-full h-fit pointer-events-auto z-10">
+        <!-- Scroll Content Track (Relative height wraps Hero + Benefits + Dissection Hold) -->
+        <div class="relative w-full pointer-events-auto z-10">
             
             <!-- SECTION 1: HERO -->
-            <section id="Hero" class="min-h-[calc(100vh-92px)] w-full px-3 sm:px-4 md:px-5 bg-transparent flex flex-col justify-between py-4 md:py-6 relative max-w-[1600px] mx-auto">
+            <section id="Hero" class="min-h-[calc(100vh-92px)] w-full px-3 sm:px-4 md:px-5 bg-transparent flex flex-col justify-between py-3 md:py-5 relative max-w-[1600px] mx-auto">
 
                 @php
                     $featuredProd = $defaultHomeProduct ?? ($heroProduct ?? null);
                     $activeModelKey = $defaultModelKey ?? ($featuredProd['model_key'] ?? 'frypan');
                 @endphp
 
-                <div class="relative z-10 max-w-2xl pt-2 md:pt-4">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 text-xs font-semibold text-[#ED1C24] mb-3">
-                        <span class="size-2 rounded-full bg-[#ED1C24] animate-ping"></span>
+                <div class="relative z-10 max-w-xl pt-1 md:pt-2">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-[11px] font-semibold text-[#ED1C24] mb-2.5">
+                        <span class="size-1.5 rounded-full bg-[#ED1C24] animate-ping"></span>
                         <span>{{ $featuredProd['series'] ?? ($settings['brand_tagline'] ?? 'Trust, Quality & Innovation in Indian Kitchens') }}</span>
                     </div>
 
-                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold uppercase leading-[0.95] tracking-tight text-[#1A1715]">
+                    <h1 class="text-2xl sm:text-3xl lg:text-[2.6rem] font-extrabold uppercase leading-[1.02] tracking-tight text-[#1A1715]">
                         {{ $settings['banner_title'] ?? 'WELCOME TO BRIGHT' }} <br>
                         <span class="text-[#ED1C24]">{{ strtoupper($featuredProd['name'] ?? 'S.A.S TRI-PLY CLAD.') }}</span>
                     </h1>
 
-                    <p class="mt-3 text-sm md:text-base text-[#4C5462] font-medium leading-relaxed max-w-xl">
+                    <p class="mt-2.5 text-xs sm:text-sm text-[#4C5462] font-medium leading-relaxed max-w-lg">
                         {{ $featuredProd['subtitle'] ?? ($settings['banner_subtitle'] ?? 'Engineered For Healthier, Faster Indian Cooking with S.A.S Tri-Ply Cladding') }}.
                     </p>
 
-                    <div class="mt-3.5 space-y-1.5 font-semibold text-xs sm:text-sm md:text-base text-slate-800">
+                    <div class="mt-3 space-y-1 font-semibold text-xs sm:text-sm text-slate-800">
                         <div class="flex items-center gap-2">
                             <span class="text-[#ED1C24] font-bold">✓</span>
                             <span>{{ $settings['hero_bullet_1'] ?? 'Food Grade SS 304 cooking surface — 100% reaction-free' }}</span>
@@ -94,33 +94,33 @@
                     </div>
 
                     <!-- Category Quick Pills -->
-                    <div class="mt-4 flex flex-wrap items-center gap-2">
-                        <a href="{{ route('catalog', ['category' => 'non-stick']) }}" class="px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-[#ED1C24] hover:text-white text-[#1A1715] text-xs font-bold uppercase tracking-wider border border-black/10 shadow-xs transition-all">Non-Stick</a>
-                        <a href="{{ route('catalog', ['category' => 'hard-anodised']) }}" class="px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-[#ED1C24] hover:text-white text-[#1A1715] text-xs font-bold uppercase tracking-wider border border-black/10 shadow-xs transition-all">Hard Anodised</a>
-                        <a href="{{ route('catalog', ['category' => 'tri-ply']) }}" class="px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-[#ED1C24] hover:text-white text-[#1A1715] text-xs font-bold uppercase tracking-wider border border-black/10 shadow-xs transition-all">S.A.S Tri-Ply</a>
+                    <div class="mt-3.5 flex flex-wrap items-center gap-1.5">
+                        <a href="{{ route('catalog', ['category' => 'non-stick']) }}" class="px-3 py-1 rounded-full bg-white/90 hover:bg-[#ED1C24] hover:text-white text-[#1A1715] text-[11px] font-bold uppercase tracking-wider border border-black/10 shadow-xs transition-all">Non-Stick</a>
+                        <a href="{{ route('catalog', ['category' => 'hard-anodised']) }}" class="px-3 py-1 rounded-full bg-white/90 hover:bg-[#ED1C24] hover:text-white text-[#1A1715] text-[11px] font-bold uppercase tracking-wider border border-black/10 shadow-xs transition-all">Hard Anodised</a>
+                        <a href="{{ route('catalog', ['category' => 'tri-ply']) }}" class="px-3 py-1 rounded-full bg-white/90 hover:bg-[#ED1C24] hover:text-white text-[#1A1715] text-[11px] font-bold uppercase tracking-wider border border-black/10 shadow-xs transition-all">S.A.S Tri-Ply</a>
                     </div>
                 </div>
 
                 <!-- Hero Bottom Details & CTAs -->
-                <div class="relative z-10 flex flex-col md:flex-row items-start md:items-end justify-between gap-6 pt-6 border-t border-black/10 mt-auto">
+                <div class="relative z-10 flex flex-col md:flex-row items-start md:items-end justify-between gap-4 pt-4 border-t border-black/10 mt-auto">
                     <div class="max-w-md">
-                        <p class="text-xs md:text-sm text-[#4C5462] leading-relaxed">
+                        <p class="text-[11px] sm:text-xs text-[#4C5462] leading-relaxed">
                             Experience cookware engineered with metallurgical precision. 5-year replacement guarantee on all S.A.S Tri-Ply kadhais, dosa tawas, and cookers.
                         </p>
-                        <div class="mt-4 flex flex-wrap items-center gap-3">
-                            <a href="{{ $featuredProd ? route('product.show', $featuredProd['slug']) : route('catalog') }}" class="px-6 py-3 rounded-xl bg-[#ED1C24] hover:bg-red-700 text-white font-bold text-sm transition-all shadow-lg shadow-red-600/30 flex items-center gap-2 active:scale-95">
+                        <div class="mt-3 flex flex-wrap items-center gap-2.5">
+                            <a href="{{ $featuredProd ? route('product.show', $featuredProd['slug']) : route('catalog') }}" class="px-4 py-2 rounded-xl bg-[#ED1C24] hover:bg-red-700 text-white font-bold text-xs transition-all shadow-md shadow-red-600/25 flex items-center gap-1.5 active:scale-95">
                                 <span>Explore {{ $featuredProd['name'] ?? 'Collection' }}</span>
-                                <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                                <svg class="size-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                             </a>
-                            <a href="{{ route('catalog') }}" class="px-4 py-3 rounded-xl bg-slate-900 hover:bg-black text-white font-semibold text-xs transition-colors flex items-center gap-1.5 shadow-sm">
+                            <a href="{{ route('catalog') }}" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-black text-white font-semibold text-xs transition-colors flex items-center gap-1.5 shadow-sm">
                                 <span>Browse Full Catalog</span>
                             </a>
                         </div>
                     </div>
 
-                    <div class="flex items-center gap-2 text-xs font-heading uppercase tracking-widest text-[#1A1715] font-bold">
+                    <div class="flex items-center gap-2 text-[11px] font-heading uppercase tracking-widest text-[#1A1715] font-bold">
                         <span>SCROLL DOWN TO DISSECT IN 3D</span>
-                        <svg class="size-4 animate-bounce text-[#ED1C24]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="size-3.5 animate-bounce text-[#ED1C24]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
                         </svg>
                     </div>
@@ -128,121 +128,118 @@
 
             </section>
 
-            <!-- SECTION 2: BENEFITS (h-[320vh]) (Palmo Curved Orbiting Badges) -->
-            <section id="benefits" class="relative w-full px-3 sm:px-4 md:px-5 max-w-[1600px] mx-auto" style="height: 320vh;">
+            <!-- SECTION 2: BENEFITS (h-[190vh]) (Palmo Curved Orbiting Badges) -->
+            <section id="benefits" class="relative w-full px-3 sm:px-4 md:px-5 max-w-[1600px] mx-auto" style="height: 190vh;">
                 
                 <!-- Section Sticky Header -->
-                <div class="sticky top-0 h-screen w-full flex flex-col justify-between overflow-hidden pointer-events-none pt-28 md:pt-[110px] pb-6">
+                <div class="sticky top-0 h-screen w-full flex flex-col justify-between overflow-hidden pointer-events-none pt-24 md:pt-[96px] pb-5">
 
-                    <div class="relative z-20 max-w-2xl">
-                        <span class="text-xs font-bold text-[#ED1C24] uppercase tracking-widest block mb-1">METALLURGICAL EXCELLENCE</span>
-                        <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#1A1715] leading-[0.92] uppercase">
+                    <div class="relative z-20 max-w-xl">
+                        <span class="text-[11px] font-bold text-[#ED1C24] uppercase tracking-widest block mb-1">METALLURGICAL EXCELLENCE</span>
+                        <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-[#1A1715] leading-[0.98] uppercase">
                             {{ $settings['benefits_title'] ?? 'PRECISION CRAFTED FOR INDIAN KITCHENS.' }}
                         </h2>
-                        <p class="text-xs sm:text-sm md:text-base text-[#4C5462] mt-2 max-w-md font-medium">
+                        <p class="text-xs sm:text-sm text-[#4C5462] mt-1.5 max-w-md font-medium">
                             {{ $settings['benefits_subtitle'] ?? 'Bonded under 1000-tonne hydraulic pressure to eliminate hotspots, cut fuel consumption, and protect authentic regional flavors.' }}
                         </p>
                     </div>
 
                     <!-- 4 Orbiting Circular Badges (Lower zone below headline so badges never cover heading text) -->
-                    <div class="absolute inset-x-0 top-[30vh] bottom-8 flex items-center justify-center pointer-events-none z-10">
+                    <div class="absolute inset-x-0 top-[28vh] bottom-6 flex items-center justify-center pointer-events-none z-10">
 
                         <!-- Badge 1: 5 YR Warranty -->
-                        <div id="benefit-badge-1" class="curved-floating-badge size-28 sm:size-32 md:size-36 p-3 absolute transition-transform duration-75 shadow-xl border-4 border-[#1A1715] bg-white text-[#1A1715]">
-                            <span class="font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold leading-none text-[#ED1C24]">{{ $settings['badge_1_val'] ?? '5YR' }}</span>
-                            <span class="font-heading text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#1A1715] mt-1">{{ $settings['badge_1_label'] ?? ($settings['badge_1_lbl'] ?? 'Warranty') }}</span>
-                            <span class="text-[10px] text-[#4C5462]">{{ $settings['badge_1_desc'] ?? ($settings['badge_1_sub'] ?? 'Full replacement') }}</span>
+                        <div id="benefit-badge-1" class="curved-floating-badge size-24 sm:size-28 md:size-30 p-2.5 absolute transition-transform duration-75 shadow-xl border-4 border-[#1A1715] bg-white text-[#1A1715]">
+                            <span class="font-heading text-xl sm:text-2xl md:text-3xl font-extrabold leading-none text-[#ED1C24]">{{ $settings['badge_1_val'] ?? '5YR' }}</span>
+                            <span class="font-heading text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#1A1715] mt-1">{{ $settings['badge_1_label'] ?? ($settings['badge_1_lbl'] ?? 'Warranty') }}</span>
+                            <span class="text-[9px] text-[#4C5462]">{{ $settings['badge_1_desc'] ?? ($settings['badge_1_sub'] ?? 'Full replacement') }}</span>
                         </div>
 
                         <!-- Badge 2: 2.5 MM S.A.S Clad -->
-                        <div id="benefit-badge-2" class="curved-floating-badge size-28 sm:size-32 md:size-36 p-3 absolute transition-transform duration-75 shadow-xl border-4 border-[#ED1C24] bg-[#1A1715] text-white">
-                            <span class="font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#FF5A1F] leading-none">{{ $settings['badge_2_val'] ?? '2.5MM' }}</span>
-                            <span class="font-heading text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white mt-1">{{ $settings['badge_2_label'] ?? ($settings['badge_2_lbl'] ?? 'S.A.S Cladding') }}</span>
-                            <span class="text-[10px] text-slate-300">{{ $settings['badge_2_desc'] ?? ($settings['badge_2_sub'] ?? 'Zero hotspots') }}</span>
+                        <div id="benefit-badge-2" class="curved-floating-badge size-24 sm:size-28 md:size-30 p-2.5 absolute transition-transform duration-75 shadow-xl border-4 border-[#ED1C24] bg-[#1A1715] text-white">
+                            <span class="font-heading text-xl sm:text-2xl md:text-3xl font-extrabold text-[#FF5A1F] leading-none">{{ $settings['badge_2_val'] ?? '2.5MM' }}</span>
+                            <span class="font-heading text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-white mt-1">{{ $settings['badge_2_label'] ?? ($settings['badge_2_lbl'] ?? 'S.A.S Cladding') }}</span>
+                            <span class="text-[9px] text-slate-300">{{ $settings['badge_2_desc'] ?? ($settings['badge_2_sub'] ?? 'Zero hotspots') }}</span>
                         </div>
 
                         <!-- Badge 3: 100% SS 304 -->
-                        <div id="benefit-badge-3" class="curved-floating-badge size-28 sm:size-32 md:size-36 p-3 absolute transition-transform duration-75 shadow-xl border-4 border-[#1A1715] bg-white text-[#1A1715]">
-                            <span class="font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold leading-none text-[#1A1715]">{{ $settings['badge_3_val'] ?? '100%' }}</span>
-                            <span class="font-heading text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#ED1C24] mt-1">{{ $settings['badge_3_label'] ?? ($settings['badge_3_lbl'] ?? 'Food Grade') }}</span>
-                            <span class="text-[10px] text-[#4C5462]">{{ $settings['badge_3_desc'] ?? ($settings['badge_3_sub'] ?? 'Surgical 304 safe') }}</span>
+                        <div id="benefit-badge-3" class="curved-floating-badge size-24 sm:size-28 md:size-30 p-2.5 absolute transition-transform duration-75 shadow-xl border-4 border-[#1A1715] bg-white text-[#1A1715]">
+                            <span class="font-heading text-xl sm:text-2xl md:text-3xl font-extrabold leading-none text-[#1A1715]">{{ $settings['badge_3_val'] ?? '100%' }}</span>
+                            <span class="font-heading text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#ED1C24] mt-1">{{ $settings['badge_3_label'] ?? ($settings['badge_3_lbl'] ?? 'Food Grade') }}</span>
+                            <span class="text-[9px] text-[#4C5462]">{{ $settings['badge_3_desc'] ?? ($settings['badge_3_sub'] ?? 'Surgical 304 safe') }}</span>
                         </div>
 
                         <!-- Badge 4: 25% Fuel Savings -->
-                        <div id="benefit-badge-4" class="curved-floating-badge size-28 sm:size-32 md:size-36 p-3 absolute transition-transform duration-75 shadow-xl border-4 border-[#FFB900] bg-[#1A1715] text-white">
-                            <span class="font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#FFB900] leading-none">{{ $settings['badge_4_val'] ?? '25%' }}</span>
-                            <span class="font-heading text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white mt-1">{{ $settings['badge_4_label'] ?? ($settings['badge_4_lbl'] ?? 'Fuel Saved') }}</span>
-                            <span class="text-[10px] text-slate-300">{{ $settings['badge_4_desc'] ?? ($settings['badge_4_sub'] ?? 'Rapid conduction') }}</span>
+                        <div id="benefit-badge-4" class="curved-floating-badge size-24 sm:size-28 md:size-30 p-2.5 absolute transition-transform duration-75 shadow-xl border-4 border-[#FFB900] bg-[#1A1715] text-white">
+                            <span class="font-heading text-xl sm:text-2xl md:text-3xl font-extrabold text-[#FFB900] leading-none">{{ $settings['badge_4_val'] ?? '25%' }}</span>
+                            <span class="font-heading text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-white mt-1">{{ $settings['badge_4_label'] ?? ($settings['badge_4_lbl'] ?? 'Fuel Saved') }}</span>
+                            <span class="text-[9px] text-slate-300">{{ $settings['badge_4_desc'] ?? ($settings['badge_4_sub'] ?? 'Rapid conduction') }}</span>
                         </div>
 
                     </div>
 
                     <div class="text-right relative z-20">
-                        <span class="text-xs sm:text-sm font-semibold text-[#ED1C24]">Continuously orbiting as radiant heat spreads...</span>
+                        <span class="text-[11px] sm:text-xs font-semibold text-[#ED1C24]">Continuously orbiting as radiant heat spreads...</span>
                     </div>
 
                 </div>
 
             </section>
 
-            <!-- SECTION 3: SEQUENCE ANIMATION / DISSECTION -->
-            <section id="sequence-animation" class="relative w-full bg-transparent" style="height: calc(100vh + 25vw);">
-                <div class="sticky top-0 h-screen w-full overflow-hidden px-3 sm:px-4 md:px-5 flex flex-col justify-between pt-28 md:pt-[110px] pb-6">
+            <!-- SECTION 3: SEQUENCE ANIMATION / DISSECTION (Extended 340vh hold so 3D object stays pinned while scrolling) -->
+            <section id="sequence-animation" class="relative w-full bg-transparent" style="height: 340vh;">
+                <div class="sticky top-0 h-screen w-full overflow-hidden px-3 sm:px-4 md:px-5 flex flex-col justify-between pt-24 md:pt-[96px] pb-4 md:pb-5">
 
-                    <!-- Top Bar: Product Name & Single-Row Tabs -->
-                    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 max-w-[1600px] mx-auto w-full z-20">
-                        <div class="max-w-xl">
-                            <h2 id="sequence-product-title" class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#1A1715] uppercase leading-tight">
-                                {{ $featuredProd['name'] ?? 'Bright Hexa-Grid Honeycomb Fry Pan (24cm)' }}
-                            </h2>
-                            <p id="sequence-product-desc" class="mt-1.5 w-full max-w-lg text-xs text-[#4C5462] font-medium leading-relaxed line-clamp-2">
-                                {{ $featuredProd['description'] ?? 'Laser-etched stainless steel hexagonal ridges shield recessed German non-stick valleys against scratches. Metal spoon friendly with ergonomic cast hollow handle.' }}
-                            </p>
-                        </div>
-
-                        <!-- Single-Row Product Switcher Tabs -->
-                        <div class="flex flex-nowrap items-center gap-1.5 p-1 rounded-2xl bg-white/85 backdrop-blur-md border border-black/10 shadow-sm overflow-x-auto max-w-full shrink-0">
-                            <button type="button" data-sequence-product="frypan" class="whitespace-nowrap px-2.5 sm:px-3 py-1.5 rounded-xl font-heading text-[11px] sm:text-xs uppercase tracking-wider transition-all cursor-pointer shadow-sm {{ $activeModelKey === 'frypan' ? 'bg-[#ED1C24] text-white font-bold' : 'bg-white/40 text-[#1A1715] hover:bg-white font-semibold' }}">
-                                ✨ Hexa Honeycomb
-                            </button>
-                            <button type="button" data-sequence-product="kadhai" class="whitespace-nowrap px-2.5 sm:px-3 py-1.5 rounded-xl font-heading text-[11px] sm:text-xs uppercase tracking-wider transition-all cursor-pointer {{ $activeModelKey === 'kadhai' ? 'bg-[#ED1C24] text-white font-bold shadow-sm' : 'bg-white/40 text-[#1A1715] hover:bg-white font-semibold' }}">
-                                🍲 Tri-Ply Kadai
-                            </button>
-                            <button type="button" data-sequence-product="tawa" class="whitespace-nowrap px-2.5 sm:px-3 py-1.5 rounded-xl font-heading text-[11px] sm:text-xs uppercase tracking-wider transition-all cursor-pointer {{ $activeModelKey === 'tawa' ? 'bg-[#ED1C24] text-white font-bold shadow-sm' : 'bg-white/40 text-[#1A1715] hover:bg-white font-semibold' }}">
-                                🍳 Dosa Tawa
-                            </button>
-                            <button type="button" data-sequence-product="cooker" class="whitespace-nowrap px-2.5 sm:px-3 py-1.5 rounded-xl font-heading text-[11px] sm:text-xs uppercase tracking-wider transition-all cursor-pointer {{ $activeModelKey === 'cooker' ? 'bg-[#ED1C24] text-white font-bold shadow-sm' : 'bg-white/40 text-[#1A1715] hover:bg-white font-semibold' }}">
-                                💨 Pressure Cooker
-                            </button>
-                        </div>
+                    <!-- Top Bar: Active Product Title & Description Centered cleanly at Top -->
+                    <div class="max-w-2xl mx-auto text-center w-full z-20">
+                        <h2 id="sequence-product-title" class="text-base sm:text-lg lg:text-xl font-extrabold text-[#1A1715] uppercase leading-tight tracking-tight">
+                            {{ $featuredProd['name'] ?? 'Bright Hexa-Grid Honeycomb Fry Pan (24cm)' }}
+                        </h2>
+                        <p id="sequence-product-desc" class="mt-1 mx-auto max-w-xl text-[11px] sm:text-xs text-[#4C5462] font-medium leading-snug line-clamp-2">
+                            {{ $featuredProd['description'] ?? 'Laser-etched stainless steel hexagonal ridges shield recessed German non-stick valleys against scratches. Metal spoon friendly with ergonomic cast hollow handle.' }}
+                        </p>
                     </div>
 
-                    <!-- Bottom Bar: Palmo-Style Progress Counter & Explanations -->
-                    <div class="flex flex-col md:flex-row items-start md:items-end justify-between gap-6 max-w-[1600px] mx-auto w-full z-20 border-t border-black/10 pt-4">
-                        
-                        <!-- Left: Phase Title, Counter 000, Progress Line -->
-                        <div class="w-full md:w-80">
-                            <div class="flex items-end justify-between mb-2 font-heading font-bold uppercase leading-none">
-                                <span id="sequence-phase-title" class="text-lg md:text-xl text-[#1A1715]">Whole Cookware</span>
-                                <span id="sequence-counter" class="tabular-nums text-2xl md:text-3xl text-[#ED1C24]">000</span>
-                            </div>
-                            <div class="h-1.5 w-full rounded-full bg-black/10 overflow-hidden">
-                                <span id="sequence-progress-bar" class="block h-full w-0 bg-gradient-to-r from-[#ED1C24] to-[#FF5A1F] rounded-full transition-all duration-75"></span>
-                            </div>
-                        </div>
-
-                        <!-- Right: Story note & Discover Collection Button -->
-                        <div class="max-w-md text-right hidden md:block">
-                            <p class="text-xs md:text-sm text-[#4C5462] font-medium leading-relaxed">
-                                Four signature series engineered by Bright Home Appliances. Kadai, Dosa Tawa, Tri-Ply Pressure Cooker and Hexa-Grid Fry Pan.
-                            </p>
-                            <a href="{{ route('catalog') }}" class="mt-3 inline-block">
-                                <button type="button" class="px-5 py-2.5 rounded-xl bg-[#1A1715] hover:bg-[#ED1C24] text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-md">
-                                    <span>Explore Full Catalog →</span>
+                    <!-- Bottom Zone: Single-Row Product Switcher + Compact Cutaway Progress & CTA -->
+                    <div class="w-full max-w-[1600px] mx-auto z-20 space-y-2.5">
+                        <!-- Single-Row Product Switcher Tabs (Positioned in Bottom Zone) -->
+                        <div class="flex justify-center w-full">
+                            <div class="flex flex-nowrap items-center gap-1 p-1 rounded-2xl bg-white/90 backdrop-blur-md border border-black/10 shadow-sm overflow-x-auto max-w-full">
+                                <button type="button" data-sequence-product="frypan" class="whitespace-nowrap px-2.5 py-1 rounded-xl font-heading text-[10px] sm:text-[11px] uppercase tracking-wider transition-all cursor-pointer shadow-sm {{ $activeModelKey === 'frypan' ? 'bg-[#ED1C24] text-white font-bold' : 'bg-white/40 text-[#1A1715] hover:bg-white font-semibold' }}">
+                                    ✨ Hexa Honeycomb
                                 </button>
-                            </a>
+                                <button type="button" data-sequence-product="kadhai" class="whitespace-nowrap px-2.5 py-1 rounded-xl font-heading text-[10px] sm:text-[11px] uppercase tracking-wider transition-all cursor-pointer {{ $activeModelKey === 'kadhai' ? 'bg-[#ED1C24] text-white font-bold shadow-sm' : 'bg-white/40 text-[#1A1715] hover:bg-white font-semibold' }}">
+                                    🍲 Tri-Ply Kadai
+                                </button>
+                                <button type="button" data-sequence-product="tawa" class="whitespace-nowrap px-2.5 py-1 rounded-xl font-heading text-[10px] sm:text-[11px] uppercase tracking-wider transition-all cursor-pointer {{ $activeModelKey === 'tawa' ? 'bg-[#ED1C24] text-white font-bold shadow-sm' : 'bg-white/40 text-[#1A1715] hover:bg-white font-semibold' }}">
+                                    🍳 Dosa Tawa
+                                </button>
+                                <button type="button" data-sequence-product="cooker" class="whitespace-nowrap px-2.5 py-1 rounded-xl font-heading text-[10px] sm:text-[11px] uppercase tracking-wider transition-all cursor-pointer {{ $activeModelKey === 'cooker' ? 'bg-[#ED1C24] text-white font-bold shadow-sm' : 'bg-white/40 text-[#1A1715] hover:bg-white font-semibold' }}">
+                                    💨 Pressure Cooker
+                                </button>
+                            </div>
                         </div>
 
+                        <!-- Bottom Strip: Progress Counter Left, Compact Caption & Button Right -->
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-2.5 border-t border-black/10 pt-2">
+                            <div class="w-full sm:w-64">
+                                <div class="flex items-end justify-between mb-1 font-heading font-bold uppercase leading-none">
+                                    <span id="sequence-phase-title" class="text-xs sm:text-sm text-[#1A1715]">Whole Cookware</span>
+                                    <span id="sequence-counter" class="tabular-nums text-base sm:text-lg text-[#ED1C24]">000</span>
+                                </div>
+                                <div class="h-1 w-full rounded-full bg-black/10 overflow-hidden">
+                                    <span id="sequence-progress-bar" class="block h-full w-0 bg-gradient-to-r from-[#ED1C24] to-[#FF5A1F] rounded-full transition-all duration-75"></span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3">
+                                <p class="text-[11px] text-[#4C5462] font-medium hidden lg:block max-w-md text-right">
+                                    Four signature series engineered by Bright Home Appliances. Kadai, Dosa Tawa, Tri-Ply Pressure Cooker &amp; Hexa-Grid Fry Pan.
+                                </p>
+                                <a href="{{ route('catalog') }}" class="px-4 py-1.5 rounded-xl bg-[#1A1715] hover:bg-[#ED1C24] text-white font-bold text-[11px] uppercase tracking-wider transition-colors shadow-sm whitespace-nowrap">
+                                    Explore Full Catalog →
+                                </a>
+                            </div>
+                        </div>
                     </div>
 
                 </div>

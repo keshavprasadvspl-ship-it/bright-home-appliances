@@ -130,6 +130,11 @@ class SiteConfigService
             'why_bullet2' => 'Metal Spoon Safe',
             'why_bullet3' => 'Induction & Gas Friendly',
 
+            // Git Deploy & Webhook Settings
+            'git_branch' => 'main',
+            'git_remote' => 'origin',
+            'deploy_webhook_secret' => '',
+
             // Theme & Appearance Defaults
             'default_theme' => 'day',
             'default_home_product_id' => 9, // Bright Hexa-Grid Honeycomb Fry Pan (24cm)
@@ -2678,6 +2683,323 @@ class SiteConfigService
             File::makeDirectory(dirname($path), 0755, true);
         }
         return File::put($path, json_encode($pages, JSON_PRETTY_PRINT)) !== false;
+    }
+
+    /**
+     * Generic JSON storage helpers for Admin modules
+     */
+    protected static function readJsonStore(string $filename, array $default = []): array
+    {
+        $path = storage_path('app/' . $filename);
+        if (File::exists($path)) {
+            $data = json_decode(File::get($path), true);
+            if (is_array($data)) {
+                return $data;
+            }
+        }
+        return $default;
+    }
+
+    protected static function writeJsonStore(string $filename, array $data): bool
+    {
+        $path = storage_path('app/' . $filename);
+        if (!File::isDirectory(dirname($path))) {
+            File::makeDirectory(dirname($path), 0755, true);
+        }
+        return File::put($path, json_encode(array_values($data), JSON_PRETTY_PRINT)) !== false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Orders, Contact Messages, Bulk Inquiries & Warranty Registrations
+    // -------------------------------------------------------------------------
+
+    public static function getOrders(): array
+    {
+        return self::readJsonStore('orders.json', []);
+    }
+
+    public static function saveOrder(array $order): array
+    {
+        $orders = self::getOrders();
+        $order['status'] = $order['status'] ?? 'Pending';
+        $order['created_at'] = $order['created_at'] ?? date('Y-m-d H:i:s');
+        array_unshift($orders, $order);
+        self::writeJsonStore('orders.json', $orders);
+        return $order;
+    }
+
+    public static function updateOrderStatus(string $orderNumber, string $status): bool
+    {
+        $orders = self::getOrders();
+        $updated = false;
+        foreach ($orders as &$o) {
+            if (($o['order_number'] ?? '') === $orderNumber) {
+                $o['status'] = $status;
+                $o['updated_at'] = date('Y-m-d H:i:s');
+                $updated = true;
+                break;
+            }
+        }
+        return $updated && self::writeJsonStore('orders.json', $orders);
+    }
+
+    public static function getContacts(): array
+    {
+        return self::readJsonStore('contacts.json', []);
+    }
+
+    public static function saveContact(array $contact): array
+    {
+        $list = self::getContacts();
+        $contact['id'] = uniqid('MSG-');
+        $contact['status'] = 'New';
+        $contact['created_at'] = date('Y-m-d H:i:s');
+        array_unshift($list, $contact);
+        self::writeJsonStore('contacts.json', $list);
+        return $contact;
+    }
+
+    public static function deleteContact(string $id): bool
+    {
+        $list = array_filter(self::getContacts(), fn($c) => ($c['id'] ?? '') !== $id);
+        return self::writeJsonStore('contacts.json', $list);
+    }
+
+    public static function getBulkInquiries(): array
+    {
+        return self::readJsonStore('bulk_inquiries.json', []);
+    }
+
+    public static function saveBulkInquiry(array $inquiry): array
+    {
+        $list = self::getBulkInquiries();
+        $inquiry['id'] = uniqid('BULK-');
+        $inquiry['status'] = 'New';
+        $inquiry['created_at'] = date('Y-m-d H:i:s');
+        array_unshift($list, $inquiry);
+        self::writeJsonStore('bulk_inquiries.json', $list);
+        return $inquiry;
+    }
+
+    public static function updateBulkInquiryStatus(string $id, string $status): bool
+    {
+        $list = self::getBulkInquiries();
+        foreach ($list as &$item) {
+            if (($item['id'] ?? '') === $id) {
+                $item['status'] = $status;
+                return self::writeJsonStore('bulk_inquiries.json', $list);
+            }
+        }
+        return false;
+    }
+
+    public static function getWarranties(): array
+    {
+        return self::readJsonStore('warranties.json', []);
+    }
+
+    public static function saveWarranty(array $cert): array
+    {
+        $list = self::getWarranties();
+        $cert['created_at'] = date('Y-m-d H:i:s');
+        array_unshift($list, $cert);
+        self::writeJsonStore('warranties.json', $list);
+        return $cert;
+    }
+
+    // -------------------------------------------------------------------------
+    // Dynamic Coupons Manager
+    // -------------------------------------------------------------------------
+
+    public static function getDefaultCoupons(): array
+    {
+        return [
+            ['code' => 'BRIGHT10', 'type' => 'percent', 'value' => 10, 'min_order' => 0, 'is_active' => true, 'description' => 'Official 10% Storewide Welcome Offer'],
+            ['code' => 'FIRSTROTI', 'type' => 'percent', 'value' => 10, 'min_order' => 0, 'is_active' => true, 'description' => '10% Off First Kitchen Order'],
+            ['code' => 'HEIRLOOM10', 'type' => 'percent', 'value' => 10, 'min_order' => 0, 'is_active' => true, 'description' => '10% Off Tri-Ply & Cookware'],
+            ['code' => 'CHEF500', 'type' => 'flat', 'value' => 500, 'min_order' => 4000, 'is_active' => true, 'description' => 'Flat ₹500 Off on Orders Above ₹4,000'],
+        ];
+    }
+
+    public static function getCoupons(): array
+    {
+        $list = self::readJsonStore('coupons.json', []);
+        return !empty($list) ? $list : self::getDefaultCoupons();
+    }
+
+    public static function findActiveCoupon(string $code): ?array
+    {
+        $code = strtoupper(trim($code));
+        foreach (self::getCoupons() as $c) {
+            if (strtoupper((string) ($c['code'] ?? '')) === $code && !empty($c['is_active'])) {
+                return $c;
+            }
+        }
+        return null;
+    }
+
+    public static function saveCoupon(array $coupon): array
+    {
+        $list = self::getCoupons();
+        $code = strtoupper(trim((string) $coupon['code']));
+        $coupon['code'] = $code;
+        $found = false;
+        foreach ($list as $k => $item) {
+            if (strtoupper((string) ($item['code'] ?? '')) === $code) {
+                $list[$k] = array_merge($item, $coupon);
+                $found = true;
+                break;
+            }
+        }
+        if (!$found) {
+            $list[] = $coupon;
+        }
+        self::writeJsonStore('coupons.json', $list);
+        return $coupon;
+    }
+
+    public static function deleteCoupon(string $code): bool
+    {
+        $code = strtoupper(trim($code));
+        $filtered = array_filter(self::getCoupons(), fn($c) => strtoupper((string) ($c['code'] ?? '')) !== $code);
+        return self::writeJsonStore('coupons.json', $filtered);
+    }
+
+    // -------------------------------------------------------------------------
+    // Recipes Manager
+    // -------------------------------------------------------------------------
+
+    public static function getDefaultRecipes(): array
+    {
+        return [
+            [
+                'id' => 1,
+                'title' => 'The 60-Second Crispy Paper Roast Dosa',
+                'cookware' => 'Bright Concave Dosa & Roti Tawa (Induction Base)',
+                'prep_time' => '12 hrs fermentation',
+                'cook_time' => '3 mins',
+                'difficulty' => 'Master Technique',
+                'image' => '/images/cast_iron_tawa.jpg',
+                'description' => 'The definitive guide to achieving hotel-grade golden, paper-crisp dosas on heavy gauge induction tawa with pure gingelly oil.',
+                'ingredients' => [
+                    '3 cups Idli Rice (parboiled)',
+                    '1 cup Whole Urad Dal (white)',
+                    '1 tbsp Fenugreek seeds (methi)',
+                    'Rock salt to taste',
+                    'A2 Desi Cow Ghee or Cold-pressed Gingelly Oil',
+                ],
+                'steps' => [
+                    'Heat your Bright Induction Tawa on medium-high flame until a drop of water sizzles and dances.',
+                    'Rub the tawa lightly with half a cut onion dipped in cold-pressed oil.',
+                    'Pour a ladle of smooth fermented batter in the center. In swift, continuous spiral circles, spread outwards.',
+                    'Drizzle 1 tsp of pure cow ghee around the rim and across the surface.',
+                    'Watch the batter turn amber gold. Roll into a crisp restaurant-style golden cone.',
+                ],
+            ],
+            [
+                'id' => 2,
+                'title' => 'Slow-Simmered Kadai Paneer in S.A.S Tri-Ply',
+                'cookware' => 'Bright S.A.S Tri-Ply Deep Kadai with Glass Lid',
+                'prep_time' => '15 mins',
+                'cook_time' => '20 mins',
+                'difficulty' => 'Classic Indian',
+                'image' => '/images/bright_kadai.jpg',
+                'description' => 'Experience the rich, aromatic depth of slow-roasted spices and paneer cubes cooked evenly without scorching in edge-to-edge tri-ply clad.',
+                'ingredients' => [
+                    '250g Malai Paneer cubes',
+                    '2 Large Tomatoes pureed',
+                    '1 Bell Pepper & Onion cubed',
+                    '2 tbsp Fresh Kadai Masala (coriander, cumin, red chilies)',
+                    '1 tbsp Kasuri Methi and fresh cream',
+                ],
+                'steps' => [
+                    'Heat 2 tbsp oil in the Bright S.A.S Tri-Ply Kadai on medium flame.',
+                    'Roast coarsely crushed whole spices until deeply aromatic; the aluminium core prevents spices from burning.',
+                    'Add tomato puree and ginger-garlic paste. Cook until glossy oil separates naturally.',
+                    'Toss in crunchy capsicum and soft paneer cubes. Simmer covered with the glass lid for 5 minutes.',
+                    'Finish with crushed kasuri methi and ginger juliennes.',
+                ],
+            ],
+            [
+                'id' => 3,
+                'title' => 'Fragrant Awadhi Dum Biryani in Tri-Ply Pressure Cooker',
+                'cookware' => 'Bright Tri-Ply Stainless Steel Pressure Cooker 3L',
+                'prep_time' => '30 mins marination',
+                'cook_time' => '15 mins cooker time',
+                'difficulty' => 'Celebration Feast',
+                'image' => '/images/bright_banner_anodized.jpg',
+                'description' => 'Cook succulent basmati rice and marinated vegetables under sealed pressure with zero burning thanks to the 3-layer encapsulated thermal bottom.',
+                'ingredients' => [
+                    '2 cups Aged Basmati Rice (soaked 30 mins)',
+                    '1.5 cups Diced Mixed Vegetables & Fried Onions (Birista)',
+                    '1/2 cup Hung Curd & Biryani Masala',
+                    'A pinch of Saffron steeped in warm milk',
+                    '2 tbsp Pure Cow Ghee & Mint leaves',
+                ],
+                'steps' => [
+                    'Heat ghee in the Bright Tri-Ply Cooker, temper with whole cinnamon, cardamom, and cloves.',
+                    'Layer the spiced marinated vegetables, topped with half-cooked basmati rice and saffron milk.',
+                    'Lock the outer lid securely with the precision whistle weight in place.',
+                    'Cook on high flame for 1 whistle, then reduce to lowest simmer for 6 minutes.',
+                    'Allow natural steam release. Open to reveal perfectly separated, aromatic grains.',
+                ],
+            ],
+        ];
+    }
+
+    public static function getRecipes(): array
+    {
+        $list = self::readJsonStore('recipes.json', []);
+        return !empty($list) ? $list : self::getDefaultRecipes();
+    }
+
+    public static function saveRecipe(array $recipe): array
+    {
+        $list = self::getRecipes();
+        $id = !empty($recipe['id']) ? (int) $recipe['id'] : null;
+        if ($id) {
+            foreach ($list as $k => $item) {
+                if ((int) ($item['id'] ?? 0) === $id) {
+                    $list[$k] = array_merge($item, $recipe);
+                    self::writeJsonStore('recipes.json', $list);
+                    return $list[$k];
+                }
+            }
+        }
+        $maxId = 0;
+        foreach ($list as $item) {
+            if ((int) ($item['id'] ?? 0) > $maxId) {
+                $maxId = (int) $item['id'];
+            }
+        }
+        $recipe['id'] = $maxId + 1;
+        $list[] = $recipe;
+        self::writeJsonStore('recipes.json', $list);
+        return $recipe;
+    }
+
+    public static function deleteRecipe(int $id): bool
+    {
+        $filtered = array_filter(self::getRecipes(), fn($r) => (int) ($r['id'] ?? 0) !== $id);
+        return self::writeJsonStore('recipes.json', $filtered);
+    }
+
+    // -------------------------------------------------------------------------
+    // Git Deployment History Logs
+    // -------------------------------------------------------------------------
+
+    public static function getDeployLogs(): array
+    {
+        return self::readJsonStore('deploy_logs.json', []);
+    }
+
+    public static function appendDeployLog(array $entry): void
+    {
+        $logs = self::getDeployLogs();
+        $entry['timestamp'] = $entry['timestamp'] ?? date('Y-m-d H:i:s');
+        array_unshift($logs, $entry);
+        $logs = array_slice($logs, 0, 25);
+        self::writeJsonStore('deploy_logs.json', $logs);
     }
 
     /**
