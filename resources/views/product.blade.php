@@ -44,14 +44,14 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
 
         <!-- Left: Product Image Gallery & Specs -->
-        <div class="lg:col-span-7 space-y-5">
+        <div class="lg:col-span-7 space-y-3.5">
 
             <!-- Gallery Wrapper: Left Vertical Supporting Thumbnails + Main Stage -->
             <div class="flex flex-col sm:flex-row gap-3 items-stretch">
                 @if(count($galleryImages) > 0)
-                    <div class="order-2 sm:order-1 flex flex-row sm:flex-col gap-2 sm:w-20 shrink-0 overflow-x-auto sm:overflow-y-auto sm:max-h-[420px] pb-1 sm:pb-0 scrollbar-thin" aria-label="Product supporting images">
+                    <div class="order-2 sm:order-1 flex flex-row sm:flex-col gap-2 sm:w-18 shrink-0 overflow-x-auto sm:overflow-y-auto sm:max-h-[360px] pb-1 sm:pb-0 scrollbar-thin" aria-label="Product supporting images">
                         @foreach($galleryImages as $index => $img)
-                            <button type="button" data-gallery-thumb="{{ asset($img) }}" title="View image {{ $index + 1 }}" class="gallery-thumb-btn size-16 sm:size-18 rounded-xl overflow-hidden bg-white border-2 p-1 transition-all duration-200 cursor-pointer shrink-0 shadow-xs hover:border-[#ED1C24] {{ $index === 0 ? 'border-[#ED1C24] ring-2 ring-red-400/50' : 'border-slate-200 opacity-80 hover:opacity-100' }}">
+                            <button type="button" data-gallery-thumb="{{ asset($img) }}" title="View image {{ $index + 1 }}" class="gallery-thumb-btn size-14 sm:size-16 rounded-xl overflow-hidden bg-white border-2 p-1 transition-all duration-200 cursor-pointer shrink-0 shadow-xs hover:border-[#ED1C24] {{ $index === 0 ? 'border-[#ED1C24] ring-2 ring-red-400/50' : 'border-slate-200 opacity-80 hover:opacity-100' }}">
                                 <img src="{{ asset($img) }}" alt="{{ $product['name'] }} view {{ $index + 1 }}" loading="lazy" decoding="async" class="size-full object-cover rounded-lg">
                             </button>
                         @endforeach
@@ -60,7 +60,7 @@
 
                 <div class="order-1 sm:order-2 flex-1 min-w-0">
                     <!-- Main Photo Container with Interactive Hover Magnifier Zoom -->
-                    <div id="product-photo-container" class="relative w-full aspect-[4/3] max-h-[420px] rounded-2xl overflow-hidden bg-[#EFECE0] border-2 border-[#1A1715]/15 shadow-lg p-3 sm:p-5 flex items-center justify-center group cursor-zoom-in">
+                    <div id="product-photo-container" class="relative w-full aspect-[4/3] max-h-[360px] rounded-2xl overflow-hidden bg-[#EFECE0] border-2 border-[#1A1715]/15 shadow-lg p-3 sm:p-4 flex items-center justify-center group cursor-zoom-in">
                         <img id="main-product-img" src="{{ asset($defaultVariant['image'] ?? $galleryImages[0]) }}" alt="{{ $product['name'] }}" class="size-full object-contain rounded-xl transition-transform duration-150 ease-out will-change-transform select-none">
 
                         <div class="absolute top-4 left-4 flex flex-col gap-1.5 z-10 pointer-events-none items-start">
@@ -174,11 +174,11 @@
             </div>
         </div>
 
-        <!-- Right: Size Selection, Pricing & Purchasing Details -->
-        <div class="lg:col-span-5 space-y-5">
+        <!-- Right: Size Selection, Pricing & Instant Purchase Controls (Above the Fold) -->
+        <div class="lg:col-span-5 space-y-3">
             <div>
-                <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                    <span class="text-xs font-khand uppercase tracking-widest font-bold" style="color: var(--primary-color);">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                    <span class="text-[11px] font-khand uppercase tracking-widest font-bold" style="color: var(--primary-color);">
                         {{ $product['category_name'] ?? 'Cookware' }}
                     </span>
                     @if(!empty($product['series']))
@@ -189,64 +189,63 @@
                     </span>
                 </div>
                 <h1 class="text-title-md text-[#1A1715]">{{ $product['name'] }}</h1>
-                <p class="text-sm text-[#6E685F] mt-2 leading-relaxed">{{ $product['subtitle'] ?? '' }}</p>
+                <p class="text-xs text-[#6E685F] mt-1 leading-snug">{{ $product['subtitle'] ?? '' }}</p>
 
-                <!-- Rating & SKU -->
-                <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
-                    <div class="flex items-center gap-2">
+                <!-- Rating, SKU & Compact Certifications -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mt-2">
+                    <div class="flex items-center gap-1.5">
                         <div class="flex text-amber-500">
                             @for ($i = 0; $i < 5; $i++)
-                                <svg class="size-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="size-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
                             @endfor
                         </div>
                         <span class="text-xs font-bold text-[#1A1715]">{{ $product['rating'] ?? 4.9 }}</span>
-                        <span class="text-xs text-[#6E685F]">({{ $product['reviews_count'] ?? 150 }} reviews)</span>
+                        <span class="text-[11px] text-[#6E685F]">({{ $product['reviews_count'] ?? 150 }})</span>
                     </div>
                     <span class="text-[11px] font-mono text-[#6E685F]">SKU: <strong id="detail-sku" class="text-[#1A1715]">{{ $defaultVariant['sku'] ?? $product['sku'] ?? '' }}</strong></span>
                 </div>
+
+                @if(!empty($certifications))
+                    <div class="flex flex-wrap gap-1 mt-2">
+                        @foreach($certifications as $cert)
+                            <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/25 text-emerald-800 text-[10px] font-bold">
+                                ✓ {{ $cert }}
+                            </span>
+                        @endforeach
+                    </div>
+                @endif
             </div>
 
-            <!-- Certifications Pills -->
-            @if(!empty($certifications))
-                <div class="flex flex-wrap gap-1.5">
-                    @foreach($certifications as $cert)
-                        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-emerald-800 text-[11px] font-bold">
-                            ✓ {{ $cert }}
-                        </span>
-                    @endforeach
-                </div>
-            @endif
-
             <!-- Price & Offers -->
-            <div class="p-5 rounded-2xl bg-[#EFECE0] border border-[#1A1715]/10">
-                <div class="flex flex-wrap items-baseline gap-3">
-                    <span id="detail-price" class="font-khand text-4xl font-bold text-[#1A1715]">₹{{ number_format($defaultVariant['price'] ?? $product['price'] ?? 0) }}</span>
+            <div class="p-3.5 rounded-xl bg-[#EFECE0] border border-[#1A1715]/10">
+                <div class="flex flex-wrap items-baseline gap-2.5">
+                    <span id="detail-price" class="font-khand text-3xl font-bold text-[#1A1715]">₹{{ number_format($defaultVariant['price'] ?? $product['price'] ?? 0) }}</span>
                     @php
                         $orig = (float) ($defaultVariant['original_price'] ?? $product['original_price'] ?? 0);
                         $curr = (float) ($defaultVariant['price'] ?? $product['price'] ?? 0);
                     @endphp
-                    <span id="detail-original-price" class="font-khand text-xl text-[#6E685F] line-through {{ $orig > $curr ? '' : 'hidden' }}">₹{{ number_format($orig) }}</span>
-                    <span id="detail-savings" class="px-2 py-0.5 rounded bg-emerald-700 text-white font-bold text-xs uppercase font-khand {{ $orig > $curr ? '' : 'hidden' }}">
+                    <span id="detail-original-price" class="font-khand text-lg text-[#6E685F] line-through {{ $orig > $curr ? '' : 'hidden' }}">₹{{ number_format($orig) }}</span>
+                    <span id="detail-savings" class="px-2 py-0.5 rounded bg-emerald-700 text-white font-bold text-[11px] uppercase font-khand {{ $orig > $curr ? '' : 'hidden' }}">
                         Save ₹{{ number_format(max(0, $orig - $curr)) }}
                     </span>
                 </div>
-                <p class="text-xs text-[#6E685F] mt-1">Inclusive of all taxes. Free shipping on orders above ₹{{ $settings['free_shipping_min'] ?? 999 }}.</p>
+                <p class="text-[11px] text-[#6E685F] mt-0.5">Inclusive of all taxes. Free shipping above ₹{{ $settings['free_shipping_min'] ?? 999 }}.</p>
             </div>
 
             <!-- Size / Variant Selector -->
-            <div class="p-5 rounded-2xl bg-white border border-[#1A1715]/10 space-y-3">
+            <div class="p-3.5 rounded-xl bg-white border border-[#1A1715]/10 space-y-2">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-heading font-bold uppercase tracking-wider text-[#1A1715]">
+                    <span class="text-[11px] font-heading font-bold uppercase tracking-wider text-[#1A1715]">
                         Select Available Size ({{ count($variants) }})
                     </span>
                     <span id="selected-size-label" class="text-xs font-bold text-[#ED1C24]">{{ $defaultVariant['size'] }}</span>
                 </div>
 
-                <div class="flex flex-wrap gap-2" id="variant-selector-group">
+                <div class="flex flex-wrap gap-1.5" id="variant-selector-group">
                     @foreach($variants as $vIdx => $v)
                         <button
                             type="button"
-                            class="variant-size-btn px-3.5 py-2 rounded-xl border text-xs font-bold transition-all cursor-pointer {{ $vIdx === 0 ? 'bg-[#ED1C24] text-white border-[#ED1C24] shadow-md' : 'bg-[#EFECE0] text-[#1A1715] border-black/10 hover:border-[#ED1C24]' }}"
+                            class="variant-size-btn px-3 py-1.5 rounded-lg border text-xs font-bold transition-all cursor-pointer {{ $vIdx === 0 ? 'bg-[#ED1C24] text-white border-[#ED1C24] shadow-sm' : 'bg-[#EFECE0] text-[#1A1715] border-black/10 hover:border-[#ED1C24]' }}"
                             data-variant='@json($v)'
                         >
                             <span>{{ $v['size'] }}</span>
@@ -256,18 +255,13 @@
                 </div>
             </div>
 
-            <!-- Description -->
-            <div class="text-sm text-[#1A1715]/85 leading-relaxed bg-white p-5 rounded-2xl border border-[#1A1715]/10">
-                <p>{{ $product['description'] ?? '' }}</p>
-            </div>
-
-            <!-- Quantity, Add to Cart & Buy Now -->
-            <div class="space-y-3 pt-1">
-                <div class="flex flex-wrap sm:flex-nowrap items-center gap-3">
-                    <div class="flex items-center border border-[#1A1715]/20 rounded-xl bg-white px-2 py-1 shrink-0">
-                        <button type="button" onclick="decrementQty({{ $product['id'] }})" class="px-2.5 py-1 text-base font-bold text-[#1A1715] hover:bg-[#EFECE0] rounded-lg cursor-pointer">−</button>
-                        <input type="number" id="product-qty-{{ $product['id'] }}" data-product-qty="{{ $product['id'] }}" value="1" min="1" max="10" class="w-10 text-center font-khand text-lg font-bold bg-transparent focus:outline-none">
-                        <button type="button" onclick="incrementQty({{ $product['id'] }})" class="px-2.5 py-1 text-base font-bold text-[#1A1715] hover:bg-[#EFECE0] rounded-lg cursor-pointer">+</button>
+            <!-- Quantity, Add to Cart & Buy Now (Immediately visible above the fold) -->
+            <div class="space-y-2">
+                <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
+                    <div class="flex items-center border border-[#1A1715]/20 rounded-xl bg-white px-1.5 py-1 shrink-0">
+                        <button type="button" onclick="decrementQty({{ $product['id'] }})" class="px-2 py-0.5 text-base font-bold text-[#1A1715] hover:bg-[#EFECE0] rounded-lg cursor-pointer">−</button>
+                        <input type="number" id="product-qty-{{ $product['id'] }}" data-product-qty="{{ $product['id'] }}" value="1" min="1" max="10" class="w-9 text-center font-khand text-base font-bold bg-transparent focus:outline-none">
+                        <button type="button" onclick="incrementQty({{ $product['id'] }})" class="px-2 py-0.5 text-base font-bold text-[#1A1715] hover:bg-[#EFECE0] rounded-lg cursor-pointer">+</button>
                     </div>
 
                     <button
@@ -277,10 +271,10 @@
                         data-product-id="{{ $product['id'] }}"
                         data-selected-variant-id="{{ $defaultVariant['id'] }}"
                         data-selected-size="{{ $defaultVariant['size'] }}"
-                        class="flex-1 py-3 px-4 text-white font-khand text-lg uppercase tracking-wider font-bold rounded-xl transition-all cursor-pointer shadow-md active:scale-98 flex items-center justify-center gap-2 hover:opacity-90"
+                        class="flex-1 py-2.5 px-3 text-white font-khand text-base sm:text-lg uppercase tracking-wider font-bold rounded-xl transition-all cursor-pointer shadow-md active:scale-98 flex items-center justify-center gap-1.5 hover:opacity-90"
                         style="background-color: var(--primary-color);"
                     >
-                        <svg class="size-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                        <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
                         <span>Add To Cart</span>
                     </button>
 
@@ -293,17 +287,22 @@
                         data-product-id="{{ $product['id'] }}"
                         data-selected-variant-id="{{ $defaultVariant['id'] }}"
                         data-selected-size="{{ $defaultVariant['size'] }}"
-                        class="flex-1 py-3 px-4 bg-[#1A1715] hover:bg-black text-white font-khand text-lg uppercase tracking-wider font-bold rounded-xl transition-all cursor-pointer shadow-md active:scale-98 flex items-center justify-center gap-2"
+                        class="flex-1 py-2.5 px-3 bg-[#1A1715] hover:bg-black text-white font-khand text-base sm:text-lg uppercase tracking-wider font-bold rounded-xl transition-all cursor-pointer shadow-md active:scale-98 flex items-center justify-center gap-1.5"
                     >
                         <span>⚡ Buy Now</span>
                     </button>
                 </div>
 
-                <div class="flex items-center justify-center gap-6 text-xs text-[#6E685F] pt-2">
+                <div class="flex flex-wrap items-center justify-center gap-4 text-[11px] text-[#6E685F] pt-0.5">
                     <span class="flex items-center gap-1">✓ {{ $settings['warranty_years'] ?? 5 }}-Year Warranty</span>
                     <span class="flex items-center gap-1">✓ Easy 7-Day Returns</span>
                     <span class="flex items-center gap-1">✓ Genuine Bright Brand</span>
                 </div>
+            </div>
+
+            <!-- Description -->
+            <div class="text-xs sm:text-sm text-[#1A1715]/85 leading-relaxed bg-white p-4 rounded-xl border border-[#1A1715]/10">
+                <p>{{ $product['description'] ?? '' }}</p>
             </div>
 
             <!-- Benefit Checklist -->
