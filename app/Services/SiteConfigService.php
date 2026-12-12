@@ -13,6 +13,25 @@ class SiteConfigService
     protected static $seriesFile = 'series.json';
     protected static $productTypesFile = 'product_types.json';
 
+    /** @var array<string, mixed> Per-request static memoization cache */
+    protected static array $memoryCache = [];
+    protected static int $cacheVersion = 0;
+
+    public static function getCacheVersion(): int
+    {
+        return self::$cacheVersion;
+    }
+
+    public static function clearMemoryCache(?string $key = null): void
+    {
+        self::$cacheVersion++;
+        if ($key === null) {
+            self::$memoryCache = [];
+            return;
+        }
+        unset(self::$memoryCache[$key]);
+    }
+
     public static function getSettingsPath(): string
     {
         return storage_path('app/' . self::$settingsFile);
@@ -187,14 +206,20 @@ class SiteConfigService
      */
     public static function getSettings(): array
     {
+        if (isset(self::$memoryCache['settings'])) {
+            return self::$memoryCache['settings'];
+        }
+
+        $result = self::getDefaultSettings();
         $path = self::getSettingsPath();
         if (File::exists($path)) {
             $data = json_decode(File::get($path), true);
             if (is_array($data)) {
-                return array_merge(self::getDefaultSettings(), $data);
+                $result = array_merge($result, $data);
             }
         }
-        return self::getDefaultSettings();
+
+        return self::$memoryCache['settings'] = $result;
     }
 
     /**
@@ -207,6 +232,7 @@ class SiteConfigService
         if (!File::isDirectory(dirname($path))) {
             File::makeDirectory(dirname($path), 0755, true);
         }
+        self::clearMemoryCache('settings');
         return File::put($path, json_encode($merged, JSON_PRETTY_PRINT)) !== false;
     }
 
@@ -1150,6 +1176,10 @@ class SiteConfigService
      */
     public static function getProducts(): array
     {
+        if (isset(self::$memoryCache['products'])) {
+            return self::$memoryCache['products'];
+        }
+
         $path = self::getProductsPath();
         $raw = null;
         if (File::exists($path)) {
@@ -1162,7 +1192,7 @@ class SiteConfigService
             $raw = self::getDefaultProducts();
         }
 
-        return array_values(array_map([self::class, 'enrichProduct'], $raw));
+        return self::$memoryCache['products'] = array_values(array_map([self::class, 'enrichProduct'], $raw));
     }
 
     /**
@@ -1755,6 +1785,10 @@ class SiteConfigService
         if (!File::isDirectory(dirname($path))) {
             File::makeDirectory(dirname($path), 0755, true);
         }
+        self::clearMemoryCache('products');
+        self::clearMemoryCache('categories:0');
+        self::clearMemoryCache('categories:1');
+        self::clearMemoryCache('series');
         return File::put($path, json_encode($products, JSON_PRETTY_PRINT)) !== false;
     }
 
@@ -1914,6 +1948,11 @@ class SiteConfigService
      */
     public static function getCategories(bool $onlyVisible = false): array
     {
+        $cacheKey = 'categories:' . ($onlyVisible ? '1' : '0');
+        if (isset(self::$memoryCache[$cacheKey])) {
+            return self::$memoryCache[$cacheKey];
+        }
+
         $path = self::getCategoriesPath();
         $defaults = self::getDefaultCategories();
         $categories = $defaults;
@@ -1966,7 +2005,7 @@ class SiteConfigService
             $categories = array_values(array_filter($categories, fn($c) => !empty($c['is_visible'])));
         }
 
-        return $categories;
+        return self::$memoryCache[$cacheKey] = $categories;
     }
 
     /**
@@ -2025,6 +2064,10 @@ class SiteConfigService
 
     public static function getSeries(): array
     {
+        if (isset(self::$memoryCache['series'])) {
+            return self::$memoryCache['series'];
+        }
+
         $path = self::getSeriesPath();
         $list = self::getDefaultSeries();
         if (File::exists($path)) {
@@ -2038,7 +2081,7 @@ class SiteConfigService
             $sName = strtolower($s['name'] ?? '');
             $s['product_count'] = count(array_filter($products, fn($p) => strtolower($p['series'] ?? '') === $sName));
         }
-        return $list;
+        return self::$memoryCache['series'] = $list;
     }
 
     public static function saveSeries(array $data): array
@@ -2074,6 +2117,7 @@ class SiteConfigService
         if (!File::isDirectory(dirname($path))) {
             File::makeDirectory(dirname($path), 0755, true);
         }
+        self::clearMemoryCache('series');
         return File::put($path, json_encode($list, JSON_PRETTY_PRINT)) !== false;
     }
 
@@ -2103,14 +2147,18 @@ class SiteConfigService
 
     public static function getProductTypes(): array
     {
+        if (isset(self::$memoryCache['productTypes'])) {
+            return self::$memoryCache['productTypes'];
+        }
+
         $path = self::getProductTypesPath();
         if (File::exists($path)) {
             $data = json_decode(File::get($path), true);
             if (is_array($data) && count($data) > 0) {
-                return $data;
+                return self::$memoryCache['productTypes'] = $data;
             }
         }
-        return self::getDefaultProductTypes();
+        return self::$memoryCache['productTypes'] = self::getDefaultProductTypes();
     }
 
     public static function saveProductType(array $data): array
@@ -2146,6 +2194,7 @@ class SiteConfigService
         if (!File::isDirectory(dirname($path))) {
             File::makeDirectory(dirname($path), 0755, true);
         }
+        self::clearMemoryCache('productTypes');
         return File::put($path, json_encode($list, JSON_PRETTY_PRINT)) !== false;
     }
 
@@ -2194,6 +2243,8 @@ class SiteConfigService
         if (!File::isDirectory(dirname($path))) {
             File::makeDirectory(dirname($path), 0755, true);
         }
+        self::clearMemoryCache('categories:0');
+        self::clearMemoryCache('categories:1');
         return File::put($path, json_encode($categories, JSON_PRETTY_PRINT)) !== false;
     }
 
@@ -2587,16 +2638,20 @@ class SiteConfigService
      */
     public static function getPages(): array
     {
+        if (isset(self::$memoryCache['pages'])) {
+            return self::$memoryCache['pages'];
+        }
+
         $path = self::getPagesPath();
         if (File::exists($path)) {
             $data = json_decode(File::get($path), true);
             if (is_array($data) && !empty($data)) {
-                return $data;
+                return self::$memoryCache['pages'] = $data;
             }
         }
         $defaults = self::getDefaultPages();
         self::savePagesToFile($defaults);
-        return $defaults;
+        return self::$memoryCache['pages'] = $defaults;
     }
 
     /**
@@ -2682,6 +2737,7 @@ class SiteConfigService
         if (!File::isDirectory(dirname($path))) {
             File::makeDirectory(dirname($path), 0755, true);
         }
+        self::clearMemoryCache('pages');
         return File::put($path, json_encode($pages, JSON_PRETTY_PRINT)) !== false;
     }
 
@@ -2690,11 +2746,16 @@ class SiteConfigService
      */
     protected static function readJsonStore(string $filename, array $default = []): array
     {
+        $cacheKey = 'store:' . $filename;
+        if (isset(self::$memoryCache[$cacheKey])) {
+            return self::$memoryCache[$cacheKey];
+        }
+
         $path = storage_path('app/' . $filename);
         if (File::exists($path)) {
             $data = json_decode(File::get($path), true);
             if (is_array($data)) {
-                return $data;
+                return self::$memoryCache[$cacheKey] = $data;
             }
         }
         return $default;
@@ -2706,6 +2767,7 @@ class SiteConfigService
         if (!File::isDirectory(dirname($path))) {
             File::makeDirectory(dirname($path), 0755, true);
         }
+        self::clearMemoryCache('store:' . $filename);
         return File::put($path, json_encode(array_values($data), JSON_PRETTY_PRINT)) !== false;
     }
 
@@ -3013,5 +3075,6 @@ class SiteConfigService
         self::savePagesToFile(self::getDefaultPages());
         self::saveSeriesToFile(self::getDefaultSeries());
         self::saveProductTypesToFile(self::getDefaultProductTypes());
+        self::clearMemoryCache();
     }
 }

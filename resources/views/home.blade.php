@@ -314,7 +314,7 @@
                                 </div>
                             </div>
                             <div class="lg:col-span-4 h-48 lg:h-64 relative overflow-hidden">
-                                <img src="{{ asset($sec['banner']) }}" alt="{{ $sec['title'] }}" loading="lazy" class="size-full object-cover opacity-90 hover:scale-105 transition-transform duration-700">
+                                <img src="{{ asset($sec['banner']) }}" alt="{{ $sec['title'] }}" loading="lazy" decoding="async" class="size-full object-cover opacity-90 hover:scale-105 transition-transform duration-700">
                                 <div class="absolute inset-0 bg-gradient-to-r from-[#1A1715] via-[#1A1715]/40 to-transparent"></div>
                             </div>
                         </div>

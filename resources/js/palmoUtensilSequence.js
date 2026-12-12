@@ -84,6 +84,14 @@ export class PalmoUtensilSequence {
             }
         };
 
+        // Render loop state & DOM write memoization
+        this.isVisible = true;
+        this.rafId = null;
+        this._lastCounter = -1;
+        this._lastPhaseTitle = '';
+        this._lastGlowOpacity = '';
+        this._lastCalloutOpacity = '';
+
         // Initialize Photorealistic Three.js Scene
         this.initWebGL();
 
@@ -91,7 +99,7 @@ export class PalmoUtensilSequence {
         this.initEventListeners();
         this.initProductTabs();
         this.onScroll();
-        this.renderLoop();
+        this.startLoop();
     }
 
     initWebGL() {
@@ -115,7 +123,7 @@ export class PalmoUtensilSequence {
             powerPreference: 'high-performance'
         });
         this.renderer.setSize(width, height);
-        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
         this.renderer.shadowMap.enabled = true;
         this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -146,47 +154,48 @@ export class PalmoUtensilSequence {
         pmremGenerator.compileEquirectangularShader();
 
         const canvas = document.createElement('canvas');
-        canvas.width = 1024;
-        canvas.height = 512;
+        canvas.width = 512;
+        canvas.height = 256;
         const ctx = canvas.getContext('2d');
 
         // Studio gradient backdrop
-        const grad = ctx.createLinearGradient(0, 0, 0, 512);
+        const grad = ctx.createLinearGradient(0, 0, 0, 256);
         grad.addColorStop(0, '#2d2824');
         grad.addColorStop(0.5, '#171513');
         grad.addColorStop(1, '#0c0b0a');
         ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, 1024, 512);
+        ctx.fillRect(0, 0, 512, 256);
 
-        // Top Main Overhead Softbox (Large diffuse white light panel)
-        const topSoftbox = ctx.createRadialGradient(512, 130, 15, 512, 130, 240);
+        // Top Main Overhead Softbox
+        const topSoftbox = ctx.createRadialGradient(256, 65, 8, 256, 65, 120);
         topSoftbox.addColorStop(0, '#ffffff');
         topSoftbox.addColorStop(0.35, '#fff9f0');
         topSoftbox.addColorStop(0.7, 'rgba(255, 240, 220, 0.35)');
         topSoftbox.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = topSoftbox;
-        ctx.fillRect(180, 0, 664, 320);
+        ctx.fillRect(90, 0, 332, 160);
 
         // Left Warm Studio Strip Light
-        const leftStrip = ctx.createLinearGradient(120, 0, 220, 0);
+        const leftStrip = ctx.createLinearGradient(60, 0, 110, 0);
         leftStrip.addColorStop(0, 'rgba(0,0,0,0)');
         leftStrip.addColorStop(0.5, '#ffd699');
         leftStrip.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = leftStrip;
-        ctx.fillRect(120, 80, 100, 360);
+        ctx.fillRect(60, 40, 50, 180);
 
         // Right Cool Daylight Rim Light
-        const rightStrip = ctx.createLinearGradient(800, 0, 900, 0);
+        const rightStrip = ctx.createLinearGradient(400, 0, 450, 0);
         rightStrip.addColorStop(0, 'rgba(0,0,0,0)');
         rightStrip.addColorStop(0.5, '#e6f0ff');
         rightStrip.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = rightStrip;
-        ctx.fillRect(800, 80, 100, 360);
+        ctx.fillRect(400, 40, 50, 180);
 
         const envTexture = new THREE.CanvasTexture(canvas);
         envTexture.mapping = THREE.EquirectangularReflectionMapping;
         const envMap = pmremGenerator.fromEquirectangular(envTexture).texture;
         this.scene.environment = envMap;
+        envTexture.dispose();
         pmremGenerator.dispose();
     }
 
@@ -197,8 +206,8 @@ export class PalmoUtensilSequence {
         const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
         keyLight.position.set(16, 24, 18);
         keyLight.castShadow = true;
-        keyLight.shadow.mapSize.width = 1024;
-        keyLight.shadow.mapSize.height = 1024;
+        keyLight.shadow.mapSize.width = 512;
+        keyLight.shadow.mapSize.height = 512;
         keyLight.shadow.bias = -0.0005;
         this.scene.add(keyLight);
 
@@ -218,18 +227,18 @@ export class PalmoUtensilSequence {
     generateTextures() {
         this.textures = {};
 
-        // 1. Concentric Radial Brushed Metal Texture
+        // 1. Concentric Radial Brushed Metal Texture (256x256 for fast CPU boot)
         const brushCanvas = document.createElement('canvas');
-        brushCanvas.width = 512;
-        brushCanvas.height = 512;
+        brushCanvas.width = 256;
+        brushCanvas.height = 256;
         const bCtx = brushCanvas.getContext('2d');
         bCtx.fillStyle = '#808080';
-        bCtx.fillRect(0, 0, 512, 512);
+        bCtx.fillRect(0, 0, 256, 256);
 
-        const cx = 256;
-        const cy = 256;
+        const cx = 128;
+        const cy = 128;
         bCtx.lineWidth = 1;
-        for (let r = 2; r < 256; r += 2) {
+        for (let r = 2; r < 128; r += 2) {
             const alpha = 0.08 + Math.random() * 0.14;
             const shade = Math.random() > 0.5 ? 255 : 0;
             bCtx.strokeStyle = `rgba(${shade},${shade},${shade},${alpha})`;
@@ -405,24 +414,29 @@ export class PalmoUtensilSequence {
 
     build3DModels() {
         this.models = {};
+        // Lazy build initial featured model upfront; build sibling models only when selected
+        this.ensureModel(this.currentProduct);
+    }
 
-        // 1. Bright S.A.S Tri-Ply Deep Kadai
-        this.models.kadhai = this.createKadhai3D();
-        this.scene.add(this.models.kadhai);
+    ensureModel(productKey) {
+        if (this.models[productKey]) {
+            return this.models[productKey];
+        }
 
-        // 2. Bright Concave Induction Dosa Tawa
-        this.models.tawa = this.createTawa3D();
-        this.scene.add(this.models.tawa);
+        const builders = {
+            kadhai: () => this.createKadhai3D(),
+            tawa: () => this.createTawa3D(),
+            cooker: () => this.createCooker3D(),
+            frypan: () => this.createFrypan3D(),
+        };
 
-        // 3. Bright Tri-Ply Pressure Cooker
-        this.models.cooker = this.createCooker3D();
-        this.scene.add(this.models.cooker);
+        if (!builders[productKey]) return null;
 
-        // 4. Bright Hexa-Grid Honeycomb Fry Pan
-        this.models.frypan = this.createFrypan3D();
-        this.scene.add(this.models.frypan);
-
-        Object.values(this.models).forEach(m => m.visible = false);
+        const model = builders[productKey]();
+        model.visible = false;
+        this.models[productKey] = model;
+        this.scene.add(model);
+        return model;
     }
 
     /**
@@ -774,7 +788,8 @@ export class PalmoUtensilSequence {
     }
 
     switch3DProduct(productKey) {
-        if (!this.models[productKey]) return;
+        const model = this.ensureModel(productKey);
+        if (!model) return;
         this.currentProduct = productKey;
 
         Object.entries(this.models).forEach(([key, group]) => {
@@ -821,6 +836,38 @@ export class PalmoUtensilSequence {
                 this.targetMouseY = (e.touches[0].clientY - cy) / cy;
             }
         }, { passive: true });
+
+        // Pause WebGL RAF when #utensil-sequence scrolls offscreen or tab is hidden
+        if ('IntersectionObserver' in window && this.wrapper) {
+            const observer = new IntersectionObserver((entries) => {
+                const entry = entries[0];
+                if (!entry) return;
+                this.isVisible = entry.isIntersecting;
+                if (this.isVisible && !document.hidden) {
+                    this.startLoop();
+                }
+            }, { rootMargin: '150px 0px' });
+            observer.observe(this.wrapper);
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && this.isVisible) {
+                this.startLoop();
+            }
+        });
+    }
+
+    startLoop() {
+        if (this.rafId !== null) return;
+        const tick = () => {
+            if (!this.isVisible || document.hidden) {
+                this.rafId = null;
+                return;
+            }
+            this.renderLoop();
+            this.rafId = requestAnimationFrame(tick);
+        };
+        this.rafId = requestAnimationFrame(tick);
     }
 
     initProductTabs() {
@@ -981,33 +1028,43 @@ export class PalmoUtensilSequence {
                 }
 
                 if (this.coreGlow) {
-                    const glowAlpha = 0.40 + subP * 0.40 + Math.sin(time * 2.5) * 0.15;
-                    this.coreGlow.style.opacity = `${glowAlpha}`;
+                    const glowAlpha = (0.40 + subP * 0.40 + Math.sin(time * 2.5) * 0.15).toFixed(3);
+                    if (this._lastGlowOpacity !== glowAlpha) {
+                        this._lastGlowOpacity = glowAlpha;
+                        this.coreGlow.style.opacity = glowAlpha;
+                    }
                 }
 
                 if (this.callouts) {
-                    const calloutAlpha = Math.max(0, (subP - 0.20) / 0.5);
-                    this.callouts.style.opacity = `${calloutAlpha}`;
-                    this.callouts.style.transform = `translateY(${Math.max(0, (1 - calloutAlpha) * 15)}px)`;
+                    const calloutNum = Math.max(0, Math.min(1, (subP - 0.20) / 0.5));
+                    const calloutAlpha = calloutNum.toFixed(2);
+                    if (this._lastCalloutOpacity !== calloutAlpha) {
+                        this._lastCalloutOpacity = calloutAlpha;
+                        this.callouts.style.opacity = calloutAlpha;
+                        this.callouts.style.transform = `translateY(${Math.max(0, (1 - calloutNum) * 15).toFixed(1)}px)`;
+                    }
                 }
 
                 this.hideOrbitingBadges();
 
                 const counterVal = Math.round(subP * 100);
-                if (this.counterEl) {
-                    this.counterEl.textContent = String(counterVal).padStart(3, '0');
-                }
-                if (this.progressBarEl) {
-                    this.progressBarEl.style.width = `${counterVal}%`;
+                if (this._lastCounter !== counterVal) {
+                    this._lastCounter = counterVal;
+                    if (this.counterEl) {
+                        this.counterEl.textContent = String(counterVal).padStart(3, '0');
+                    }
+                    if (this.progressBarEl) {
+                        this.progressBarEl.style.width = `${counterVal}%`;
+                    }
                 }
 
                 if (this.phaseTitleEl) {
-                    if (subP < 0.35) {
-                        this.phaseTitleEl.textContent = 'Whole Cookware';
-                    } else if (subP < 0.75) {
-                        this.phaseTitleEl.textContent = '3D 90° Cutaway Slice';
-                    } else {
-                        this.phaseTitleEl.textContent = 'Radiant Thermal Core';
+                    const nextTitle = subP < 0.35
+                        ? 'Whole Cookware'
+                        : (subP < 0.75 ? '3D 90° Cutaway Slice' : 'Radiant Thermal Core');
+                    if (this._lastPhaseTitle !== nextTitle) {
+                        this._lastPhaseTitle = nextTitle;
+                        this.phaseTitleEl.textContent = nextTitle;
                     }
                 }
             }
@@ -1015,8 +1072,6 @@ export class PalmoUtensilSequence {
 
         // Render Photorealistic 3D Scene
         this.renderer.render(this.scene, this.camera);
-
-        requestAnimationFrame(() => this.renderLoop());
     }
 
     animateOrbitingBadges(progress, isMobile) {

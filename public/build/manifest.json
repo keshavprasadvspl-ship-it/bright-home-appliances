@@ -1,4 +1,8 @@
 {
+  "_three-vendor-G4xPcoYS.js": {
+    "file": "assets/three-vendor-G4xPcoYS.js",
+    "name": "three-vendor"
+  },
   "resources/css/app.css": {
     "file": "assets/app-BhsT9qiC.css",
     "src": "resources/css/app.css",
@@ -9,9 +13,32 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-Csr8DJzO.js",
+    "file": "assets/app-BEQIM54_.js",
     "name": "app",
     "src": "resources/js/app.js",
-    "isEntry": true
+    "isEntry": true,
+    "dynamicImports": [
+      "resources/js/palmoUtensilSequence.js",
+      "resources/js/cookware3d.js",
+      "resources/js/cookware3d.js"
+    ]
+  },
+  "resources/js/cookware3d.js": {
+    "file": "assets/cookware3d-BJ6OdlOj.js",
+    "name": "cookware3d",
+    "src": "resources/js/cookware3d.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_three-vendor-G4xPcoYS.js"
+    ]
+  },
+  "resources/js/palmoUtensilSequence.js": {
+    "file": "assets/palmoUtensilSequence-DrDteTUt.js",
+    "name": "palmoUtensilSequence",
+    "src": "resources/js/palmoUtensilSequence.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_three-vendor-G4xPcoYS.js"
+    ]
   }
 }

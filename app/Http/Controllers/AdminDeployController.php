@@ -113,6 +113,7 @@ class AdminDeployController extends Controller
             switch ($action) {
                 case 'optimize_clear':
                     Artisan::call('optimize:clear');
+        SiteConfigService::clearMemoryCache();
                     $output = trim(Artisan::output());
                     $msg = 'All Laravel caches (config, route, view, compiled) cleared.';
                     break;
@@ -239,6 +240,7 @@ class AdminDeployController extends Controller
         }
 
         Artisan::call('optimize:clear');
+        SiteConfigService::clearMemoryCache();
 
         SiteConfigService::appendDeployLog([
             'trigger' => 'backup:restore',
@@ -428,6 +430,7 @@ class AdminDeployController extends Controller
             }
 
             Artisan::call('optimize:clear');
+        SiteConfigService::clearMemoryCache();
             $outputLog[] = "$ php artisan optimize:clear\n" . trim(Artisan::output());
 
             if ($rebuildCache) {

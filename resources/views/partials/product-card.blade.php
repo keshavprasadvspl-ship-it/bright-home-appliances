@@ -8,7 +8,7 @@
     <div class="relative w-full aspect-square bg-[#EFECE0] p-4 sm:p-5 overflow-hidden flex items-center justify-center">
         <div class="product-card-circle-bg" style="background-color: {{ $product['accent_color'] ?? '#ED1C24' }}; opacity: 0.10;"></div>
         <a href="{{ route('product.show', $product['slug']) }}" class="relative z-10 size-full flex items-center justify-center">
-            <img src="{{ asset($product['image'] ?? '/images/bright_kadai.jpg') }}" alt="{{ $product['name'] }}" loading="lazy" class="size-full object-contain rounded-xl transform group-hover:scale-105 transition-transform duration-500">
+            <img src="{{ asset($product['image'] ?? '/images/bright_kadai.jpg') }}" alt="{{ $product['name'] }}" loading="lazy" decoding="async" class="size-full object-contain rounded-xl transform group-hover:scale-105 transition-transform duration-500">
         </a>
 
         <!-- Top Left Badges -->

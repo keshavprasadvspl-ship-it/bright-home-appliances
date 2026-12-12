@@ -1,7 +1,5 @@
 // LOHAR & CO. - Artisanal Heirloom Cookware Interactive Engine
 import './bootstrap';
-import { Cookware3DStudio } from './cookware3d';
-import { PalmoUtensilSequence } from './palmoUtensilSequence';
 import { CustomKarchiCursor } from './customCursor';
 
 let studio3d = null;
@@ -159,25 +157,31 @@ function initGlobalSearch() {
  * Initialize Traditional Indian Karchi (Ladle) Custom Cursor
  */
 function initCustomKarchiCursor() {
+    if (window.matchMedia && !window.matchMedia('(pointer: fine) and (hover: hover)').matches) {
+        return;
+    }
     customKarchiCursor = new CustomKarchiCursor();
     window.customKarchiCursor = customKarchiCursor;
 }
 
 /**
- * Initialize Palmo-Authentic Utensil Scroll Sequence (620vh Hero -> Benefits -> Dissection)
+ * Initialize Palmo-Authentic Utensil Scroll Sequence (lazy-loaded only on pages with 3D canvas)
  */
-function initPalmoUtensilSequence() {
+async function initPalmoUtensilSequence() {
+    if (!document.getElementById('palmo-3d-utensil-canvas')) return;
+    const { PalmoUtensilSequence } = await import('./palmoUtensilSequence');
     utensilSequence = new PalmoUtensilSequence();
     window.palmoUtensilSequence = utensilSequence;
 }
 
 /**
- * Initialize WebGL 3D Cookware Studio (Cutaway & Exploded Layers matching user reference image)
+ * Initialize WebGL 3D Cookware Studio (lazy-loaded only when #cookware-3d-stage exists)
  */
-function init3DCookwareStudio() {
+async function init3DCookwareStudio() {
     const container = document.getElementById('cookware-3d-stage');
     if (!container) return;
 
+    const { Cookware3DStudio } = await import('./cookware3d');
     studio3d = new Cookware3DStudio('cookware-3d-stage');
     window.cookware3DStudio = studio3d;
 
@@ -255,7 +259,7 @@ function initProductDetailPage() {
 
     let productStudio = null;
 
-    function show3DView() {
+    async function show3DView() {
         if (!photoContainer || !threeDContainer) return;
         photoContainer.classList.add('hidden');
         threeDContainer.classList.remove('hidden');
@@ -270,19 +274,16 @@ function initProductDetailPage() {
             toggle3DBtn.classList.remove('text-[#1A1715]');
         }
 
-        requestAnimationFrame(() => {
-            if (!productStudio && productStage) {
-                const prodKey = productStage.getAttribute('data-product-3d-key') || 'kadhai';
-                productStudio = new Cookware3DStudio('product-3d-stage');
-                productStudio.switchProduct(prodKey, 'cutaway');
-                window.productStudio = productStudio;
-            }
-            if (productStudio) {
-                setTimeout(() => {
-                    productStudio.onResize();
-                }, 50);
-            }
-        });
+        if (!productStudio && productStage) {
+            const { Cookware3DStudio } = await import('./cookware3d');
+            const prodKey = productStage.getAttribute('data-product-3d-key') || 'kadhai';
+            productStudio = new Cookware3DStudio('product-3d-stage');
+            productStudio.switchProduct(prodKey, 'cutaway');
+            window.productStudio = productStudio;
+        }
+        if (productStudio) {
+            requestAnimationFrame(() => productStudio.onResize());
+        }
     }
 
     function showPhotoView() {
@@ -327,37 +328,45 @@ function initProductDetailPage() {
 
 
 /**
- * 1. Palmo Signature Split-Curtain Loader & Counter
+ * 1. Fast Non-Blocking Curtain Loader (instant on subsequent pages in same session)
  */
 function initPalmoLoader() {
     const loader = document.getElementById('palmo-loader');
     const counterEl = document.getElementById('loader-counter');
     if (!loader || !counterEl) return;
 
-    let progress = 0;
-    const isHomePage = !!document.getElementById('palmo-sequence-root');
-    const duration = isHomePage ? 1000 : 200; // instant on subpages, smooth on home
+    let alreadySeen = false;
+    try {
+        alreadySeen = sessionStorage.getItem('bright_intro_seen') === '1';
+    } catch (e) {}
+
+    if (alreadySeen) {
+        loader.style.display = 'none';
+        document.body.classList.add('loader-finished');
+        return;
+    }
+
+    loader.style.pointerEvents = 'none';
+    const duration = 280;
     const startTime = performance.now();
 
     function updateCounter(currentTime) {
         const elapsed = currentTime - startTime;
         const rawProgress = Math.min(1, elapsed / duration);
-        // Easing out quintic
-        const ease = 1 - Math.pow(1 - rawProgress, 4);
-        progress = Math.floor(ease * 100);
-
-        counterEl.textContent = String(progress).padStart(3, '0');
+        const ease = 1 - Math.pow(1 - rawProgress, 3);
+        counterEl.textContent = String(Math.floor(ease * 100)).padStart(3, '0');
 
         if (rawProgress < 1) {
             requestAnimationFrame(updateCounter);
         } else {
             counterEl.textContent = '100';
+            document.body.classList.add('loader-finished');
+            try {
+                sessionStorage.setItem('bright_intro_seen', '1');
+            } catch (e) {}
             setTimeout(() => {
-                document.body.classList.add('loader-finished');
-                setTimeout(() => {
-                    loader.style.display = 'none';
-                }, 900);
-            }, 300);
+                loader.style.display = 'none';
+            }, 650);
         }
     }
 

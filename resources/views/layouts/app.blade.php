@@ -8,7 +8,7 @@
     <meta name="description" content="@yield('meta_desc', ($settings['brand_tagline'] ?? 'Trust, Quality & Innovation in Indian Kitchens') . ' — Stainless-Aluminium-Stainless Tri-Ply kadhais, induction dosa tawas, and heavy duty cookers.')">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231A1715'/%3E%3Ccircle cx='28' cy='32' r='16' fill='none' stroke='%23ED1C24' stroke-width='4'/%3E%3Ccircle cx='28' cy='32' r='9' fill='%23FFB900' opacity='0.9'/%3E%3Cpath d='M44 32h12' stroke='%23FFFFFF' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 
-    <!-- Zero-flash persisted theme initialization -->
+    <!-- Zero-flash persisted theme & repeat-visit loader skip -->
     <script>
         (function () {
             try {
@@ -16,14 +16,17 @@
                 if (saved && ['day', 'night', 'bright', 'light'].indexOf(saved) !== -1) {
                     document.documentElement.setAttribute('data-theme', saved);
                 }
+                if (sessionStorage.getItem('bright_intro_seen') === '1') {
+                    document.documentElement.classList.add('loader-finished');
+                }
             } catch (e) {}
         })();
     </script>
 
-    <!-- Fonts -->
+    <!-- Fonts (Lean weights for fast first paint) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@300;400;500;600;700&family=Khand:wght@500;600;700&family=Montserrat:wght@400;600;700&family=Patrick+Hand&family=Poppins:wght@400;600;700&family=Raleway:wght@400;500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Khand:wght@600;700&family=Patrick+Hand&family=Raleway:wght@600;700;800&display=swap" rel="stylesheet">
 
     <!-- Open Graph -->
     <meta property="og:title" content="{{ $settings['brand_name'] ?? 'Bright Home Appliances' }}">
