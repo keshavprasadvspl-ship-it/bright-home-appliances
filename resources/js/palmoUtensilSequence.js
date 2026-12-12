@@ -856,8 +856,10 @@ export class PalmoUtensilSequence {
         if (totalScrollable <= 0) return;
 
         if (this.benefitsEl && this.sequenceEl) {
-            this.benefitsStartP = Math.max(0.08, Math.min(0.35, this.benefitsEl.offsetTop / totalScrollable));
-            this.cutawayStartP = Math.max(this.benefitsStartP + 0.15, Math.min(0.75, this.sequenceEl.offsetTop / totalScrollable));
+            const bTop = this.benefitsEl.getBoundingClientRect().top - rect.top;
+            const sTop = this.sequenceEl.getBoundingClientRect().top - rect.top;
+            this.benefitsStartP = Math.max(0.08, Math.min(0.35, bTop / totalScrollable));
+            this.cutawayStartP = Math.max(this.benefitsStartP + 0.15, Math.min(0.75, sTop / totalScrollable));
         }
 
         const scrolled = -rect.top;
@@ -954,7 +956,7 @@ export class PalmoUtensilSequence {
             } else {
                 const subP = (p - pCutaway) / Math.max(0.01, 1 - pCutaway);
 
-                activeModel.position.set(0, isMobile ? -0.2 : -0.35, 1.4);
+                activeModel.position.set(0, isMobile ? -0.1 : -0.15, 1.4);
 
                 const targetRotX = 0.48 + mouseTiltX;
                 const targetRotY = 0.68 + mouseTiltY + (subP * 0.25);
@@ -963,7 +965,7 @@ export class PalmoUtensilSequence {
                 activeModel.rotation.z = 0;
 
                 // Reduced cutaway scale so top description & bottom switcher bar never overlap
-                const cutawayScale = (isMobile ? 0.65 : 0.74) * scaleMult;
+                const cutawayScale = (isMobile ? 0.64 : 0.72) * scaleMult;
                 activeModel.scale.setScalar(cutawayScale);
 
                 if (this.contactShadowMesh) {
@@ -971,8 +973,8 @@ export class PalmoUtensilSequence {
                     this.contactShadowMesh.material.opacity = 0.80;
                 }
 
-                if (fullGroup) fullGroup.visible = (subP < 0.15);
-                if (cutawayGroup) cutawayGroup.visible = (subP >= 0.15);
+                if (fullGroup) fullGroup.visible = (subP < 0.06);
+                if (cutawayGroup) cutawayGroup.visible = (subP >= 0.06);
 
                 if (this.mats && this.mats.thermalCoreOrange) {
                     this.mats.thermalCoreOrange.emissiveIntensity = 0.42 + Math.sin(time * 3.5) * 0.20;

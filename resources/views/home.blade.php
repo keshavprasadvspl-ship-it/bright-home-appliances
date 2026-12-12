@@ -8,10 +8,10 @@
     <!-- PALMO-AUTHENTIC 3D UTENSIL SEQUENCE (Continuous sticky scrollytelling)      -->
     <!-- Encompasses Hero -> Benefits Orbit -> 3D Cutaway Metallurgy Dissection   -->
     <!-- ========================================================================= -->
-    <div id="utensil-sequence" class="relative w-full z-1">
+    <div id="utensil-sequence" class="relative w-full z-10">
         
-        <!-- Pinned Utensil 3D WebGL Canvas Stage (Sticky Top 0 across all sequence sections) -->
-        <div id="utensil-canvas-pin" class="sticky top-0 left-0 w-full h-screen z-2 pointer-events-none flex items-center justify-center overflow-hidden" style="margin-bottom: -100vh;">
+        <!-- Pinned Utensil 3D WebGL Canvas Stage (Sticky Top 0 across sequence sections; NO negative margin on sticky box) -->
+        <div id="utensil-canvas-pin" class="sticky top-0 left-0 w-full h-screen z-2 pointer-events-none flex items-center justify-center overflow-hidden">
             
             <!-- WebGL 3D Canvas Rendering the Cookware Object -->
             <canvas id="palmo-3d-utensil-canvas" class="size-full block pointer-events-none"></canvas>
@@ -19,41 +19,41 @@
             <!-- Ambient Thermal Core Glow (pulses during 3D cutaway dissection) -->
             <div id="utensil-ambient-glow" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] md:w-[520px] h-[300px] md:h-[520px] rounded-full bg-gradient-to-tr from-red-600/25 via-amber-500/15 to-transparent blur-3xl pointer-events-none transition-opacity duration-700 opacity-0"></div>
 
-            <!-- High-Precision SVG Leader Lines & Callout Points (Tracking the 3D model, clear of header & bottom tabs) -->
+            <!-- High-Precision SVG Leader Lines & Callout Points (Centered in middle clear zone between top title and bottom switcher bar) -->
             <svg id="utensil-callout-lines" class="hidden md:block absolute inset-0 size-full pointer-events-none z-20 transition-all duration-300 opacity-0" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid meet">
-                <!-- Leader Line 1: Outer Induction Base (Bottom-Left margin) -->
+                <!-- Leader Line 1: Outer Induction Base (Bottom-Left middle zone) -->
                 <g class="transition-all duration-300">
-                    <line x1="340" y1="470" x2="510" y2="415" stroke="#ED1C24" stroke-width="2" stroke-dasharray="5,5" />
-                    <circle cx="510" cy="415" r="5.5" fill="#FFFFFF" stroke="#ED1C24" stroke-width="2.5" />
-                    <circle cx="340" cy="470" r="4" fill="#ED1C24" />
-                    <text x="70" y="465" fill="var(--fg-dark, #1A1715)" font-family="'Raleway', sans-serif" font-weight="800" font-size="13.5" letter-spacing="0.4">{{ $settings['layer_1_title'] ?? 'LAYER 1: INDUCTION 430 ARMOR' }}</text>
-                    <text id="seq-leader-1-text" x="70" y="483" fill="var(--fg-muted, #4C5462)" font-family="sans-serif" font-size="11">{{ $settings['layer_1_desc'] ?? 'Magnetic 430 stainless steel armor' }}</text>
+                    <line x1="340" y1="435" x2="510" y2="395" stroke="#ED1C24" stroke-width="2" stroke-dasharray="5,5" />
+                    <circle cx="510" cy="395" r="5.5" fill="#FFFFFF" stroke="#ED1C24" stroke-width="2.5" />
+                    <circle cx="340" cy="435" r="4" fill="#ED1C24" />
+                    <text x="70" y="430" fill="var(--fg-dark, #1A1715)" font-family="'Raleway', sans-serif" font-weight="800" font-size="13.5" letter-spacing="0.4">{{ $settings['layer_1_title'] ?? 'LAYER 1: INDUCTION 430 ARMOR' }}</text>
+                    <text id="seq-leader-1-text" x="70" y="448" fill="var(--fg-muted, #4C5462)" font-family="sans-serif" font-size="11">{{ $settings['layer_1_desc'] ?? 'Magnetic 430 stainless steel armor' }}</text>
                 </g>
 
-                <!-- Leader Line 2: Orange Aluminum Thermal Core (Mid-Left margin, clear of 3D pan) -->
+                <!-- Leader Line 2: Orange Aluminum Thermal Core (Mid-Left middle zone) -->
                 <g class="transition-all duration-300">
-                    <line x1="340" y1="345" x2="490" y2="345" stroke="#FF5A1F" stroke-width="2" stroke-dasharray="5,5" />
-                    <circle cx="490" cy="345" r="7.5" fill="#FF5A1F" stroke="#FFFFFF" stroke-width="2" class="animate-ping" style="animation-duration: 2s;" />
-                    <circle cx="490" cy="345" r="5.5" fill="#FFFFFF" stroke="#FF5A1F" stroke-width="2.5" />
-                    <circle cx="340" cy="345" r="4" fill="#FF5A1F" />
-                    <text x="70" y="340" fill="#FF5A1F" font-family="'Raleway', sans-serif" font-weight="800" font-size="13.5" letter-spacing="0.4">{{ $settings['layer_2_title'] ?? 'LAYER 2: 99.5% PURE AL CORE' }}</text>
-                    <text id="seq-leader-2-text" x="70" y="358" fill="var(--fg-muted, #4C5462)" font-family="sans-serif" font-size="11">{{ $settings['layer_2_desc'] ?? 'Orange aluminum thermal core' }}</text>
+                    <line x1="340" y1="315" x2="490" y2="325" stroke="#FF5A1F" stroke-width="2" stroke-dasharray="5,5" />
+                    <circle cx="490" cy="325" r="7.5" fill="#FF5A1F" stroke="#FFFFFF" stroke-width="2" class="animate-ping" style="animation-duration: 2s;" />
+                    <circle cx="490" cy="325" r="5.5" fill="#FFFFFF" stroke="#FF5A1F" stroke-width="2.5" />
+                    <circle cx="340" cy="315" r="4" fill="#FF5A1F" />
+                    <text x="70" y="310" fill="#FF5A1F" font-family="'Raleway', sans-serif" font-weight="800" font-size="13.5" letter-spacing="0.4">{{ $settings['layer_2_title'] ?? 'LAYER 2: 99.5% PURE AL CORE' }}</text>
+                    <text id="seq-leader-2-text" x="70" y="328" fill="var(--fg-muted, #4C5462)" font-family="sans-serif" font-size="11">{{ $settings['layer_2_desc'] ?? 'Orange aluminum thermal core' }}</text>
                 </g>
 
-                <!-- Leader Line 3: Inner Surgical Steel Food Contact (Right margin, balanced centered zone) -->
+                <!-- Leader Line 3: Inner Surgical Steel Food Contact (Right middle zone) -->
                 <g class="transition-all duration-300">
-                    <line x1="860" y1="345" x2="700" y2="365" stroke="var(--fg-dark, #1A1715)" stroke-width="2" stroke-dasharray="5,5" />
-                    <circle cx="700" cy="365" r="5.5" fill="#FFFFFF" stroke="var(--fg-dark, #1A1715)" stroke-width="2.5" />
-                    <circle cx="860" cy="345" r="4" fill="var(--fg-dark, #1A1715)" />
-                    <text x="875" y="340" fill="var(--fg-dark, #1A1715)" font-family="'Raleway', sans-serif" font-weight="800" font-size="13.5" letter-spacing="0.4">{{ $settings['layer_3_title'] ?? 'LAYER 3: FOOD GRADE 304' }}</text>
-                    <text id="seq-leader-3-text" x="875" y="358" fill="var(--fg-muted, #4C5462)" font-family="sans-serif" font-size="11">{{ $settings['layer_3_desc'] ?? 'Hygienic, zero-reaction steel' }}</text>
+                    <line x1="860" y1="325" x2="700" y2="345" stroke="var(--fg-dark, #1A1715)" stroke-width="2" stroke-dasharray="5,5" />
+                    <circle cx="700" cy="345" r="5.5" fill="#FFFFFF" stroke="var(--fg-dark, #1A1715)" stroke-width="2.5" />
+                    <circle cx="860" cy="325" r="4" fill="var(--fg-dark, #1A1715)" />
+                    <text x="875" y="320" fill="var(--fg-dark, #1A1715)" font-family="'Raleway', sans-serif" font-weight="800" font-size="13.5" letter-spacing="0.4">{{ $settings['layer_3_title'] ?? 'LAYER 3: FOOD GRADE 304' }}</text>
+                    <text id="seq-leader-3-text" x="875" y="338" fill="var(--fg-muted, #4C5462)" font-family="sans-serif" font-size="11">{{ $settings['layer_3_desc'] ?? 'Hygienic, zero-reaction steel' }}</text>
                 </g>
             </svg>
 
         </div>
 
-        <!-- Scroll Content Track (Relative height wraps Hero + Benefits + Dissection Hold) -->
-        <div class="relative w-full pointer-events-auto z-10">
+        <!-- Scroll Content Track (Negative top margin overlaps the sticky canvas without shrinking sticky's own margin-box!) -->
+        <div class="relative w-full pointer-events-auto z-10" style="margin-top: -100vh;">
             
             <!-- SECTION 1: HERO -->
             <section id="Hero" class="min-h-[calc(100vh-92px)] w-full px-3 sm:px-4 md:px-5 bg-transparent flex flex-col justify-between py-3 md:py-5 relative max-w-[1600px] mx-auto">
@@ -289,7 +289,7 @@
     @endphp
 
     @if(count($homeSections) > 0)
-    <section id="category-showcases" class="w-full py-12 md:py-16 px-3 sm:px-4 md:px-5 space-y-14">
+    <section id="category-showcases" class="relative z-20 w-full py-12 md:py-16 px-3 sm:px-4 md:px-5 space-y-14" style="background-color: var(--bg-main, #F8F8F4);">
         <div class="w-full max-w-[1600px] mx-auto space-y-14">
             @foreach($homeSections as $sec)
                 <div class="space-y-6">
