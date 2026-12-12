@@ -18,7 +18,6 @@ chmod -R 775 storage bootstrap/cache public/images
 echo "==> Optimizing Laravel caches..."
 php artisan optimize:clear
 php artisan config:cache
-php artisan route:cache
 php artisan view:cache
 
 echo "==> Deployment complete!"

@@ -357,4 +357,82 @@ class CookwareEnhancementTest extends TestCase
             ->assertStatus(200)
             ->assertSee('Active Catalog Products');
     }
+
+    public function test_all_storefront_product_and_admin_get_routes_resolve_without_404(): void
+    {
+        $publicGetRoutes = [
+            '/',
+            '/cookware',
+            '/story',
+            '/seasoning-guide',
+            '/heirloom-recipes',
+            '/warranty-registration',
+            '/about-us',
+            '/quality-rd',
+            '/our-team',
+            '/product-portfolio',
+            '/contact',
+            '/bulk-order',
+            '/cart',
+            '/api/products',
+            '/api/cart',
+            '/admin/login',
+        ];
+
+        foreach ($publicGetRoutes as $uri) {
+            $response = $this->get($uri);
+            $this->assertNotEquals(404, $response->getStatusCode(), "Public route {$uri} returned 404");
+            $this->assertEquals(200, $response->getStatusCode(), "Public route {$uri} failed");
+        }
+
+        // Empty-cart /checkout and sessionless /order-confirmation cleanly redirect (302, never 404); populated-cart /checkout returns 200
+        $this->get('/order-confirmation')->assertStatus(302);
+        $this->get('/checkout')->assertStatus(302);
+        $this->postJson('/api/cart/add', ['product_id' => 9, 'quantity' => 1])->assertStatus(200);
+        $this->get('/checkout')->assertStatus(200);
+
+        // Verify every catalog product slug resolves 200 (never 404)
+        $products = SiteConfigService::getProducts();
+        $this->assertNotEmpty($products);
+        foreach ($products as $product) {
+            $slug = $product['slug'];
+            $this->get('/cookware/' . $slug)
+                ->assertStatus(200);
+        }
+
+        // Verify all authenticated admin GET routes resolve 200 (never 404)
+        $user = new \App\Models\User([
+            'name' => 'Test Admin',
+            'email' => 'admin@brighthome.in',
+        ]);
+        $this->actingAs($user);
+
+        $adminGetRoutes = [
+            '/admin',
+            '/admin/settings',
+            '/admin/content',
+            '/admin/pages',
+            '/admin/pages/our-team/edit',
+            '/admin/pages/about-us/edit',
+            '/admin/pages/quality-rd/edit',
+            '/admin/pages/product-portfolio/edit',
+            '/admin/categories',
+            '/admin/products',
+            '/admin/products/create',
+            '/admin/products/1/edit',
+            '/admin/orders',
+            '/admin/coupons',
+            '/admin/recipes',
+            '/admin/payments',
+            '/admin/media',
+            '/admin/deploy',
+            '/admin/account',
+        ];
+
+        foreach ($adminGetRoutes as $uri) {
+            $response = $this->get($uri);
+            $this->assertNotEquals(404, $response->getStatusCode(), "Admin route {$uri} returned 404");
+            $this->assertEquals(200, $response->getStatusCode(), "Admin route {$uri} failed");
+        }
+    }
 }
