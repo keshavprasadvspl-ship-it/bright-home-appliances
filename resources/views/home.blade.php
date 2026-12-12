@@ -250,20 +250,18 @@
     </div>
 
     <!-- ========================================================================= -->
-    <!-- 4. THREE PROMINENT HOMEPAGE PRODUCT CATEGORY SECTIONS                      -->
-    <!--    (1. Non-Stick, 2. Hard Anodised, 3. Tri-Ply)                           -->
+    <!-- 4. THREE PROMINENT HOMEPAGE PRODUCT CATEGORY TILES (ONE ROW)              -->
+    <!--    (S.A.S Tri-Ply, Hard Anodised, Non-Stick)                             -->
     <!-- ========================================================================= -->
     @php
         $homeSections = array_values(array_filter([
-            !empty($settings['show_nonstick_section'] ?? true) ? [
-                'slug' => 'non-stick',
-                'eyebrow' => 'Classic • Gold • Hexa • Unique Series',
-                'title' => $settings['cat_nonstick_title'] ?? 'Non-Stick Cookware',
-                'subtitle' => $settings['cat_nonstick_subtitle'] ?? 'Multi-series PFOA-free non-stick tawas, fry pans, kadhais, appam patras & grill pans.',
-                'banner' => $settings['cat_nonstick_banner'] ?? '/images/cast_iron_tawa.jpg',
-                'accent' => '#ED1C24',
-                'items' => array_slice($nonStickProducts ?? [], 0, 4),
-                'total' => count($nonStickProducts ?? []),
+            !empty($settings['show_triply_section'] ?? true) ? [
+                'slug' => 'tri-ply',
+                'eyebrow' => 'S.A.S Tri-Ply • Hexa Tri-Ply Series',
+                'title' => $settings['cat_triply_title'] ?? 'S.A.S Tri-Ply Cookware',
+                'subtitle' => $settings['cat_triply_subtitle'] ?? 'Food-grade SS 304 interior bonded to a 99.5% pure aluminium core and SS 430 induction base.',
+                'banner' => $settings['cat_triply_banner'] ?? '/images/triply_kadhai.jpg',
+                'total' => count($triPlyProducts ?? []),
             ] : null,
             !empty($settings['show_anodised_section'] ?? true) ? [
                 'slug' => 'hard-anodised',
@@ -271,63 +269,63 @@
                 'title' => $settings['cat_anodised_title'] ?? 'Hard Anodised Cookware',
                 'subtitle' => $settings['cat_anodised_subtitle'] ?? 'Heavy-gauge 3.25mm–3.5mm thermally hardened aluminium kadhais and pressure cookers.',
                 'banner' => $settings['cat_anodised_banner'] ?? '/images/bright_banner_anodized.jpg',
-                'accent' => '#4C5462',
-                'items' => array_slice($hardAnodisedProducts ?? [], 0, 4),
                 'total' => count($hardAnodisedProducts ?? []),
             ] : null,
-            !empty($settings['show_triply_section'] ?? true) ? [
-                'slug' => 'tri-ply',
-                'eyebrow' => 'S.A.S Tri-Ply • Hexa Tri-Ply Series',
-                'title' => $settings['cat_triply_title'] ?? 'S.A.S Tri-Ply Cookware',
-                'subtitle' => $settings['cat_triply_subtitle'] ?? 'Food-grade SS 304 interior bonded to a 99.5% pure aluminium core and SS 430 induction base.',
-                'banner' => $settings['cat_triply_banner'] ?? '/images/triply_kadhai.jpg',
-                'accent' => '#FFB900',
-                'items' => array_slice($triPlyProducts ?? [], 0, 4),
-                'total' => count($triPlyProducts ?? []),
+            !empty($settings['show_nonstick_section'] ?? true) ? [
+                'slug' => 'non-stick',
+                'eyebrow' => 'Classic • Gold • Hexa • Unique Series',
+                'title' => $settings['cat_nonstick_title'] ?? 'Non-Stick Cookware',
+                'subtitle' => $settings['cat_nonstick_subtitle'] ?? 'Multi-series PFOA-free non-stick tawas, fry pans, kadhais, appam patras & grill pans.',
+                'banner' => $settings['cat_nonstick_banner'] ?? '/images/cast_iron_tawa.jpg',
+                'total' => count($nonStickProducts ?? []),
             ] : null,
         ]));
     @endphp
 
     @if(count($homeSections) > 0)
-    <section id="category-showcases" class="relative z-20 w-full py-12 md:py-16 px-3 sm:px-4 md:px-5 space-y-14" style="background-color: var(--bg-main, #F8F8F4);">
-        <div class="w-full max-w-[1600px] mx-auto space-y-14">
-            @foreach($homeSections as $sec)
-                <div class="space-y-6">
-                    <!-- Category Banner Card -->
-                    <div class="relative rounded-3xl overflow-hidden bg-[#1A1715] text-white border border-black/10 shadow-xl">
-                        <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
-                            <div class="lg:col-span-8 p-6 sm:p-8 md:p-10 space-y-3 relative z-10">
-                                <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-white/10 text-[#FFB900] border border-white/15">
-                                    {{ $sec['eyebrow'] }}
-                                </span>
-                                <h2 class="font-heading text-3xl md:text-4xl font-extrabold uppercase tracking-tight text-white">
-                                    {{ $sec['title'] }}
-                                </h2>
-                                <p class="text-sm md:text-base text-slate-300 max-w-2xl leading-relaxed">
-                                    {{ $sec['subtitle'] }}
-                                </p>
-                                <div class="pt-2 flex flex-wrap items-center gap-3">
-                                    <a href="{{ route('catalog', ['category' => $sec['slug']]) }}" class="px-5 py-2.5 rounded-xl bg-[#ED1C24] hover:bg-red-700 text-white font-heading font-bold text-xs uppercase tracking-wider transition-all shadow-lg flex items-center gap-2">
-                                        <span>View All {{ $sec['title'] }} ({{ $sec['total'] }})</span>
-                                        <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="lg:col-span-4 h-48 lg:h-64 relative overflow-hidden">
-                                <img src="{{ asset($sec['banner']) }}" alt="{{ $sec['title'] }}" loading="lazy" decoding="async" class="size-full object-cover opacity-90 hover:scale-105 transition-transform duration-700">
-                                <div class="absolute inset-0 bg-gradient-to-r from-[#1A1715] via-[#1A1715]/40 to-transparent"></div>
-                            </div>
-                        </div>
-                    </div>
+    @php
+        $gridColsClass = match (count($homeSections)) {
+            1 => 'md:grid-cols-1',
+            2 => 'md:grid-cols-2',
+            default => 'md:grid-cols-3',
+        };
+    @endphp
+    <section id="category-showcases" class="relative z-20 w-full py-6 md:py-10" style="background-color: var(--bg-main, #F8F8F4);">
+        <div class="w-full max-w-[1600px] mx-auto px-2 sm:px-3 md:px-4">
+            <div class="grid grid-cols-1 {{ $gridColsClass }} gap-1.5 sm:gap-2 rounded-2xl overflow-hidden shadow-xl">
+                @foreach($homeSections as $sec)
+                    <a href="{{ route('catalog', ['category' => $sec['slug']]) }}"
+                       class="group relative block h-[280px] sm:h-[340px] lg:h-[400px] overflow-hidden bg-[#1A1715]">
+                        <!-- Full-Bleed Category Photograph with Smooth Zoom Hover -->
+                        <img src="{{ asset($sec['banner']) }}"
+                             alt="{{ $sec['title'] }}"
+                             loading="lazy"
+                             decoding="async"
+                             class="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-110">
 
-                    <!-- Representative Products Grid -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
-                        @foreach($sec['items'] as $product)
-                            @include('partials.product-card', ['product' => $product])
-                        @endforeach
-                    </div>
-                </div>
-            @endforeach
+                        <!-- Contrast Scrim Overlay (Deepens subtly on hover) -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/45 to-black/35 group-hover:from-black/80 group-hover:via-black/55 group-hover:to-black/40 transition-all duration-500"></div>
+
+                        <!-- Centered Editorial Text Overlay -->
+                        <div class="absolute inset-0 p-6 sm:p-8 flex flex-col items-center justify-center text-center">
+                            <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFB900] opacity-90 mb-2 transform translate-y-1 group-hover:translate-y-0 transition-transform duration-300">
+                                {{ $sec['eyebrow'] }}
+                            </span>
+                            <h2 class="font-heading text-xl sm:text-2xl lg:text-[1.75rem] font-extrabold uppercase tracking-tight text-white drop-shadow-md">
+                                {{ $sec['title'] }}
+                            </h2>
+                            <p class="mt-2 text-xs sm:text-sm text-white/90 max-w-sm leading-relaxed line-clamp-2 drop-shadow-xs">
+                                {{ $sec['subtitle'] }}
+                            </p>
+                            <span class="mt-4 inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-white border-b-2 border-white/80 group-hover:border-[#ED1C24] group-hover:text-[#FFB900] pb-0.5 tracking-wide transition-all duration-300">
+                                <span>Buy Now</span>
+                                <span class="text-[11px] opacity-80">({{ $sec['total'] }})</span>
+                                <span class="inline-block transform group-hover:translate-x-1 transition-transform duration-300">→</span>
+                            </span>
+                        </div>
+                    </a>
+                @endforeach
+            </div>
         </div>
     </section>
     @endif
@@ -552,32 +550,6 @@
                     <span>✓ 5-Year Replacement Warranty</span>
                 </div>
             </div>
-        </div>
-    </section>
-    @endif
-
-    <!-- 5. Cookware Collection Showcase (Explore All Products) -->
-    @if(!empty($settings['show_catalog_section'] ?? true))
-    <section id="catalog" class="w-full py-12 md:py-16 px-3 sm:px-4 md:px-5">
-        <div class="w-full max-w-[1600px] mx-auto">
-            
-            <div class="flex flex-col sm:flex-row items-start sm:items-end justify-between mb-8 gap-4">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-[#ED1C24] block">{{ $settings['catalog_tagline'] ?? 'CERTIFIED COOKWARE & APPLIANCES' }}</span>
-                    <h2 class="text-3xl md:text-4xl font-extrabold text-[#1A1715]">{{ $settings['catalog_title'] ?? 'SIGNATURE BRIGHT PRODUCTS' }}</h2>
-                </div>
-                <a href="{{ route('catalog') }}" class="font-bold text-sm uppercase tracking-wider text-[#ED1C24] hover:underline flex items-center gap-1">
-                    <span>View All Catalog Items ({{ count($products) }}) →</span>
-                </a>
-            </div>
-
-            <!-- Product Showcase Grid - 4 columns on xl -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-5">
-                @foreach (array_slice($products, 0, 8) as $product)
-                    @include('partials.product-card', ['product' => $product])
-                @endforeach
-            </div>
-
         </div>
     </section>
     @endif

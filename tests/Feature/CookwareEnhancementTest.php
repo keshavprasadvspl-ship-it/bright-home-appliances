@@ -17,6 +17,10 @@ class CookwareEnhancementTest extends TestCase
         $response->assertSee('Non-Stick Cookware');
         $response->assertSee('Hard Anodised Cookware');
         $response->assertSee('S.A.S Tri-Ply Cookware');
+        $response->assertSee('?category=tri-ply', false);
+        $response->assertSee('?category=hard-anodised', false);
+        $response->assertSee('?category=non-stick', false);
+        $response->assertDontSee('SIGNATURE BRIGHT PRODUCTS');
         $response->assertSee('ISO 9001:2015');
         $response->assertSee('Tri-Ply 3-Layer Clad');
         $response->assertSee('Non-Stick Coating Stack');
