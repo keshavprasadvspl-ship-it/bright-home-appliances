@@ -4,7 +4,7 @@
     "name": "three-vendor"
   },
   "resources/css/app.css": {
-    "file": "assets/app-DpzfU5je.css",
+    "file": "assets/app-DHZjvGO-.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -13,13 +13,12 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-BEQIM54_.js",
+    "file": "assets/app-C1I1oCds.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
     "dynamicImports": [
       "resources/js/palmoUtensilSequence.js",
-      "resources/js/cookware3d.js",
       "resources/js/cookware3d.js"
     ]
   },

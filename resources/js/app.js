@@ -226,104 +226,47 @@ async function init3DCookwareStudio() {
  * Product Detail Page: Multi-Image Gallery + 3D Interactive WebGL Inspector
  */
 function initProductDetailPage() {
-    // 1. Multiple Images Thumbnail Switcher
+    // 1. Multiple Images Thumbnail Switcher & Interactive Hover Magnifier Zoom
     const thumbBtns = document.querySelectorAll('.gallery-thumb-btn');
     const mainImg = document.getElementById('main-product-img');
+    const photoContainer = document.getElementById('product-photo-container');
+
     if (thumbBtns.length > 0 && mainImg) {
         thumbBtns.forEach(btn => {
             btn.addEventListener('click', () => {
                 const newSrc = btn.getAttribute('data-gallery-thumb');
                 if (newSrc) {
-                    mainImg.style.opacity = '0.3';
+                    mainImg.style.opacity = '0.35';
+                    mainImg.style.transform = 'scale(1)';
+                    mainImg.style.transformOrigin = 'center center';
                     mainImg.src = newSrc;
                     setTimeout(() => { mainImg.style.opacity = '1'; }, 100);
                 }
                 thumbBtns.forEach(b => {
-                    b.classList.remove('border-[#ED1C24]', 'ring-2', 'ring-red-400/50', 'scale-102');
+                    b.classList.remove('border-[#ED1C24]', 'ring-2', 'ring-red-400/50');
                     b.classList.add('border-slate-200', 'opacity-80');
                 });
-                btn.classList.add('border-[#ED1C24]', 'ring-2', 'ring-red-400/50', 'scale-102');
+                btn.classList.add('border-[#ED1C24]', 'ring-2', 'ring-red-400/50');
                 btn.classList.remove('border-slate-200', 'opacity-80');
             });
         });
     }
 
-    // 2. Product Detail Page 3D View Toggle & Controls
-    const togglePhotoBtn = document.getElementById('toggle-photo-view');
-    const toggle3DBtn = document.getElementById('toggle-3d-view');
-    const floating3DBtn = document.getElementById('floating-3d-btn');
-    const backToPhotoBtn = document.getElementById('3d-back-to-photo');
-    const photoContainer = document.getElementById('product-photo-container');
-    const threeDContainer = document.getElementById('product-3d-container');
-    const productStage = document.getElementById('product-3d-stage');
-
-    let productStudio = null;
-
-    async function show3DView() {
-        if (!photoContainer || !threeDContainer) return;
-        photoContainer.classList.add('hidden');
-        threeDContainer.classList.remove('hidden');
-        threeDContainer.classList.add('flex');
-
-        if (togglePhotoBtn && toggle3DBtn) {
-            togglePhotoBtn.style.backgroundColor = 'transparent';
-            togglePhotoBtn.classList.remove('text-white', 'shadow-md');
-            togglePhotoBtn.classList.add('text-[#1A1715]');
-            toggle3DBtn.style.backgroundColor = 'var(--primary-color, #ED1C24)';
-            toggle3DBtn.classList.add('text-white', 'shadow-md');
-            toggle3DBtn.classList.remove('text-[#1A1715]');
-        }
-
-        if (!productStudio && productStage) {
-            const { Cookware3DStudio } = await import('./cookware3d');
-            const prodKey = productStage.getAttribute('data-product-3d-key') || 'kadhai';
-            productStudio = new Cookware3DStudio('product-3d-stage');
-            productStudio.switchProduct(prodKey, 'cutaway');
-            window.productStudio = productStudio;
-        }
-        if (productStudio) {
-            requestAnimationFrame(() => productStudio.onResize());
-        }
-    }
-
-    function showPhotoView() {
-        if (!photoContainer || !threeDContainer) return;
-        threeDContainer.classList.add('hidden');
-        threeDContainer.classList.remove('flex');
-        photoContainer.classList.remove('hidden');
-
-        if (togglePhotoBtn && toggle3DBtn) {
-            toggle3DBtn.style.backgroundColor = 'transparent';
-            toggle3DBtn.classList.remove('text-white', 'shadow-md');
-            toggle3DBtn.classList.add('text-[#1A1715]');
-            togglePhotoBtn.style.backgroundColor = 'var(--primary-color, #ED1C24)';
-            togglePhotoBtn.classList.add('text-white', 'shadow-md');
-            togglePhotoBtn.classList.remove('text-[#1A1715]');
-        }
-    }
-
-    if (toggle3DBtn) toggle3DBtn.addEventListener('click', show3DView);
-    if (floating3DBtn) floating3DBtn.addEventListener('click', show3DView);
-    if (togglePhotoBtn) togglePhotoBtn.addEventListener('click', showPhotoView);
-    if (backToPhotoBtn) backToPhotoBtn.addEventListener('click', showPhotoView);
-
-    // 3. Detail Page 3D Inspection Mode buttons
-    const detailModeBtns = document.querySelectorAll('[data-detail-3d-mode]');
-    detailModeBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const mode = btn.getAttribute('data-detail-3d-mode');
-            detailModeBtns.forEach(b => {
-                b.classList.remove('bg-[#ED1C24]', 'text-white', 'font-bold');
-                b.classList.add('bg-white/10', 'text-slate-200');
-            });
-            btn.classList.add('bg-[#ED1C24]', 'text-white', 'font-bold');
-            btn.classList.remove('bg-white/10', 'text-slate-200');
-
-            if (productStudio) {
-                productStudio.setMode(mode);
-            }
+    if (photoContainer && mainImg) {
+        photoContainer.addEventListener('mousemove', (e) => {
+            const rect = photoContainer.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+            const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+            mainImg.style.transformOrigin = `${x.toFixed(1)}% ${y.toFixed(1)}%`;
+            mainImg.style.transform = 'scale(2.15)';
         });
-    });
+
+        photoContainer.addEventListener('mouseleave', () => {
+            mainImg.style.transform = 'scale(1)';
+            mainImg.style.transformOrigin = 'center center';
+        });
+    }
 }
 
 
@@ -647,8 +590,12 @@ function initAddToCartListeners() {
             });
             const data = await res.json();
             if (data.success) {
-                showToast(data.message, 'success');
                 renderCart(data.cart);
+                if (button.hasAttribute('data-buy-now')) {
+                    window.location.href = button.getAttribute('data-checkout-url') || '/checkout';
+                    return;
+                }
+                showToast(data.message, 'success');
                 window.openCartDrawer();
             } else {
                 showToast(data.message || 'Error adding item', 'error');

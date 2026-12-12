@@ -106,6 +106,9 @@ class CookwareEnhancementTest extends TestCase
         $detail->assertSee('3.0 Litre Capacity');
         $detail->assertSee('5.0 Litre Capacity');
         $detail->assertSee('ISO 9001:2015');
+        $detail->assertSee('detail-buy-now-btn', false);
+        $detail->assertSee('Hover to Zoom');
+        $detail->assertDontSee('3D Interactive Model');
 
         // Non-Stick product detail shows coating technology card
         $nsDetail = $this->get('/cookware/bright-concave-dosa-tawa-induction-base');

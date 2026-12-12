@@ -43,97 +43,47 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
 
-        <!-- Left: Product Image Gallery, 3D Studio & Specs -->
+        <!-- Left: Product Image Gallery & Specs -->
         <div class="lg:col-span-7 space-y-5">
 
-            <!-- Photography & 3D Interactive View Switcher Bar -->
-            <div class="flex flex-wrap items-center justify-between gap-3 pb-1">
-                <div class="inline-flex p-1.5 rounded-2xl bg-[#EFECE0] border border-[#1A1715]/10 text-xs font-heading uppercase tracking-wider font-bold shadow-xs">
-                    <button type="button" id="toggle-photo-view" class="px-4 py-2 rounded-xl text-white shadow-md transition-all cursor-pointer flex items-center gap-2" style="background-color: var(--primary-color);">
-                        <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                        <span>Photo Gallery ({{ count($galleryImages) }})</span>
-                    </button>
-                    <button type="button" id="toggle-3d-view" class="px-4 py-2 rounded-xl text-[#1A1715] hover:bg-white/80 transition-all cursor-pointer flex items-center gap-2 font-bold">
-                        <span class="relative flex size-2.5">
-                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                            <span class="relative inline-flex rounded-full size-2.5 bg-[#ED1C24]"></span>
-                        </span>
-                        <span>✨ 3D Interactive Model (360°)</span>
-                    </button>
-                </div>
-                <span class="text-xs font-mono text-[#6E685F] hidden sm:inline-flex items-center gap-1.5 bg-white/70 px-3 py-1 rounded-full border border-black/5">
-                    <span class="size-2 rounded-full bg-emerald-500"></span>
-                    <span>WebGL 360° Studio Ready</span>
-                </span>
-            </div>
-
-            <!-- View 1: Main Photo Container -->
-            <div id="product-photo-container" class="relative w-full aspect-[4/3] max-h-[420px] rounded-2xl overflow-hidden bg-[#EFECE0] border-2 border-[#1A1715]/15 shadow-lg p-3 sm:p-5 flex items-center justify-center group">
-                <img id="main-product-img" src="{{ asset($defaultVariant['image'] ?? $galleryImages[0]) }}" alt="{{ $product['name'] }}" class="size-full object-contain rounded-2xl shadow-lg transition-transform duration-500 group-hover:scale-102">
-
-                <div class="absolute top-5 left-5 flex flex-col gap-1.5 z-10 pointer-events-none items-start">
-                    @if(!empty($product['series']))
-                        <span class="px-3 py-1 rounded-lg bg-[#1A1715]/90 text-[#FFB900] font-heading text-xs uppercase tracking-wider font-bold shadow-md">
-                            {{ $product['series'] }}
-                        </span>
-                    @endif
-                    <span class="px-3.5 py-1 rounded-lg text-white font-heading text-xs uppercase tracking-wider font-bold shadow-md" style="background-color: var(--primary-color);">
-                        {{ $product['badge'] ?? 'Authentic Bright Quality' }}
-                    </span>
-                </div>
-
-                @if(!empty($product['iso_certified']))
-                    <div class="absolute top-5 right-5 z-10 px-3 py-1.5 rounded-xl bg-emerald-700/95 text-white text-[11px] font-bold uppercase tracking-wider shadow-md">
-                        ✓ ISO 9001:2015
-                    </div>
-                @endif
-
-                <button type="button" id="floating-3d-btn" class="absolute bottom-5 right-5 z-20 px-4 py-2.5 rounded-2xl bg-[#1A1715]/90 hover:bg-[#ED1C24] text-white text-xs font-heading uppercase tracking-wider font-bold shadow-2xl flex items-center gap-2.5 backdrop-blur-md transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer border border-white/20">
-                    <span class="size-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-                    <span>View in 3D Cutaway (360°)</span>
-                </button>
-            </div>
-
-            <!-- Multiple Images Thumbnail Strip -->
-            @if(count($galleryImages) > 1)
-                <div class="space-y-2">
-                    <div class="flex items-center justify-between text-xs text-slate-500 font-medium">
-                        <span>Click to view photos ({{ count($galleryImages) }} angles available)</span>
-                        <span class="text-[11px] text-slate-400">Multi-Angle Gallery</span>
-                    </div>
-                    <div class="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-thin">
+            <!-- Gallery Wrapper: Left Vertical Supporting Thumbnails + Main Stage -->
+            <div class="flex flex-col sm:flex-row gap-3 items-stretch">
+                @if(count($galleryImages) > 0)
+                    <div class="order-2 sm:order-1 flex flex-row sm:flex-col gap-2 sm:w-20 shrink-0 overflow-x-auto sm:overflow-y-auto sm:max-h-[420px] pb-1 sm:pb-0 scrollbar-thin" aria-label="Product supporting images">
                         @foreach($galleryImages as $index => $img)
-                            <button type="button" data-gallery-thumb="{{ asset($img) }}" class="gallery-thumb-btn size-18 sm:size-20 rounded-2xl overflow-hidden bg-white border-2 p-1 transition-all duration-200 cursor-pointer shrink-0 shadow-xs hover:border-[#ED1C24] {{ $index === 0 ? 'border-[#ED1C24] ring-2 ring-red-400/50 scale-102' : 'border-slate-200 opacity-80 hover:opacity-100' }}">
-                                <img src="{{ asset($img) }}" alt="{{ $product['name'] }} angle {{ $index + 1 }}" class="size-full object-cover rounded-xl">
+                            <button type="button" data-gallery-thumb="{{ asset($img) }}" title="View image {{ $index + 1 }}" class="gallery-thumb-btn size-16 sm:size-18 rounded-xl overflow-hidden bg-white border-2 p-1 transition-all duration-200 cursor-pointer shrink-0 shadow-xs hover:border-[#ED1C24] {{ $index === 0 ? 'border-[#ED1C24] ring-2 ring-red-400/50' : 'border-slate-200 opacity-80 hover:opacity-100' }}">
+                                <img src="{{ asset($img) }}" alt="{{ $product['name'] }} view {{ $index + 1 }}" loading="lazy" decoding="async" class="size-full object-cover rounded-lg">
                             </button>
                         @endforeach
                     </div>
-                </div>
-            @endif
+                @endif
 
-            <!-- View 2: Interactive 3D WebGL Cutaway Stage -->
-            <div id="product-3d-container" class="hidden relative w-full aspect-[4/3] max-h-[420px] rounded-2xl overflow-hidden bg-[#0D0B0A] border-2 shadow-xl flex-col justify-between p-3 sm:p-4" style="border-color: var(--primary-color);">
-                <div class="flex flex-wrap items-center justify-between z-10 text-xs text-[#F7F5EE]/90 px-2 pt-1 font-mono gap-2">
-                    <span class="flex items-center gap-1.5 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
-                        <span class="size-2 rounded-full bg-emerald-400 animate-ping"></span>
-                        <span>Drag to Rotate 360° • Scroll to Zoom</span>
-                    </span>
-                    <button type="button" id="3d-back-to-photo" class="px-3 py-1 rounded-lg bg-white/20 hover:bg-[#ED1C24] text-white font-heading font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-1">
-                        <span>✕ Back to Photos</span>
-                    </button>
-                </div>
+                <div class="order-1 sm:order-2 flex-1 min-w-0">
+                    <!-- Main Photo Container with Interactive Hover Magnifier Zoom -->
+                    <div id="product-photo-container" class="relative w-full aspect-[4/3] max-h-[420px] rounded-2xl overflow-hidden bg-[#EFECE0] border-2 border-[#1A1715]/15 shadow-lg p-3 sm:p-5 flex items-center justify-center group cursor-zoom-in">
+                        <img id="main-product-img" src="{{ asset($defaultVariant['image'] ?? $galleryImages[0]) }}" alt="{{ $product['name'] }}" class="size-full object-contain rounded-xl transition-transform duration-150 ease-out will-change-transform select-none">
 
-                <div id="product-3d-stage" data-product-3d-key="{{ $product['model_key'] ?? ($product['subcategory'] === 'tawa' ? 'tawa' : ($product['subcategory'] === 'cooker' ? 'cooker' : 'kadhai')) }}" class="size-full flex-1 cursor-grab active:cursor-grabbing min-h-[300px]"></div>
+                        <div class="absolute top-4 left-4 flex flex-col gap-1.5 z-10 pointer-events-none items-start">
+                            @if(!empty($product['series']))
+                                <span class="px-2.5 py-0.5 rounded-lg bg-[#1A1715]/90 text-[#FFB900] font-heading text-[11px] uppercase tracking-wider font-bold shadow-md">
+                                    {{ $product['series'] }}
+                                </span>
+                            @endif
+                            <span class="px-3 py-0.5 rounded-lg text-white font-heading text-[11px] uppercase tracking-wider font-bold shadow-md" style="background-color: var(--primary-color);">
+                                {{ $product['badge'] ?? 'Authentic Bright Quality' }}
+                            </span>
+                        </div>
 
-                <div class="z-10 bg-[#1A1715]/95 backdrop-blur-md p-2.5 sm:p-3 rounded-2xl border border-white/10 flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-1.5 text-[11px] font-heading uppercase font-semibold">
-                        <span class="text-slate-400 mr-1 hidden sm:inline">Inspection Mode:</span>
-                        <button type="button" data-detail-3d-mode="cutaway" class="detail-mode-btn px-2.5 py-1 rounded-lg bg-[#ED1C24] text-white font-bold transition-all shadow-xs cursor-pointer">Cutaway Core</button>
-                        <button type="button" data-detail-3d-mode="exploded" class="detail-mode-btn px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 transition-all cursor-pointer">Exploded Layers</button>
-                        <button type="button" data-detail-3d-mode="full" class="detail-mode-btn px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 transition-all cursor-pointer">Full Product</button>
-                        <button type="button" data-detail-3d-mode="thermal" class="detail-mode-btn px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 transition-all cursor-pointer">Thermal Core</button>
+                        @if(!empty($product['iso_certified']))
+                            <div class="absolute top-4 right-4 z-10 px-2.5 py-1 rounded-xl bg-emerald-700/95 text-white text-[10px] font-bold uppercase tracking-wider shadow-md pointer-events-none">
+                                ✓ ISO 9001:2015
+                            </div>
+                        @endif
+
+                        <span class="hidden sm:inline-flex items-center gap-1.5 absolute bottom-4 left-4 z-10 px-2.5 py-1 rounded-full bg-black/60 text-white text-[10px] font-semibold backdrop-blur-xs pointer-events-none">
+                            🔍 Hover to Zoom
+                        </span>
                     </div>
-                    <span class="text-[11px] font-bold text-emerald-400 hidden sm:inline">{{ $product['category_name'] ?? 'Bright Cookware' }}</span>
                 </div>
             </div>
 
@@ -311,13 +261,13 @@
                 <p>{{ $product['description'] ?? '' }}</p>
             </div>
 
-            <!-- Quantity & Add to Cart -->
+            <!-- Quantity, Add to Cart & Buy Now -->
             <div class="space-y-3 pt-1">
-                <div class="flex items-center gap-4">
-                    <div class="flex items-center border border-[#1A1715]/20 rounded-xl bg-white px-2 py-1">
-                        <button type="button" onclick="decrementQty({{ $product['id'] }})" class="px-3 py-1 text-base font-bold text-[#1A1715] hover:bg-[#EFECE0] rounded-lg cursor-pointer">−</button>
-                        <input type="number" id="product-qty-{{ $product['id'] }}" data-product-qty="{{ $product['id'] }}" value="1" min="1" max="10" class="w-12 text-center font-khand text-lg font-bold bg-transparent focus:outline-none">
-                        <button type="button" onclick="incrementQty({{ $product['id'] }})" class="px-3 py-1 text-base font-bold text-[#1A1715] hover:bg-[#EFECE0] rounded-lg cursor-pointer">+</button>
+                <div class="flex flex-wrap sm:flex-nowrap items-center gap-3">
+                    <div class="flex items-center border border-[#1A1715]/20 rounded-xl bg-white px-2 py-1 shrink-0">
+                        <button type="button" onclick="decrementQty({{ $product['id'] }})" class="px-2.5 py-1 text-base font-bold text-[#1A1715] hover:bg-[#EFECE0] rounded-lg cursor-pointer">−</button>
+                        <input type="number" id="product-qty-{{ $product['id'] }}" data-product-qty="{{ $product['id'] }}" value="1" min="1" max="10" class="w-10 text-center font-khand text-lg font-bold bg-transparent focus:outline-none">
+                        <button type="button" onclick="incrementQty({{ $product['id'] }})" class="px-2.5 py-1 text-base font-bold text-[#1A1715] hover:bg-[#EFECE0] rounded-lg cursor-pointer">+</button>
                     </div>
 
                     <button
@@ -327,11 +277,25 @@
                         data-product-id="{{ $product['id'] }}"
                         data-selected-variant-id="{{ $defaultVariant['id'] }}"
                         data-selected-size="{{ $defaultVariant['size'] }}"
-                        class="flex-1 py-4 text-white font-khand text-xl uppercase tracking-wider font-bold rounded-xl transition-all cursor-pointer shadow-lg active:scale-98 flex items-center justify-center gap-2 hover:opacity-90"
+                        class="flex-1 py-3 px-4 text-white font-khand text-lg uppercase tracking-wider font-bold rounded-xl transition-all cursor-pointer shadow-md active:scale-98 flex items-center justify-center gap-2 hover:opacity-90"
                         style="background-color: var(--primary-color);"
                     >
-                        <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                        <svg class="size-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
                         <span>Add To Cart</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        id="detail-buy-now-btn"
+                        data-add-to-cart
+                        data-buy-now="1"
+                        data-checkout-url="{{ route('checkout') }}"
+                        data-product-id="{{ $product['id'] }}"
+                        data-selected-variant-id="{{ $defaultVariant['id'] }}"
+                        data-selected-size="{{ $defaultVariant['size'] }}"
+                        class="flex-1 py-3 px-4 bg-[#1A1715] hover:bg-black text-white font-khand text-lg uppercase tracking-wider font-bold rounded-xl transition-all cursor-pointer shadow-md active:scale-98 flex items-center justify-center gap-2"
+                    >
+                        <span>⚡ Buy Now</span>
                     </button>
                 </div>
 
@@ -421,6 +385,7 @@ function decrementQty(id) {
 document.addEventListener('DOMContentLoaded', function () {
     const sizeBtns = document.querySelectorAll('.variant-size-btn');
     const addBtn = document.getElementById('detail-add-to-cart-btn');
+    const buyBtn = document.getElementById('detail-buy-now-btn');
     const priceEl = document.getElementById('detail-price');
     const origEl = document.getElementById('detail-original-price');
     const savingsEl = document.getElementById('detail-savings');
@@ -477,6 +442,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 addBtn.setAttribute('data-selected-variant-id', v.id || '');
                 addBtn.setAttribute('data-selected-size', v.size || '');
                 addBtn.disabled = (v.in_stock === false);
+            }
+            if (buyBtn) {
+                buyBtn.setAttribute('data-selected-variant-id', v.id || '');
+                buyBtn.setAttribute('data-selected-size', v.size || '');
+                buyBtn.disabled = (v.in_stock === false);
             }
         });
     });
