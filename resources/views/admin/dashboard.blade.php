@@ -4,6 +4,11 @@
 @section('page_title', 'Overview & Storefront Metrics')
 
 @section('content')
+@php
+    $stats = $stats ?? [];
+    $products = $products ?? [];
+    $adminDashUrl = static fn (string $name, string $path) => \Illuminate\Support\Facades\Route::has($name) ? route($name) : url($path);
+@endphp
 <div class="space-y-6">
 
     <!-- Hero Welcome Banner -->
@@ -23,19 +28,19 @@
                 </p>
             </div>
             <div class="flex flex-wrap items-center gap-3">
-                <a href="{{ route('admin.settings') }}" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold text-sm transition-all shadow-lg shadow-red-600/30 flex items-center gap-2">
+                <a href="{{ $adminDashUrl('admin.settings', '/admin/settings') }}" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold text-sm transition-all shadow-lg shadow-red-600/30 flex items-center gap-2">
                     <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
                     </svg>
                     <span>Customize Theme & Colors</span>
                 </a>
-                <a href="{{ route('admin.products.create') }}" class="px-4 py-2.5 rounded-xl bg-slate-700/80 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition-colors border border-slate-600 flex items-center gap-2">
+                <a href="{{ $adminDashUrl('admin.products.create', '/admin/products/create') }}" class="px-4 py-2.5 rounded-xl bg-slate-700/80 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition-colors border border-slate-600 flex items-center gap-2">
                     <svg class="size-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                     </svg>
                     <span>Add Product</span>
                 </a>
-                <a href="{{ route('admin.deploy') }}" class="px-4 py-2.5 rounded-xl bg-slate-700/80 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition-colors border border-slate-600 flex items-center gap-2">
+                <a href="{{ $adminDashUrl('admin.deploy', '/admin/deploy') }}" class="px-4 py-2.5 rounded-xl bg-slate-700/80 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition-colors border border-slate-600 flex items-center gap-2">
                     <span>Git Deploy &amp; Backup</span>
                 </a>
             </div>
@@ -44,7 +49,7 @@
 
     <!-- Operations & Git Quick Bar -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <a href="{{ route('admin.orders') }}" class="p-4 rounded-2xl bg-[#1E293B] border border-slate-800 hover:border-slate-700 transition-colors flex items-center justify-between">
+        <a href="{{ $adminDashUrl('admin.orders', '/admin/orders') }}" class="p-4 rounded-2xl bg-[#1E293B] border border-slate-800 hover:border-slate-700 transition-colors flex items-center justify-between">
             <div>
                 <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Customer Orders</span>
                 <span class="text-2xl font-extrabold text-white mt-1 block">{{ $stats['orders_count'] ?? 0 }}</span>
@@ -53,7 +58,7 @@
             <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-semibold">Manage →</span>
         </a>
 
-        <a href="{{ route('admin.orders') }}" class="p-4 rounded-2xl bg-[#1E293B] border border-slate-800 hover:border-slate-700 transition-colors flex items-center justify-between">
+        <a href="{{ $adminDashUrl('admin.orders', '/admin/orders') }}" class="p-4 rounded-2xl bg-[#1E293B] border border-slate-800 hover:border-slate-700 transition-colors flex items-center justify-between">
             <div>
                 <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Leads &amp; Warranties</span>
                 <span class="text-2xl font-extrabold text-white mt-1 block">{{ $stats['inquiries_count'] ?? 0 }}</span>
@@ -62,7 +67,7 @@
             <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-semibold">View →</span>
         </a>
 
-        <a href="{{ route('admin.coupons') }}" class="p-4 rounded-2xl bg-[#1E293B] border border-slate-800 hover:border-slate-700 transition-colors flex items-center justify-between">
+        <a href="{{ $adminDashUrl('admin.coupons', '/admin/coupons') }}" class="p-4 rounded-2xl bg-[#1E293B] border border-slate-800 hover:border-slate-700 transition-colors flex items-center justify-between">
             <div>
                 <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Active Coupons</span>
                 <span class="text-2xl font-extrabold text-white mt-1 block">{{ $stats['active_coupons'] ?? 0 }}</span>
@@ -71,7 +76,7 @@
             <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-semibold">Edit →</span>
         </a>
 
-        <a href="{{ route('admin.deploy') }}" class="p-4 rounded-2xl bg-[#1E293B] border border-slate-800 hover:border-slate-700 transition-colors flex items-center justify-between">
+        <a href="{{ $adminDashUrl('admin.deploy', '/admin/deploy') }}" class="p-4 rounded-2xl bg-[#1E293B] border border-slate-800 hover:border-slate-700 transition-colors flex items-center justify-between">
             <div>
                 <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Git Branch ({{ $settings['git_branch'] ?? 'main' }})</span>
                 <span class="text-lg font-extrabold text-emerald-400 mt-1 block font-mono">{{ $stats['latest_deploy']['commit'] ?? 'Ready' }}</span>
@@ -153,10 +158,10 @@
                 <p class="text-xs text-slate-400 mt-0.5">Bright Home Appliances products loaded in the continuous 3D showcase and store catalog.</p>
             </div>
             <div class="flex items-center gap-3">
-                <a href="{{ route('admin.products') }}" class="text-xs text-slate-300 hover:text-white px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors">
+                <a href="{{ $adminDashUrl('admin.products', '/admin/products') }}" class="text-xs text-slate-300 hover:text-white px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors">
                     Manage All ({{ count($products) }}) →
                 </a>
-                <a href="{{ route('admin.products.create') }}" class="text-xs bg-red-600 hover:bg-red-500 text-white font-semibold px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5">
+                <a href="{{ $adminDashUrl('admin.products.create', '/admin/products/create') }}" class="text-xs bg-red-600 hover:bg-red-500 text-white font-semibold px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5">
                     <span>+ Add Product</span>
                 </a>
             </div>

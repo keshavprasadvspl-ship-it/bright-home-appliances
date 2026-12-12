@@ -330,4 +330,31 @@ class CookwareEnhancementTest extends TestCase
         // Restore default payment gateways config
         SiteConfigService::savePaymentGateways($origGateways);
     }
+
+    public function test_admin_redirect_login_and_dashboard_render_cleanly(): void
+    {
+        $this->artisan('migrate', ['--force' => true]);
+        config([
+            'auth.admin.email' => 'admin@brighthome.in',
+            'auth.admin.password' => 'test-admin-secret',
+        ]);
+
+        // Guest requesting /admin should redirect cleanly to /admin/login
+        $this->get('/admin')->assertRedirect('/admin/login');
+
+        // Login form seeds default admin account and renders HTTP 200
+        $this->get('/admin/login')
+            ->assertStatus(200)
+            ->assertSee('Admin Sign In');
+
+        // Valid login redirects to /admin and renders dashboard cleanly
+        $this->post('/admin/login', [
+            'email' => 'admin@brighthome.in',
+            'password' => 'test-admin-secret',
+        ])->assertRedirect('/admin');
+
+        $this->get('/admin')
+            ->assertStatus(200)
+            ->assertSee('Active Catalog Products');
+    }
 }
