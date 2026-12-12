@@ -4,10 +4,10 @@
 @section('meta_desc', $page['meta_description'] ?? 'Learn about Bright Home Appliances — 30+ years of trust, precision manufacturing, and culinary innovation in Indian kitchens.')
 
 @section('content')
-<div class="w-full max-w-[1600px] mx-auto px-3 sm:px-4 md:px-5 py-6 md:py-10">
+<div class="w-full max-w-[1600px] mx-auto px-3 sm:px-4 md:px-5 py-4 md:py-6">
     
     <!-- Breadcrumb -->
-    <nav class="flex items-center gap-2 text-xs text-slate-500 uppercase font-heading tracking-wider mb-6">
+    <nav class="flex items-center gap-2 text-xs text-slate-500 uppercase font-heading tracking-wider mb-4">
         <a href="{{ route('home') }}" class="hover:text-[#ED1C24] transition-colors">Home</a>
         <span>/</span>
         <a href="{{ route('about.profile') }}" class="hover:text-[#ED1C24] transition-colors">About Us</a>
@@ -16,12 +16,12 @@
     </nav>
 
     <!-- Page Header Banner -->
-    <div class="relative rounded-3xl overflow-hidden bg-[#1A1715] text-white p-8 md:p-14 mb-8 border border-white/10 shadow-2xl">
-        <div class="relative z-10 max-w-3xl space-y-4">
-            <span class="px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest bg-[#ED1C24] text-white inline-block shadow-md">
+    <div class="relative rounded-2xl overflow-hidden bg-[#1A1715] text-white p-6 md:p-9 mb-6 border border-white/10 shadow-xl">
+        <div class="relative z-10 max-w-3xl space-y-2.5">
+            <span class="px-3 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-widest bg-[#ED1C24] text-white inline-block shadow-md">
                 {{ $page['badge'] ?? ($sectionBadge ?? 'About Bright Home Appliances') }}
             </span>
-            <h1 class="font-heading text-3xl md:text-5xl font-extrabold uppercase tracking-tight text-white leading-tight">
+            <h1 class="font-heading text-2xl md:text-3xl font-extrabold uppercase tracking-tight text-white leading-tight">
                 {{ $page['banner_title'] ?? ($heading ?? ($page['title'] ?? 'Over Three Decades of Culinary Excellence & Trust')) }}
             </h1>
             <p class="text-slate-300 text-sm md:text-base leading-relaxed font-light">

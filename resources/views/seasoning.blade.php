@@ -3,9 +3,9 @@
 @section('title', 'The Art of Seasoning — Cast Iron & Cookware Care Guide')
 
 @section('content')
-<div class="px-6 md:px-16 py-12 max-w-5xl mx-auto">
+<div class="px-4 md:px-10 py-6 md:py-8 max-w-5xl mx-auto">
     
-    <div class="text-center max-w-3xl mx-auto mb-16">
+    <div class="text-center max-w-2xl mx-auto mb-8">
         <span class="font-hand text-3xl text-[#C49746] block mb-2">Living cookware care</span>
         <h1 class="text-title-lg text-[#1A1715]">THE ART OF THE PATINA</h1>
         <p class="font-sans text-base md:text-lg text-[#6E685F] mt-3">

@@ -5,7 +5,7 @@
 @endphp
 <div class="product-showcase-card flex flex-col justify-between bg-white rounded-2xl border border-black/10 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
     <!-- Top Image -->
-    <div class="relative w-full aspect-square bg-[#EFECE0] p-4 sm:p-5 overflow-hidden flex items-center justify-center">
+    <div class="relative w-full aspect-[4/3] bg-[#EFECE0] p-3 overflow-hidden flex items-center justify-center">
         <div class="product-card-circle-bg" style="background-color: {{ $product['accent_color'] ?? '#ED1C24' }}; opacity: 0.10;"></div>
         <a href="{{ route('product.show', $product['slug']) }}" class="relative z-10 size-full flex items-center justify-center">
             <img src="{{ asset($product['image'] ?? '/images/bright_kadai.jpg') }}" alt="{{ $product['name'] }}" loading="lazy" decoding="async" class="size-full object-contain rounded-xl transform group-hover:scale-105 transition-transform duration-500">
@@ -56,29 +56,29 @@
     </div>
 
     <!-- Card Body -->
-    <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between bg-white">
+    <div class="p-3.5 flex-1 flex flex-col justify-between bg-white">
         <div>
             <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="text-[11px] uppercase tracking-widest text-[#ED1C24] font-bold truncate">
+                <span class="text-[10px] uppercase tracking-widest text-[#ED1C24] font-bold truncate">
                     {{ $product['category_name'] ?? ucfirst($product['category'] ?? '') }}
                 </span>
                 @if(!empty($product['product_type']))
                     <span class="text-[10px] font-semibold text-slate-500 shrink-0">{{ $product['product_type'] }}</span>
                 @endif
             </div>
-            <h3 class="font-heading text-base sm:text-lg font-bold uppercase leading-snug text-[#1A1715] line-clamp-2 min-h-[2.6rem]">
+            <h3 class="font-heading text-sm sm:text-base font-bold uppercase leading-snug text-[#1A1715] line-clamp-2 min-h-[2.2rem]">
                 <a href="{{ route('product.show', $product['slug']) }}" class="hover:text-[#ED1C24] transition-colors">
                     {{ $product['name'] }}
                 </a>
             </h3>
-            <p class="text-xs text-[#4C5462] mt-1 line-clamp-2 leading-relaxed">
+            <p class="text-[11px] text-[#4C5462] mt-1 line-clamp-2 leading-snug">
                 {{ $product['subtitle'] ?? $product['description'] }}
             </p>
         </div>
 
-        <div class="pt-3.5 mt-3.5 border-t border-black/10 flex items-center justify-between gap-2">
+        <div class="pt-2.5 mt-2.5 border-t border-black/10 flex items-center justify-between gap-2">
             <div>
-                <span class="font-heading text-xl font-bold text-[#1A1715]">₹{{ number_format($product['price'] ?? 0) }}</span>
+                <span class="font-heading text-lg font-bold text-[#1A1715]">₹{{ number_format($product['price'] ?? 0) }}</span>
                 @if(!empty($product['original_price']) && $product['original_price'] > ($product['price'] ?? 0))
                     <span class="text-xs text-slate-400 line-through ml-1">₹{{ number_format($product['original_price']) }}</span>
                 @endif

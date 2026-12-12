@@ -3,9 +3,9 @@
 @section('title', 'Warranty Registration & Certificate — ' . ($settings['site_name'] ?? 'Bright Home Appliances'))
 
 @section('content')
-<div class="px-6 md:px-16 py-12 max-w-4xl mx-auto">
+<div class="px-4 md:px-10 py-6 md:py-8 max-w-4xl mx-auto">
     
-    <div class="text-center max-w-2xl mx-auto mb-12">
+    <div class="text-center max-w-2xl mx-auto mb-7">
         <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3 text-white" style="background-color: var(--primary-color);">
             🛡️ 5-Year Comprehensive Warranty Protection
         </span>

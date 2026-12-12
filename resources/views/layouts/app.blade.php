@@ -121,7 +121,7 @@
     </section>
 
     <!-- 2. Announcement Strip -->
-    <div class="bg-[#1A1715] text-white py-1.5 px-3 sm:px-4 md:px-5 text-xs font-medium border-b border-white/10 flex items-center justify-between sticky top-0 z-910">
+    <div class="bg-[#1A1715] text-white py-1 px-3 sm:px-4 md:px-5 text-[11px] font-medium border-b border-white/10 flex items-center justify-between sticky top-0 z-910">
         <div class="w-full max-w-[1600px] mx-auto flex items-center justify-between">
             <div class="flex items-center gap-3 truncate">
                 <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#ED1C24] text-white uppercase tracking-wider shrink-0">Official Store</span>
@@ -163,20 +163,20 @@
     </div>
 
     <!-- 3. Sticky Navigation Bar -->
-    <header class="theme-header sticky top-7 left-0 w-full z-900 transition-all duration-300 px-3 sm:px-4 md:px-5 py-2.5 md:py-3 flex flex-col gap-2 pointer-events-auto backdrop-blur-md border-b shadow-sm">
+    <header class="theme-header sticky top-6 left-0 w-full z-900 transition-all duration-300 px-3 sm:px-4 md:px-5 py-2 flex flex-col gap-1.5 pointer-events-auto backdrop-blur-md border-b shadow-sm">
         <div class="w-full max-w-[1600px] mx-auto flex items-center justify-between gap-3">
             <!-- Brand Logo + Kitchen Utensil Icon -->
             <a href="{{ route('home') }}" class="group flex items-center gap-2 shrink-0" aria-label="Bright Home Appliances">
-                <span class="size-9 md:size-10 rounded-xl bg-[#ED1C24]/10 border border-[#ED1C24]/25 flex items-center justify-center text-[#ED1C24] group-hover:bg-[#ED1C24] group-hover:text-white transition-all duration-300 shrink-0" title="Bright Cookware Craft">
+                <span class="size-8 rounded-xl bg-[#ED1C24]/10 border border-[#ED1C24]/25 flex items-center justify-center text-[#ED1C24] group-hover:bg-[#ED1C24] group-hover:text-white transition-all duration-300 shrink-0" title="Bright Cookware Craft">
                     <!-- Kitchen Tawa & Spatula Icon -->
-                    <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg class="size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="10" cy="12" r="7"/>
                         <circle cx="10" cy="12" r="3" opacity="0.5"/>
                         <path d="M17 12h5"/>
                         <path d="M8 7.5l4-4" stroke-width="1.6"/>
                     </svg>
                 </span>
-                <img src="{{ asset($settings['logo_url'] ?? '/images/bright_logo.png') }}" alt="{{ $settings['brand_name'] ?? 'Bright Home' }}" class="h-8 md:h-10 w-auto object-contain group-hover:scale-105 transition-transform duration-300">
+                <img src="{{ asset($settings['logo_url'] ?? '/images/bright_logo.png') }}" alt="{{ $settings['brand_name'] ?? 'Bright Home' }}" class="h-7 md:h-8 w-auto object-contain group-hover:scale-105 transition-transform duration-300">
             </a>
 
             <!-- Desktop Navigation Links (Data-Driven Categories — Induction Base Removed) -->
@@ -488,9 +488,9 @@
     </main>
 
     <!-- 7. Brand Footer -->
-    <footer class="bg-[#1A1715] text-white border-t border-white/10 pt-14 pb-10 mt-16 w-full px-3 sm:px-4 md:px-5">
+    <footer class="bg-[#1A1715] text-white border-t border-white/10 pt-10 pb-8 mt-10 w-full px-3 sm:px-4 md:px-5">
         <div class="w-full max-w-[1600px] mx-auto">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 pb-16 border-b border-white/10">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-white/10">
                 <!-- Brand Info -->
                 <div class="space-y-4 md:col-span-1">
                     <div class="flex items-center gap-3">

@@ -3,23 +3,23 @@
 @section('title', 'Heirloom Masterclass & Recipes — LOHAR & CO.')
 
 @section('content')
-<div class="px-6 md:px-16 py-12 max-w-6xl mx-auto">
+<div class="px-4 md:px-10 py-6 md:py-8 max-w-6xl mx-auto">
     
-    <div class="text-center max-w-3xl mx-auto mb-16">
-        <span class="font-hand text-3xl text-[#C49746] block mb-2">The kitchen masterclass</span>
+    <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="font-hand text-2xl text-[#C49746] block mb-1">The kitchen masterclass</span>
         <h1 class="text-title-lg text-[#1A1715]">SLOW COOKING WISDOM</h1>
-        <p class="font-sans text-base md:text-lg text-[#6E685F] mt-3">
+        <p class="font-sans text-xs sm:text-sm text-[#6E685F] mt-2">
             Heirloom cookware unlocks culinary dimensions that coated synthetic pans simply cannot reach. Discover the time-honored techniques perfected across generations.
         </p>
     </div>
 
     <!-- Recipes List -->
-    <div class="space-y-16">
+    <div class="space-y-8">
         @foreach ($recipes as $index => $recipe)
-            <div class="p-8 md:p-12 rounded-3xl bg-white border border-[#1A1715]/10 shadow-lg grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="p-5 md:p-7 rounded-2xl bg-white border border-[#1A1715]/10 shadow-md grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                 
                 <!-- Recipe Image & Meta -->
-                <div class="lg:col-span-5 relative aspect-square rounded-2xl overflow-hidden bg-[#EFECE0] border-2 border-[#1A1715] shadow-md">
+                <div class="lg:col-span-5 relative aspect-[4/3] max-h-[300px] rounded-2xl overflow-hidden bg-[#EFECE0] border-2 border-[#1A1715] shadow-md">
                     <img src="{{ asset($recipe['image']) }}" alt="{{ $recipe['title'] }}" class="size-full object-cover">
                     <div class="absolute top-4 left-4">
                         <span class="px-3 py-1 rounded-md bg-[#1A1715] text-[#F7F5EE] font-khand text-xs uppercase tracking-wider font-bold">

@@ -4,22 +4,22 @@
 @section('meta_desc', 'Get in touch with Bright Home Appliances head office, customer support, dealer inquiry, and warranty support.')
 
 @section('content')
-<div class="w-full max-w-[1600px] mx-auto px-3 sm:px-4 md:px-5 py-8 md:py-12">
+<div class="w-full max-w-[1600px] mx-auto px-3 sm:px-4 md:px-5 py-4 md:py-6">
     
     <!-- Breadcrumb -->
-    <nav class="flex items-center gap-2 text-xs text-slate-500 uppercase font-heading tracking-wider mb-6">
+    <nav class="flex items-center gap-2 text-xs text-slate-500 uppercase font-heading tracking-wider mb-4">
         <a href="{{ route('home') }}" class="hover:text-[#ED1C24]">Home</a>
         <span>/</span>
         <span class="text-slate-900 font-bold">Contact Us</span>
     </nav>
 
     <!-- Header Banner -->
-    <div class="relative rounded-3xl overflow-hidden bg-[#1A1715] text-white p-8 md:p-12 mb-12 border border-white/10 shadow-2xl">
-        <div class="relative z-10 max-w-2xl space-y-3">
-            <span class="px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest bg-[#ED1C24] text-white inline-block">
+    <div class="relative rounded-2xl overflow-hidden bg-[#1A1715] text-white p-6 md:p-9 mb-6 border border-white/10 shadow-xl">
+        <div class="relative z-10 max-w-2xl space-y-2.5">
+            <span class="px-3 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-widest bg-[#ED1C24] text-white inline-block">
                 We're Here To Help
             </span>
-            <h1 class="font-heading text-3xl md:text-5xl font-extrabold uppercase tracking-tight text-white leading-tight">
+            <h1 class="font-heading text-2xl md:text-3xl font-extrabold uppercase tracking-tight text-white leading-tight">
                 Contact Bright Home Appliances
             </h1>
             <p class="text-slate-300 text-sm md:text-base leading-relaxed font-light">

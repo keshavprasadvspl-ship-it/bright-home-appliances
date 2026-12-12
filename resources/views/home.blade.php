@@ -128,8 +128,8 @@
 
             </section>
 
-            <!-- SECTION 2: BENEFITS (h-[190vh]) (Palmo Curved Orbiting Badges) -->
-            <section id="benefits" class="relative w-full px-3 sm:px-4 md:px-5 max-w-[1600px] mx-auto" style="height: 190vh;">
+            <!-- SECTION 2: BENEFITS (Compact 120vh sticky orbit) -->
+            <section id="benefits" class="relative w-full px-3 sm:px-4 md:px-5 max-w-[1600px] mx-auto" style="height: 120vh;">
                 
                 <!-- Section Sticky Header -->
                 <div class="sticky top-0 h-screen w-full flex flex-col justify-between overflow-hidden pointer-events-none pt-24 md:pt-[96px] pb-5">
@@ -185,8 +185,8 @@
 
             </section>
 
-            <!-- SECTION 3: SEQUENCE ANIMATION / DISSECTION (Extended 340vh hold so 3D object stays pinned while scrolling) -->
-            <section id="sequence-animation" class="relative w-full bg-transparent" style="height: 340vh;">
+            <!-- SECTION 3: SEQUENCE ANIMATION / DISSECTION (Snappy 170vh sticky hold for 3D Layer dissection) -->
+            <section id="sequence-animation" class="relative w-full bg-transparent" style="height: 170vh;">
                 <div class="sticky top-0 h-screen w-full overflow-hidden px-3 sm:px-4 md:px-5 flex flex-col justify-between pt-24 md:pt-[96px] pb-4 md:pb-5">
 
                     <!-- Top Bar: Active Product Title & Description Centered cleanly at Top -->
@@ -290,12 +290,12 @@
             default => 'md:grid-cols-3',
         };
     @endphp
-    <section id="category-showcases" class="relative z-20 w-full py-6 md:py-10" style="background-color: var(--bg-main, #F8F8F4);">
+    <section id="category-showcases" class="relative z-20 w-full py-4 md:py-6" style="background-color: var(--bg-main, #F8F8F4);">
         <div class="w-full max-w-[1600px] mx-auto px-2 sm:px-3 md:px-4">
             <div class="grid grid-cols-1 {{ $gridColsClass }} gap-1.5 sm:gap-2 rounded-2xl overflow-hidden shadow-xl">
                 @foreach($homeSections as $sec)
                     <a href="{{ route('catalog', ['category' => $sec['slug']]) }}"
-                       class="group relative block h-[280px] sm:h-[340px] lg:h-[400px] overflow-hidden bg-[#1A1715]">
+                       class="group relative block h-[210px] sm:h-[245px] lg:h-[280px] overflow-hidden bg-[#1A1715]">
                         <!-- Full-Bleed Category Photograph with Smooth Zoom Hover -->
                         <img src="{{ asset($sec['banner']) }}"
                              alt="{{ $sec['title'] }}"
@@ -307,17 +307,17 @@
                         <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/45 to-black/35 group-hover:from-black/80 group-hover:via-black/55 group-hover:to-black/40 transition-all duration-500"></div>
 
                         <!-- Centered Editorial Text Overlay -->
-                        <div class="absolute inset-0 p-6 sm:p-8 flex flex-col items-center justify-center text-center">
-                            <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFB900] opacity-90 mb-2 transform translate-y-1 group-hover:translate-y-0 transition-transform duration-300">
+                        <div class="absolute inset-0 p-5 sm:p-6 flex flex-col items-center justify-center text-center">
+                            <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#FFB900] opacity-90 mb-1.5 transform translate-y-1 group-hover:translate-y-0 transition-transform duration-300">
                                 {{ $sec['eyebrow'] }}
                             </span>
-                            <h2 class="font-heading text-xl sm:text-2xl lg:text-[1.75rem] font-extrabold uppercase tracking-tight text-white drop-shadow-md">
+                            <h2 class="font-heading text-lg sm:text-xl lg:text-2xl font-extrabold uppercase tracking-tight text-white drop-shadow-md">
                                 {{ $sec['title'] }}
                             </h2>
-                            <p class="mt-2 text-xs sm:text-sm text-white/90 max-w-sm leading-relaxed line-clamp-2 drop-shadow-xs">
+                            <p class="mt-1.5 text-xs text-white/90 max-w-sm leading-snug line-clamp-2 drop-shadow-xs">
                                 {{ $sec['subtitle'] }}
                             </p>
-                            <span class="mt-4 inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-white border-b-2 border-white/80 group-hover:border-[#ED1C24] group-hover:text-[#FFB900] pb-0.5 tracking-wide transition-all duration-300">
+                            <span class="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-white border-b-2 border-white/80 group-hover:border-[#ED1C24] group-hover:text-[#FFB900] pb-0.5 tracking-wide transition-all duration-300">
                                 <span>Buy Now</span>
                                 <span class="text-[11px] opacity-80">({{ $sec['total'] }})</span>
                                 <span class="inline-block transform group-hover:translate-x-1 transition-transform duration-300">→</span>
@@ -334,12 +334,12 @@
     <!-- 5. INTERACTIVE PRODUCT LAYER VISUALIZATION (Tri-Ply & Non-Stick Coating)  -->
     <!-- ========================================================================= -->
     @if(!empty($settings['show_layer_section'] ?? true))
-    <section id="layer-visualization" class="w-full py-12 md:py-16 px-3 sm:px-4 md:px-5 bg-white border-y border-black/10">
-        <div class="w-full max-w-[1600px] mx-auto space-y-8">
+    <section id="layer-visualization" class="w-full py-8 md:py-10 px-3 sm:px-4 md:px-5 bg-white border-y border-black/10">
+        <div class="w-full max-w-[1600px] mx-auto space-y-6">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-[#ED1C24] block">COOKWARE CONSTRUCTION & COATING SCIENCE</span>
-                    <h2 class="text-3xl md:text-4xl font-extrabold text-[#1A1715] uppercase">Explore How Bright Cookware Is Built</h2>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-[#ED1C24] block">COOKWARE CONSTRUCTION & COATING SCIENCE</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-[#1A1715] uppercase">Explore How Bright Cookware Is Built</h2>
                 </div>
                 <div class="inline-flex p-1.5 rounded-2xl bg-[#EFECE0] border border-black/10 gap-1">
                     <button type="button" data-layer-tab="triply" class="layer-tab-btn px-4 py-2 rounded-xl bg-[#ED1C24] text-white font-heading text-xs uppercase font-bold tracking-wider cursor-pointer transition-all">
@@ -475,14 +475,14 @@
     <!-- 6. ISO CERTIFICATION & PRODUCT QUALITY SECTION                            -->
     <!-- ========================================================================= -->
     @if(!empty($settings['show_iso_section'] ?? true))
-    <section id="iso-quality" class="w-full py-12 md:py-16 px-3 sm:px-4 md:px-5">
-        <div class="w-full max-w-[1600px] mx-auto rounded-3xl bg-[#1A1715] text-white p-8 md:p-12 border border-white/10 shadow-2xl">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div class="lg:col-span-7 space-y-4">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold uppercase tracking-widest">
+    <section id="iso-quality" class="w-full py-8 md:py-10 px-3 sm:px-4 md:px-5">
+        <div class="w-full max-w-[1600px] mx-auto rounded-3xl bg-[#1A1715] text-white p-6 md:p-8 border border-white/10 shadow-xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold uppercase tracking-widest">
                         <span>✓ {{ $settings['iso_number'] ?? 'ISO 9001:2015' }} Verified</span>
                     </div>
-                    <h2 class="font-heading text-3xl md:text-4xl font-extrabold uppercase leading-tight text-white">
+                    <h2 class="font-heading text-2xl md:text-3xl font-extrabold uppercase leading-tight text-white">
                         {{ $settings['iso_title'] ?? 'ISO 9001:2015 Certified Manufacturing & Food-Grade Metallurgy' }}
                     </h2>
                     <p class="text-slate-300 text-sm md:text-base leading-relaxed">
@@ -526,11 +526,11 @@
 
     <!-- 7. Official Brand Vision & Mission Section (From brighthomeappliances.in) -->
     @if(!empty($settings['show_vision_section'] ?? true))
-    <section class="relative bg-[#1A1715] text-white py-14 md:py-16 px-3 sm:px-4 md:px-5 w-full overflow-hidden">
-        <div class="max-w-[1600px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
-            <div class="space-y-4">
-                <span class="text-xs font-bold uppercase tracking-widest text-[#ED1C24] block">OUR VISION</span>
-                <h2 class="text-3xl md:text-4xl font-extrabold text-white leading-tight">
+    <section class="relative bg-[#1A1715] text-white py-8 md:py-10 px-3 sm:px-4 md:px-5 w-full overflow-hidden">
+        <div class="max-w-[1600px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 items-center">
+            <div class="space-y-3">
+                <span class="text-[11px] font-bold uppercase tracking-widest text-[#ED1C24] block">OUR VISION</span>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-white leading-tight">
                     TRUST, QUALITY & INNOVATION IN EVERY HOME
                 </h2>
                 <p class="text-slate-300 text-sm md:text-base leading-relaxed">
@@ -555,20 +555,20 @@
     @endif
 
     <!-- 6. Features & Metallurgy Section -->
-    <section class="w-full py-14 md:py-16 px-3 sm:px-4 md:px-5 bg-white border-t border-black/10">
-        <div class="w-full max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-center">
+    <section class="w-full py-8 md:py-10 px-3 sm:px-4 md:px-5 bg-white border-t border-black/10">
+        <div class="w-full max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-10 items-center">
             
-            <div class="lg:col-span-6 relative aspect-video md:aspect-4/3 rounded-3xl overflow-hidden shadow-2xl border-4 border-[#1A1715]">
-                <img src="{{ asset('images/bright_banner_anodized.jpg') }}" alt="Bright Cookware Hard Anodized Line" class="size-full object-cover">
-                <div class="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-[#1A1715]/90 backdrop-blur-md text-white text-xs">
-                    <p class="font-bold text-sm text-[#FFB900]">Tri-Ply & Hard Anodized Precision</p>
-                    <p class="text-slate-300 mt-0.5">Every unit undergoes ultrasonic flaw detection and pressure-leak calibration before boxing.</p>
+            <div class="lg:col-span-6 relative aspect-video md:aspect-[16/10] rounded-2xl overflow-hidden shadow-xl border-2 border-[#1A1715]">
+                <img src="{{ asset('images/bright_banner_anodized.jpg') }}" alt="Bright Cookware Hard Anodized Line" loading="lazy" decoding="async" class="size-full object-cover">
+                <div class="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-[#1A1715]/90 backdrop-blur-md text-white text-xs">
+                    <p class="font-bold text-xs text-[#FFB900]">Tri-Ply & Hard Anodized Precision</p>
+                    <p class="text-[11px] text-slate-300 mt-0.5">Every unit undergoes ultrasonic flaw detection and pressure-leak calibration before boxing.</p>
                 </div>
             </div>
 
-            <div class="lg:col-span-6 space-y-5">
-                <span class="text-xs font-bold uppercase tracking-widest text-[#ED1C24]">HEALTHIER COOKING</span>
-                <h2 class="text-3xl md:text-4xl font-extrabold text-[#1A1715] leading-tight">
+            <div class="lg:col-span-6 space-y-3.5">
+                <span class="text-[11px] font-bold uppercase tracking-widest text-[#ED1C24]">HEALTHIER COOKING</span>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-[#1A1715] leading-tight">
                     {{ $settings['why_title'] ?? 'WHY S.A.S TRI-PLY REPLACES TRADITIONAL NON-STICK PANS' }}
                 </h2>
                 <p class="text-sm md:text-base text-[#4C5462] leading-relaxed">

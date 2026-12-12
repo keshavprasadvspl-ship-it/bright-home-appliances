@@ -3,9 +3,9 @@
 @section('title', 'Culinary Bag & Checkout — LOHAR & CO.')
 
 @section('content')
-<div class="px-6 md:px-16 py-12 max-w-6xl mx-auto">
+<div class="px-4 md:px-10 py-6 md:py-8 max-w-6xl mx-auto">
     
-    <div class="mb-10">
+    <div class="mb-6">
         <span class="font-hand text-2xl text-[#C49746] block">Direct from the foundry</span>
         <h1 class="text-title-lg text-[#1A1715]">YOUR CULINARY BAG</h1>
     </div>

@@ -24,10 +24,10 @@
     $coating = $product['coating_details'] ?? null;
 @endphp
 
-<div class="w-full max-w-[1600px] mx-auto px-3 sm:px-4 md:px-5 py-6 md:py-8">
+<div class="w-full max-w-[1600px] mx-auto px-3 sm:px-4 md:px-5 py-4 md:py-5">
 
     <!-- Breadcrumb -->
-    <nav class="flex flex-wrap items-center gap-2 text-xs text-[#6E685F] uppercase font-khand tracking-wider mb-6">
+    <nav class="flex flex-wrap items-center gap-2 text-xs text-[#6E685F] uppercase font-khand tracking-wider mb-3.5">
         <a href="{{ route('home') }}" class="hover:text-[#ED1C24]">Home</a>
         <span>/</span>
         <a href="{{ route('catalog') }}" class="hover:text-[#ED1C24]">Products</a>
@@ -68,7 +68,7 @@
             </div>
 
             <!-- View 1: Main Photo Container -->
-            <div id="product-photo-container" class="relative w-full aspect-square rounded-3xl overflow-hidden bg-[#EFECE0] border-2 border-[#1A1715]/15 shadow-xl p-4 sm:p-8 flex items-center justify-center group">
+            <div id="product-photo-container" class="relative w-full aspect-[4/3] max-h-[420px] rounded-2xl overflow-hidden bg-[#EFECE0] border-2 border-[#1A1715]/15 shadow-lg p-3 sm:p-5 flex items-center justify-center group">
                 <img id="main-product-img" src="{{ asset($defaultVariant['image'] ?? $galleryImages[0]) }}" alt="{{ $product['name'] }}" class="size-full object-contain rounded-2xl shadow-lg transition-transform duration-500 group-hover:scale-102">
 
                 <div class="absolute top-5 left-5 flex flex-col gap-1.5 z-10 pointer-events-none items-start">
@@ -112,7 +112,7 @@
             @endif
 
             <!-- View 2: Interactive 3D WebGL Cutaway Stage -->
-            <div id="product-3d-container" class="hidden relative w-full aspect-square rounded-3xl overflow-hidden bg-[#0D0B0A] border-2 shadow-2xl flex-col justify-between p-4" style="border-color: var(--primary-color);">
+            <div id="product-3d-container" class="hidden relative w-full aspect-[4/3] max-h-[420px] rounded-2xl overflow-hidden bg-[#0D0B0A] border-2 shadow-xl flex-col justify-between p-3 sm:p-4" style="border-color: var(--primary-color);">
                 <div class="flex flex-wrap items-center justify-between z-10 text-xs text-[#F7F5EE]/90 px-2 pt-1 font-mono gap-2">
                     <span class="flex items-center gap-1.5 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
                         <span class="size-2 rounded-full bg-emerald-400 animate-ping"></span>
