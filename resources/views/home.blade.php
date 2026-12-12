@@ -58,6 +58,12 @@
             <!-- SECTION 1: HERO -->
             <section id="Hero" class="min-h-[calc(100vh-92px)] w-full px-3 sm:px-4 md:px-5 bg-transparent flex flex-col justify-between py-3 md:py-5 relative max-w-[1600px] mx-auto">
 
+                <!-- Interactive 360° Drag Hitbox over 3D Cookware Stage -->
+                <div id="hero-3d-drag-zone"
+                     title="Drag horizontally or vertically to rotate 3D cookware 360°"
+                     class="absolute inset-x-0 md:left-[44%] top-4 bottom-24 z-5 cursor-grab active:cursor-grabbing select-none"
+                     style="touch-action: pan-y;"></div>
+
                 @php
                     $featuredProd = $defaultHomeProduct ?? ($heroProduct ?? null);
                     $activeModelKey = $defaultModelKey ?? ($featuredProd['model_key'] ?? 'frypan');
@@ -118,11 +124,21 @@
                         </div>
                     </div>
 
-                    <div class="flex items-center gap-2 text-[11px] font-heading uppercase tracking-widest text-[#1A1715] font-bold">
-                        <span>SCROLL DOWN TO DISSECT IN 3D</span>
-                        <svg class="size-3.5 animate-bounce text-[#ED1C24]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
-                        </svg>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <!-- 360° 3D Roll Controls -->
+                        <div id="hero-3d-controls" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-md border border-black/10 shadow-sm text-[11px] font-semibold text-[#1A1715]">
+                            <span class="px-1 text-[#ED1C24] font-bold">⟳ Drag 3D 360°</span>
+                            <button type="button" id="hero-spin-toggle" class="px-2 py-0.5 rounded-full bg-[#1A1715] hover:bg-[#ED1C24] text-white text-[10px] font-bold uppercase cursor-pointer transition-colors">Auto Spin</button>
+                            <button type="button" id="hero-spin-reset" class="px-2 py-0.5 rounded-full bg-black/5 hover:bg-black/15 text-[#1A1715] text-[10px] font-bold uppercase cursor-pointer transition-colors">Reset</button>
+                            <span id="hero-spin-angle" class="font-mono text-[10px] text-slate-500 min-w-[30px] text-right tabular-nums">0°</span>
+                        </div>
+
+                        <div class="flex items-center gap-2 text-[11px] font-heading uppercase tracking-widest text-[#1A1715] font-bold">
+                            <span>SCROLL DOWN TO DISSECT IN 3D</span>
+                            <svg class="size-3.5 animate-bounce text-[#ED1C24]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                            </svg>
+                        </div>
                     </div>
                 </div>
 
@@ -198,6 +214,12 @@
                             {{ $featuredProd['description'] ?? 'Laser-etched stainless steel hexagonal ridges shield recessed German non-stick valleys against scratches. Metal spoon friendly with ergonomic cast hollow handle.' }}
                         </p>
                     </div>
+
+                    <!-- Interactive 360° Drag Zone for Cutaway 3D Object -->
+                    <div id="sequence-3d-drag-zone"
+                         title="Drag to rotate cutaway 3D object 360°"
+                         class="hidden md:block absolute inset-x-[22%] top-[170px] bottom-[115px] z-10 cursor-grab active:cursor-grabbing select-none"
+                         style="touch-action: pan-y;"></div>
 
                     <!-- Bottom Zone: Single-Row Product Switcher + Compact Cutaway Progress & CTA -->
                     <div class="w-full max-w-[1600px] mx-auto z-20 space-y-2.5">

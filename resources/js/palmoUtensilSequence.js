@@ -84,9 +84,18 @@ export class PalmoUtensilSequence {
             }
         };
 
-        // Render loop state & DOM write memoization
+        // Render loop state, 360° interactive drag rotation & DOM write memoization
         this.isVisible = true;
         this.rafId = null;
+        this.userRotX = 0;
+        this.userRotY = 0;
+        this.targetUserRotX = 0;
+        this.targetUserRotY = 0;
+        this.isDragging = false;
+        this.autoSpin = false;
+        this.dragLastX = 0;
+        this.dragLastY = 0;
+        this._lastAngleDeg = -1;
         this._lastCounter = -1;
         this._lastPhaseTitle = '';
         this._lastGlowOpacity = '';
@@ -855,6 +864,100 @@ export class PalmoUtensilSequence {
                 this.startLoop();
             }
         });
+
+        // Interactive 360° drag-to-roll across Hero & Cutaway drag zones
+        const dragZones = [
+            document.getElementById('hero-3d-drag-zone'),
+            document.getElementById('sequence-3d-drag-zone'),
+        ].filter(Boolean);
+
+        const beginDrag = (clientX, clientY, zoneEl) => {
+            this.isDragging = true;
+            this.dragLastX = clientX;
+            this.dragLastY = clientY;
+            this.activeDragZone = zoneEl;
+        };
+
+        const moveDrag = (clientX, clientY) => {
+            if (!this.isDragging) return;
+            const dx = clientX - this.dragLastX;
+            const dy = clientY - this.dragLastY;
+            this.dragLastX = clientX;
+            this.dragLastY = clientY;
+
+            // Unlimited 360° roll on both Y (yaw) and X (pitch/roll) axes
+            this.targetUserRotY += dx * 0.012;
+            this.targetUserRotX += dy * 0.010;
+        };
+
+        const endDrag = () => {
+            if (!this.isDragging) return;
+            this.isDragging = false;
+            this.activeDragZone = null;
+        };
+
+        dragZones.forEach(zone => {
+            zone.addEventListener('mousedown', (e) => {
+                if (e.button !== 0) return;
+                e.preventDefault();
+                beginDrag(e.clientX, e.clientY, zone);
+            });
+
+            zone.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) {
+                    beginDrag(e.touches[0].clientX, e.touches[0].clientY, zone);
+                }
+            }, { passive: true });
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (this.isDragging) {
+                moveDrag(e.clientX, e.clientY);
+            }
+        }, { passive: true });
+
+        window.addEventListener('touchmove', (e) => {
+            if (this.isDragging && e.touches.length === 1) {
+                moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: true });
+
+        window.addEventListener('mouseup', endDrag);
+        window.addEventListener('touchend', endDrag);
+        window.addEventListener('touchcancel', endDrag);
+
+        // 360° Auto Spin & Reset controls
+        this.spinAngleEl = document.getElementById('hero-spin-angle');
+        this.spinToggleBtn = document.getElementById('hero-spin-toggle');
+        const resetBtn = document.getElementById('hero-spin-reset');
+
+        if (this.spinToggleBtn) {
+            this.spinToggleBtn.addEventListener('click', () => {
+                this.autoSpin = !this.autoSpin;
+                this.spinToggleBtn.textContent = this.autoSpin ? 'Pause Spin' : 'Auto Spin';
+                if (this.autoSpin) {
+                    this.spinToggleBtn.classList.remove('bg-[#1A1715]');
+                    this.spinToggleBtn.classList.add('bg-[#ED1C24]');
+                    this.startLoop();
+                } else {
+                    this.spinToggleBtn.classList.remove('bg-[#ED1C24]');
+                    this.spinToggleBtn.classList.add('bg-[#1A1715]');
+                }
+            });
+        }
+
+        if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+                this.autoSpin = false;
+                this.targetUserRotX = 0;
+                this.targetUserRotY = 0;
+                if (this.spinToggleBtn) {
+                    this.spinToggleBtn.textContent = 'Auto Spin';
+                    this.spinToggleBtn.classList.remove('bg-[#ED1C24]');
+                    this.spinToggleBtn.classList.add('bg-[#1A1715]');
+                }
+            });
+        }
     }
 
     startLoop() {
@@ -920,6 +1023,20 @@ export class PalmoUtensilSequence {
         this.mouseX += (this.targetMouseX - this.mouseX) * 0.05;
         this.mouseY += (this.targetMouseY - this.mouseY) * 0.05;
 
+        if (this.autoSpin && !this.isDragging) {
+            this.targetUserRotY += 0.018;
+        }
+        this.userRotX += (this.targetUserRotX - this.userRotX) * 0.14;
+        this.userRotY += (this.targetUserRotY - this.userRotY) * 0.14;
+
+        if (this.spinAngleEl) {
+            const deg = ((Math.round((this.userRotY * 180) / Math.PI) % 360) + 360) % 360;
+            if (this._lastAngleDeg !== deg) {
+                this._lastAngleDeg = deg;
+                this.spinAngleEl.textContent = `${deg}°`;
+            }
+        }
+
         const p = this.scrollProgress;
         const pBenefits = this.benefitsStartP || 0.17;
         const pCutaway = this.cutawayStartP || 0.54;
@@ -940,7 +1057,7 @@ export class PalmoUtensilSequence {
 
             // =========================================================================
             // PHASE 1: HERO (p: 0.00 -> pBenefits)
-            // Smaller, elegant 3D object on the right side with metallic studio glints
+            // Smaller, elegant 3D object on the right side with 360° interactive roll
             // =========================================================================
             if (p < pBenefits) {
                 const subP = p / Math.max(0.01, pBenefits);
@@ -951,8 +1068,8 @@ export class PalmoUtensilSequence {
                 const curY = startY * (1 - subP);
 
                 activeModel.position.set(curX, curY, 0);
-                activeModel.rotation.x = 0.34 + mouseTiltX + Math.sin(time) * 0.02;
-                activeModel.rotation.y = 0.50 + mouseTiltY + Math.cos(time * 0.8) * 0.04;
+                activeModel.rotation.x = 0.34 + this.userRotX + mouseTiltX + Math.sin(time) * 0.02;
+                activeModel.rotation.y = 0.50 + this.userRotY + mouseTiltY + Math.cos(time * 0.8) * 0.04;
                 activeModel.rotation.z = -0.08 * (1 - subP);
 
                 // Proportional scale so hero content stays clean
@@ -977,8 +1094,8 @@ export class PalmoUtensilSequence {
                 const subP = (p - pBenefits) / Math.max(0.01, pCutaway - pBenefits);
 
                 activeModel.position.set(0, isMobile ? -0.9 : -1.2, 0);
-                activeModel.rotation.x = 0.38 + mouseTiltX;
-                activeModel.rotation.y = 0.50 + (subP * Math.PI * 1.25) + mouseTiltY;
+                activeModel.rotation.x = 0.38 + this.userRotX + mouseTiltX;
+                activeModel.rotation.y = 0.50 + this.userRotY + (subP * Math.PI * 1.25) + mouseTiltY;
                 activeModel.rotation.z = Math.sin(subP * Math.PI) * 0.06;
 
                 const orbitScale = (isMobile ? 0.60 : 0.70) * scaleMult;
@@ -1005,8 +1122,8 @@ export class PalmoUtensilSequence {
 
                 activeModel.position.set(0, isMobile ? -0.1 : -0.15, 1.4);
 
-                const targetRotX = 0.48 + mouseTiltX;
-                const targetRotY = 0.68 + mouseTiltY + (subP * 0.25);
+                const targetRotX = 0.48 + this.userRotX + mouseTiltX;
+                const targetRotY = 0.68 + this.userRotY + mouseTiltY + (subP * 0.25);
                 activeModel.rotation.x = targetRotX;
                 activeModel.rotation.y = targetRotY;
                 activeModel.rotation.z = 0;

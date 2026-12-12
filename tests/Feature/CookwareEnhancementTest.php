@@ -20,6 +20,8 @@ class CookwareEnhancementTest extends TestCase
         $response->assertSee('?category=tri-ply', false);
         $response->assertSee('?category=hard-anodised', false);
         $response->assertSee('?category=non-stick', false);
+        $response->assertSee('hero-3d-drag-zone', false);
+        $response->assertSee('hero-spin-toggle', false);
         $response->assertDontSee('SIGNATURE BRIGHT PRODUCTS');
         $response->assertSee('ISO 9001:2015');
         $response->assertSee('Tri-Ply 3-Layer Clad');
@@ -55,6 +57,15 @@ class CookwareEnhancementTest extends TestCase
         $legacy = $this->get('/cookware?category=induction-base');
         $legacy->assertStatus(200);
         $legacy->assertSee('Induction Compatible Filter Active');
+
+        // Verify combined category + series filtering & facet counts on SSR and JSON API
+        $kadaiClassic = $this->get('/cookware?category=kadhai&series=Classic+Series');
+        $kadaiClassic->assertStatus(200)->assertSee('KADAI & DEEP COOKWARE')->assertDontSee('BRIGHT MARVEL 5 LTR');
+
+        $apiFacet = $this->getJson('/api/products?category=kadhai&series=Classic+Series')->assertStatus(200);
+        $apiFacet->assertJsonPath('category_name', 'Kadai & Deep Cookware')
+            ->assertJsonStructure(['series_counts', 'product_type_counts', 'induction_count', 'products']);
+        $this->assertGreaterThan(1, count($apiFacet->json('series_counts')));
     }
 
     public function test_category_listing_combines_all_series_for_non_stick_hard_anodised_and_tri_ply(): void
@@ -145,6 +156,10 @@ class CookwareEnhancementTest extends TestCase
 
     public function test_admin_pages_render_without_errors_when_authenticated(): void
     {
+        // Unauthenticated /admin redirects to /admin/login cleanly (200 login form)
+        $this->get('/admin')->assertRedirect('/admin/login');
+        $this->get('/admin/login')->assertStatus(200)->assertSee('Admin Control Suite');
+
         $user = new \App\Models\User([
             'name' => 'Test Admin',
             'email' => 'admin@brighthome.in',
@@ -190,6 +205,7 @@ class CookwareEnhancementTest extends TestCase
         $this->get('/admin/media')->assertStatus(200)->assertSee('Image & Media Asset Library');
         $this->get('/admin/deploy')->assertStatus(200)->assertSee('Git Deploy, Cache & Backup Center');
         $this->get('/admin/account')->assertStatus(200)->assertSee('Administrator Account & Team Access');
+        $this->get('/admin/payments')->assertStatus(200)->assertSee('Payment Gateways & Credentials')->assertSee('PhonePe Business');
 
         // Downloads
         $this->get('/admin/orders/export')->assertStatus(200)->assertHeader('content-type', 'text/csv; charset=utf-8');
@@ -224,5 +240,94 @@ class CookwareEnhancementTest extends TestCase
 
         // Restore original webhook secret setting
         SiteConfigService::saveSettings($origSettings);
+    }
+
+    public function test_payment_gateway_admin_config_phonepe_simulator_success_and_fail_flows(): void
+    {
+        $user = new \App\Models\User([
+            'name' => 'Test Admin',
+            'email' => 'admin@brighthome.in',
+        ]);
+        $this->actingAs($user);
+
+        $origGateways = SiteConfigService::getPaymentGateways();
+
+        // Admin updates PhonePe + enables Razorpay with custom test credentials
+        $this->post('/admin/payments', [
+            'default_gateway' => 'phonepe',
+            'gateways' => [
+                'phonepe' => [
+                    'is_enabled' => '1',
+                    'label' => 'PhonePe (UPI & QR)',
+                    'description' => 'Fast UPI payment',
+                    'mode' => 'dummy',
+                    'fields' => [
+                        'merchant_id' => 'BRIGHTMERCHANT01',
+                        'salt_key' => 'test-salt-key',
+                        'salt_index' => '1',
+                        'upi_vpa' => 'bright@ybl',
+                    ],
+                ],
+                'razorpay' => [
+                    'is_enabled' => '1',
+                    'label' => 'Razorpay Cards & UPI',
+                    'description' => 'Pay with Razorpay',
+                    'mode' => 'sandbox',
+                    'fields' => [
+                        'key_id' => 'rzp_test_999',
+                        'key_secret' => 'sec_test',
+                        'webhook_secret' => '',
+                    ],
+                ],
+                'cod' => [
+                    'is_enabled' => '1',
+                    'label' => 'Cash on Delivery',
+                    'description' => 'Pay at doorstep',
+                    'mode' => 'live',
+                    'fields' => ['extra_fee' => '0', 'max_order_amount' => '15000', 'instructions' => 'Pay cash'],
+                ],
+            ],
+        ])->assertRedirect('/admin/payments');
+
+        // Add product to cart and proceed through PhonePe simulator
+        $this->postJson('/api/cart/add', ['product_id' => 9, 'quantity' => 1])->assertStatus(200);
+        $this->get('/checkout')->assertStatus(200)->assertSee('PhonePe (UPI & QR)')->assertSee('Razorpay Cards & UPI');
+
+        $this->post('/checkout', [
+            'first_name' => 'Anand',
+            'last_name' => 'Deshmukh',
+            'email' => 'anand@example.com',
+            'phone' => '+91 98200 12345',
+            'address' => 'Goregaon West',
+            'city' => 'Mumbai',
+            'state' => 'Maharashtra',
+            'pincode' => '400104',
+            'payment_gateway' => 'phonepe',
+        ])->assertRedirect('/payment/gateway');
+
+        $this->get('/payment/gateway')->assertStatus(200)->assertSee('BRIGHTMERCHANT01')->assertSee('Simulate Payment Success');
+
+        // Test Failed Payment animation screen (cart preserved for retry)
+        $this->post('/payment/gateway/complete', [
+            'status' => 'failed',
+            'failure_reason' => 'Bank declined test UPI transaction.',
+        ])->assertRedirect('/order-confirmation?status=failed');
+
+        $this->get('/order-confirmation?status=failed')
+            ->assertStatus(200)
+            ->assertSee('PAYMENT FAILED')
+            ->assertSee('Retry Payment Now');
+
+        // Retry and simulate Payment Success animation screen
+        $this->post('/payment/gateway/complete', ['status' => 'success'])
+            ->assertRedirect('/order-confirmation?status=success');
+
+        $this->get('/order-confirmation?status=success')
+            ->assertStatus(200)
+            ->assertSee('THANK YOU, ANAND!')
+            ->assertSee('Bright Home Appliances');
+
+        // Restore default payment gateways config
+        SiteConfigService::savePaymentGateways($origGateways);
     }
 }

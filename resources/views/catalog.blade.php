@@ -144,7 +144,7 @@
                             <span class="text-[10px] text-[#4C5462]">Works on Induction & Gas</span>
                         </div>
                     </div>
-                    <span class="text-[11px] font-bold text-[#ED1C24]">{{ $inductionCount }}</span>
+                    <span id="sidebar-induction-count" class="text-[11px] font-bold text-[#ED1C24]">{{ $inductionCount }}</span>
                 </label>
             </div>
 
@@ -152,9 +152,7 @@
             <div class="rounded-2xl bg-white border border-black/10 p-4 shadow-sm space-y-2.5">
                 <div class="flex items-center justify-between">
                     <h3 class="font-heading text-sm font-extrabold uppercase tracking-wider text-[#1A1715]">Filter by Series</h3>
-                    @if($selectedSeries !== 'all')
-                        <button type="button" data-filter-series="all" class="text-[11px] font-bold text-[#ED1C24] hover:underline cursor-pointer">Reset</button>
-                    @endif
+                    <button type="button" id="series-reset-btn" data-filter-series="all" class="text-[11px] font-bold text-[#ED1C24] hover:underline cursor-pointer {{ $selectedSeries === 'all' ? 'hidden' : '' }}">Reset</button>
                 </div>
                 <div class="flex flex-wrap gap-1.5" id="sidebar-series-list">
                     <button type="button" data-filter-series="all" class="catalog-series-btn px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition-all {{ $selectedSeries === 'all' ? 'bg-[#1A1715] text-white' : 'bg-[#EFECE0] text-[#1A1715] hover:bg-black/10' }}">
@@ -173,11 +171,9 @@
             <div class="rounded-2xl bg-white border border-black/10 p-4 shadow-sm space-y-2.5">
                 <div class="flex items-center justify-between">
                     <h3 class="font-heading text-sm font-extrabold uppercase tracking-wider text-[#1A1715]">Product Type</h3>
-                    @if($selectedProductType !== 'all')
-                        <button type="button" data-filter-type="all" class="text-[11px] font-bold text-[#ED1C24] hover:underline cursor-pointer">Reset</button>
-                    @endif
+                    <button type="button" id="type-reset-btn" data-filter-type="all" class="text-[11px] font-bold text-[#ED1C24] hover:underline cursor-pointer {{ $selectedProductType === 'all' ? 'hidden' : '' }}">Reset</button>
                 </div>
-                <div class="flex flex-wrap gap-1.5">
+                <div class="flex flex-wrap gap-1.5" id="sidebar-type-list">
                     <button type="button" data-filter-type="all" class="catalog-type-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer {{ $selectedProductType === 'all' ? 'bg-[#1A1715] text-white' : 'bg-[#EFECE0] text-[#1A1715]' }}">All</button>
                     <button type="button" data-filter-type="kadai-deep" class="catalog-type-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer {{ $selectedProductType === 'kadai-deep' ? 'bg-[#ED1C24] text-white' : 'bg-[#EFECE0] text-[#1A1715]' }}">Kadai & Deep Group</button>
                     @foreach($productTypeCounts as $ptName => $ptCount)
@@ -202,12 +198,10 @@
                     @endif
                 </div>
 
-                <div class="flex flex-wrap items-center gap-2 text-[11px]">
-                    @if($selectedCategory !== 'all' || $selectedSeries !== 'all' || $selectedProductType !== 'all' || $inductionOnly || $searchQuery !== '')
-                        <a href="{{ route('catalog') }}" class="px-3 py-1 rounded-full bg-red-50 text-[#ED1C24] font-bold hover:bg-[#ED1C24] hover:text-white transition-colors">
-                            ✕ Clear All Filters
-                        </a>
-                    @endif
+                <div class="flex flex-wrap items-center gap-2 text-[11px]" id="catalog-active-chips">
+                    <button type="button" id="catalog-clear-all-btn" class="px-3 py-1 rounded-full bg-red-50 text-[#ED1C24] font-bold hover:bg-[#ED1C24] hover:text-white transition-colors cursor-pointer {{ ($selectedCategory !== 'all' || $selectedSeries !== 'all' || $selectedProductType !== 'all' || $inductionOnly || $searchQuery !== '') ? '' : 'hidden' }}">
+                        ✕ Clear All Filters
+                    </button>
                 </div>
             </div>
 
@@ -287,8 +281,16 @@ document.addEventListener('DOMContentLoaded', function () {
         induction: @json($inductionOnly),
         q: @json($searchQuery),
         sort: @json($sortBy),
-        page: 1,
+        page: {{ $paginator->currentPage() }},
     };
+
+    let activeAbort = null;
+    const clearAllBtn = document.getElementById('catalog-clear-all-btn');
+    const seriesListEl = document.getElementById('sidebar-series-list');
+    const typeListEl = document.getElementById('sidebar-type-list');
+    const seriesResetBtn = document.getElementById('series-reset-btn');
+    const typeResetBtn = document.getElementById('type-reset-btn');
+    const indCountEl = document.getElementById('sidebar-induction-count');
 
     function buildQueryString() {
         const params = new URLSearchParams();
@@ -302,30 +304,95 @@ document.addEventListener('DOMContentLoaded', function () {
         return params.toString();
     }
 
-    async function fetchAndRenderCatalog(pushUrl = true) {
-        const qs = buildQueryString();
-        const url = '/api/products' + (qs ? '?' + qs : '');
-        if (pushUrl) {
-            history.replaceState(null, '', '/cookware' + (qs ? '?' + qs : ''));
+    function syncSidebarHighlights() {
+        const catSlug = state.category || 'all';
+        document.querySelectorAll('.catalog-cat-link').forEach(el => {
+            const elSlug = el.getAttribute('data-filter-cat') || 'all';
+            const isActive = (elSlug === catSlug && !state.induction && !state.q && elSlug === 'all') || (elSlug === catSlug && elSlug !== 'all');
+            el.classList.remove('bg-[#ED1C24]', 'bg-red-50', 'text-white', 'text-[#ED1C24]', 'shadow-sm', 'shadow-xs');
+            if (isActive) {
+                el.classList.add('bg-[#ED1C24]', 'text-white', 'shadow-sm');
+            } else if (el.classList.contains('text-xs')) {
+                el.classList.add('text-[#4C5462]');
+            } else {
+                el.classList.add('text-[#1A1715]');
+            }
+        });
+
+        if (clearAllBtn) {
+            const hasFilter = (state.category && state.category !== 'all') ||
+                (state.series && state.series !== 'all') ||
+                (state.product_type && state.product_type !== 'all') ||
+                Boolean(state.induction) ||
+                Boolean(state.q);
+            clearAllBtn.classList.toggle('hidden', !hasFilter);
         }
+        if (seriesResetBtn) seriesResetBtn.classList.toggle('hidden', !state.series || state.series === 'all');
+        if (typeResetBtn) typeResetBtn.classList.toggle('hidden', !state.product_type || state.product_type === 'all');
+    }
+
+    function renderDynamicFacets(data) {
+        if (indCountEl && typeof data.induction_count === 'number') {
+            indCountEl.textContent = data.induction_count;
+        }
+        if (seriesListEl && data.series_counts) {
+            const activeLower = String(state.series || 'all').toLowerCase();
+            let html = `<button type="button" data-filter-series="all" class="catalog-series-btn px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition-all ${activeLower === 'all' ? 'bg-[#1A1715] text-white' : 'bg-[#EFECE0] text-[#1A1715] hover:bg-black/10'}">All Series</button>`;
+            Object.entries(data.series_counts).forEach(([sName, sCount]) => {
+                const isAct = activeLower === sName.toLowerCase();
+                html += `<button type="button" data-filter-series="${esc(sName)}" class="catalog-series-btn px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition-all ${isAct ? 'bg-[#ED1C24] text-white' : 'bg-[#EFECE0] text-[#1A1715] hover:bg-black/10'}">${esc(sName)} (${sCount})</button>`;
+            });
+            seriesListEl.innerHTML = html;
+        }
+        if (typeListEl && data.product_type_counts) {
+            const activeType = String(state.product_type || 'all').toLowerCase();
+            let html = `<button type="button" data-filter-type="all" class="catalog-type-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer ${activeType === 'all' ? 'bg-[#1A1715] text-white' : 'bg-[#EFECE0] text-[#1A1715]'}">All</button>`;
+            html += `<button type="button" data-filter-type="kadai-deep" class="catalog-type-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer ${activeType === 'kadai-deep' ? 'bg-[#ED1C24] text-white' : 'bg-[#EFECE0] text-[#1A1715]'}">Kadai &amp; Deep Group</button>`;
+            Object.entries(data.product_type_counts).forEach(([ptName, ptCount]) => {
+                const isAct = activeType === ptName.toLowerCase();
+                html += `<button type="button" data-filter-type="${esc(ptName)}" class="catalog-type-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer ${isAct ? 'bg-[#ED1C24] text-white' : 'bg-[#EFECE0] text-[#1A1715]'}">${esc(ptName)} (${ptCount})</button>`;
+            });
+            typeListEl.innerHTML = html;
+        }
+    }
+
+    async function fetchAndRenderCatalog(pushHistory = true) {
+        const qs = buildQueryString();
+        const apiUrl = '/api/products' + (qs ? '?' + qs : '');
+        const pageUrl = '/cookware' + (qs ? '?' + qs : '');
+
+        if (activeAbort) activeAbort.abort();
+        activeAbort = new AbortController();
+        if (container) container.style.opacity = '0.55';
 
         try {
-            const res = await fetch(url);
+            const res = await fetch(apiUrl, {
+                signal: activeAbort.signal,
+                headers: { 'Accept': 'application/json' },
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
             const data = await res.json();
-            if (!data.success) return;
+            if (!data || !data.success) throw new Error('Invalid API payload');
+
+            if (pushHistory) {
+                history.pushState({ ...state }, '', pageUrl);
+            }
 
             if (countLabel) countLabel.textContent = data.total;
             if (pageTitle) {
                 if (state.q) {
                     pageTitle.textContent = `SEARCH: "${state.q.toUpperCase()}"`;
-                } else if (state.category !== 'all') {
-                    pageTitle.textContent = state.category.replace(/-/g, ' ').toUpperCase();
+                } else if (state.category && state.category !== 'all') {
+                    pageTitle.textContent = String(data.category_name || state.category.replace(/-/g, ' ')).toUpperCase();
                 } else {
                     pageTitle.textContent = 'ALL COOKWARE & APPLIANCES';
                 }
             }
 
-            if (data.products.length === 0) {
+            syncSidebarHighlights();
+            renderDynamicFacets(data);
+
+            if (!Array.isArray(data.products) || data.products.length === 0) {
                 container.innerHTML = `
                     <div class="text-center py-16 bg-white rounded-3xl border border-black/10 shadow-sm px-6">
                         <span class="text-4xl block mb-2">🔍</span>
@@ -341,7 +408,11 @@ document.addEventListener('DOMContentLoaded', function () {
             const paginationHtml = data.last_page > 1 ? renderPagination(data.current_page, data.last_page) : '';
             container.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-5">${cardsHtml}</div>${paginationHtml}`;
         } catch (e) {
-            console.error(e);
+            if (e && e.name === 'AbortError') return;
+            // Fallback cleanly to full server render if API request fails
+            window.location.href = pageUrl;
+        } finally {
+            if (container) container.style.opacity = '1';
         }
     }
 
@@ -412,27 +483,35 @@ document.addEventListener('DOMContentLoaded', function () {
             state.category = link.getAttribute('data-filter-cat') || 'all';
             state.series = 'all';
             state.product_type = 'all';
+            state.q = '';
             state.page = 1;
-            document.querySelectorAll('.catalog-cat-link').forEach(el => {
-                el.classList.remove('bg-[#ED1C24]', 'text-white', 'shadow-sm', 'shadow-xs');
-            });
-            link.classList.add('bg-[#ED1C24]', 'text-white', 'shadow-sm');
+            if (searchInput) searchInput.value = '';
             fetchAndRenderCatalog(true);
             if (window.innerWidth < 1024 && sidebar) sidebar.classList.add('hidden');
         });
     });
+
+    if (clearAllBtn) {
+        clearAllBtn.addEventListener('click', () => {
+            state.category = 'all';
+            state.series = 'all';
+            state.product_type = 'all';
+            state.induction = false;
+            state.q = '';
+            state.sort = 'featured';
+            state.page = 1;
+            if (inductionBox) inductionBox.checked = false;
+            if (searchInput) searchInput.value = '';
+            if (sortSelect) sortSelect.value = 'featured';
+            fetchAndRenderCatalog(true);
+        });
+    }
 
     document.addEventListener('click', (e) => {
         const sBtn = e.target.closest('[data-filter-series]');
         if (sBtn) {
             state.series = sBtn.getAttribute('data-filter-series') || 'all';
             state.page = 1;
-            document.querySelectorAll('[data-filter-series]').forEach(b => {
-                b.classList.remove('bg-[#ED1C24]', 'bg-[#1A1715]', 'text-white');
-                b.classList.add('bg-[#EFECE0]', 'text-[#1A1715]');
-            });
-            sBtn.classList.remove('bg-[#EFECE0]', 'text-[#1A1715]');
-            sBtn.classList.add('bg-[#ED1C24]', 'text-white');
             fetchAndRenderCatalog(true);
             return;
         }
@@ -441,12 +520,6 @@ document.addEventListener('DOMContentLoaded', function () {
         if (tBtn) {
             state.product_type = tBtn.getAttribute('data-filter-type') || 'all';
             state.page = 1;
-            document.querySelectorAll('[data-filter-type]').forEach(b => {
-                b.classList.remove('bg-[#ED1C24]', 'bg-[#1A1715]', 'text-white');
-                b.classList.add('bg-[#EFECE0]', 'text-[#1A1715]');
-            });
-            tBtn.classList.remove('bg-[#EFECE0]', 'text-[#1A1715]');
-            tBtn.classList.add('bg-[#ED1C24]', 'text-white');
             fetchAndRenderCatalog(true);
             return;
         }
@@ -456,6 +529,16 @@ document.addEventListener('DOMContentLoaded', function () {
             state.page = parseInt(pBtn.getAttribute('data-ajax-page'), 10) || 1;
             fetchAndRenderCatalog(true);
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    });
+
+    window.addEventListener('popstate', (e) => {
+        if (e.state) {
+            Object.assign(state, e.state);
+            if (inductionBox) inductionBox.checked = Boolean(state.induction);
+            if (searchInput) searchInput.value = state.q || '';
+            if (sortSelect) sortSelect.value = state.sort || 'featured';
+            fetchAndRenderCatalog(false);
         }
     });
 

@@ -110,6 +110,13 @@
                 <span>Coupons &amp; Shipping</span>
             </a>
 
+            <a href="{{ route('admin.payments') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all {{ request()->routeIs('admin.payments*') ? 'bg-red-600 text-white font-semibold shadow-lg shadow-red-600/30' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                <svg class="size-4.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                </svg>
+                <span>Payment Gateways</span>
+            </a>
+
             <a href="{{ route('admin.recipes') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all {{ request()->routeIs('admin.recipes') ? 'bg-red-600 text-white font-semibold shadow-lg shadow-red-600/30' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                 <svg class="size-4.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />

@@ -7,26 +7,26 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Symfony\Component\Process\Process;
 
 class AdminDeployController extends Controller
 {
     private const BACKUP_FILES = [
-        'site_settings.json',
-        'site_products.json',
-        'site_categories.json',
-        'site_series.json',
-        'site_product_types.json',
-        'site_content.json',
-        'site_pages.json',
+        'settings.json',
+        'products.json',
+        'categories.json',
+        'series.json',
+        'product_types.json',
+        'pages.json',
         'orders.json',
         'bulk_inquiries.json',
         'contacts.json',
         'warranties.json',
         'coupons.json',
         'recipes.json',
+        'payment_gateways.json',
     ];
 
     /**
@@ -41,12 +41,13 @@ class AdminDeployController extends Controller
 
         $dataFiles = [];
         foreach (self::BACKUP_FILES as $file) {
-            $exists = Storage::exists($file);
+            $path = storage_path('app/' . $file);
+            $exists = File::exists($path);
             $dataFiles[] = [
                 'name' => $file,
                 'exists' => $exists,
-                'size' => $exists ? Storage::size($file) : 0,
-                'updated_at' => $exists ? date('d M Y, h:i A', Storage::lastModified($file)) : 'Default (in-memory)',
+                'size' => $exists ? File::size($path) : 0,
+                'updated_at' => $exists ? date('d M Y, h:i A', File::lastModified($path)) : 'Default (in-memory)',
             ];
         }
 
@@ -197,8 +198,9 @@ class AdminDeployController extends Controller
         ];
 
         foreach (self::BACKUP_FILES as $file) {
-            if (Storage::exists($file)) {
-                $decoded = json_decode((string) Storage::get($file), true);
+            $path = storage_path('app/' . $file);
+            if (File::exists($path)) {
+                $decoded = json_decode((string) File::get($path), true);
                 if (json_last_error() === JSON_ERROR_NONE) {
                     $bundle['files'][$file] = $decoded;
                 }
@@ -235,7 +237,11 @@ class AdminDeployController extends Controller
             if (!in_array($filename, self::BACKUP_FILES, true) || !is_array($content)) {
                 continue;
             }
-            Storage::put($filename, json_encode($content, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+            $path = storage_path('app/' . $filename);
+            if (!File::isDirectory(dirname($path))) {
+                File::makeDirectory(dirname($path), 0755, true);
+            }
+            File::put($path, json_encode($content, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
             $restoredCount++;
         }
 

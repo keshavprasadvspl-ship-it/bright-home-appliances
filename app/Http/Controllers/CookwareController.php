@@ -172,9 +172,10 @@ class CookwareController extends Controller
         }
 
         $q = trim((string) $request->query('q', $request->query('search', '')));
+        $subcategory = (string) $request->query('subcategory', 'all');
         $filtered = SiteConfigService::filterAndSearchProducts([
             'category' => $category,
-            'subcategory' => $request->query('subcategory', 'all'),
+            'subcategory' => $subcategory,
             'series' => $request->query('series', 'all'),
             'product_type' => $request->query('product_type', 'all'),
             'material' => $request->query('material', 'all'),
@@ -183,15 +184,37 @@ class CookwareController extends Controller
             'sort' => $request->query('sort', $q !== '' ? 'relevance' : 'featured'),
         ]);
 
+        // Facet pool for the active category/search so all Series & Product Type options remain visible
+        $facetPool = SiteConfigService::filterAndSearchProducts([
+            'category' => $category,
+            'subcategory' => $subcategory,
+            'q' => $q,
+        ]);
+
         $perPage = max(1, min(50, (int) $request->query('per_page', 12)));
         $page = max(1, (int) $request->query('page', 1));
         $total = count($filtered);
         $items = array_slice($filtered, ($page - 1) * $perPage, $perPage);
 
         $seriesCounts = [];
-        foreach ($filtered as $item) {
+        $productTypeCounts = [];
+        $inductionCount = 0;
+        foreach ($facetPool as $item) {
             $s = $item['series'] ?? 'Classic Series';
             $seriesCounts[$s] = ($seriesCounts[$s] ?? 0) + 1;
+            $pt = $item['product_type'] ?? 'Cookware';
+            $productTypeCounts[$pt] = ($productTypeCounts[$pt] ?? 0) + 1;
+            if (!empty($item['induction_compatible'])) {
+                $inductionCount++;
+            }
+        }
+        ksort($seriesCounts);
+        ksort($productTypeCounts);
+
+        $catName = 'All Cookware & Appliances';
+        if ($category !== 'all' && $category !== '') {
+            $catObj = collect(SiteConfigService::getCategories(false))->firstWhere('slug', $category);
+            $catName = $catObj['name'] ?? ucwords(str_replace('-', ' ', $category));
         }
 
         return response()->json([
@@ -200,7 +223,11 @@ class CookwareController extends Controller
             'per_page' => $perPage,
             'current_page' => $page,
             'last_page' => max(1, (int) ceil($total / $perPage)),
+            'category' => $category,
+            'category_name' => $catName,
             'series_counts' => $seriesCounts,
+            'product_type_counts' => $productTypeCounts,
+            'induction_count' => $inductionCount,
             'products' => array_values($items),
         ]);
     }
@@ -350,11 +377,13 @@ class CookwareController extends Controller
             return redirect()->route('cart.index');
         }
 
-        return view('checkout', compact('cart'));
+        $gateways = SiteConfigService::getEnabledPaymentGateways();
+
+        return view('checkout', compact('cart', 'gateways'));
     }
 
     /**
-     * Process Checkout & Order Confirmation
+     * Process Checkout -> Route to Payment Gateway or Direct COD Confirmation
      */
     public function processCheckout(Request $request)
     {
@@ -367,7 +396,8 @@ class CookwareController extends Controller
             'city' => 'required|string',
             'state' => 'required|string',
             'pincode' => 'required|string',
-            'payment_method' => 'required|string',
+            'payment_gateway' => 'nullable|string',
+            'payment_method' => 'nullable|string',
         ]);
 
         $cart = $request->session()->get('cart', []);
@@ -375,32 +405,113 @@ class CookwareController extends Controller
             return redirect()->route('cart.index');
         }
 
-        // Generate Order Details
+        $gatewayKey = trim((string) ($data['payment_gateway'] ?? ''));
+        $gateway = $gatewayKey !== '' ? SiteConfigService::findPaymentGateway($gatewayKey) : null;
+
+        if (!$gateway) {
+            $methodLabel = (string) ($data['payment_method'] ?? '');
+            if (stripos($methodLabel, 'COD') !== false || stripos($methodLabel, 'Cash') !== false) {
+                $gateway = SiteConfigService::findPaymentGateway('cod');
+            } elseif (stripos($methodLabel, 'PhonePe') !== false || stripos($methodLabel, 'UPI') !== false) {
+                $gateway = SiteConfigService::findPaymentGateway('phonepe');
+            }
+        }
+
+        $gatewayKey = $gateway['key'] ?? 'phonepe';
+        $paymentLabel = $gateway['label'] ?? ($data['payment_method'] ?: 'PhonePe (UPI, Wallets, Cards)');
+        $codFee = ($gatewayKey === 'cod') ? (float) ($gateway['fields']['extra_fee'] ?? 0) : 0;
+
         $orderNumber = 'BRIGHT-' . strtoupper(substr(uniqid(), 7, 6));
         $order = [
             'order_number' => $orderNumber,
             'customer' => $data,
             'items' => $cart['items'],
             'subtotal' => $cart['subtotal'],
-            'discount' => $cart['discount'],
-            'shipping' => $cart['shipping'],
-            'total' => $cart['total'],
+            'discount' => $cart['discount'] ?? 0,
+            'shipping' => ($cart['shipping'] ?? 0) + $codFee,
+            'total' => ($cart['total'] ?? 0) + $codFee,
             'date' => date('d M Y, h:i A'),
             'estimated_delivery' => date('d M Y', strtotime('+3 days')),
-            'payment_method' => $data['payment_method'],
+            'payment_gateway' => $gatewayKey,
+            'payment_method' => $paymentLabel,
+            'payment_mode' => $gateway['mode'] ?? 'dummy',
+            'payment_status' => 'pending',
+            'transaction_id' => null,
+            'failure_reason' => null,
             'status' => 'pending',
         ];
-        SiteConfigService::saveOrder($order);
 
-        // Clear cart
+        // Online gateways route to interactive PhonePe / Gateway Simulator first
+        if ($gateway && !empty($gateway['is_online'])) {
+            $request->session()->put('pending_payment_order', $order);
+            return redirect()->route('payment.gateway');
+        }
+
+        // Offline / Cash on Delivery completes directly
+        $order['payment_status'] = 'cod_pending';
+        SiteConfigService::saveOrder($order);
         $request->session()->forget('cart');
         $request->session()->put('last_order', $order);
 
-        return redirect()->route('order.confirmation');
+        return redirect()->route('order.confirmation', ['status' => 'success']);
     }
 
     /**
-     * Order Confirmation Screen
+     * Interactive Payment Gateway Simulator (PhonePe Dummy / Configured Gateway)
+     */
+    public function paymentGateway(Request $request)
+    {
+        $order = $request->session()->get('pending_payment_order');
+        if (!$order) {
+            return redirect()->route('checkout')->with('error', 'No active checkout session found.');
+        }
+
+        $gateway = SiteConfigService::findPaymentGateway($order['payment_gateway'] ?? 'phonepe')
+            ?? SiteConfigService::findPaymentGateway('phonepe');
+
+        return view('payment-gateway', compact('order', 'gateway'));
+    }
+
+    /**
+     * Complete Payment Callback (Success / Failed Simulation)
+     */
+    public function completePayment(Request $request)
+    {
+        $order = $request->session()->get('pending_payment_order');
+        if (!$order) {
+            return redirect()->route('checkout');
+        }
+
+        $outcome = $request->input('status') === 'failed' ? 'failed' : 'success';
+        $gwPrefix = strtoupper(substr((string) ($order['payment_gateway'] ?? 'PAY'), 0, 3));
+
+        if ($outcome === 'success') {
+            $order['payment_status'] = 'paid';
+            $order['status'] = 'confirmed';
+            $order['transaction_id'] = $gwPrefix . date('YmdHis') . rand(100, 999);
+            $order['failure_reason'] = null;
+
+            SiteConfigService::saveOrder($order);
+            $request->session()->forget('cart');
+            $request->session()->forget('pending_payment_order');
+            $request->session()->put('last_order', $order);
+
+            return redirect()->route('order.confirmation', ['status' => 'success']);
+        }
+
+        // Failed payment keeps cart & pending_payment_order intact so user can retry immediately
+        $order['payment_status'] = 'failed';
+        $order['status'] = 'payment_failed';
+        $order['transaction_id'] = $gwPrefix . '-FAIL-' . rand(1000, 9999);
+        $order['failure_reason'] = trim((string) $request->input('failure_reason', 'Payment authorization declined or cancelled by user.'));
+
+        $request->session()->put('last_order', $order);
+
+        return redirect()->route('order.confirmation', ['status' => 'failed']);
+    }
+
+    /**
+     * Order Confirmation / Animated Payment Result Screen
      */
     public function orderConfirmation(Request $request)
     {
@@ -409,7 +520,11 @@ class CookwareController extends Controller
             return redirect()->route('home');
         }
 
-        return view('order-confirmation', compact('order'));
+        $paymentOutcome = ($order['payment_status'] ?? 'paid') === 'failed' || $request->query('status') === 'failed'
+            ? 'failed'
+            : 'success';
+
+        return view('order-confirmation', compact('order', 'paymentOutcome'));
     }
 
     /**

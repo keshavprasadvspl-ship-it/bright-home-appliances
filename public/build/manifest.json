@@ -4,7 +4,7 @@
     "name": "three-vendor"
   },
   "resources/css/app.css": {
-    "file": "assets/app-BcMMm2MR.css",
+    "file": "assets/app-BdurwYl5.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -13,7 +13,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-C1I1oCds.js",
+    "file": "assets/app-NXPyFiry.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -32,7 +32,7 @@
     ]
   },
   "resources/js/palmoUtensilSequence.js": {
-    "file": "assets/palmoUtensilSequence-DrDteTUt.js",
+    "file": "assets/palmoUtensilSequence-Ca7skhek.js",
     "name": "palmoUtensilSequence",
     "src": "resources/js/palmoUtensilSequence.js",
     "isDynamicEntry": true,

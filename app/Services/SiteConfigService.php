@@ -3064,6 +3064,194 @@ class SiteConfigService
         self::writeJsonStore('deploy_logs.json', $logs);
     }
 
+    // -------------------------------------------------------------------------
+    // Payment Gateways Configuration (PhonePe Dummy, Razorpay, Cashfree, Paytm, Stripe, COD)
+    // -------------------------------------------------------------------------
+
+    public static function getDefaultPaymentGateways(): array
+    {
+        return [
+            'phonepe' => [
+                'key' => 'phonepe',
+                'name' => 'PhonePe Business / UPI Gateway',
+                'label' => 'PhonePe (UPI, Wallets, Cards)',
+                'description' => 'Pay instantly via PhonePe app, QR Scan, Google Pay, BHIM UPI, or Wallet.',
+                'badge' => 'Recommended',
+                'brand_color' => '#5F259F',
+                'is_enabled' => true,
+                'is_default' => true,
+                'is_online' => true,
+                'mode' => 'dummy',
+                'fields' => [
+                    'merchant_id' => 'PGTESTPAYUAT86',
+                    'salt_key' => '96434309-7796-489d-8924-ab56988a6076',
+                    'salt_index' => '1',
+                    'upi_vpa' => 'brighthome@ybl',
+                ],
+                'field_schema' => [
+                    ['key' => 'merchant_id', 'label' => 'Merchant ID', 'type' => 'text', 'placeholder' => 'e.g. PGTESTPAYUAT86'],
+                    ['key' => 'salt_key', 'label' => 'Salt Key / Client Secret', 'type' => 'password', 'placeholder' => 'PhonePe API Salt Key'],
+                    ['key' => 'salt_index', 'label' => 'Salt Index', 'type' => 'text', 'placeholder' => '1'],
+                    ['key' => 'upi_vpa', 'label' => 'Merchant UPI VPA / Handle', 'type' => 'text', 'placeholder' => 'brighthome@ybl'],
+                ],
+            ],
+            'razorpay' => [
+                'key' => 'razorpay',
+                'name' => 'Razorpay Checkout',
+                'label' => 'Razorpay (Cards, UPI, NetBanking)',
+                'description' => 'Accept Visa, MasterCard, RuPay, UPI & 50+ NetBanking options.',
+                'badge' => 'Popular',
+                'brand_color' => '#072654',
+                'is_enabled' => false,
+                'is_default' => false,
+                'is_online' => true,
+                'mode' => 'sandbox',
+                'fields' => [
+                    'key_id' => '',
+                    'key_secret' => '',
+                    'webhook_secret' => '',
+                ],
+                'field_schema' => [
+                    ['key' => 'key_id', 'label' => 'Key ID', 'type' => 'text', 'placeholder' => 'rzp_test_xxxxxxxx'],
+                    ['key' => 'key_secret', 'label' => 'Key Secret', 'type' => 'password', 'placeholder' => 'Razorpay Key Secret'],
+                    ['key' => 'webhook_secret', 'label' => 'Webhook Secret', 'type' => 'password', 'placeholder' => 'Optional webhook secret'],
+                ],
+            ],
+            'cashfree' => [
+                'key' => 'cashfree',
+                'name' => 'Cashfree Payments',
+                'label' => 'Cashfree (UPI, Cards & EMI)',
+                'description' => 'Fast UPI Intent, Cards & EMI checkout via Cashfree.',
+                'badge' => 'Zero TDR UPI',
+                'brand_color' => '#00BFA5',
+                'is_enabled' => false,
+                'is_default' => false,
+                'is_online' => true,
+                'mode' => 'sandbox',
+                'fields' => [
+                    'app_id' => '',
+                    'secret_key' => '',
+                ],
+                'field_schema' => [
+                    ['key' => 'app_id', 'label' => 'App ID', 'type' => 'text', 'placeholder' => 'TESTxxxxxxxx'],
+                    ['key' => 'secret_key', 'label' => 'Secret Key', 'type' => 'password', 'placeholder' => 'Cashfree Secret Key'],
+                ],
+            ],
+            'paytm' => [
+                'key' => 'paytm',
+                'name' => 'Paytm All-in-One',
+                'label' => 'Paytm UPI, Wallet & Cards',
+                'description' => 'Pay with Paytm Wallet, Postpaid, UPI & Debit/Credit Cards.',
+                'badge' => 'Wallet + UPI',
+                'brand_color' => '#00BAF2',
+                'is_enabled' => false,
+                'is_default' => false,
+                'is_online' => true,
+                'mode' => 'sandbox',
+                'fields' => [
+                    'merchant_id' => '',
+                    'merchant_key' => '',
+                    'website' => 'WEBSTAGING',
+                ],
+                'field_schema' => [
+                    ['key' => 'merchant_id', 'label' => 'Merchant ID (MID)', 'type' => 'text', 'placeholder' => 'Paytm MID'],
+                    ['key' => 'merchant_key', 'label' => 'Merchant Key', 'type' => 'password', 'placeholder' => 'Paytm Secret Key'],
+                    ['key' => 'website', 'label' => 'Website Identifier', 'type' => 'text', 'placeholder' => 'WEBSTAGING or DEFAULT'],
+                ],
+            ],
+            'stripe' => [
+                'key' => 'stripe',
+                'name' => 'Stripe Global Payments',
+                'label' => 'Stripe International Cards',
+                'description' => 'Accept domestic & international Visa, Mastercard, and Amex cards.',
+                'badge' => 'International',
+                'brand_color' => '#635BFF',
+                'is_enabled' => false,
+                'is_default' => false,
+                'is_online' => true,
+                'mode' => 'sandbox',
+                'fields' => [
+                    'publishable_key' => '',
+                    'secret_key' => '',
+                    'webhook_secret' => '',
+                ],
+                'field_schema' => [
+                    ['key' => 'publishable_key', 'label' => 'Publishable Key', 'type' => 'text', 'placeholder' => 'pk_test_...'],
+                    ['key' => 'secret_key', 'label' => 'Secret Key', 'type' => 'password', 'placeholder' => 'sk_test_...'],
+                    ['key' => 'webhook_secret', 'label' => 'Webhook Signing Secret', 'type' => 'password', 'placeholder' => 'whsec_...'],
+                ],
+            ],
+            'cod' => [
+                'key' => 'cod',
+                'name' => 'Cash on Delivery (COD)',
+                'label' => 'Cash / UPI on Delivery (COD)',
+                'description' => 'Pay in cash or scan courier UPI QR when cookware arrives at your doorstep.',
+                'badge' => 'Pay at Doorstep',
+                'brand_color' => '#1A1715',
+                'is_enabled' => true,
+                'is_default' => false,
+                'is_online' => false,
+                'mode' => 'live',
+                'fields' => [
+                    'extra_fee' => '0',
+                    'max_order_amount' => '15000',
+                    'instructions' => 'Pay directly to our delivery executive.',
+                ],
+                'field_schema' => [
+                    ['key' => 'extra_fee', 'label' => 'Extra COD Handling Fee (Rs.)', 'type' => 'number', 'placeholder' => '0'],
+                    ['key' => 'max_order_amount', 'label' => 'Max Eligible COD Order Total (Rs.)', 'type' => 'number', 'placeholder' => '15000'],
+                    ['key' => 'instructions', 'label' => 'Customer Instructions', 'type' => 'text', 'placeholder' => 'Pay directly at doorstep'],
+                ],
+            ],
+        ];
+    }
+
+    public static function getPaymentGateways(): array
+    {
+        $defaults = self::getDefaultPaymentGateways();
+        $stored = self::readJsonStore('payment_gateways.json', []);
+        if (!is_array($stored) || empty($stored)) {
+            return $defaults;
+        }
+
+        $merged = [];
+        foreach ($defaults as $key => $def) {
+            $saved = $stored[$key] ?? [];
+            $item = array_merge($def, is_array($saved) ? $saved : []);
+            $item['fields'] = array_merge($def['fields'] ?? [], is_array($saved['fields'] ?? null) ? $saved['fields'] : []);
+            $item['field_schema'] = $def['field_schema'];
+            $merged[$key] = $item;
+        }
+
+        return $merged;
+    }
+
+    public static function getEnabledPaymentGateways(): array
+    {
+        $all = self::getPaymentGateways();
+        $enabled = array_filter($all, fn ($g) => !empty($g['is_enabled']));
+        if (empty($enabled)) {
+            return [$all['phonepe']];
+        }
+        return $enabled;
+    }
+
+    public static function findPaymentGateway(string $key): ?array
+    {
+        $all = self::getPaymentGateways();
+        return $all[$key] ?? null;
+    }
+
+    public static function savePaymentGateways(array $gateways): bool
+    {
+        $path = storage_path('app/payment_gateways.json');
+        if (!File::isDirectory(dirname($path))) {
+            File::makeDirectory(dirname($path), 0755, true);
+        }
+        self::clearMemoryCache('store:payment_gateways.json');
+        return File::put($path, json_encode($gateways, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) !== false;
+    }
+
     /**
      * Reset to default settings, products, categories, and pages
      */

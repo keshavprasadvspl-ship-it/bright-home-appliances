@@ -1096,4 +1096,67 @@ class AdminController extends Controller
         $target->delete();
         return redirect()->route('admin.account')->with('success', 'Administrator user removed.');
     }
+
+    /**
+     * Payment Gateways Manager (PhonePe Dummy, Razorpay, Cashfree, Paytm, Stripe, COD)
+     */
+    public function payments()
+    {
+        $gateways = SiteConfigService::getPaymentGateways();
+        return view('admin.payments', compact('gateways'));
+    }
+
+    public function updatePayments(Request $request)
+    {
+        $gateways = SiteConfigService::getPaymentGateways();
+        $defaultKey = (string) $request->input('default_gateway', 'phonepe');
+        $inputGateways = $request->input('gateways', []);
+
+        foreach ($gateways as $key => &$gw) {
+            $submitted = is_array($inputGateways[$key] ?? null) ? $inputGateways[$key] : [];
+            $gw['is_enabled'] = !empty($submitted['is_enabled']);
+            $gw['label'] = trim((string) ($submitted['label'] ?? $gw['label'])) ?: $gw['label'];
+            $gw['description'] = trim((string) ($submitted['description'] ?? $gw['description']));
+            $gw['mode'] = in_array($submitted['mode'] ?? '', ['dummy', 'sandbox', 'live'], true) ? $submitted['mode'] : $gw['mode'];
+            $gw['is_default'] = ($defaultKey === $key);
+
+            $fieldsInput = is_array($submitted['fields'] ?? null) ? $submitted['fields'] : [];
+            foreach (($gw['field_schema'] ?? []) as $schema) {
+                $fKey = $schema['key'];
+                if (array_key_exists($fKey, $fieldsInput)) {
+                    $gw['fields'][$fKey] = trim((string) $fieldsInput[$fKey]);
+                }
+            }
+        }
+        unset($gw);
+
+        // Ensure at least one gateway stays enabled and default points to an enabled one
+        $anyEnabled = false;
+        foreach ($gateways as $g) {
+            if (!empty($g['is_enabled'])) {
+                $anyEnabled = true;
+                break;
+            }
+        }
+        if (!$anyEnabled) {
+            $gateways['phonepe']['is_enabled'] = true;
+            $gateways['phonepe']['is_default'] = true;
+        } elseif (empty($gateways[$defaultKey]['is_enabled'])) {
+            foreach ($gateways as $k => &$g) {
+                $g['is_default'] = false;
+            }
+            unset($g);
+            foreach ($gateways as $k => &$g) {
+                if (!empty($g['is_enabled'])) {
+                    $g['is_default'] = true;
+                    break;
+                }
+            }
+            unset($g);
+        }
+
+        SiteConfigService::savePaymentGateways($gateways);
+
+        return redirect()->route('admin.payments')->with('success', 'Payment gateway settings & credentials saved!');
+    }
 }

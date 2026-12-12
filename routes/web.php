@@ -29,6 +29,8 @@ Route::post('/bulk-order/submit', [CookwareController::class, 'submitBulkOrder']
 Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
 Route::get('/checkout', [CookwareController::class, 'checkout'])->name('checkout');
 Route::post('/checkout', [CookwareController::class, 'processCheckout'])->name('checkout.process');
+Route::get('/payment/gateway', [CookwareController::class, 'paymentGateway'])->name('payment.gateway');
+Route::post('/payment/gateway/complete', [CookwareController::class, 'completePayment'])->name('payment.complete');
 Route::get('/order-confirmation', [CookwareController::class, 'orderConfirmation'])->name('order.confirmation');
 
 // Catalog & Product JSON APIs
@@ -110,6 +112,10 @@ Route::prefix('admin')->middleware(AdminAuthMiddleware::class)->group(function (
     Route::get('/recipes', [AdminController::class, 'recipes'])->name('admin.recipes');
     Route::post('/recipes', [AdminController::class, 'storeRecipe'])->name('admin.recipes.store');
     Route::post('/recipes/{id}/delete', [AdminController::class, 'deleteRecipe'])->name('admin.recipes.delete');
+
+    // Payment Gateways Manager
+    Route::get('/payments', [AdminController::class, 'payments'])->name('admin.payments');
+    Route::post('/payments', [AdminController::class, 'updatePayments'])->name('admin.payments.update');
 
     // Media Library
     Route::get('/media', [AdminController::class, 'media'])->name('admin.media');
