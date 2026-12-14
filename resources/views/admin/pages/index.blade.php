@@ -54,9 +54,21 @@
     @endif
 
     <!-- Pages List -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        @foreach($pages as $page)
-            <div class="bg-[#1E293B] rounded-2xl border border-slate-800 p-6 flex flex-col justify-between hover:border-slate-700 transition-all shadow-lg group">
+    <div data-admin-filter-group class="space-y-4">
+        <div class="p-4 rounded-2xl bg-[#1E293B] border border-slate-800 flex flex-wrap items-center gap-2.5">
+            <input type="search" data-filter-search placeholder="Search page title, slug, tagline..." class="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-400">
+            <select data-filter-select="status" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+                <option value="all">All Status</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+            </select>
+            <span data-filter-count class="text-[11px] font-mono px-2 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700"></span>
+            <button type="button" data-filter-reset class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700 cursor-pointer">Reset</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            @foreach($pages as $page)
+                <div data-filter-item data-search="{{ ($page['title'] ?? '') . ' ' . ($page['slug'] ?? '') . ' ' . ($page['tagline'] ?? '') }}" data-filter-status="{{ ($page['is_active'] ?? true) ? 'active' : 'inactive' }}" class="bg-[#1E293B] rounded-2xl border border-slate-800 p-6 flex flex-col justify-between hover:border-slate-700 transition-all shadow-lg group">
                 <div class="space-y-4">
                     <div class="flex items-start justify-between gap-3">
                         <div>
@@ -122,7 +134,9 @@
                     </a>
                 </div>
             </div>
-        @endforeach
+            @endforeach
+        </div>
+        <div data-filter-empty class="hidden p-8 rounded-2xl bg-[#1E293B] border border-slate-800 text-center text-xs text-slate-400">No pages match your search/filter.</div>
     </div>
 
 </div>

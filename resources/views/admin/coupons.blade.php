@@ -60,8 +60,27 @@
     </div>
 
     <!-- Active Coupons List -->
-    <div class="lg:col-span-2 p-6 rounded-2xl bg-[#1E293B] border border-slate-800">
-        <h3 class="text-base font-bold text-white mb-4">Configured Promo Codes ({{ count($coupons) }})</h3>
+    <div data-admin-filter-group class="lg:col-span-2 p-6 rounded-2xl bg-[#1E293B] border border-slate-800">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2">
+                <h3 class="text-base font-bold text-white">Configured Promo Codes ({{ count($coupons) }})</h3>
+                <span data-filter-count class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700"></span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <input type="search" data-filter-search placeholder="Search code or description..." class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-400">
+                <select data-filter-select="type" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+                    <option value="all">All Types</option>
+                    <option value="percent">Percentage (%)</option>
+                    <option value="flat">Flat (Rs.)</option>
+                </select>
+                <select data-filter-select="status" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+                    <option value="all">All Status</option>
+                    <option value="active">Active</option>
+                    <option value="disabled">Disabled</option>
+                </select>
+                <button type="button" data-filter-reset class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700 cursor-pointer">Reset</button>
+            </div>
+        </div>
         <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
                 <thead class="text-slate-400 border-b border-slate-800">
@@ -76,7 +95,10 @@
                 </thead>
                 <tbody class="divide-y divide-slate-800/70">
                     @foreach($coupons as $c)
-                        <tr>
+                        <tr data-filter-item
+                            data-search="{{ ($c['code'] ?? '') . ' ' . ($c['description'] ?? '') }}"
+                            data-filter-type="{{ strtolower($c['type'] ?? 'percent') }}"
+                            data-filter-status="{{ !empty($c['is_active']) ? 'active' : 'disabled' }}">
                             <td class="py-3 pr-4 font-mono font-bold text-white">{{ $c['code'] }}</td>
                             <td class="py-3 pr-4 text-emerald-300 font-semibold">
                                 {{ ($c['type'] ?? 'percent') === 'percent' ? ($c['value'] . '% OFF') : ('Rs. ' . number_format((float) $c['value']) . ' OFF') }}
@@ -96,6 +118,9 @@
                             </td>
                         </tr>
                     @endforeach
+                    <tr data-filter-empty class="hidden">
+                        <td colspan="6" class="py-8 text-center text-xs text-slate-400">No promo coupons match your filter.</td>
+                    </tr>
                 </tbody>
             </table>
         </div>

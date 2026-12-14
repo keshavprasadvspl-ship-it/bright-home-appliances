@@ -57,9 +57,23 @@
     </div>
 
     <!-- Existing Recipes List -->
-    <div class="lg:col-span-2 space-y-4">
+    <div data-admin-filter-group class="lg:col-span-2 space-y-4">
+        @php
+            $recipeCategories = collect($recipes)->pluck('difficulty')->filter()->unique()->sort()->values();
+        @endphp
+        <div class="p-4 rounded-2xl bg-[#1E293B] border border-slate-800 flex flex-wrap items-center gap-2.5">
+            <input type="search" data-filter-search placeholder="Search recipes, cookware, ingredients..." class="flex-1 min-w-[180px] px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-400">
+            <select data-filter-select="difficulty" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+                <option value="all">All Categories</option>
+                @foreach($recipeCategories as $rc)
+                    <option value="{{ strtolower($rc) }}">{{ $rc }}</option>
+                @endforeach
+            </select>
+            <span data-filter-count class="text-[11px] font-mono px-2 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700"></span>
+            <button type="button" data-filter-reset class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700 cursor-pointer">Reset</button>
+        </div>
         @foreach($recipes as $idx => $recipe)
-            <div class="p-5 rounded-2xl bg-[#1E293B] border border-slate-800 flex flex-col sm:flex-row gap-4 justify-between">
+            <div data-filter-item data-search="{{ ($recipe['title'] ?? '') . ' ' . ($recipe['cookware'] ?? '') . ' ' . ($recipe['difficulty'] ?? '') . ' ' . ($recipe['description'] ?? '') }}" data-filter-difficulty="{{ strtolower($recipe['difficulty'] ?? 'recipe') }}" class="p-5 rounded-2xl bg-[#1E293B] border border-slate-800 flex flex-col sm:flex-row gap-4 justify-between">
                 <div class="flex gap-4">
                     <img src="{{ asset($recipe['image'] ?? '/images/bright_kadai.jpg') }}" alt="{{ $recipe['title'] }}" class="size-20 rounded-xl object-cover border border-slate-700 shrink-0">
                     <div>
@@ -78,6 +92,7 @@
                 </form>
             </div>
         @endforeach
+        <div data-filter-empty class="hidden p-8 rounded-2xl bg-[#1E293B] border border-slate-800 text-center text-xs text-slate-400">No recipes match your search or category filter.</div>
     </div>
 </div>
 @endsection

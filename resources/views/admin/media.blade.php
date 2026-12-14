@@ -26,9 +26,21 @@
     </div>
 
     <!-- Image Grid -->
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-        @foreach($files as $file)
-            <div class="rounded-2xl bg-[#1E293B] border border-slate-800 overflow-hidden flex flex-col">
+    <div data-admin-filter-group class="space-y-4">
+        <div class="p-4 rounded-2xl bg-[#1E293B] border border-slate-800 flex flex-wrap items-center gap-2.5">
+            <input type="search" data-filter-search placeholder="Search image filename..." class="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-400">
+            <select data-filter-select="asset" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+                <option value="all">All Assets</option>
+                <option value="core">Core Assets</option>
+                <option value="uploaded">Custom Uploads</option>
+            </select>
+            <span data-filter-count class="text-[11px] font-mono px-2 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700"></span>
+            <button type="button" data-filter-reset class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700 cursor-pointer">Reset</button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+            @foreach($files as $file)
+                <div data-filter-item data-search="{{ ($file['name'] ?? '') . ' ' . ($file['url'] ?? '') }}" data-filter-asset="{{ !empty($file['protected']) ? 'core' : 'uploaded' }}" class="rounded-2xl bg-[#1E293B] border border-slate-800 overflow-hidden flex flex-col">
                 <div class="aspect-square bg-slate-900 flex items-center justify-center p-3">
                     <img src="{{ asset($file['url']) }}" alt="{{ $file['name'] }}" class="max-h-full max-w-full object-contain">
                 </div>
@@ -53,7 +65,9 @@
                     </div>
                 </div>
             </div>
-        @endforeach
+            @endforeach
+        </div>
+        <div data-filter-empty class="hidden p-8 rounded-2xl bg-[#1E293B] border border-slate-800 text-center text-xs text-slate-400">No media files match your search or filter.</div>
     </div>
 </div>
 @endsection

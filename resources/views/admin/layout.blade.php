@@ -285,6 +285,74 @@
         </div>
     </main>
 
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('[data-admin-filter-group]').forEach(function (group) {
+                const searchInput = group.querySelector('[data-filter-search]');
+                const selects = Array.from(group.querySelectorAll('[data-filter-select]'));
+                const resetBtn = group.querySelector('[data-filter-reset]');
+                const countEl = group.querySelector('[data-filter-count]');
+                const emptyEl = group.querySelector('[data-filter-empty]');
+                const items = Array.from(group.querySelectorAll('[data-filter-item]'));
+                const total = items.length;
+
+                function applyFilters() {
+                    const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+                    const activeSelects = selects.map(function (sel) {
+                        return {
+                            key: sel.getAttribute('data-filter-select'),
+                            val: (sel.value || '').trim().toLowerCase()
+                        };
+                    });
+
+                    let visible = 0;
+                    items.forEach(function (item) {
+                        let show = true;
+                        if (q !== '') {
+                            const haystack = ((item.getAttribute('data-search') || '') + ' ' + item.textContent).toLowerCase();
+                            if (!haystack.includes(q)) {
+                                show = false;
+                            }
+                        }
+                        if (show) {
+                            for (let i = 0; i < activeSelects.length; i++) {
+                                const f = activeSelects[i];
+                                if (!f.val || f.val === 'all') continue;
+                                const attr = (item.getAttribute('data-filter-' + f.key) || '').toLowerCase();
+                                const tokens = attr.split('|').map(function (s) { return s.trim(); });
+                                if (attr !== f.val && !tokens.includes(f.val)) {
+                                    show = false;
+                                    break;
+                                }
+                            }
+                        }
+                        item.style.display = show ? '' : 'none';
+                        if (show) visible++;
+                    });
+
+                    if (countEl) {
+                        countEl.textContent = visible + ' / ' + total;
+                    }
+                    if (emptyEl) {
+                        emptyEl.classList.toggle('hidden', visible > 0 || total === 0);
+                    }
+                }
+
+                if (searchInput) searchInput.addEventListener('input', applyFilters);
+                selects.forEach(function (sel) { sel.addEventListener('change', applyFilters); });
+                if (resetBtn) {
+                    resetBtn.addEventListener('click', function () {
+                        if (searchInput) searchInput.value = '';
+                        selects.forEach(function (sel) { sel.value = 'all'; });
+                        applyFilters();
+                    });
+                }
+
+                applyFilters();
+            });
+        });
+    </script>
+
     @stack('scripts')
 </body>
 </html>

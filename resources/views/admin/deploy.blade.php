@@ -198,8 +198,24 @@
     </div>
 
     <!-- Deploy History Logs -->
-    <div class="p-6 rounded-2xl bg-[#1E293B] border border-slate-800">
-        <h3 class="text-base font-bold text-white mb-4">Deployment &amp; System Activity Logs</h3>
+    <div data-admin-filter-group class="p-6 rounded-2xl bg-[#1E293B] border border-slate-800">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2">
+                <h3 class="text-base font-bold text-white">Deployment &amp; System Activity Logs</h3>
+                <span data-filter-count class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700"></span>
+            </div>
+            @if(!empty($logs))
+                <div class="flex flex-wrap items-center gap-2">
+                    <input type="search" data-filter-search placeholder="Search trigger, commit, summary..." class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-400">
+                    <select data-filter-select="status" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+                        <option value="all">All Status</option>
+                        <option value="success">Success</option>
+                        <option value="failed">Failed</option>
+                    </select>
+                    <button type="button" data-filter-reset class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700 cursor-pointer">Reset</button>
+                </div>
+            @endif
+        </div>
         @if(empty($logs))
             <p class="text-xs text-slate-400">No deployment or Artisan commands logged yet.</p>
         @else
@@ -216,7 +232,7 @@
                     </thead>
                     <tbody class="divide-y divide-slate-800/70">
                         @foreach($logs as $log)
-                            <tr>
+                            <tr data-filter-item data-search="{{ ($log['trigger'] ?? '') . ' ' . ($log['actor'] ?? '') . ' ' . ($log['commit'] ?? '') . ' ' . ($log['summary'] ?? '') }}" data-filter-status="{{ strtolower($log['status'] ?? 'info') }}">
                                 <td class="py-2.5 pr-4 text-slate-400 whitespace-nowrap">{{ $log['timestamp'] ?? '-' }}</td>
                                 <td class="py-2.5 pr-4 font-mono text-slate-200">{{ $log['trigger'] ?? 'manual' }} ({{ $log['actor'] ?? 'admin' }})</td>
                                 <td class="py-2.5 pr-4 font-mono text-slate-300">{{ $log['branch'] ?? 'main' }} • {{ $log['commit'] ?? 'N/A' }}</td>
@@ -228,6 +244,9 @@
                                 <td class="py-2.5 text-slate-300">{{ $log['summary'] ?? '' }}</td>
                             </tr>
                         @endforeach
+                        <tr data-filter-empty class="hidden">
+                            <td colspan="5" class="py-6 text-center text-xs text-slate-400">No deployment logs match your search/status filter.</td>
+                        </tr>
                     </tbody>
                 </table>
             </div>

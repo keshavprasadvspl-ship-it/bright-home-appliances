@@ -45,11 +45,18 @@
             </form>
         </div>
 
-        <div class="p-6 rounded-2xl bg-[#1E293B] border border-slate-800">
-            <h3 class="text-base font-bold text-white mb-3">Registered Admin Accounts ({{ $users->count() }})</h3>
+        <div data-admin-filter-group class="p-6 rounded-2xl bg-[#1E293B] border border-slate-800">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h3 class="text-base font-bold text-white">Registered Admin Accounts ({{ $users->count() }})</h3>
+                <span data-filter-count class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700"></span>
+            </div>
+            <div class="flex items-center gap-2 mb-3">
+                <input type="search" data-filter-search placeholder="Search admin name or email..." class="flex-1 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-400">
+                <button type="button" data-filter-reset class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700 cursor-pointer">Reset</button>
+            </div>
             <div class="space-y-2.5">
                 @foreach($users as $u)
-                    <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-800 flex items-center justify-between gap-3">
+                    <div data-filter-item data-search="{{ $u->name . ' ' . $u->email }}" class="p-3 rounded-xl bg-slate-900/70 border border-slate-800 flex items-center justify-between gap-3">
                         <div>
                             <div class="text-xs font-bold text-white">{{ $u->name }} @if(Auth::id() === $u->id) <span class="text-emerald-400">(You)</span> @endif</div>
                             <div class="text-[11px] text-slate-400">{{ $u->email }}</div>
@@ -62,6 +69,7 @@
                         @endif
                     </div>
                 @endforeach
+                <div data-filter-empty class="hidden py-6 text-center text-xs text-slate-400">No admin accounts match your search.</div>
             </div>
         </div>
     </div>

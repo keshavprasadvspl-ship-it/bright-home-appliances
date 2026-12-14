@@ -19,13 +19,27 @@
     </div>
 
     <!-- Categories Grid / Table -->
-    <div class="bg-[#1E293B] rounded-2xl border border-slate-800 overflow-hidden shadow-sm">
-        <div class="p-6 border-b border-slate-800 flex items-center justify-between">
+    <div data-admin-filter-group class="bg-[#1E293B] rounded-2xl border border-slate-800 overflow-hidden shadow-sm">
+        <div class="p-5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2">
                 <span class="size-2 rounded-full bg-emerald-400"></span>
                 <h4 class="font-bold text-base text-white">Active Categories ({{ count($categories) }})</h4>
+                <span data-filter-count class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700"></span>
             </div>
-            <span class="text-xs text-slate-400">Linked to product catalog</span>
+            <div class="flex flex-wrap items-center gap-2">
+                <input type="search" data-filter-search placeholder="Search category, slug, badge..." class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-red-500">
+                <select data-filter-select="visibility" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+                    <option value="all">All Visibility</option>
+                    <option value="visible">Visible</option>
+                    <option value="hidden">Hidden</option>
+                </select>
+                <select data-filter-select="hierarchy" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+                    <option value="all">All Levels</option>
+                    <option value="top">Top-Level</option>
+                    <option value="child">Subcategory</option>
+                </select>
+                <button type="button" data-filter-reset class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700 cursor-pointer">Reset</button>
+            </div>
         </div>
 
         <div class="overflow-x-auto">
@@ -42,7 +56,11 @@
                 </thead>
                 <tbody class="divide-y divide-slate-800">
                     @foreach ($categories as $cat)
-                        <tr class="hover:bg-slate-800/40 transition-colors">
+                        <tr data-filter-item
+                            data-search="{{ ($cat['name'] ?? '') . ' ' . ($cat['slug'] ?? '') . ' ' . ($cat['badge'] ?? '') . ' ' . ($cat['parent_slug'] ?? '') }}"
+                            data-filter-visibility="{{ !empty($cat['is_visible']) ? 'visible' : 'hidden' }}"
+                            data-filter-hierarchy="{{ empty($cat['parent_slug']) ? 'top' : 'child' }}"
+                            class="hover:bg-slate-800/40 transition-colors">
                             <td class="py-4 px-6 font-semibold text-white">
                                 <div class="flex items-center gap-3">
                                     <span class="text-xl size-9 rounded-xl bg-slate-800 flex items-center justify-center border border-slate-700/60">{{ $cat['icon'] ?? '🍲' }}</span>
@@ -91,6 +109,9 @@
                             </td>
                         </tr>
                     @endforeach
+                    <tr data-filter-empty class="hidden">
+                        <td colspan="6" class="py-8 text-center text-xs text-slate-400">No categories match your search/filter.</td>
+                    </tr>
                 </tbody>
             </table>
         </div>
@@ -165,15 +186,22 @@
 
     <!-- Product Series Manager -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="bg-[#1E293B] rounded-2xl border border-slate-800 p-6 space-y-5 shadow-sm">
-            <div class="border-b border-slate-800 pb-3">
-                <h4 class="font-bold text-lg text-white">Product Series Manager ({{ count($seriesList ?? []) }})</h4>
+        <div data-admin-filter-group class="bg-[#1E293B] rounded-2xl border border-slate-800 p-6 space-y-5 shadow-sm">
+            <div class="border-b border-slate-800 pb-3 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <h4 class="font-bold text-lg text-white">Product Series Manager ({{ count($seriesList ?? []) }})</h4>
+                    <span data-filter-count class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700"></span>
+                </div>
                 <p class="text-xs text-slate-400">Manage series like Classic Series, Gold Series, Hexa Series, S.A.S Tri-Ply Series.</p>
+                <div class="flex items-center gap-2">
+                    <input type="search" data-filter-search placeholder="Search series name or tag..." class="flex-1 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-400">
+                    <button type="button" data-filter-reset class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700 cursor-pointer">Reset</button>
+                </div>
             </div>
 
             <div class="max-h-72 overflow-y-auto divide-y divide-slate-800">
                 @foreach(($seriesList ?? []) as $ser)
-                    <div class="py-2.5 flex items-center justify-between gap-3 text-xs">
+                    <div data-filter-item data-search="{{ ($ser['name'] ?? '') . ' ' . ($ser['badge'] ?? '') . ' ' . ($ser['category_slug'] ?? '') }}" class="py-2.5 flex items-center justify-between gap-3 text-xs">
                         <div>
                             <span class="font-bold text-white">{{ $ser['name'] }}</span>
                             <span class="text-slate-400 ml-1">({{ $ser['product_count'] ?? 0 }} products)</span>
@@ -187,6 +215,7 @@
                         </form>
                     </div>
                 @endforeach
+                <div data-filter-empty class="hidden py-6 text-center text-xs text-slate-400">No series match your search.</div>
             </div>
 
             <form action="{{ route('admin.series.store') }}" method="POST" class="pt-3 border-t border-slate-800 space-y-3">
@@ -205,15 +234,31 @@
         </div>
 
         <!-- Product Types Manager -->
-        <div class="bg-[#1E293B] rounded-2xl border border-slate-800 p-6 space-y-5 shadow-sm">
-            <div class="border-b border-slate-800 pb-3">
-                <h4 class="font-bold text-lg text-white">Product Types Manager ({{ count($productTypes ?? []) }})</h4>
+        <div data-admin-filter-group class="bg-[#1E293B] rounded-2xl border border-slate-800 p-6 space-y-5 shadow-sm">
+            @php
+                $ptGroups = collect($productTypes ?? [])->pluck('group')->filter()->unique()->sort()->values();
+            @endphp
+            <div class="border-b border-slate-800 pb-3 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <h4 class="font-bold text-lg text-white">Product Types Manager ({{ count($productTypes ?? []) }})</h4>
+                    <span data-filter-count class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700"></span>
+                </div>
                 <p class="text-xs text-slate-400">Manage product types including Kadai, Deep Kadai, Casserole, Handi, Dosa Tawa.</p>
+                <div class="flex flex-wrap items-center gap-2">
+                    <input type="search" data-filter-search placeholder="Search type..." class="flex-1 min-w-[140px] px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-400">
+                    <select data-filter-select="group" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+                        <option value="all">All Groups</option>
+                        @foreach($ptGroups as $grp)
+                            <option value="{{ strtolower($grp) }}">{{ $grp }}</option>
+                        @endforeach
+                    </select>
+                    <button type="button" data-filter-reset class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700 cursor-pointer">Reset</button>
+                </div>
             </div>
 
             <div class="max-h-72 overflow-y-auto divide-y divide-slate-800">
                 @foreach(($productTypes ?? []) as $pt)
-                    <div class="py-2.5 flex items-center justify-between gap-3 text-xs">
+                    <div data-filter-item data-search="{{ ($pt['name'] ?? '') . ' ' . ($pt['group'] ?? '') }}" data-filter-group="{{ strtolower($pt['group'] ?? '') }}" class="py-2.5 flex items-center justify-between gap-3 text-xs">
                         <div>
                             <span class="font-bold text-white">{{ $pt['name'] }}</span>
                             @if(!empty($pt['group']))
@@ -226,6 +271,7 @@
                         </form>
                     </div>
                 @endforeach
+                <div data-filter-empty class="hidden py-6 text-center text-xs text-slate-400">No product types match your filter.</div>
             </div>
 
             <form action="{{ route('admin.product-types.store') }}" method="POST" class="pt-3 border-t border-slate-800 space-y-3">

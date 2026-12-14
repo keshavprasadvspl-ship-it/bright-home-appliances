@@ -21,7 +21,46 @@
     </div>
 
     <!-- Products Table -->
-    <div class="rounded-2xl bg-[#1E293B] border border-slate-800 overflow-hidden shadow-xl">
+    <div data-admin-filter-group class="rounded-2xl bg-[#1E293B] border border-slate-800 overflow-hidden shadow-xl">
+        @php
+            $prodCategories = collect($products)->map(fn($item) => $item['category_name'] ?? ucfirst($item['category'] ?? ''))->filter()->unique()->sort()->values();
+            $prodSeries = collect($products)->map(fn($item) => $item['series'] ?? '')->filter()->unique()->sort()->values();
+        @endphp
+        <div class="p-4 border-b border-slate-800 bg-slate-900/40 flex flex-wrap items-center gap-2.5">
+            <div class="relative flex-1 min-w-[200px]">
+                <input type="search" data-filter-search placeholder="Search product name, SKU, series, material..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-red-500">
+                <svg class="size-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+            <select data-filter-select="category" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+                <option value="all">All Categories</option>
+                @foreach($prodCategories as $catLabel)
+                    <option value="{{ strtolower($catLabel) }}">{{ $catLabel }}</option>
+                @endforeach
+            </select>
+            <select data-filter-select="series" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+                <option value="all">All Series</option>
+                @foreach($prodSeries as $serLabel)
+                    <option value="{{ strtolower($serLabel) }}">{{ $serLabel }}</option>
+                @endforeach
+            </select>
+            <select data-filter-select="stock" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+                <option value="all">All Stock</option>
+                <option value="in_stock">In Stock</option>
+                <option value="out_of_stock">Out of Stock</option>
+            </select>
+            <select data-filter-select="home" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+                <option value="all">Home &amp; Store (All)</option>
+                <option value="show">Home: Show</option>
+                <option value="hide">Home: Hide</option>
+            </select>
+            <select data-filter-select="induction" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+                <option value="all">Induction (All)</option>
+                <option value="yes">Induction Ready</option>
+                <option value="no">Non-Induction</option>
+            </select>
+            <span data-filter-count class="text-[11px] font-mono px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700"></span>
+            <button type="button" data-filter-reset class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 border border-slate-700 cursor-pointer">Reset</button>
+        </div>
         <div class="overflow-x-auto">
             <table class="w-full text-left text-sm text-slate-300">
                 <thead class="text-xs uppercase bg-slate-800/80 text-slate-400 border-b border-slate-800">
@@ -36,7 +75,18 @@
                 </thead>
                 <tbody class="divide-y divide-slate-800">
                     @forelse($products as $p)
-                        <tr class="hover:bg-slate-800/40 transition-colors">
+                        @php
+                            $rowCatName = $p['category_name'] ?? ucfirst($p['category'] ?? '');
+                            $rowShowHome = !empty($p['show_on_home'] ?? true) ? 'show' : 'hide';
+                        @endphp
+                        <tr data-filter-item
+                            data-search="{{ ($p['sku'] ?? '') . ' ' . ($p['name'] ?? '') . ' ' . ($p['series'] ?? '') . ' ' . ($p['product_type'] ?? '') . ' ' . ($p['material'] ?? '') }}"
+                            data-filter-category="{{ strtolower($rowCatName) }}"
+                            data-filter-series="{{ strtolower($p['series'] ?? '') }}"
+                            data-filter-stock="{{ ($p['in_stock'] ?? true) ? 'in_stock' : 'out_of_stock' }}"
+                            data-filter-home="{{ $rowShowHome }}"
+                            data-filter-induction="{{ !empty($p['induction_compatible']) ? 'yes' : 'no' }}"
+                            class="hover:bg-slate-800/40 transition-colors">
                             <td class="py-3.5 px-4">
                                 <div class="flex items-center gap-3">
                                     <img src="{{ asset($p['image'] ?? '/images/bright_kadai.jpg') }}" alt="{{ $p['name'] }}" class="size-14 rounded-xl object-cover bg-white p-1 border border-slate-700 shrink-0">
@@ -149,6 +199,11 @@
                             </td>
                         </tr>
                     @endforelse
+                    <tr data-filter-empty class="hidden">
+                        <td colspan="6" class="py-10 text-center text-xs text-slate-400">
+                            No products match the active search or filter criteria.
+                        </td>
+                    </tr>
                 </tbody>
             </table>
         </div>

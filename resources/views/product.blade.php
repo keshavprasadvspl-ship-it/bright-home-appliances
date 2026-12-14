@@ -349,9 +349,9 @@
                 </div>
                 <a href="{{ route('catalog', ['category' => $product['subcategory'] ?? 'all']) }}" class="text-xs font-bold uppercase text-[#ED1C24] hover:underline">View All →</a>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
-                @foreach(array_slice($seriesAlternatives, 0, 4) as $alt)
-                    @include('partials.product-card', ['product' => $alt])
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                @foreach(array_slice($seriesAlternatives, 0, 5) as $alt)
+                    @include('partials.product-card', ['product' => $alt, 'compact' => true])
                 @endforeach
             </div>
         </div>
@@ -359,11 +359,11 @@
 
     <!-- Complementary Cookware -->
     @if (count($related) > 0)
-        <div class="mt-14 pt-10 border-t border-[#1A1715]/10">
-            <h2 class="text-title-md text-[#1A1715] mb-6">COMPLEMENTARY COOKWARE & APPLIANCES</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-                @foreach (array_slice($related, 0, 3) as $rel)
-                    @include('partials.product-card', ['product' => $rel])
+        <div class="mt-10 pt-8 border-t border-[#1A1715]/10">
+            <h2 class="text-title-md text-[#1A1715] mb-4">COMPLEMENTARY COOKWARE & APPLIANCES</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                @foreach (array_slice($related, 0, 5) as $rel)
+                    @include('partials.product-card', ['product' => $rel, 'compact' => true])
                 @endforeach
             </div>
         </div>

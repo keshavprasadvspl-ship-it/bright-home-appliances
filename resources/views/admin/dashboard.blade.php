@@ -151,10 +151,17 @@
     </div>
 
     <!-- Products Quick Overview Table -->
-    <div class="rounded-2xl bg-[#1E293B] border border-slate-800 overflow-hidden shadow-lg">
+    <div data-admin-filter-group class="rounded-2xl bg-[#1E293B] border border-slate-800 overflow-hidden shadow-lg">
+        @php
+            $dashCategories = collect($products)->map(fn($item) => $item['category_name'] ?? ucfirst($item['category'] ?? ''))->filter()->unique()->sort()->values();
+            $dashModels = collect($products)->map(fn($item) => $item['model_key'] ?? 'kadhai')->filter()->unique()->sort()->values();
+        @endphp
         <div class="p-5 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-                <h3 class="font-bold text-lg text-white">Active Catalog Products</h3>
+                <div class="flex items-center gap-2">
+                    <h3 class="font-bold text-lg text-white">Active Catalog Products</h3>
+                    <span data-filter-count class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700"></span>
+                </div>
                 <p class="text-xs text-slate-400 mt-0.5">Bright Home Appliances products loaded in the continuous 3D showcase and store catalog.</p>
             </div>
             <div class="flex items-center gap-3">
@@ -165,6 +172,27 @@
                     <span>+ Add Product</span>
                 </a>
             </div>
+        </div>
+        <div class="px-5 py-3 border-b border-slate-800 bg-slate-900/40 flex flex-wrap items-center gap-2.5">
+            <input type="search" data-filter-search placeholder="Search product, SKU, series, material..." class="flex-1 min-w-[180px] px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-400">
+            <select data-filter-select="category" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+                <option value="all">All Categories</option>
+                @foreach($dashCategories as $dc)
+                    <option value="{{ strtolower($dc) }}">{{ $dc }}</option>
+                @endforeach
+            </select>
+            <select data-filter-select="model" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+                <option value="all">All 3D Models</option>
+                @foreach($dashModels as $dm)
+                    <option value="{{ strtolower($dm) }}">{{ $dm }}</option>
+                @endforeach
+            </select>
+            <select data-filter-select="stock" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+                <option value="all">All Stock</option>
+                <option value="in_stock">In Stock</option>
+                <option value="out_of_stock">Out of Stock</option>
+            </select>
+            <button type="button" data-filter-reset class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700 cursor-pointer">Reset</button>
         </div>
 
         <div class="overflow-x-auto">
@@ -181,7 +209,13 @@
                 </thead>
                 <tbody class="divide-y divide-slate-800">
                     @foreach($products as $p)
-                        <tr class="hover:bg-slate-800/40 transition-colors">
+                        @php($dashCat = $p['category_name'] ?? ucfirst($p['category'] ?? ''))
+                        <tr data-filter-item
+                            data-search="{{ ($p['name'] ?? '') . ' ' . ($p['subtitle'] ?? '') . ' ' . ($p['material'] ?? '') . ' ' . ($p['series'] ?? '') . ' ' . ($p['sku'] ?? '') }}"
+                            data-filter-category="{{ strtolower($dashCat) }}"
+                            data-filter-model="{{ strtolower($p['model_key'] ?? 'kadhai') }}"
+                            data-filter-stock="{{ ($p['in_stock'] ?? true) ? 'in_stock' : 'out_of_stock' }}"
+                            class="hover:bg-slate-800/40 transition-colors">
                             <td class="py-3 px-4">
                                 <div class="flex items-center gap-3">
                                     <img src="{{ asset($p['image'] ?? '/images/bright_kadai.jpg') }}" alt="{{ $p['name'] }}" class="size-11 rounded-lg object-cover bg-white p-0.5 border border-slate-700 shrink-0">
@@ -230,6 +264,9 @@
                             </td>
                         </tr>
                     @endforeach
+                    <tr data-filter-empty class="hidden">
+                        <td colspan="6" class="py-8 text-center text-xs text-slate-400">No catalog products match your search or filter.</td>
+                    </tr>
                 </tbody>
             </table>
         </div>

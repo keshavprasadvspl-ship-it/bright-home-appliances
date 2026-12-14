@@ -17,9 +17,27 @@
         </button>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        @foreach($gateways as $key => $gw)
-            <div class="p-6 rounded-2xl bg-[#1E293B] border {{ !empty($gw['is_enabled']) ? 'border-emerald-500/40' : 'border-slate-800' }} space-y-4">
+    <div data-admin-filter-group class="space-y-4">
+        <div class="p-4 rounded-2xl bg-[#1E293B] border border-slate-800 flex flex-wrap items-center gap-2.5">
+            <input type="search" data-filter-search placeholder="Search gateway name, label, credentials..." class="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-400">
+            <select data-filter-select="enabled" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+                <option value="all">All Status</option>
+                <option value="enabled">Enabled</option>
+                <option value="disabled">Disabled</option>
+            </select>
+            <select data-filter-select="mode" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+                <option value="all">All Modes</option>
+                <option value="dummy">Dummy / Simulator</option>
+                <option value="sandbox">Sandbox / Test</option>
+                <option value="live">Live Production</option>
+            </select>
+            <span data-filter-count class="text-[11px] font-mono px-2 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700"></span>
+            <button type="button" data-filter-reset class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700 cursor-pointer">Reset</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            @foreach($gateways as $key => $gw)
+                <div data-filter-item data-search="{{ $key . ' ' . ($gw['name'] ?? '') . ' ' . ($gw['label'] ?? '') . ' ' . ($gw['description'] ?? '') }}" data-filter-enabled="{{ !empty($gw['is_enabled']) ? 'enabled' : 'disabled' }}" data-filter-mode="{{ strtolower($gw['mode'] ?? 'live') }}" class="p-6 rounded-2xl bg-[#1E293B] border {{ !empty($gw['is_enabled']) ? 'border-emerald-500/40' : 'border-slate-800' }} space-y-4">
                 <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-800">
                     <div class="flex items-center gap-3">
                         <span class="size-10 rounded-xl text-white font-bold text-sm flex items-center justify-center shrink-0 shadow" style="background-color: {{ $gw['brand_color'] ?? '#334155' }};">
@@ -95,7 +113,9 @@
                     </div>
                 </div>
             </div>
-        @endforeach
+            @endforeach
+        </div>
+        <div data-filter-empty class="hidden p-8 rounded-2xl bg-[#1E293B] border border-slate-800 text-center text-xs text-slate-400">No payment gateways match your search or filter.</div>
     </div>
 </form>
 @endsection
