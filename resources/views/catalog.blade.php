@@ -3,8 +3,31 @@
 @section('title', ($searchQuery !== '' ? 'Search: ' . $searchQuery : ($selectedCategory !== 'all' ? ucwords(str_replace('-', ' ', $selectedCategory)) : 'All Cookware & Appliances')) . ' — ' . ($settings['brand_name'] ?? 'Bright Home Appliances'))
 @section('meta_desc', 'Browse Bright Home Appliances Non-Stick, Hard Anodised, S.A.S Tri-Ply cookware, Tawas & Griddles, Kadai & Deep cookware, and Pressure Cookers across all series.')
 
+@push('head')
+@php
+    $breadcrumbCatalogSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Cookware', 'item' => route('catalog')],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($breadcrumbCatalogSchema, JSON_UNESCAPED_SLASHES) !!}</script>
+@endpush
+
 @section('content')
-<div class="w-full max-w-[1600px] mx-auto px-3 sm:px-4 md:px-5 py-4 md:py-5">
+<div class="w-full max-w-[1320px] mx-auto px-3 sm:px-4 md:px-5 py-4 md:py-5">
+    <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-[#686868] mb-3">
+        <a href="{{ route('home') }}" class="hover:text-[#E4000F] transition-colors">Home</a>
+        <span>/</span>
+        <a href="{{ route('catalog') }}" class="hover:text-[#E4000F] transition-colors">Cookware</a>
+        @if($selectedCategory !== 'all')
+            <span>/</span>
+            <span class="text-[#252525] font-semibold">{{ ucwords(str_replace('-', ' ', $selectedCategory)) }}</span>
+        @endif
+    </nav>
 
     <!-- Top Catalog Header & Global Search Bar -->
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 border-b border-black/10 mb-4">
@@ -231,7 +254,7 @@
                         </a>
                     </div>
                 @else
-                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-5">
+                    <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 md:gap-5">
                         @foreach ($products as $product)
                             @include('partials.product-card', ['product' => $product])
                         @endforeach
@@ -406,7 +429,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             const cardsHtml = data.products.map(p => renderProductCard(p)).join('');
             const paginationHtml = data.last_page > 1 ? renderPagination(data.current_page, data.last_page) : '';
-            container.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-5">${cardsHtml}</div>${paginationHtml}`;
+            container.innerHTML = `<div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 md:gap-5">${cardsHtml}</div>${paginationHtml}`;
         } catch (e) {
             if (e && e.name === 'AbortError') return;
             // Fallback cleanly to full server render if API request fails
@@ -426,42 +449,42 @@ document.addEventListener('DOMContentLoaded', function () {
         const origHtml = (p.original_price && p.original_price > p.price)
             ? `<span class="text-xs text-slate-400 line-through ml-1">₹${Number(p.original_price).toLocaleString('en-IN')}</span>` : '';
         const isoBadge = p.iso_certified ? `<span class="px-2 py-0.5 rounded-md bg-emerald-700/90 text-white text-[9px] font-bold uppercase tracking-wider">ISO 9001</span>` : '';
-        const indBadge = p.induction_compatible ? `<span class="px-2 py-0.5 rounded-md bg-amber-500/95 text-[#1A1715] text-[9px] font-bold uppercase tracking-wider">⚡ Induction</span>` : '';
+        const indBadge = p.induction_compatible ? `<span class="px-2 py-0.5 rounded-md bg-[#E8E3DA] text-[#252525] border border-[#C4A16A]/40 text-[9px] font-bold uppercase tracking-wider">⚡ Induction</span>` : '';
 
         return `
-        <div class="product-showcase-card flex flex-col justify-between bg-white rounded-2xl border border-black/10 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
-            <div class="relative w-full aspect-[4/3] bg-[#EFECE0] p-3 overflow-hidden flex items-center justify-center">
+        <div class="product-showcase-card flex flex-col justify-between bg-white rounded-xl border border-[#252525]/10 overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 group">
+            <div class="relative w-full aspect-square bg-[#F7F5F0] p-3 overflow-hidden flex items-center justify-center">
                 <a href="/cookware/${esc(p.slug)}" class="relative z-10 size-full flex items-center justify-center">
-                    <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" decoding="async" class="size-full object-contain rounded-xl transform group-hover:scale-105 transition-transform duration-500">
+                    <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" decoding="async" class="size-full object-contain rounded-lg transform group-hover:scale-105 transition-transform duration-500">
                 </a>
-                <div class="absolute top-3 left-3 z-20 flex flex-col gap-1 items-start">
-                    ${p.series ? `<span class="px-2.5 py-0.5 rounded-md bg-[#1A1715]/90 text-[#FFB900] text-[10px] uppercase tracking-wider font-bold">${esc(p.series)}</span>` : ''}
-                    ${p.badge ? `<span class="px-2.5 py-0.5 rounded-md bg-[#ED1C24] text-white text-[10px] uppercase tracking-wider font-bold">${esc(p.badge)}</span>` : ''}
+                <div class="absolute top-2.5 left-2.5 z-20 flex flex-col gap-1 items-start">
+                    ${p.series ? `<span class="px-2 py-0.5 rounded-md bg-[#252525]/90 text-[#C4A16A] border border-[#C4A16A]/35 text-[10px] uppercase tracking-wider font-bold">${esc(p.series)}</span>` : ''}
+                    ${p.badge ? `<span class="px-2 py-0.5 rounded-md bg-[#E4000F] text-white text-[10px] uppercase tracking-wider font-bold">${esc(p.badge)}</span>` : ''}
                 </div>
-                <div class="absolute top-3 right-3 z-20 flex flex-col gap-1 items-end">${isoBadge}${indBadge}</div>
-                <div class="absolute bottom-2.5 left-3 z-20">
-                    <span class="px-2 py-0.5 rounded-full bg-white/90 text-[#1A1715] text-[10px] font-semibold border border-black/10">${sizeLabel}</span>
+                <div class="absolute top-2.5 right-2.5 z-20 flex flex-col gap-1 items-end">${isoBadge}${indBadge}</div>
+                <div class="absolute bottom-2 left-2.5 z-20">
+                    <span class="px-2 py-0.5 rounded-md bg-white/95 text-[#252525] text-[10px] font-semibold border border-[#252525]/10">${sizeLabel}</span>
                 </div>
             </div>
             <div class="p-3.5 flex-1 flex flex-col justify-between bg-white">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-1">
-                        <span class="text-[10px] uppercase tracking-widest text-[#ED1C24] font-bold truncate">${esc(p.category_name || p.category)}</span>
-                        <span class="text-[10px] font-semibold text-slate-500 shrink-0">${esc(p.product_type || '')}</span>
+                        <span class="text-[10px] uppercase tracking-wider text-[#E4000F] font-bold truncate">${esc(p.category_name || p.category)}</span>
+                        <span class="text-[10px] font-medium text-[#686868] shrink-0">${esc(p.product_type || '')}</span>
                     </div>
-                    <h3 class="font-heading text-sm sm:text-base font-bold uppercase leading-snug text-[#1A1715] line-clamp-2 min-h-[2.2rem]">
-                        <a href="/cookware/${esc(p.slug)}" class="hover:text-[#ED1C24] transition-colors">${esc(p.name)}</a>
+                    <h3 class="font-heading text-[15px] sm:text-[17px] font-semibold leading-snug text-[#252525] line-clamp-2 min-h-[2.4rem]">
+                        <a href="/cookware/${esc(p.slug)}" class="hover:text-[#E4000F] transition-colors">${esc(p.name)}</a>
                     </h3>
-                    <p class="text-[11px] text-[#4C5462] mt-1 line-clamp-2 leading-snug">${esc(p.subtitle || p.description)}</p>
+                    <p class="text-xs text-[#686868] mt-1 line-clamp-2 leading-snug">${esc(p.subtitle || p.description)}</p>
                 </div>
-                <div class="pt-2.5 mt-2.5 border-t border-black/10 flex items-center justify-between gap-2">
+                <div class="pt-2.5 mt-2.5 border-t border-[#F0F0EE] flex items-center justify-between gap-2">
                     <div>
-                        <span class="font-heading text-lg font-bold text-[#1A1715]">₹${Number(p.price).toLocaleString('en-IN')}</span>
+                        <span class="font-heading text-lg font-bold text-[#252525]">₹${Number(p.price).toLocaleString('en-IN')}</span>
                         ${origHtml}
                     </div>
                     <div class="flex items-center gap-1.5">
-                        <a href="/cookware/${esc(p.slug)}" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-[#1A1715] text-xs uppercase tracking-wider font-bold rounded-lg transition-colors">Sizes</a>
-                        <button type="button" data-add-to-cart data-product-id="${p.id}" class="px-3 py-1.5 bg-[#1A1715] hover:bg-[#ED1C24] text-white text-xs uppercase tracking-wider font-bold rounded-lg transition-colors cursor-pointer">+ Bag</button>
+                        <a href="/cookware/${esc(p.slug)}" class="px-2.5 py-1.5 bg-[#F7F5F0] hover:bg-[#E8E3DA] text-[#252525] text-xs font-medium rounded-lg border border-[#252525]/10 transition-colors">Sizes</a>
+                        <button type="button" data-add-to-cart data-product-id="${p.id}" class="px-3 py-1.5 bg-[#E4000F] hover:bg-red-700 text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer">+ Bag</button>
                     </div>
                 </div>
             </div>

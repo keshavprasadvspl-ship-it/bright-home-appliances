@@ -532,6 +532,29 @@ class AdminController extends Controller
     }
 
     /**
+     * Duplicate an existing Product record cleanly
+     */
+    public function duplicateProduct($id)
+    {
+        $source = SiteConfigService::findProduct($id);
+        if (!$source) {
+            return redirect()->route('admin.products')->with('error', 'Source product not found.');
+        }
+
+        $copy = $source;
+        unset($copy['id'], $copy['_relevance_score']);
+        $copy['name'] = ($source['name'] ?? 'Cookware') . ' (Copy)';
+        $copy['slug'] = \Illuminate\Support\Str::slug($copy['name']) . '-' . time();
+        $copy['sku'] = !empty($source['sku']) ? ($source['sku'] . '-COPY-' . rand(10, 99)) : '';
+        $copy['show_on_home'] = false;
+
+        $saved = SiteConfigService::saveProduct($copy);
+
+        return redirect()->route('admin.products.edit', $saved['id'])
+            ->with('success', 'Product duplicated! Update the title, SKU, or sizes and save when ready.');
+    }
+
+    /**
      * Reset to Bright Home Defaults
      */
     public function resetDefaults()
@@ -576,6 +599,8 @@ class AdminController extends Controller
             'coating_technology' => 'nullable|string|max:150',
             'coating_layers_count' => 'nullable|integer|min:1|max:10',
             'coating_summary' => 'nullable|string|max:500',
+            'meta_title' => 'nullable|string|max:160',
+            'meta_description' => 'nullable|string|max:320',
             'in_stock' => 'nullable|boolean',
         ]);
 
@@ -751,6 +776,8 @@ class AdminController extends Controller
             'coating_details' => $coatingDetails,
             'variants' => $variants,
             'description' => $validated['description'],
+            'meta_title' => $validated['meta_title'] ?? '',
+            'meta_description' => $validated['meta_description'] ?? '',
             'benefits' => $benefits,
             'layers' => $layers,
             'rating' => 4.9,

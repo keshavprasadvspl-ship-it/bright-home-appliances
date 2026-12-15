@@ -190,6 +190,12 @@
                                     <a href="{{ route('admin.products.edit', $p['id']) }}" class="px-3 py-1.5 rounded-lg bg-blue-600/10 hover:bg-blue-600/20 text-blue-400 hover:text-blue-300 text-xs font-semibold border border-blue-500/20 transition-colors">
                                         Edit
                                     </a>
+                                    <form action="{{ route('admin.products.duplicate', $p['id']) }}" method="POST" class="inline">
+                                        @csrf
+                                        <button type="submit" class="px-3 py-1.5 rounded-lg bg-slate-700/60 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-600 transition-colors cursor-pointer" title="Clone product to edit SKU/sizes">
+                                            Duplicate
+                                        </button>
+                                    </form>
                                     <form action="{{ route('admin.products.delete', $p['id']) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this product?');" class="inline">
                                         @csrf
                                         <button type="submit" class="px-3 py-1.5 rounded-lg bg-rose-600/10 hover:bg-rose-600/20 text-rose-400 hover:text-rose-300 text-xs font-semibold border border-rose-500/20 transition-colors">

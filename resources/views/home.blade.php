@@ -26,8 +26,8 @@
                     <line x1="340" y1="435" x2="510" y2="395" stroke="#ED1C24" stroke-width="2" stroke-dasharray="5,5" />
                     <circle cx="510" cy="395" r="5.5" fill="#FFFFFF" stroke="#ED1C24" stroke-width="2.5" />
                     <circle cx="340" cy="435" r="4" fill="#ED1C24" />
-                    <text x="70" y="430" fill="var(--fg-dark, #1A1715)" font-family="'Raleway', sans-serif" font-weight="800" font-size="13.5" letter-spacing="0.4">{{ $settings['layer_1_title'] ?? 'LAYER 1: INDUCTION 430 ARMOR' }}</text>
-                    <text id="seq-leader-1-text" x="70" y="448" fill="var(--fg-muted, #4C5462)" font-family="sans-serif" font-size="11">{{ $settings['layer_1_desc'] ?? 'Magnetic 430 stainless steel armor' }}</text>
+                    <text x="70" y="430" fill="var(--fg-dark, #252525)" font-family="'Poppins', sans-serif" font-weight="700" font-size="13.5" letter-spacing="0.4">{{ $settings['layer_1_title'] ?? 'LAYER 1: INDUCTION 430 ARMOR' }}</text>
+                    <text id="seq-leader-1-text" x="70" y="448" fill="var(--fg-muted, #686868)" font-family="sans-serif" font-size="11">{{ $settings['layer_1_desc'] ?? 'Magnetic 430 stainless steel armor' }}</text>
                 </g>
 
                 <!-- Leader Line 2: Orange Aluminum Thermal Core (Mid-Left middle zone) -->
@@ -36,17 +36,17 @@
                     <circle cx="490" cy="325" r="7.5" fill="#FF5A1F" stroke="#FFFFFF" stroke-width="2" class="animate-ping" style="animation-duration: 2s;" />
                     <circle cx="490" cy="325" r="5.5" fill="#FFFFFF" stroke="#FF5A1F" stroke-width="2.5" />
                     <circle cx="340" cy="315" r="4" fill="#FF5A1F" />
-                    <text x="70" y="310" fill="#FF5A1F" font-family="'Raleway', sans-serif" font-weight="800" font-size="13.5" letter-spacing="0.4">{{ $settings['layer_2_title'] ?? 'LAYER 2: 99.5% PURE AL CORE' }}</text>
-                    <text id="seq-leader-2-text" x="70" y="328" fill="var(--fg-muted, #4C5462)" font-family="sans-serif" font-size="11">{{ $settings['layer_2_desc'] ?? 'Orange aluminum thermal core' }}</text>
+                    <text x="70" y="310" fill="#FF5A1F" font-family="'Poppins', sans-serif" font-weight="700" font-size="13.5" letter-spacing="0.4">{{ $settings['layer_2_title'] ?? 'LAYER 2: 99.5% PURE AL CORE' }}</text>
+                    <text id="seq-leader-2-text" x="70" y="328" fill="var(--fg-muted, #686868)" font-family="sans-serif" font-size="11">{{ $settings['layer_2_desc'] ?? 'Orange aluminum thermal core' }}</text>
                 </g>
 
                 <!-- Leader Line 3: Inner Surgical Steel Food Contact (Right middle zone) -->
                 <g class="transition-all duration-300">
-                    <line x1="860" y1="325" x2="700" y2="345" stroke="var(--fg-dark, #1A1715)" stroke-width="2" stroke-dasharray="5,5" />
-                    <circle cx="700" cy="345" r="5.5" fill="#FFFFFF" stroke="var(--fg-dark, #1A1715)" stroke-width="2.5" />
-                    <circle cx="860" cy="325" r="4" fill="var(--fg-dark, #1A1715)" />
-                    <text x="875" y="320" fill="var(--fg-dark, #1A1715)" font-family="'Raleway', sans-serif" font-weight="800" font-size="13.5" letter-spacing="0.4">{{ $settings['layer_3_title'] ?? 'LAYER 3: FOOD GRADE 304' }}</text>
-                    <text id="seq-leader-3-text" x="875" y="338" fill="var(--fg-muted, #4C5462)" font-family="sans-serif" font-size="11">{{ $settings['layer_3_desc'] ?? 'Hygienic, zero-reaction steel' }}</text>
+                    <line x1="860" y1="325" x2="700" y2="345" stroke="var(--fg-dark, #252525)" stroke-width="2" stroke-dasharray="5,5" />
+                    <circle cx="700" cy="345" r="5.5" fill="#FFFFFF" stroke="var(--fg-dark, #252525)" stroke-width="2.5" />
+                    <circle cx="860" cy="325" r="4" fill="var(--fg-dark, #252525)" />
+                    <text x="875" y="320" fill="var(--fg-dark, #252525)" font-family="'Poppins', sans-serif" font-weight="700" font-size="13.5" letter-spacing="0.4">{{ $settings['layer_3_title'] ?? 'LAYER 3: FOOD GRADE 304' }}</text>
+                    <text id="seq-leader-3-text" x="875" y="338" fill="var(--fg-muted, #686868)" font-family="sans-serif" font-size="11">{{ $settings['layer_3_desc'] ?? 'Hygienic, zero-reaction steel' }}</text>
                 </g>
             </svg>
 
@@ -55,8 +55,8 @@
         <!-- Scroll Content Track (Negative top margin overlaps the sticky canvas without shrinking sticky's own margin-box!) -->
         <div class="relative w-full pointer-events-auto z-10" style="margin-top: -100vh;">
             
-            <!-- SECTION 1: HERO -->
-            <section id="Hero" class="min-h-[calc(100vh-92px)] w-full px-3 sm:px-4 md:px-5 bg-transparent flex flex-col justify-between py-3 md:py-5 relative max-w-[1600px] mx-auto">
+            <!-- SECTION 1: HERO (Warm Ivory Backdrop #F7F5F0) -->
+            <section id="Hero" class="min-h-[calc(100vh-92px)] w-full px-3 sm:px-4 md:px-5 flex flex-col justify-between py-4 md:py-6 relative max-w-[1320px] mx-auto" style="background: radial-gradient(circle at 68% 45%, rgba(247,245,240,0.85) 0%, rgba(247,245,240,0.45) 60%, transparent 100%);">
 
                 <!-- Interactive 360° Drag Hitbox over 3D Cookware Stage -->
                 <div id="hero-3d-drag-zone"
@@ -70,56 +70,60 @@
                 @endphp
 
                 <div class="relative z-10 max-w-xl pt-1 md:pt-2">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-[11px] font-semibold text-[#ED1C24] mb-2.5">
-                        <span class="size-1.5 rounded-full bg-[#ED1C24] animate-ping"></span>
-                        <span>{{ $featuredProd['series'] ?? ($settings['brand_tagline'] ?? 'Trust, Quality & Innovation in Indian Kitchens') }}</span>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F7F5F0] border border-[#C4A16A]/50 text-[11px] font-bold uppercase tracking-wider text-[#252525] mb-3 shadow-xs">
+                        <span class="size-1.5 rounded-full bg-[#E4000F] animate-ping"></span>
+                        <span>Be Right Buy Bright</span>
+                        @if(!empty($featuredProd['series']))
+                            <span class="text-[#C4A16A]">•</span>
+                            <span class="text-[#C4A16A]">{{ $featuredProd['series'] }}</span>
+                        @endif
                     </div>
 
-                    <h1 class="text-2xl sm:text-3xl lg:text-[2.6rem] font-extrabold uppercase leading-[1.02] tracking-tight text-[#1A1715]">
-                        {{ $settings['banner_title'] ?? 'WELCOME TO BRIGHT' }} <br>
-                        <span class="text-[#ED1C24]">{{ strtoupper($featuredProd['name'] ?? 'S.A.S TRI-PLY CLAD.') }}</span>
+                    <h1 class="text-3xl sm:text-4xl lg:text-[44px] font-bold leading-[1.08] tracking-tight text-[#252525]">
+                        {{ $settings['banner_title'] ?? 'Bring Quality to Every Kitchen.' }}
+                        <span class="block text-xl sm:text-2xl lg:text-[28px] font-extrabold text-[#E4000F] mt-1.5">{{ $featuredProd['name'] ?? 'S.A.S Tri-Ply Cookware' }}</span>
                     </h1>
 
-                    <p class="mt-2.5 text-xs sm:text-sm text-[#4C5462] font-medium leading-relaxed max-w-lg">
-                        {{ $featuredProd['subtitle'] ?? ($settings['banner_subtitle'] ?? 'Engineered For Healthier, Faster Indian Cooking with S.A.S Tri-Ply Cladding') }}.
+                    <p class="mt-2.5 text-sm sm:text-base text-[#686868] leading-relaxed max-w-lg">
+                        {{ $featuredProd['subtitle'] ?? ($settings['banner_subtitle'] ?? 'Quality Cookware. Thoughtful Design. Better Everyday Living.') }}
                     </p>
 
-                    <div class="mt-3 space-y-1 font-semibold text-xs sm:text-sm text-slate-800">
+                    <div class="mt-3 space-y-1 font-medium text-xs sm:text-sm text-[#252525]">
                         <div class="flex items-center gap-2">
-                            <span class="text-[#ED1C24] font-bold">✓</span>
+                            <span class="text-[#E4000F] font-bold">✓</span>
                             <span>{{ $settings['hero_bullet_1'] ?? 'Food Grade SS 304 cooking surface — 100% reaction-free' }}</span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <span class="text-[#ED1C24] font-bold">✓</span>
+                            <span class="text-[#E4000F] font-bold">✓</span>
                             <span>{{ $settings['hero_bullet_2'] ?? '99.5% pure aluminium thermal core — 25% faster heat, zero hotspots' }}</span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <span class="text-[#ED1C24] font-bold">✓</span>
+                            <span class="text-[#E4000F] font-bold">✓</span>
                             <span>{{ $settings['hero_bullet_3'] ?? 'Magnetic induction base — Gas, Induction & Dishwasher ready' }}</span>
                         </div>
                     </div>
 
                     <!-- Category Quick Pills -->
                     <div class="mt-3.5 flex flex-wrap items-center gap-1.5">
-                        <a href="{{ route('catalog', ['category' => 'non-stick']) }}" class="px-3 py-1 rounded-full bg-white/90 hover:bg-[#ED1C24] hover:text-white text-[#1A1715] text-[11px] font-bold uppercase tracking-wider border border-black/10 shadow-xs transition-all">Non-Stick</a>
-                        <a href="{{ route('catalog', ['category' => 'hard-anodised']) }}" class="px-3 py-1 rounded-full bg-white/90 hover:bg-[#ED1C24] hover:text-white text-[#1A1715] text-[11px] font-bold uppercase tracking-wider border border-black/10 shadow-xs transition-all">Hard Anodised</a>
-                        <a href="{{ route('catalog', ['category' => 'tri-ply']) }}" class="px-3 py-1 rounded-full bg-white/90 hover:bg-[#ED1C24] hover:text-white text-[#1A1715] text-[11px] font-bold uppercase tracking-wider border border-black/10 shadow-xs transition-all">S.A.S Tri-Ply</a>
+                        <a href="{{ route('catalog', ['category' => 'non-stick']) }}" class="px-3 py-1 rounded-full bg-white hover:bg-[#E4000F] hover:text-white text-[#252525] text-[11px] font-bold uppercase tracking-wider border border-[#252525]/10 shadow-xs transition-all">Non-Stick</a>
+                        <a href="{{ route('catalog', ['category' => 'hard-anodised']) }}" class="px-3 py-1 rounded-full bg-white hover:bg-[#E4000F] hover:text-white text-[#252525] text-[11px] font-bold uppercase tracking-wider border border-[#252525]/10 shadow-xs transition-all">Hard Anodised</a>
+                        <a href="{{ route('catalog', ['category' => 'tri-ply']) }}" class="px-3 py-1 rounded-full bg-white hover:bg-[#E4000F] hover:text-white text-[#252525] text-[11px] font-bold uppercase tracking-wider border border-[#252525]/10 shadow-xs transition-all">S.A.S Tri-Ply</a>
                     </div>
                 </div>
 
                 <!-- Hero Bottom Details & CTAs -->
-                <div class="relative z-10 flex flex-col md:flex-row items-start md:items-end justify-between gap-4 pt-4 border-t border-black/10 mt-auto">
+                <div class="relative z-10 flex flex-col md:flex-row items-start md:items-end justify-between gap-4 pt-4 border-t border-[#252525]/10 mt-auto">
                     <div class="max-w-md">
-                        <p class="text-[11px] sm:text-xs text-[#4C5462] leading-relaxed">
-                            Experience cookware engineered with metallurgical precision. 5-year replacement guarantee on all S.A.S Tri-Ply kadhais, dosa tawas, and cookers.
+                        <p class="text-xs text-[#686868] leading-relaxed">
+                            Quality Cookware. Thoughtful Design. Better Everyday Living. Backed by a 5-year manufacturer replacement warranty.
                         </p>
                         <div class="mt-3 flex flex-wrap items-center gap-2.5">
-                            <a href="{{ $featuredProd ? route('product.show', $featuredProd['slug']) : route('catalog') }}" class="px-4 py-2 rounded-xl bg-[#ED1C24] hover:bg-red-700 text-white font-bold text-xs transition-all shadow-md shadow-red-600/25 flex items-center gap-1.5 active:scale-95">
-                                <span>Explore {{ $featuredProd['name'] ?? 'Collection' }}</span>
-                                <svg class="size-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            <a href="{{ route('catalog') }}" class="px-5 py-2.5 min-h-[44px] rounded-lg bg-[#E4000F] hover:bg-red-700 text-white font-semibold text-sm transition-all shadow-sm flex items-center gap-2 active:scale-95">
+                                <span>SHOP ALL PRODUCTS</span>
+                                <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                             </a>
-                            <a href="{{ route('catalog') }}" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-black text-white font-semibold text-xs transition-colors flex items-center gap-1.5 shadow-sm">
-                                <span>Browse Full Catalog</span>
+                            <a href="{{ $featuredProd ? route('product.show', $featuredProd['slug']) : route('catalog') }}" class="px-4 py-2.5 min-h-[44px] rounded-lg bg-[#252525] hover:bg-black text-white font-medium text-xs sm:text-sm transition-colors flex items-center gap-1.5 shadow-xs">
+                                <span>Explore {{ $featuredProd['name'] ?? 'Featured' }}</span>
                             </a>
                         </div>
                     </div>
@@ -272,8 +276,7 @@
     </div>
 
     <!-- ========================================================================= -->
-    <!-- 4. THREE PROMINENT HOMEPAGE PRODUCT CATEGORY TILES (ONE ROW)              -->
-    <!--    (S.A.S Tri-Ply, Hard Anodised, Non-Stick)                             -->
+    <!-- 4. THREE PROMINENT COOKWARE LINE TILES (ONE ROW) + SHOP BY CATEGORY       -->
     <!-- ========================================================================= -->
     @php
         $homeSections = array_values(array_filter([
@@ -312,40 +315,132 @@
             default => 'md:grid-cols-3',
         };
     @endphp
-    <section id="category-showcases" class="relative z-20 w-full py-4 md:py-6" style="background-color: var(--bg-main, #F8F8F4);">
-        <div class="w-full max-w-[1600px] mx-auto px-2 sm:px-3 md:px-4">
-            <div class="grid grid-cols-1 {{ $gridColsClass }} gap-1.5 sm:gap-2 rounded-2xl overflow-hidden shadow-xl">
+    <section id="category-showcases" class="relative z-20 w-full py-6 md:py-8 bg-white">
+        <div class="w-full max-w-[1320px] mx-auto px-3 sm:px-4 md:px-5 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-[#C4A16A] block">Shop by Category</span>
+                    <h2 class="text-title-lg text-[#252525]">Cookware, Pressure Cookers &amp; Kitchen Appliances</h2>
+                </div>
+                <a href="{{ route('catalog') }}" class="text-xs font-bold uppercase text-[#E4000F] hover:underline">View All Products →</a>
+            </div>
+
+            <!-- Primary 3-Column Category Row -->
+            <div class="grid grid-cols-1 {{ $gridColsClass }} gap-2 rounded-xl overflow-hidden shadow-md border border-[#252525]/10">
                 @foreach($homeSections as $sec)
                     <a href="{{ route('catalog', ['category' => $sec['slug']]) }}"
-                       class="group relative block h-[210px] sm:h-[245px] lg:h-[280px] overflow-hidden bg-[#1A1715]">
-                        <!-- Full-Bleed Category Photograph with Smooth Zoom Hover -->
+                       class="group relative block h-[210px] sm:h-[245px] lg:h-[270px] overflow-hidden bg-[#252525]">
                         <img src="{{ asset($sec['banner']) }}"
                              alt="{{ $sec['title'] }}"
                              loading="lazy"
                              decoding="async"
                              class="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-110">
 
-                        <!-- Contrast Scrim Overlay (Deepens subtly on hover) -->
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/45 to-black/35 group-hover:from-black/80 group-hover:via-black/55 group-hover:to-black/40 transition-all duration-500"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/35 group-hover:from-black/85 group-hover:via-black/55 transition-all duration-500"></div>
 
-                        <!-- Centered Editorial Text Overlay -->
                         <div class="absolute inset-0 p-5 sm:p-6 flex flex-col items-center justify-center text-center">
-                            <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#FFB900] opacity-90 mb-1.5 transform translate-y-1 group-hover:translate-y-0 transition-transform duration-300">
+                            <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#C4A16A] mb-1.5">
                                 {{ $sec['eyebrow'] }}
                             </span>
-                            <h2 class="font-heading text-lg sm:text-xl lg:text-2xl font-extrabold uppercase tracking-tight text-white drop-shadow-md">
+                            <h2 class="font-heading text-lg sm:text-xl lg:text-2xl font-bold uppercase tracking-tight text-white drop-shadow-md">
                                 {{ $sec['title'] }}
                             </h2>
                             <p class="mt-1.5 text-xs text-white/90 max-w-sm leading-snug line-clamp-2 drop-shadow-xs">
                                 {{ $sec['subtitle'] }}
                             </p>
-                            <span class="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-white border-b-2 border-white/80 group-hover:border-[#ED1C24] group-hover:text-[#FFB900] pb-0.5 tracking-wide transition-all duration-300">
-                                <span>Buy Now</span>
+                            <span class="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-white border-b-2 border-white/80 group-hover:border-[#E4000F] group-hover:text-[#C4A16A] pb-0.5 tracking-wide transition-all duration-300">
+                                <span>Shop Line</span>
                                 <span class="text-[11px] opacity-80">({{ $sec['total'] }})</span>
                                 <span class="inline-block transform group-hover:translate-x-1 transition-transform duration-300">→</span>
                             </span>
                         </div>
                     </a>
+                @endforeach
+            </div>
+
+            <!-- 4-Category Quick Discovery Cards (Cookware, Pressure Cookers, Special Cookware, Kitchen Appliances) -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <a href="{{ route('catalog', ['category' => 'tawa']) }}" class="p-4 rounded-xl bg-[#F7F5F0] hover:bg-[#E8E3DA] border border-[#252525]/10 transition-colors flex items-center justify-between gap-2 group">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-[#E4000F] block">Tawas &amp; Kadhais</span>
+                        <span class="font-heading font-semibold text-sm sm:text-base text-[#252525]">Cookware</span>
+                    </div>
+                    <span class="text-xl group-hover:translate-x-0.5 transition-transform">🍳</span>
+                </a>
+                <a href="{{ route('catalog', ['category' => 'cooker']) }}" class="p-4 rounded-xl bg-[#F7F5F0] hover:bg-[#E8E3DA] border border-[#252525]/10 transition-colors flex items-center justify-between gap-2 group">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-[#E4000F] block">3L / 5L Outer Lid</span>
+                        <span class="font-heading font-semibold text-sm sm:text-base text-[#252525]">Pressure Cookers</span>
+                    </div>
+                    <span class="text-xl group-hover:translate-x-0.5 transition-transform">💨</span>
+                </a>
+                <a href="{{ route('catalog', ['category' => 'hexa']) }}" class="p-4 rounded-xl bg-[#F7F5F0] hover:bg-[#E8E3DA] border border-[#252525]/10 transition-colors flex items-center justify-between gap-2 group">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-[#C4A16A] block">Hexa • Appam • Toaster</span>
+                        <span class="font-heading font-semibold text-sm sm:text-base text-[#252525]">Special Cookware</span>
+                    </div>
+                    <span class="text-xl group-hover:translate-x-0.5 transition-transform">🔷</span>
+                </a>
+                <a href="{{ route('catalog', ['category' => 'mixers']) }}" class="p-4 rounded-xl bg-[#F7F5F0] hover:bg-[#E8E3DA] border border-[#252525]/10 transition-colors flex items-center justify-between gap-2 group">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-[#E4000F] block">Mixers &amp; Blenders</span>
+                        <span class="font-heading font-semibold text-sm sm:text-base text-[#252525]">Kitchen Appliances</span>
+                    </div>
+                    <span class="text-xl group-hover:translate-x-0.5 transition-transform">🌪️</span>
+                </a>
+            </div>
+        </div>
+    </section>
+    @endif
+
+    <!-- ========================================================================= -->
+    <!-- 4B. FEATURED COLLECTIONS SHOWCASE (Warm Grey #F0F0EE + Champagne Gold)    -->
+    <!-- ========================================================================= -->
+    <section id="featured-collections" class="w-full py-8 md:py-10 px-3 sm:px-4 md:px-5 bg-[#F0F0EE] border-y border-[#252525]/10">
+        <div class="w-full max-w-[1320px] mx-auto space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-[#C4A16A] block">Our Featured Collections</span>
+                    <h2 class="text-title-lg text-[#252525] mt-1">Find Your Perfect Collection.</h2>
+                    <p class="text-xs sm:text-sm text-[#686868] mt-1">Explore Classique, Unique, Gold, Hexa, S.A.S Tri-Ply, and Marvel collections crafted for everyday Indian kitchens.</p>
+                </div>
+                <a href="{{ route('catalog') }}" class="px-5 py-2.5 min-h-[44px] rounded-lg bg-[#252525] hover:bg-[#E4000F] text-white font-semibold text-xs uppercase tracking-wider transition-colors inline-flex items-center gap-2 self-start md:self-auto">
+                    <span>Explore Collections →</span>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+                @foreach(collect($seriesList ?? [])->filter(fn($s) => ($s['product_count'] ?? 0) > 0)->take(6) as $colItem)
+                    <a href="{{ route('catalog', ['series' => $colItem['name']]) }}" class="p-4 rounded-xl bg-white hover:border-[#C4A16A] border border-[#252525]/10 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-2 group">
+                        <div>
+                            <span class="inline-block px-2 py-0.5 rounded bg-[#F7F5F0] text-[#C4A16A] border border-[#C4A16A]/35 text-[10px] font-bold uppercase tracking-wider">
+                                {{ $colItem['badge'] ?? 'Collection' }}
+                            </span>
+                            <h3 class="font-heading font-bold text-sm text-[#252525] group-hover:text-[#E4000F] mt-2">{{ $colItem['name'] }}</h3>
+                        </div>
+                        <span class="text-[11px] font-medium text-[#686868]">{{ $colItem['product_count'] }} items →</span>
+                    </a>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- 4C. POPULAR PRODUCTS (Pure White #FFFFFF — Real Catalogue Cards)          -->
+    <!-- ========================================================================= -->
+    @if(count($products ?? []) > 0)
+    <section id="popular-products" class="w-full py-8 md:py-10 px-3 sm:px-4 md:px-5 bg-white">
+        <div class="w-full max-w-[1320px] mx-auto space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-[#E4000F] block">Customer Bestsellers</span>
+                    <h2 class="text-title-lg text-[#252525]">Popular Products</h2>
+                </div>
+                <a href="{{ route('catalog') }}" class="text-xs font-bold uppercase text-[#E4000F] hover:underline">View Full Catalog →</a>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
+                @foreach(array_slice($products, 0, 4) as $popProd)
+                    @include('partials.product-card', ['product' => $popProd])
                 @endforeach
             </div>
         </div>
@@ -494,51 +589,51 @@
     @endif
 
     <!-- ========================================================================= -->
-    <!-- 6. ISO CERTIFICATION & PRODUCT QUALITY SECTION                            -->
+    <!-- 6. DESIGNED AROUND QUALITY (Deep Charcoal #252525)                        -->
     <!-- ========================================================================= -->
     @if(!empty($settings['show_iso_section'] ?? true))
-    <section id="iso-quality" class="w-full py-8 md:py-10 px-3 sm:px-4 md:px-5">
-        <div class="w-full max-w-[1600px] mx-auto rounded-3xl bg-[#1A1715] text-white p-6 md:p-8 border border-white/10 shadow-xl">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+    <section id="iso-quality" class="w-full py-8 md:py-12 px-3 sm:px-4 md:px-5 bg-[#252525] text-white">
+        <div class="w-full max-w-[1320px] mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div class="lg:col-span-7 space-y-3">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold uppercase tracking-widest">
-                        <span>✓ {{ $settings['iso_number'] ?? 'ISO 9001:2015' }} Verified</span>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#C4A16A]/40 text-[#C4A16A] text-[11px] font-bold uppercase tracking-widest">
+                        <span>✓ {{ $settings['iso_number'] ?? 'ISO 9001:2015' }} Certified</span>
                     </div>
-                    <h2 class="font-heading text-2xl md:text-3xl font-extrabold uppercase leading-tight text-white">
-                        {{ $settings['iso_title'] ?? 'ISO 9001:2015 Certified Manufacturing & Food-Grade Metallurgy' }}
+                    <h2 class="font-heading text-2xl md:text-[32px] font-bold leading-tight text-white">
+                        Designed Around Quality.
                     </h2>
-                    <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+                    <p class="text-sm md:text-base text-slate-300 leading-relaxed">
                         {{ $settings['iso_description'] ?? 'Every Bright Home cookware vessel is manufactured under certified quality management controls for raw metal purity, hydraulic cladding bond strength, and safe culinary contact.' }}
                     </p>
                     <div class="flex flex-wrap gap-3 pt-2">
-                        <a href="{{ route('about.quality') }}" class="px-5 py-2.5 rounded-xl bg-[#ED1C24] hover:bg-red-700 text-white font-heading font-bold text-xs uppercase tracking-wider transition-colors">
-                            Quality & R&D Standards →
+                        <a href="{{ route('about.quality') }}" class="px-5 py-2.5 min-h-[44px] rounded-lg bg-[#E4000F] hover:bg-red-700 text-white font-semibold text-xs uppercase tracking-wider transition-colors inline-flex items-center">
+                            Quality &amp; R&amp;D Standards →
                         </a>
-                        <a href="{{ route('warranty') }}" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-heading font-semibold text-xs uppercase tracking-wider transition-colors border border-white/15">
-                            5-Year Replacement Warranty
+                        <a href="{{ route('warranty') }}" class="px-5 py-2.5 min-h-[44px] rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold text-xs uppercase tracking-wider transition-colors border border-white/15 inline-flex items-center">
+                            5-Year Product Warranty
                         </a>
                     </div>
                 </div>
                 <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
-                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1">
-                        <span class="text-lg font-extrabold text-[#FFB900] font-heading block">ISO 9001:2015</span>
-                        <span class="text-xs font-semibold text-white block">Quality Management</span>
-                        <span class="text-[11px] text-slate-400">Audited manufacturing & batch inspection</span>
+                    <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
+                        <span class="text-lg font-bold text-[#C4A16A] font-heading block">Product Technology</span>
+                        <span class="text-xs font-semibold text-white block">Multi-Clad Precision</span>
+                        <span class="text-[11px] text-slate-400">1000-tonne hydraulic cladding &amp; heavy bases</span>
                     </div>
-                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1">
-                        <span class="text-lg font-extrabold text-emerald-400 font-heading block">SS 304</span>
-                        <span class="text-xs font-semibold text-white block">Surgical Food Grade</span>
-                        <span class="text-[11px] text-slate-400">Non-reactive interior on Tri-Ply range</span>
+                    <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
+                        <span class="text-lg font-bold text-emerald-400 font-heading block">ISO 9001:2015</span>
+                        <span class="text-xs font-semibold text-white block">Certifications</span>
+                        <span class="text-[11px] text-slate-400">Audited manufacturing &amp; batch inspection</span>
                     </div>
-                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1">
-                        <span class="text-lg font-extrabold text-sky-400 font-heading block">PFOA-Free</span>
-                        <span class="text-xs font-semibold text-white block">Safe Non-Stick</span>
-                        <span class="text-[11px] text-slate-400">Tested release coatings across Non-Stick lines</span>
+                    <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
+                        <span class="text-lg font-bold text-sky-400 font-heading block">Quality Standards</span>
+                        <span class="text-xs font-semibold text-white block">SS 304 &amp; PFOA-Free</span>
+                        <span class="text-[11px] text-slate-400">Food-safe non-reactive surfaces</span>
                     </div>
-                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1">
-                        <span class="text-lg font-extrabold text-[#ED1C24] font-heading block">100% Virgin</span>
-                        <span class="text-xs font-semibold text-white block">Pure Aluminium Core</span>
-                        <span class="text-[11px] text-slate-400">High-conductivity rapid heat transfer</span>
+                    <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
+                        <span class="text-lg font-bold text-[#E4000F] font-heading block">5-Year Warranty</span>
+                        <span class="text-xs font-semibold text-white block">Product Guarantee</span>
+                        <span class="text-[11px] text-slate-400">Full replacement support across India</span>
                     </div>
                 </div>
             </div>
@@ -546,28 +641,33 @@
     </section>
     @endif
 
-    <!-- 7. Official Brand Vision & Mission Section (From brighthomeappliances.in) -->
+    <!-- 7. THE BRIGHT STORY (Warm Ivory #F7F5F0) -->
     @if(!empty($settings['show_vision_section'] ?? true))
-    <section class="relative bg-[#1A1715] text-white py-8 md:py-10 px-3 sm:px-4 md:px-5 w-full overflow-hidden">
-        <div class="max-w-[1600px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 items-center">
+    <section class="relative bg-[#F7F5F0] text-[#252525] py-10 md:py-12 px-3 sm:px-4 md:px-5 w-full overflow-hidden border-t border-[#252525]/10">
+        <div class="max-w-[1320px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <div class="space-y-3">
-                <span class="text-[11px] font-bold uppercase tracking-widest text-[#ED1C24] block">OUR VISION</span>
-                <h2 class="text-2xl md:text-3xl font-extrabold text-white leading-tight">
-                    TRUST, QUALITY & INNOVATION IN EVERY HOME
+                <span class="text-[11px] font-bold uppercase tracking-widest text-[#C4A16A] block">THE BRIGHT STORY</span>
+                <h2 class="text-2xl md:text-[32px] font-bold text-[#252525] leading-tight">
+                    Trust, Quality &amp; Innovation in Every Home
                 </h2>
-                <p class="text-slate-300 text-sm md:text-base leading-relaxed">
-                    {{ $settings['about_vision'] ?? 'The word Bright is synonymous with trust and quality. A brand gives all its stakeholders an assurance in quality and innovation. Providing value on the basis of robust and inclusive business practices.' }}
+                <p class="text-[#686868] text-sm md:text-base leading-relaxed">
+                    {{ $settings['about_vision'] ?? 'The word Bright is synonymous with trust and quality. A brand gives all its stakeholders an assurance in quality and innovation.' }}
                 </p>
+                <div class="pt-2">
+                    <a href="{{ route('about.profile') }}" class="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg bg-[#252525] hover:bg-[#E4000F] text-white font-semibold text-xs uppercase tracking-wider transition-colors">
+                        <span>Know More About Us →</span>
+                    </a>
+                </div>
             </div>
-            <div class="p-6 md:p-8 rounded-2xl bg-white/5 border border-white/10 space-y-4 backdrop-blur-md">
-                <span class="text-xs font-bold uppercase tracking-widest text-[#FFB900] block">OUR MISSION</span>
-                <p class="text-slate-200 text-sm md:text-base leading-relaxed font-light">
+            <div class="p-6 md:p-8 rounded-xl bg-white border border-[#252525]/10 space-y-4 shadow-xs">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#E4000F] block">OUR MISSION</span>
+                <p class="text-[#252525] text-sm md:text-base leading-relaxed">
                     {{ $settings['about_mission'] ?? 'To manufacture products that bring high utility and value to our customers in pursuit of nutritious and wholesome Indian cooking. To always innovate and develop while holding onto the roots.' }}
                 </p>
-                <div class="pt-2 flex items-center gap-4 text-xs text-slate-400">
-                    <span>✓ ISO Certified</span>
+                <div class="pt-2 flex flex-wrap items-center gap-4 text-xs text-[#686868]">
+                    <span>✓ ISO 9001:2015 Certified</span>
                     <span>•</span>
-                    <span>✓ Virgin Metals</span>
+                    <span>✓ Virgin Food-Grade Metals</span>
                     <span>•</span>
                     <span>✓ 5-Year Replacement Warranty</span>
                 </div>
@@ -575,6 +675,25 @@
         </div>
     </section>
     @endif
+
+    <!-- 8. CONNECT WITH BRIGHT (Contact & Bulk Enquiry CTA — Soft Grey #F0F0EE) -->
+    <section id="connect-with-bright" class="w-full py-10 px-3 sm:px-4 md:px-5 bg-[#F0F0EE] border-t border-[#252525]/10">
+        <div class="w-full max-w-[1320px] mx-auto p-6 md:p-8 rounded-xl bg-white border border-[#252525]/10 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="space-y-1.5 max-w-2xl">
+                <span class="text-[11px] font-bold uppercase tracking-widest text-[#C4A16A] block">Connect with Bright</span>
+                <h2 class="text-2xl md:text-[28px] font-bold text-[#252525]">Product Enquiries, Dealerships &amp; Bulk Orders</h2>
+                <p class="text-sm text-[#686868]">Need wholesale pricing, corporate gifting packs, or retail distribution support? Reach our Mumbai sales team directly.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+                <a href="{{ route('contact') }}" class="px-5 py-2.5 min-h-[44px] rounded-lg bg-[#E4000F] hover:bg-red-700 text-white font-semibold text-xs uppercase tracking-wider transition-colors inline-flex items-center">
+                    Send an Enquiry
+                </a>
+                <a href="{{ route('bulk.order') }}" class="px-5 py-2.5 min-h-[44px] rounded-lg bg-[#252525] hover:bg-black text-white font-semibold text-xs uppercase tracking-wider transition-colors inline-flex items-center">
+                    Bulk Order Desk →
+                </a>
+            </div>
+        </div>
+    </section>
 
     <!-- 6. Features & Metallurgy Section -->
     <section class="w-full py-8 md:py-10 px-3 sm:px-4 md:px-5 bg-white border-t border-black/10">

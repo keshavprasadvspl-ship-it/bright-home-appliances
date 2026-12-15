@@ -498,4 +498,52 @@ class CookwareEnhancementTest extends TestCase
             SiteConfigService::clearMemoryCache();
         }
     }
+
+    public function test_visual_redesign_sections_schema_mobile_nav_and_product_duplicate(): void
+    {
+        // Homepage features visual design brief sections, collections nav, and mobile bottom bar
+        $home = $this->get('/')->assertStatus(200);
+        $home->assertSee('Be Right Buy Bright')
+            ->assertSee('Shop by Category')
+            ->assertSee('Find Your Perfect Collection.')
+            ->assertSee('Popular Products')
+            ->assertSee('Designed Around Quality.')
+            ->assertSee('THE BRIGHT STORY')
+            ->assertSee('Connect with Bright')
+            ->assertSee('SHOP ALL PRODUCTS')
+            ->assertSee('Mobile Quick Navigation')
+            ->assertSee('Collections');
+
+        // Product page includes Product & Breadcrumb JSON-LD structured data
+        $prod = SiteConfigService::findProduct(1);
+        $this->get('/cookware/' . $prod['slug'])
+            ->assertStatus(200)
+            ->assertSee('"@type":"Product"', false)
+            ->assertSee('"@type":"BreadcrumbList"', false);
+
+        // Catalog page uses 2-col mobile grid & BreadcrumbList schema
+        $this->get('/cookware')
+            ->assertStatus(200)
+            ->assertSee('grid-cols-2 lg:grid-cols-3', false)
+            ->assertSee('"@type":"BreadcrumbList"', false);
+
+        // Admin product duplicate works and cleans up
+        $user = new \App\Models\User([
+            'name' => 'Test Admin',
+            'email' => 'admin@brighthome.in',
+        ]);
+        $this->actingAs($user);
+
+        $beforeCount = count(SiteConfigService::getProducts());
+        $dupRes = $this->post('/admin/products/1/duplicate');
+        $dupRes->assertRedirect();
+
+        $afterProducts = SiteConfigService::getProducts();
+        $this->assertCount($beforeCount + 1, $afterProducts);
+        $cloned = collect($afterProducts)->last();
+        $this->assertStringContainsString('(Copy)', $cloned['name']);
+
+        // Clean up duplicated item
+        SiteConfigService::deleteProduct((int) $cloned['id']);
+    }
 }

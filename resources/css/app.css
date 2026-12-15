@@ -3,21 +3,23 @@
 @layer base {
     :root,
     [data-theme="day"] {
-        --bg-main: #F8F8F4;
-        --bg-warm: #EFECE0;
+        --bg-main: #FFFFFF;
+        --bg-ivory: #F7F5F0;
+        --bg-warm: #F0F0EE;
+        --bg-beige: #E8E3DA;
         --bg-card: #FFFFFF;
-        --bg-header: rgba(255, 255, 255, 0.92);
-        --fg-dark: #1A1715;
-        --fg-charcoal: #25221F;
-        --fg-muted: #4C5462;
-        --border-subtle: rgba(26, 23, 21, 0.10);
-        --primary-color: #ED1C24;
-        --secondary-color: #4C5462;
-        --accent-color: #FFB900;
-        --brass: #C49746;
-        --brass-light: #F4E8C1;
+        --bg-header: rgba(255, 255, 255, 0.96);
+        --fg-dark: #252525;
+        --fg-charcoal: #252525;
+        --fg-muted: #686868;
+        --border-subtle: rgba(37, 37, 37, 0.10);
+        --primary-color: #E4000F;
+        --secondary-color: #252525;
+        --accent-color: #C4A16A;
+        --brass: #C4A16A;
+        --brass-light: #F7F5F0;
         --copper: #B85D19;
-        --cast-iron: #22201D;
+        --cast-iron: #252525;
         --patina: #4A5B52;
     }
 
@@ -210,27 +212,27 @@
 }
 
 .text-title-xl {
-    font-family: 'Khand', sans-serif;
-    font-size: clamp(2rem, 4vw, 3.25rem);
-    line-height: 0.94;
+    font-family: var(--font-heading, 'Poppins'), sans-serif;
+    font-size: clamp(2.15rem, 4vw, 3rem);
+    line-height: 1.06;
     text-transform: uppercase;
     letter-spacing: -0.02em;
     font-weight: 700;
 }
 
 .text-title-lg {
-    font-family: 'Khand', sans-serif;
-    font-size: clamp(1.5rem, 2.5vw, 2.25rem);
-    line-height: 0.98;
+    font-family: var(--font-heading, 'Poppins'), sans-serif;
+    font-size: clamp(1.65rem, 2.5vw, 2rem);
+    line-height: 1.12;
     text-transform: uppercase;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
     font-weight: 700;
 }
 
 .text-title-md {
-    font-family: 'Khand', sans-serif;
-    font-size: clamp(1.2rem, 1.8vw, 1.65rem);
-    line-height: 1.05;
+    font-family: var(--font-heading, 'Poppins'), sans-serif;
+    font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+    line-height: 1.2;
     text-transform: uppercase;
     font-weight: 600;
 }

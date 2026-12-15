@@ -70,20 +70,20 @@ class SiteConfigService
         return [
             // Brand & Identity
             'brand_name' => 'Bright Home Appliances',
-            'brand_tagline' => 'Trust, Quality & Innovation in Indian Kitchens',
+            'brand_tagline' => 'Be Right Buy Bright. Quality Cookware. Thoughtful Design. Better Everyday Living.',
             'logo_url' => '/images/bright_logo.png',
             'emblem_url' => '/images/bright_emblem.png',
 
-            // Dynamic Palette
-            'primary_color' => '#ED1C24',      // Bright Red
-            'secondary_color' => '#4C5462',    // Slate Grey
-            'accent_color' => '#FFB900',       // Gold Accent
-            'bg_color' => '#F8F8F4',           // Premium Porcelain White
-            'text_color' => '#1A1715',         // Obsidian text
+            // Dynamic Palette (Balanced Premium Ecommerce)
+            'primary_color' => '#E4000F',      // Brand Red
+            'secondary_color' => '#252525',    // Deep Charcoal
+            'accent_color' => '#C4A16A',       // Champagne Gold Accent (Collections/Badges only)
+            'bg_color' => '#FFFFFF',           // Pure White main background
+            'text_color' => '#252525',         // Deep Charcoal text
 
             // Typography
-            'font_heading' => 'Raleway',       // Official Google Font from brighthomeappliances.in
-            'font_body' => 'Inter',
+            'font_heading' => 'Poppins',       // Main Display & Headings
+            'font_body' => 'Inter',            // Body & Descriptions
 
             // 3D Engine Parameters
             'model_scale' => 0.78,             // Sizing factor
@@ -121,8 +121,8 @@ class SiteConfigService
             ],
 
             // Section 1: Hero Banner
-            'banner_title' => 'WELCOME TO BRIGHT',
-            'banner_subtitle' => 'Engineered For Healthier, Faster Indian Cooking with S.A.S Tri-Ply Cladding',
+            'banner_title' => 'BRING QUALITY TO EVERY KITCHEN.',
+            'banner_subtitle' => 'Discover thoughtfully designed cookware and appliances for everyday cooking.',
             'hero_bullet_1' => 'Food Grade SS 304 cooking surface — 100% reaction-free',
             'hero_bullet_2' => '99.5% pure aluminium thermal core — 25% faster heat, zero hotspots',
             'hero_bullet_3' => 'Magnetic induction base — Gas, Induction & Dishwasher ready',

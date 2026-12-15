@@ -1,7 +1,50 @@
 @extends('layouts.app')
 
-@section('title', $product['name'] . ' — ' . ($settings['brand_name'] ?? 'Bright Home Appliances'))
-@section('meta_desc', $product['description'] ?? $product['subtitle'] ?? '')
+@section('title', (!empty($product['meta_title']) ? $product['meta_title'] : $product['name']) . ' — ' . ($settings['brand_name'] ?? 'Bright Home Appliances'))
+@section('meta_desc', !empty($product['meta_description']) ? $product['meta_description'] : ($product['description'] ?? $product['subtitle'] ?? ''))
+
+@push('head')
+@php
+    $schemaVariants = !empty($product['variants']) && is_array($product['variants']) ? $product['variants'] : [];
+    $firstSchemaPrice = (float) ($schemaVariants[0]['price'] ?? ($product['price'] ?? 0));
+    $firstSchemaSku = $schemaVariants[0]['sku'] ?? ($product['sku'] ?? ('BHA-' . ($product['id'] ?? '1')));
+    $productJsonLd = [
+        '@context' => 'https://schema.org',
+        '@type' => 'Product',
+        'name' => $product['name'] ?? 'Bright Cookware',
+        'image' => asset($product['image'] ?? '/images/bright_kadai.jpg'),
+        'description' => $product['description'] ?? ($product['subtitle'] ?? ''),
+        'sku' => $firstSchemaSku,
+        'brand' => [
+            '@type' => 'Brand',
+            'name' => $settings['brand_name'] ?? 'Bright Home Appliances',
+        ],
+        'offers' => [
+            '@type' => 'Offer',
+            'url' => route('product.show', $product['slug']),
+            'priceCurrency' => 'INR',
+            'price' => $firstSchemaPrice,
+            'availability' => ($product['in_stock'] ?? true) ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+        ],
+        'aggregateRating' => [
+            '@type' => 'AggregateRating',
+            'ratingValue' => (string) ($product['rating'] ?? 4.9),
+            'reviewCount' => (int) ($product['reviews_count'] ?? 150),
+        ],
+    ];
+    $breadcrumbProductLd = [
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => $product['category_name'] ?? 'Cookware', 'item' => route('catalog', ['category' => $product['category'] ?? 'all'])],
+            ['@type' => 'ListItem', 'position' => 3, 'name' => $product['name'] ?? 'Product', 'item' => route('product.show', $product['slug'])],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($productJsonLd, JSON_UNESCAPED_SLASHES) !!}</script>
+<script type="application/ld+json">{!! json_encode($breadcrumbProductLd, JSON_UNESCAPED_SLASHES) !!}</script>
+@endpush
 
 @section('content')
 @php
@@ -277,7 +320,7 @@
                         data-product-id="{{ $product['id'] }}"
                         data-selected-variant-id="{{ $defaultVariant['id'] }}"
                         data-selected-size="{{ $defaultVariant['size'] }}"
-                        class="flex-1 py-2.5 px-3 text-white font-khand text-base sm:text-lg uppercase tracking-wider font-bold rounded-xl transition-all cursor-pointer shadow-md active:scale-98 flex items-center justify-center gap-1.5 hover:opacity-90"
+                        class="flex-1 min-h-[44px] py-2.5 px-3 text-white font-heading text-sm sm:text-base uppercase tracking-wider font-bold rounded-lg transition-all cursor-pointer shadow-sm active:scale-98 flex items-center justify-center gap-1.5 hover:opacity-90"
                         style="background-color: var(--primary-color);"
                     >
                         <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
@@ -293,7 +336,7 @@
                         data-product-id="{{ $product['id'] }}"
                         data-selected-variant-id="{{ $defaultVariant['id'] }}"
                         data-selected-size="{{ $defaultVariant['size'] }}"
-                        class="flex-1 py-2.5 px-3 bg-[#1A1715] hover:bg-black text-white font-khand text-base sm:text-lg uppercase tracking-wider font-bold rounded-xl transition-all cursor-pointer shadow-md active:scale-98 flex items-center justify-center gap-1.5"
+                        class="flex-1 min-h-[44px] py-2.5 px-3 bg-[#252525] hover:bg-black text-white font-heading text-sm sm:text-base uppercase tracking-wider font-bold rounded-lg transition-all cursor-pointer shadow-sm active:scale-98 flex items-center justify-center gap-1.5"
                     >
                         <span>⚡ Buy Now</span>
                     </button>

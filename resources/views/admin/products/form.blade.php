@@ -383,6 +383,20 @@
                     @endif
                 </div>
 
+                <div class="mt-4 p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-amber-300">Search Engine Optimization (SEO Meta Tags)</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-300 mb-1">Custom SEO Meta Title</label>
+                            <input type="text" name="meta_title" value="{{ old('meta_title', $product['meta_title'] ?? '') }}" placeholder="Leave blank to use product name" class="w-full px-3.5 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs focus:ring-2 focus:ring-red-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-300 mb-1">Custom SEO Meta Description</label>
+                            <input type="text" name="meta_description" value="{{ old('meta_description', $product['meta_description'] ?? '') }}" placeholder="Leave blank to use product description" class="w-full px-3.5 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs focus:ring-2 focus:ring-red-500 outline-none">
+                        </div>
+                    </div>
+                </div>
+
                 <div class="mt-4 flex flex-wrap items-center gap-6">
                     <label class="flex items-center gap-2 cursor-pointer">
                         <input type="checkbox" name="in_stock" id="in_stock" value="1" {{ old('in_stock', $product['in_stock'] ?? true) ? 'checked' : '' }} class="size-4 rounded accent-red-600 cursor-pointer">
