@@ -156,6 +156,31 @@
             </div>
         </div>
 
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+            <div class="md:col-span-2">
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Seller Legal Name (Tax Invoice)</label>
+                <input type="text" name="company_legal_name" value="{{ $settings['company_legal_name'] ?? ($settings['brand_name'] ?? 'Bright Home Appliances') }}" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Company GSTIN</label>
+                <input type="text" name="company_gstin" value="{{ $settings['company_gstin'] ?? '27AABCB1234F1Z5' }}" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs font-mono uppercase text-white">
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+                <div class="col-span-2">
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Seller State</label>
+                    <input type="text" name="company_state" value="{{ $settings['company_state'] ?? 'Maharashtra' }}" class="w-full px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Code</label>
+                    <input type="text" name="company_state_code" value="{{ $settings['company_state_code'] ?? '27' }}" class="w-full px-2 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs font-mono text-white">
+                </div>
+            </div>
+            <div class="md:col-span-4">
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Invoice Declaration / Footer Terms</label>
+                <input type="text" name="invoice_terms" value="{{ $settings['invoice_terms'] ?? 'Goods once sold are covered under manufacturer replacement warranty terms. Subject to Mumbai jurisdiction.' }}" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white">
+            </div>
+        </div>
+
         <div>
             <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Category-Wise GST Rates (%)</div>
             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">

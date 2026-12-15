@@ -72,15 +72,20 @@
                                     </span>
                                 </td>
                                 <td class="py-3">
-                                    <form action="{{ route('admin.orders.status', $order['order_number']) }}" method="POST" class="flex items-center gap-2">
-                                        @csrf
-                                        <select name="status" class="px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
-                                            @foreach(['pending', 'confirmed', 'shipped', 'delivered', 'cancelled'] as $st)
-                                                <option value="{{ $st }}" {{ ($order['status'] ?? 'pending') === $st ? 'selected' : '' }}>{{ ucfirst($st) }}</option>
-                                            @endforeach
-                                        </select>
-                                        <button type="submit" class="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-500 text-white text-[11px] font-semibold cursor-pointer">Save</button>
-                                    </form>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <a href="{{ route('admin.orders.invoice', $order['order_number']) }}" target="_blank" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-[11px] font-semibold">
+                                            Invoice
+                                        </a>
+                                        <form action="{{ route('admin.orders.status', $order['order_number']) }}" method="POST" class="flex items-center gap-2">
+                                            @csrf
+                                            <select name="status" class="px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+                                                @foreach(['pending', 'confirmed', 'shipped', 'delivered', 'cancelled'] as $st)
+                                                    <option value="{{ $st }}" {{ ($order['status'] ?? 'pending') === $st ? 'selected' : '' }}>{{ ucfirst($st) }}</option>
+                                                @endforeach
+                                            </select>
+                                            <button type="submit" class="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-500 text-white text-[11px] font-semibold cursor-pointer">Save</button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                         @endforeach

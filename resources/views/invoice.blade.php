@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tax Invoice {{ $invoice['invoice_number'] }} — {{ $invoice['seller']['legal_name'] }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    @vite(['resources/css/app.css'])
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 10mm;
+        }
+        body {
+            font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+            color: #111827;
+            background: #EEF0F3;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+        .invoice-sheet {
+            width: 100%;
+            max-width: 210mm;
+            margin: 0 auto;
+            background: #FFFFFF;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.10);
+        }
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+        @media print {
+            body {
+                background: #FFFFFF !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .invoice-sheet {
+                max-width: 100% !important;
+                box-shadow: none !important;
+                border: none !important;
+                margin: 0 !important;
+            }
+            .invoice-inner {
+                padding: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="py-6 px-3 sm:px-6">
+
+@php
+    $seller = $invoice['seller'];
+    $cust = $invoice['customer'];
+    $isIntra = $invoice['is_intra_state'];
+    $isExclusive = $invoice['gst_mode'] === 'exclusive';
+    $paymentStatus = strtolower((string) ($order['payment_status'] ?? 'paid'));
+    $statusBadge = match (true) {
+        $paymentStatus === 'paid' => ['label' => 'PAID', 'cls' => 'bg-emerald-50 text-emerald-700 border-emerald-300'],
+        $paymentStatus === 'failed' => ['label' => 'PAYMENT FAILED', 'cls' => 'bg-rose-50 text-rose-700 border-rose-300'],
+        default => ['label' => 'COD / PENDING', 'cls' => 'bg-amber-50 text-amber-800 border-amber-300'],
+    };
+@endphp
+
+<!-- Top Action Toolbar (Hidden in Print) -->
+<div class="no-print max-w-[210mm] mx-auto mb-4 flex flex-wrap items-center justify-between gap-3 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg">
+    <div class="flex items-center gap-3">
+        @if(!empty($isAdmin))
+            <a href="{{ route('admin.orders') }}" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 transition-colors">
+                ← Back to Admin Orders
+            </a>
+        @else
+            <a href="{{ route('order.confirmation') }}" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 transition-colors">
+                ← Back to Order
+            </a>
+        @endif
+        <span class="text-xs font-mono text-slate-400 hidden sm:inline">{{ $invoice['invoice_number'] }}</span>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2.5">
+        <label class="text-[11px] text-slate-400 flex items-center gap-1.5">
+            <span>Copy:</span>
+            <select id="invoice-copy-select" onchange="document.getElementById('invoice-copy-label').textContent = this.value" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white font-semibold">
+                <option value="ORIGINAL FOR RECIPIENT">Original for Recipient</option>
+                <option value="DUPLICATE FOR TRANSPORTER">Duplicate for Transporter</option>
+                <option value="TRIPLICATE FOR SUPPLIER">Triplicate for Supplier</option>
+            </select>
+        </label>
+        <button type="button" onclick="window.print()" class="px-4 py-1.5 rounded-lg bg-[#ED1C24] hover:bg-red-700 text-white text-xs font-bold uppercase tracking-wider cursor-pointer shadow transition-colors flex items-center gap-1.5">
+            <span>🖨️ Print / Save PDF</span>
+        </button>
+    </div>
+</div>
+
+<!-- Printable A4 Tax Invoice Sheet -->
+<div class="invoice-sheet rounded-xl border border-slate-300 overflow-hidden">
+    <div class="invoice-inner p-6 sm:p-8 space-y-5 text-[12px] leading-snug">
+
+        <!-- 1. Seller Header & TAX INVOICE Banner -->
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b-2 border-slate-900">
+            <div class="space-y-1.5 max-w-md">
+                <div class="flex items-center gap-3">
+                    <img src="{{ asset($seller['logo_url']) }}" alt="{{ $seller['brand_name'] }}" class="h-9 w-auto object-contain">
+                    <span class="px-2 py-0.5 rounded border border-slate-300 bg-slate-50 text-[10px] font-bold uppercase tracking-wider text-slate-700">
+                        {{ $seller['iso_number'] }} Certified
+                    </span>
+                </div>
+                <div class="text-sm font-extrabold uppercase tracking-tight text-slate-900 pt-1">
+                    {{ $seller['legal_name'] }}
+                </div>
+                <p class="text-[11px] text-slate-600 leading-relaxed">
+                    {{ $seller['address'] }}
+                </p>
+                <div class="flex flex-wrap gap-x-4 gap-y-0.5 text-[11px] text-slate-700 pt-0.5">
+                    <span><strong>GSTIN:</strong> <span class="font-mono font-bold text-slate-900">{{ $seller['gstin'] }}</span></span>
+                    <span><strong>State:</strong> {{ $seller['state'] }} ({{ $seller['state_code'] }})</span>
+                </div>
+                <div class="flex flex-wrap gap-x-4 gap-y-0.5 text-[11px] text-slate-600">
+                    @if(!empty($seller['phone']))<span><strong>Tel:</strong> {{ $seller['phone'] }}</span>@endif
+                    @if(!empty($seller['email']))<span><strong>Email:</strong> {{ $seller['email'] }}</span>@endif
+                </div>
+            </div>
+
+            <div class="sm:text-right space-y-1.5 shrink-0">
+                <div class="inline-block px-2.5 py-0.5 rounded bg-slate-900 text-white text-[10px] font-bold tracking-widest uppercase" id="invoice-copy-label">
+                    ORIGINAL FOR RECIPIENT
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#ED1C24] uppercase leading-none pt-0.5">
+                    TAX INVOICE
+                </h1>
+                <div class="pt-1">
+                    <span class="inline-block px-2.5 py-0.5 rounded-full border text-[10px] font-bold tracking-wider uppercase {{ $statusBadge['cls'] }}">
+                        {{ $statusBadge['label'] }}
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Invoice Metadata & Customer Address Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 border border-slate-300 rounded-lg overflow-hidden">
+            <!-- Billed To / Shipped To -->
+            <div class="sm:col-span-7 p-3.5 sm:border-r border-b sm:border-b-0 border-slate-300 space-y-1 bg-slate-50/60">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Billed &amp; Shipped To</div>
+                <div class="text-sm font-bold text-slate-900">
+                    {{ trim(($cust['first_name'] ?? '') . ' ' . ($cust['last_name'] ?? '')) ?: 'Valued Customer' }}
+                </div>
+                <p class="text-[11px] text-slate-700 leading-relaxed">
+                    {{ $cust['address'] ?? '' }}<br>
+                    {{ $cust['city'] ?? '' }}{{ !empty($cust['state']) ? ', ' . $cust['state'] : '' }}{{ !empty($cust['pincode']) ? ' — ' . $cust['pincode'] : '' }}
+                </p>
+                <div class="text-[11px] text-slate-700 pt-1 space-y-0.5">
+                    @if(!empty($cust['phone']))<div><strong>Mobile:</strong> {{ $cust['phone'] }}</div>@endif
+                    @if(!empty($cust['email']))<div><strong>Email:</strong> {{ $cust['email'] }}</div>@endif
+                    <div><strong>Place of Supply:</strong> {{ $invoice['place_of_supply'] }} ({{ $isIntra ? 'Intra-State: CGST + SGST' : 'Inter-State: IGST' }})</div>
+                </div>
+            </div>
+
+            <!-- Invoice Details -->
+            <div class="sm:col-span-5 p-3.5 grid grid-cols-2 gap-y-2 gap-x-3 text-[11px] content-start">
+                <div>
+                    <span class="text-[10px] uppercase font-semibold text-slate-500 block">Invoice No.</span>
+                    <span class="font-mono font-bold text-slate-900">{{ $invoice['invoice_number'] }}</span>
+                </div>
+                <div>
+                    <span class="text-[10px] uppercase font-semibold text-slate-500 block">Order No.</span>
+                    <span class="font-mono font-bold text-slate-900">{{ $order['order_number'] ?? '-' }}</span>
+                </div>
+                <div>
+                    <span class="text-[10px] uppercase font-semibold text-slate-500 block">Invoice Date</span>
+                    <span class="font-semibold text-slate-900">{{ $order['date'] ?? date('d M Y') }}</span>
+                </div>
+                <div>
+                    <span class="text-[10px] uppercase font-semibold text-slate-500 block">Est. Delivery</span>
+                    <span class="font-semibold text-slate-900">{{ $order['estimated_delivery'] ?? '-' }}</span>
+                </div>
+                <div class="col-span-2 pt-1 border-t border-slate-200">
+                    <span class="text-[10px] uppercase font-semibold text-slate-500 block">Payment Mode &amp; Transaction Ref</span>
+                    <span class="font-semibold text-slate-900 block">{{ $order['payment_method'] ?? 'Online Payment' }}</span>
+                    @if(!empty($order['transaction_id']))
+                        <span class="font-mono text-[10px] text-slate-600">Txn ID: {{ $order['transaction_id'] }}</span>
+                    @endif
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Itemized Product & GST Breakdown Table -->
+        <div class="border border-slate-300 rounded-lg overflow-hidden">
+            <table class="w-full text-left border-collapse text-[11px]">
+                <thead>
+                    <tr class="bg-slate-900 text-white uppercase tracking-wider text-[10px]">
+                        <th class="py-2 px-2.5 w-8 text-center">#</th>
+                        <th class="py-2 px-2.5">Item Description</th>
+                        <th class="py-2 px-2 text-center">HSN</th>
+                        <th class="py-2 px-2 text-center">Qty</th>
+                        <th class="py-2 px-2 text-right">Rate (₹)</th>
+                        <th class="py-2 px-2 text-right">Taxable (₹)</th>
+                        <th class="py-2 px-2 text-center">GST %</th>
+                        @if($isIntra)
+                            <th class="py-2 px-2 text-right">CGST (₹)</th>
+                            <th class="py-2 px-2 text-right">SGST (₹)</th>
+                        @else
+                            <th class="py-2 px-2 text-right">IGST (₹)</th>
+                        @endif
+                        <th class="py-2 px-2.5 text-right">Amount (₹)</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                    @foreach($invoice['lines'] as $line)
+                        <tr class="align-top">
+                            <td class="py-2.5 px-2.5 text-center font-mono text-slate-500">{{ $line['sr'] }}</td>
+                            <td class="py-2.5 px-2.5">
+                                <div class="font-bold text-slate-900">{{ $line['name'] }}</div>
+                                <div class="text-[10px] text-slate-500">
+                                    @if(!empty($line['size'])) Size: {{ $line['size'] }} @endif
+                                    @if(!empty($line['sku'])) • SKU: {{ $line['sku'] }} @endif
+                                    @if(!empty($line['series'])) • {{ $line['series'] }} @endif
+                                    @if($line['discount'] > 0) • Disc: -₹{{ number_format($line['discount'], 2) }} @endif
+                                </div>
+                            </td>
+                            <td class="py-2.5 px-2 text-center font-mono text-slate-700">{{ $line['hsn'] }}</td>
+                            <td class="py-2.5 px-2 text-center font-semibold tabular-nums">{{ $line['qty'] }}</td>
+                            <td class="py-2.5 px-2 text-right tabular-nums">{{ number_format($line['unit_price'], 2) }}</td>
+                            <td class="py-2.5 px-2 text-right tabular-nums">{{ number_format($line['taxable'], 2) }}</td>
+                            <td class="py-2.5 px-2 text-center font-mono font-semibold">{{ rtrim(rtrim(number_format($line['gst_rate'], 2), '0'), '.') }}%</td>
+                            @if($isIntra)
+                                <td class="py-2.5 px-2 text-right tabular-nums">{{ number_format($line['cgst'], 2) }}</td>
+                                <td class="py-2.5 px-2 text-right tabular-nums">{{ number_format($line['sgst'], 2) }}</td>
+                            @else
+                                <td class="py-2.5 px-2 text-right tabular-nums">{{ number_format($line['igst'], 2) }}</td>
+                            @endif
+                            <td class="py-2.5 px-2.5 text-right font-bold text-slate-900 tabular-nums">{{ number_format($line['total'], 2) }}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+                <tfoot>
+                    <tr class="bg-slate-100 border-t-2 border-slate-300 font-bold text-slate-900 text-[11px]">
+                        <td colspan="3" class="py-2 px-2.5 text-right uppercase text-[10px] text-slate-600">Subtotals</td>
+                        <td class="py-2 px-2 text-center tabular-nums">{{ collect($invoice['lines'])->sum('qty') }}</td>
+                        <td class="py-2 px-2"></td>
+                        <td class="py-2 px-2 text-right tabular-nums">{{ number_format($invoice['taxable_total'], 2) }}</td>
+                        <td class="py-2 px-2"></td>
+                        @if($isIntra)
+                            <td class="py-2 px-2 text-right tabular-nums">{{ number_format($invoice['cgst_total'], 2) }}</td>
+                            <td class="py-2 px-2 text-right tabular-nums">{{ number_format($invoice['sgst_total'], 2) }}</td>
+                        @else
+                            <td class="py-2 px-2 text-right tabular-nums">{{ number_format($invoice['igst_total'], 2) }}</td>
+                        @endif
+                        <td class="py-2 px-2.5 text-right tabular-nums">{{ number_format(collect($invoice['lines'])->sum('total'), 2) }}</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <!-- 4. GST Rate-Wise Summary + Grand Totals -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-stretch">
+            <!-- Left: Tax Slab Breakdown + Amount in Words -->
+            <div class="sm:col-span-7 flex flex-col justify-between gap-3">
+                @if(!empty($invoice['slabs']))
+                    <div class="border border-slate-300 rounded-lg overflow-hidden">
+                        <div class="bg-slate-100 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-700 border-b border-slate-300">
+                            GST Tax Summary ({{ $isExclusive ? 'Exclusive Pricing' : 'MRP Inclusive of GST' }})
+                        </div>
+                        <table class="w-full text-[11px] text-right">
+                            <thead class="bg-slate-50 text-slate-500 text-[10px] border-b border-slate-200">
+                                <tr>
+                                    <th class="py-1.5 px-2.5 text-left">GST Slab</th>
+                                    <th class="py-1.5 px-2.5">Taxable Value</th>
+                                    @if($isIntra)
+                                        <th class="py-1.5 px-2.5">CGST</th>
+                                        <th class="py-1.5 px-2.5">SGST</th>
+                                    @else
+                                        <th class="py-1.5 px-2.5">IGST</th>
+                                    @endif
+                                    <th class="py-1.5 px-2.5">Total Tax</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 tabular-nums">
+                                @foreach($invoice['slabs'] as $slab)
+                                    <tr>
+                                        <td class="py-1.5 px-2.5 text-left font-mono font-semibold">{{ rtrim(rtrim(number_format($slab['rate'], 2), '0'), '.') }}% GST</td>
+                                        <td class="py-1.5 px-2.5">₹{{ number_format($slab['taxable'], 2) }}</td>
+                                        @if($isIntra)
+                                            <td class="py-1.5 px-2.5">₹{{ number_format($slab['cgst'], 2) }}</td>
+                                            <td class="py-1.5 px-2.5">₹{{ number_format($slab['sgst'], 2) }}</td>
+                                        @else
+                                            <td class="py-1.5 px-2.5">₹{{ number_format($slab['igst'], 2) }}</td>
+                                        @endif
+                                        <td class="py-1.5 px-2.5 font-bold">₹{{ number_format($slab['gst'], 2) }}</td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                @endif
+
+                <div class="p-3 rounded-lg bg-slate-50 border border-slate-300">
+                    <span class="text-[10px] uppercase font-bold tracking-wider text-slate-500 block">Amount Chargeable (in Words)</span>
+                    <span class="text-xs font-bold text-slate-900">{{ $invoice['amount_in_words'] }}</span>
+                </div>
+            </div>
+
+            <!-- Right: Summary Totals -->
+            <div class="sm:col-span-5 border border-slate-300 rounded-lg p-3.5 flex flex-col justify-between bg-slate-50/70 space-y-2 text-[11px]">
+                <div class="space-y-1.5">
+                    <div class="flex justify-between text-slate-600">
+                        <span>Items Gross Subtotal</span>
+                        <span class="font-semibold text-slate-900 tabular-nums">₹{{ number_format($invoice['subtotal'], 2) }}</span>
+                    </div>
+                    @if($invoice['discount'] > 0)
+                        <div class="flex justify-between text-emerald-700 font-medium">
+                            <span>Promo Discount</span>
+                            <span class="tabular-nums">-₹{{ number_format($invoice['discount'], 2) }}</span>
+                        </div>
+                    @endif
+                    <div class="flex justify-between text-slate-600 border-t border-dashed border-slate-300 pt-1.5">
+                        <span>Total Taxable Value</span>
+                        <span class="font-semibold text-slate-900 tabular-nums">₹{{ number_format($invoice['taxable_total'], 2) }}</span>
+                    </div>
+                    @if($isIntra)
+                        <div class="flex justify-between text-slate-600">
+                            <span>CGST {{ $isExclusive ? '(Added)' : '(Incl.)' }}</span>
+                            <span class="font-semibold text-slate-900 tabular-nums">₹{{ number_format($invoice['cgst_total'], 2) }}</span>
+                        </div>
+                        <div class="flex justify-between text-slate-600">
+                            <span>SGST {{ $isExclusive ? '(Added)' : '(Incl.)' }}</span>
+                            <span class="font-semibold text-slate-900 tabular-nums">₹{{ number_format($invoice['sgst_total'], 2) }}</span>
+                        </div>
+                    @else
+                        <div class="flex justify-between text-slate-600">
+                            <span>IGST {{ $isExclusive ? '(Added)' : '(Incl.)' }}</span>
+                            <span class="font-semibold text-slate-900 tabular-nums">₹{{ number_format($invoice['igst_total'], 2) }}</span>
+                        </div>
+                    @endif
+                    <div class="flex justify-between text-slate-600">
+                        <span>Shipping &amp; Packaging</span>
+                        <span class="font-semibold text-slate-900 tabular-nums">{{ $invoice['shipping'] <= 0 ? 'FREE' : '₹' . number_format($invoice['shipping'], 2) }}</span>
+                    </div>
+                </div>
+
+                <div class="border-t-2 border-slate-900 pt-2.5 flex justify-between items-baseline">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-slate-900">Grand Total</span>
+                    <span class="text-xl font-extrabold text-[#ED1C24] tabular-nums">₹{{ number_format($invoice['grand_total'], 2) }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Declaration, Warranty & Signatory -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 pt-3 border-t border-slate-300 text-[10.5px] text-slate-600">
+            <div class="sm:col-span-8 space-y-1.5">
+                <div>
+                    <strong class="uppercase text-slate-800 block">Declaration &amp; Warranty Terms:</strong>
+                    <p>{{ $seller['terms'] }} Backed by {{ $seller['warranty_years'] }}-Year Manufacturer Replacement Warranty on manufacturing defects. We declare that this invoice shows the actual price of the goods described and that all particulars are true and correct.</p>
+                </div>
+            </div>
+            <div class="sm:col-span-4 sm:text-right flex flex-col justify-between items-start sm:items-end border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-200">
+                <div class="font-bold text-slate-900 text-[11px]">For {{ $seller['legal_name'] }}</div>
+                <div class="my-3 text-[10px] font-mono text-emerald-700 border border-emerald-300 bg-emerald-50 px-2 py-0.5 rounded">
+                    VERIFIED ELECTRONICALLY
+                </div>
+                <div class="text-[10px] text-slate-500">Authorised Signatory</div>
+            </div>
+        </div>
+
+        <div class="text-center text-[10px] text-slate-400 pt-2 border-t border-slate-200">
+            This is a computer-generated GST Tax Invoice and does not require a physical signature. Thank you for choosing {{ $seller['brand_name'] }}!
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

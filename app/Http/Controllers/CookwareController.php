@@ -532,6 +532,31 @@ class CookwareController extends Controller
     }
 
     /**
+     * Standalone Print-Ready A4 GST Tax Invoice
+     */
+    public function orderInvoice(Request $request, ?string $orderNumber = null)
+    {
+        $sessionOrder = $request->session()->get('last_order');
+        $order = null;
+
+        if ($sessionOrder && ($orderNumber === null || ($sessionOrder['order_number'] ?? '') === $orderNumber)) {
+            $order = $sessionOrder;
+        } elseif ($orderNumber && \Illuminate\Support\Facades\Auth::check()) {
+            $order = SiteConfigService::findOrder($orderNumber);
+        }
+
+        if (!$order) {
+            return redirect()->route('home');
+        }
+
+        $settings = SiteConfigService::getSettings();
+        $invoice = SiteConfigService::prepareInvoiceData($order, $settings);
+        $isAdmin = false;
+
+        return view('invoice', compact('order', 'invoice', 'settings', 'isAdmin'));
+    }
+
+    /**
      * About Us - Company Profile
      */
     public function aboutUs()

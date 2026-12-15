@@ -812,6 +812,23 @@ class AdminController extends Controller
         return redirect()->route('admin.orders')->with('success', "Order {$orderNumber} status updated to " . ucfirst($validated['status']) . '.');
     }
 
+    /**
+     * Render Printable Tax Invoice for Any Order in Admin
+     */
+    public function orderInvoice(string $orderNumber)
+    {
+        $order = SiteConfigService::findOrder($orderNumber);
+        if (!$order) {
+            return redirect()->route('admin.orders')->with('error', "Order {$orderNumber} not found.");
+        }
+
+        $settings = SiteConfigService::getSettings();
+        $invoice = SiteConfigService::prepareInvoiceData($order, $settings);
+        $isAdmin = true;
+
+        return view('invoice', compact('order', 'invoice', 'settings', 'isAdmin'));
+    }
+
     public function exportOrdersCsv()
     {
         $orders = SiteConfigService::getOrders();
@@ -886,6 +903,11 @@ class AdminController extends Controller
             'gst_default_rate' => 'required|numeric|min:0|max:100',
             'category_gst' => 'nullable|array',
             'category_gst.*' => 'nullable|numeric|min:0|max:100',
+            'company_legal_name' => 'nullable|string|max:150',
+            'company_gstin' => 'nullable|string|max:30',
+            'company_state' => 'nullable|string|max:80',
+            'company_state_code' => 'nullable|string|max:10',
+            'invoice_terms' => 'nullable|string|max:500',
         ]);
 
         $settings = SiteConfigService::getSettings();
@@ -896,11 +918,18 @@ class AdminController extends Controller
             }
         }
 
-        SiteConfigService::saveSettings([
+        $payload = [
             'gst_mode' => $validated['gst_mode'],
             'gst_default_rate' => (float) $validated['gst_default_rate'],
             'gst_category_rates' => $rates,
-        ]);
+        ];
+        foreach (['company_legal_name', 'company_gstin', 'company_state', 'company_state_code', 'invoice_terms'] as $invField) {
+            if (array_key_exists($invField, $validated) && $validated[$invField] !== null) {
+                $payload[$invField] = trim((string) $validated[$invField]);
+            }
+        }
+
+        SiteConfigService::saveSettings($payload);
 
         // Also sync saved categories file if present so categories.blade.php and storefront match
         if (\Illuminate\Support\Facades\File::exists(SiteConfigService::getCategoriesPath())) {

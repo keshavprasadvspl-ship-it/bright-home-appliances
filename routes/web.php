@@ -32,6 +32,7 @@ Route::post('/checkout', [CookwareController::class, 'processCheckout'])->name('
 Route::get('/payment/gateway', [CookwareController::class, 'paymentGateway'])->name('payment.gateway');
 Route::post('/payment/gateway/complete', [CookwareController::class, 'completePayment'])->name('payment.complete');
 Route::get('/order-confirmation', [CookwareController::class, 'orderConfirmation'])->name('order.confirmation');
+Route::get('/order-invoice/{orderNumber?}', [CookwareController::class, 'orderInvoice'])->name('order.invoice');
 
 // Catalog & Product JSON APIs
 Route::get('/api/products', [CookwareController::class, 'apiProducts'])->name('api.products');
@@ -98,6 +99,7 @@ Route::prefix('admin')->middleware(AdminAuthMiddleware::class)->group(function (
 
     // Orders, Bulk Inquiries, Contacts & Warranties CRM
     Route::get('/orders', [AdminController::class, 'orders'])->name('admin.orders');
+    Route::get('/orders/{orderNumber}/invoice', [AdminController::class, 'orderInvoice'])->name('admin.orders.invoice');
     Route::post('/orders/{orderNumber}/status', [AdminController::class, 'updateOrderStatus'])->name('admin.orders.status');
     Route::get('/orders/export', [AdminController::class, 'exportOrdersCsv'])->name('admin.orders.export');
     Route::post('/bulk-inquiries/{id}/status', [AdminController::class, 'updateBulkInquiryStatus'])->name('admin.bulk.status');

@@ -119,6 +119,11 @@ class SiteConfigService
                 'mixers' => 18,
                 'blenders' => 18,
             ],
+            'company_legal_name' => 'Bright Home Appliances',
+            'company_gstin' => '27AABCB1234F1Z5',
+            'company_state' => 'Maharashtra',
+            'company_state_code' => '27',
+            'invoice_terms' => 'Goods once sold are covered under manufacturer replacement warranty terms. Subject to Mumbai jurisdiction.',
 
             // Section 1: Hero Banner
             'banner_title' => 'BRING QUALITY TO EVERY KITCHEN.',
@@ -2866,6 +2871,228 @@ class SiteConfigService
     public static function getOrders(): array
     {
         return self::readJsonStore('orders.json', []);
+    }
+
+    public static function findOrder(string $orderNumber): ?array
+    {
+        foreach (self::getOrders() as $o) {
+            if (($o['order_number'] ?? '') === $orderNumber) {
+                return $o;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Resolve Indian HSN code for cookware/appliance line items.
+     */
+    public static function resolveHsnCode(array $item): string
+    {
+        if (!empty($item['hsn'])) {
+            return (string) $item['hsn'];
+        }
+        $haystack = strtolower((string) (($item['category'] ?? '') . ' ' . ($item['name'] ?? '') . ' ' . ($item['series'] ?? '')));
+        if (str_contains($haystack, 'mixer') || str_contains($haystack, 'blender') || str_contains($haystack, 'grinder') || str_contains($haystack, 'bullet')) {
+            return '8509';
+        }
+        if (str_contains($haystack, 'tri-ply') || str_contains($haystack, 'stainless') || str_contains($haystack, 'cooker')) {
+            return '7323';
+        }
+        return '7615';
+    }
+
+    /**
+     * Convert numeric INR amount into Indian numbering system words.
+     */
+    public static function amountInWords(float $amount): string
+    {
+        $amount = round(max(0, $amount), 2);
+        $rupees = (int) floor($amount);
+        $paise = (int) round(($amount - $rupees) * 100);
+
+        $ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+        $tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+
+        $twoDigit = static function (int $n) use ($ones, $tens): string {
+            if ($n === 0) {
+                return '';
+            }
+            if ($n < 20) {
+                return $ones[$n];
+            }
+            return trim($tens[(int) floor($n / 10)] . ($n % 10 > 0 ? ' ' . $ones[$n % 10] : ''));
+        };
+
+        $convert = static function (int $n) use ($ones, $twoDigit): string {
+            if ($n === 0) {
+                return 'Zero';
+            }
+            $parts = [];
+            if ($n >= 10000000) {
+                $parts[] = $twoDigit((int) floor($n / 10000000)) . ' Crore';
+                $n %= 10000000;
+            }
+            if ($n >= 100000) {
+                $parts[] = $twoDigit((int) floor($n / 100000)) . ' Lakh';
+                $n %= 100000;
+            }
+            if ($n >= 1000) {
+                $parts[] = $twoDigit((int) floor($n / 1000)) . ' Thousand';
+                $n %= 1000;
+            }
+            if ($n >= 100) {
+                $parts[] = $ones[(int) floor($n / 100)] . ' Hundred';
+                $n %= 100;
+            }
+            if ($n > 0) {
+                $parts[] = $twoDigit($n);
+            }
+            return trim(implode(' ', $parts));
+        };
+
+        $result = 'Rupees ' . $convert($rupees);
+        if ($paise > 0) {
+            $result .= ' and ' . $twoDigit($paise) . ' Paise';
+        }
+        return $result . ' Only';
+    }
+
+    /**
+     * Build normalized Tax Invoice dataset (line items, HSN, CGST/SGST vs IGST slabs, totals) for a given order.
+     */
+    public static function prepareInvoiceData(array $order, ?array $settings = null): array
+    {
+        $settings = $settings ?? self::getSettings();
+        $cust = $order['customer'] ?? [];
+
+        $sellerState = trim((string) ($settings['company_state'] ?? 'Maharashtra'));
+        $customerState = trim((string) ($cust['state'] ?? $sellerState));
+        $isIntraState = $sellerState !== '' && $customerState !== '' && strcasecmp($sellerState, $customerState) === 0;
+
+        $gstMode = ($order['gst_mode'] ?? ($settings['gst_mode'] ?? 'inclusive')) === 'exclusive' ? 'exclusive' : 'inclusive';
+        $subtotal = (float) ($order['subtotal'] ?? 0);
+        $discount = (float) ($order['discount'] ?? 0);
+        $netFactor = $subtotal > 0 ? max(0, ($subtotal - $discount) / $subtotal) : 1.0;
+
+        $lines = [];
+        $slabs = [];
+        $taxableSum = 0.0;
+        $gstSum = 0.0;
+        $cgstSum = 0.0;
+        $sgstSum = 0.0;
+        $igstSum = 0.0;
+
+        foreach (array_values($order['items'] ?? []) as $idx => $item) {
+            $qty = max(1, (int) ($item['quantity'] ?? 1));
+            $unitPrice = (float) ($item['price'] ?? 0);
+            $lineGross = round($unitPrice * $qty, 2);
+            $lineDiscount = round($lineGross * (1 - $netFactor), 2);
+            $lineNet = round(max(0, $lineGross - $lineDiscount), 2);
+            $rate = (float) ($item['gst_rate'] ?? ($settings['gst_default_rate'] ?? 12));
+
+            if ($gstMode === 'exclusive') {
+                $taxable = $lineNet;
+                $gst = round($taxable * ($rate / 100), 2);
+                $lineTotal = round($taxable + $gst, 2);
+            } else {
+                $taxable = $rate > 0 ? round($lineNet / (1 + ($rate / 100)), 2) : $lineNet;
+                $gst = round($lineNet - $taxable, 2);
+                $lineTotal = $lineNet;
+            }
+
+            if ($isIntraState) {
+                $cgst = round($gst / 2, 2);
+                $sgst = round($gst - $cgst, 2);
+                $igst = 0.0;
+            } else {
+                $cgst = 0.0;
+                $sgst = 0.0;
+                $igst = $gst;
+            }
+
+            $hsn = self::resolveHsnCode($item);
+
+            $lines[] = [
+                'sr' => $idx + 1,
+                'name' => $item['name'] ?? 'Bright Cookware',
+                'sku' => $item['sku'] ?? '',
+                'size' => $item['size'] ?? '',
+                'category' => $item['category'] ?? '',
+                'series' => $item['series'] ?? '',
+                'hsn' => $hsn,
+                'qty' => $qty,
+                'unit_price' => $unitPrice,
+                'gross' => $lineGross,
+                'discount' => $lineDiscount,
+                'taxable' => $taxable,
+                'gst_rate' => $rate,
+                'cgst' => $cgst,
+                'sgst' => $sgst,
+                'igst' => $igst,
+                'gst_amount' => $gst,
+                'total' => $lineTotal,
+            ];
+
+            $taxableSum = round($taxableSum + $taxable, 2);
+            $gstSum = round($gstSum + $gst, 2);
+            $cgstSum = round($cgstSum + $cgst, 2);
+            $sgstSum = round($sgstSum + $sgst, 2);
+            $igstSum = round($igstSum + $igst, 2);
+
+            $rateKey = (string) $rate;
+            if (!isset($slabs[$rateKey])) {
+                $slabs[$rateKey] = [
+                    'rate' => $rate,
+                    'taxable' => 0.0,
+                    'cgst' => 0.0,
+                    'sgst' => 0.0,
+                    'igst' => 0.0,
+                    'gst' => 0.0,
+                ];
+            }
+            $slabs[$rateKey]['taxable'] = round($slabs[$rateKey]['taxable'] + $taxable, 2);
+            $slabs[$rateKey]['cgst'] = round($slabs[$rateKey]['cgst'] + $cgst, 2);
+            $slabs[$rateKey]['sgst'] = round($slabs[$rateKey]['sgst'] + $sgst, 2);
+            $slabs[$rateKey]['igst'] = round($slabs[$rateKey]['igst'] + $igst, 2);
+            $slabs[$rateKey]['gst'] = round($slabs[$rateKey]['gst'] + $gst, 2);
+        }
+
+        ksort($slabs, SORT_NUMERIC);
+        $grandTotal = (float) ($order['total'] ?? ($taxableSum + ($gstMode === 'exclusive' ? $gstSum : 0) + (float) ($order['shipping'] ?? 0)));
+
+        return [
+            'invoice_number' => 'INV-' . ($order['order_number'] ?? date('Ymd')),
+            'seller' => [
+                'legal_name' => $settings['company_legal_name'] ?? ($settings['brand_name'] ?? 'Bright Home Appliances'),
+                'brand_name' => $settings['brand_name'] ?? 'Bright Home Appliances',
+                'gstin' => $settings['company_gstin'] ?? '27AABCB1234F1Z5',
+                'state' => $sellerState,
+                'state_code' => (string) ($settings['company_state_code'] ?? '27'),
+                'address' => $settings['address'] ?? '',
+                'phone' => $settings['phone'] ?? '',
+                'email' => $settings['email'] ?? '',
+                'logo_url' => $settings['logo_url'] ?? '/images/bright_logo.png',
+                'iso_number' => $settings['iso_number'] ?? 'ISO 9001:2015',
+                'warranty_years' => (int) ($settings['warranty_years'] ?? 5),
+                'terms' => $settings['invoice_terms'] ?? 'Goods once sold are covered under manufacturer replacement warranty terms.',
+            ],
+            'customer' => $cust,
+            'is_intra_state' => $isIntraState,
+            'place_of_supply' => $customerState ?: $sellerState,
+            'gst_mode' => $gstMode,
+            'lines' => $lines,
+            'slabs' => array_values($slabs),
+            'subtotal' => $subtotal,
+            'discount' => $discount,
+            'taxable_total' => $taxableSum,
+            'cgst_total' => $cgstSum,
+            'sgst_total' => $sgstSum,
+            'igst_total' => $igstSum,
+            'gst_total' => $gstSum,
+            'shipping' => (float) ($order['shipping'] ?? 0),
+            'grand_total' => $grandTotal,
+            'amount_in_words' => self::amountInWords($grandTotal),
+        ];
     }
 
     public static function saveOrder(array $order): array

@@ -254,6 +254,8 @@ class CookwareEnhancementTest extends TestCase
         $this->actingAs($user);
 
         $origGateways = SiteConfigService::getPaymentGateways();
+        $ordersPath = storage_path('app/orders.json');
+        $origOrdersRaw = file_exists($ordersPath) ? file_get_contents($ordersPath) : null;
 
         // Admin updates PhonePe + enables Razorpay with custom test credentials
         $this->post('/admin/payments', [
@@ -328,10 +330,36 @@ class CookwareEnhancementTest extends TestCase
         $this->get('/order-confirmation?status=success')
             ->assertStatus(200)
             ->assertSee('THANK YOU, ANAND!')
-            ->assertSee('Bright Home Appliances');
+            ->assertSee('Bright Home Appliances')
+            ->assertSee('/order-invoice/', false);
 
-        // Restore default payment gateways config
+        // Customer Tax Invoice renders clean A4 invoice with GSTIN, HSN, CGST/SGST & words
+        $lastOrder = session('last_order');
+        $this->assertNotEmpty($lastOrder['order_number'] ?? null);
+        $this->get('/order-invoice/' . $lastOrder['order_number'])
+            ->assertStatus(200)
+            ->assertSee('TAX INVOICE')
+            ->assertSee('INV-' . $lastOrder['order_number'])
+            ->assertSee('ORIGINAL FOR RECIPIENT')
+            ->assertSee('CGST')
+            ->assertSee('SGST')
+            ->assertSee('Rupees');
+
+        // Admin Orders lists Invoice button & Admin Tax Invoice route renders cleanly
+        $this->get('/admin/orders')
+            ->assertStatus(200)
+            ->assertSee('/admin/orders/' . $lastOrder['order_number'] . '/invoice', false);
+
+        $this->get('/admin/orders/' . $lastOrder['order_number'] . '/invoice')
+            ->assertStatus(200)
+            ->assertSee('TAX INVOICE')
+            ->assertSee($lastOrder['order_number']);
+
+        // Restore default payment gateways config & orders snapshot
         SiteConfigService::savePaymentGateways($origGateways);
+        if ($origOrdersRaw !== null) {
+            file_put_contents($ordersPath, $origOrdersRaw);
+        }
     }
 
     public function test_admin_redirect_login_and_dashboard_render_cleanly(): void

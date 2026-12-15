@@ -196,9 +196,9 @@
         <!-- Action Buttons -->
         <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-[#1A1715]/10">
             @if(!$isFailed)
-                <button type="button" onclick="window.print()" class="px-5 py-2.5 border border-[#1A1715]/30 rounded-xl font-khand text-base uppercase tracking-wider font-bold text-[#1A1715] hover:bg-[#EFECE0] transition-colors cursor-pointer">
+                <a href="{{ route('order.invoice', $order['order_number']) }}" target="_blank" class="px-5 py-2.5 border border-[#1A1715]/30 rounded-xl font-khand text-base uppercase tracking-wider font-bold text-[#1A1715] hover:bg-[#EFECE0] transition-colors inline-flex items-center gap-1.5">
                     🖨️ Print Tax Invoice
-                </button>
+                </a>
             @else
                 <a href="{{ route('cart.index') }}" class="px-5 py-2.5 border border-[#1A1715]/30 rounded-xl font-khand text-base uppercase tracking-wider font-bold text-[#1A1715] hover:bg-[#EFECE0] transition-colors">
                     View Shopping Bag
