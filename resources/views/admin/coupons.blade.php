@@ -1,9 +1,10 @@
 @extends('admin.layout')
 
-@section('title', 'Coupons & Shipping Manager')
-@section('page_title', 'Promo Coupons & Shipping Rules')
+@section('title', 'Coupons, Shipping & GST Manager')
+@section('page_title', 'Promo Coupons, Shipping & GST Rules')
 
 @section('content')
+<div class="space-y-6">
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
     <!-- Create Coupon & Shipping Rule -->
     <div class="space-y-6">
@@ -125,5 +126,61 @@
             </table>
         </div>
     </div>
+</div>
+
+<!-- GST Slabs & Category Rates Manager -->
+<div class="p-6 rounded-2xl bg-[#1E293B] border border-slate-800 space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+        <div>
+            <h3 class="text-base font-bold text-white">GST Tax Configuration (Category &amp; Product Rules)</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Set Non-Stick (e.g. 5%), Mixers &amp; Electronic Items (e.g. 18%), and fallback slabs. You can also override GST on any individual product.</p>
+        </div>
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+            Active Mode: {{ ucfirst($settings['gst_mode'] ?? 'inclusive') }} GST
+        </span>
+    </div>
+
+    <form action="{{ route('admin.gst.update') }}" method="POST" class="space-y-5">
+        @csrf
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">GST Pricing Mode</label>
+                <select name="gst_mode" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+                    <option value="inclusive" {{ ($settings['gst_mode'] ?? 'inclusive') === 'inclusive' ? 'selected' : '' }}>Inclusive of GST (MRP / Selling Price already includes GST — shows Tax Breakdown)</option>
+                    <option value="exclusive" {{ ($settings['gst_mode'] ?? 'inclusive') === 'exclusive' ? 'selected' : '' }}>Exclusive of GST (Adds item GST on top of subtotal at Cart &amp; Checkout)</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Default Fallback GST Rate (%)</label>
+                <input type="number" step="0.01" min="0" max="100" name="gst_default_rate" value="{{ $settings['gst_default_rate'] ?? 12 }}" required class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+            </div>
+        </div>
+
+        <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Category-Wise GST Rates (%)</div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+                @foreach(($categories ?? []) as $catItem)
+                    @if(($catItem['slug'] ?? '') !== 'induction-base')
+                        <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-800 space-y-1.5">
+                            <label class="block text-xs font-semibold text-white truncate" title="{{ $catItem['name'] }}">
+                                {{ $catItem['icon'] ?? '' }} {{ $catItem['name'] }}
+                            </label>
+                            <div class="flex items-center gap-1">
+                                <input type="number" step="0.01" min="0" max="100" name="category_gst[{{ $catItem['slug'] }}]" value="{{ $catItem['gst_rate'] ?? ($settings['gst_default_rate'] ?? 12) }}" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs font-mono text-white">
+                                <span class="text-xs text-slate-400 font-bold">%</span>
+                            </div>
+                        </div>
+                    @endif
+                @endforeach
+            </div>
+        </div>
+
+        <div class="flex items-center justify-end pt-2">
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold uppercase tracking-wider cursor-pointer shadow-lg shadow-red-600/25">
+                Save GST Configuration
+            </button>
+        </div>
+    </form>
+</div>
 </div>
 @endsection

@@ -372,7 +372,7 @@ class CookwareController extends Controller
      */
     public function checkout(Request $request)
     {
-        $cart = $request->session()->get('cart', []);
+        $cart = CartController::syncSessionCart($request);
         if (empty($cart['items'])) {
             return redirect()->route('cart.index');
         }
@@ -400,7 +400,7 @@ class CookwareController extends Controller
             'payment_method' => 'nullable|string',
         ]);
 
-        $cart = $request->session()->get('cart', []);
+        $cart = CartController::syncSessionCart($request);
         if (empty($cart['items'])) {
             return redirect()->route('cart.index');
         }
@@ -428,6 +428,10 @@ class CookwareController extends Controller
             'items' => $cart['items'],
             'subtotal' => $cart['subtotal'],
             'discount' => $cart['discount'] ?? 0,
+            'gst_mode' => $cart['gst_mode'] ?? 'inclusive',
+            'taxable_amount' => $cart['taxable_amount'] ?? $cart['subtotal'],
+            'gst_total' => $cart['gst_total'] ?? 0,
+            'gst_breakdown' => $cart['gst_breakdown'] ?? [],
             'shipping' => ($cart['shipping'] ?? 0) + $codFee,
             'total' => ($cart['total'] ?? 0) + $codFee,
             'date' => date('d M Y, h:i A'),

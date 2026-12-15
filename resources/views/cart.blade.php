@@ -31,7 +31,9 @@
             <div class="lg:col-span-7 space-y-4">
                 <div class="p-6 rounded-3xl bg-white border border-[#1A1715]/10 shadow-sm divide-y divide-[#1A1715]/10">
                     @foreach ($cart['items'] as $cartKey => $item)
-                        @php $itemKey = $item['cart_key'] ?? $cartKey; @endphp
+                        @php
+                            $itemKey = $item['cart_key'] ?? $cartKey;
+                        @endphp
                         <div class="py-6 first:pt-0 last:pb-0 flex gap-6 items-center">
                             <a href="{{ route('product.show', $item['slug']) }}" class="size-24 rounded-2xl overflow-hidden bg-[#EFECE0] shrink-0 border border-[#1A1715]/10">
                                 <img src="{{ asset($item['image']) }}" alt="{{ $item['name'] }}" class="size-full object-cover">
@@ -51,6 +53,7 @@
                                     @if(!empty($item['sku']))
                                         <span class="font-mono text-[11px] mr-1">SKU: {{ $item['sku'] }}</span>
                                     @endif
+                                    <span class="inline-block px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-mono text-[10px] font-bold mr-1">GST {{ rtrim(rtrim(number_format((float) ($item['gst_rate'] ?? 12), 2), '0'), '.') }}%</span>
                                     {{ $item['weight'] ?? '' }}
                                 </p>
 
@@ -102,7 +105,7 @@
                         @endif
                     </div>
 
-                    <div class="space-y-3 text-sm border-t border-[#1A1715]/10 pt-4">
+                    <div class="space-y-2.5 text-sm border-t border-[#1A1715]/10 pt-4">
                         <div class="flex justify-between text-[#6E685F]">
                             <span>Items Subtotal</span>
                             <span class="font-medium text-[#1A1715]">₹{{ number_format($cart['subtotal']) }}</span>
@@ -113,13 +116,30 @@
                                 <span>-₹{{ number_format($cart['discount']) }}</span>
                             </div>
                         @endif
+                        @php
+                            $isExclusiveGst = ($cart['gst_mode'] ?? 'inclusive') === 'exclusive';
+                        @endphp
+                        @if (!empty($cart['gst_breakdown']))
+                            <div class="py-1.5 border-y border-dashed border-[#1A1715]/15 space-y-1 text-xs">
+                                <div class="flex justify-between text-[#6E685F]">
+                                    <span>Taxable Value</span>
+                                    <span class="font-medium text-[#1A1715]">₹{{ number_format($cart['taxable_amount'] ?? $cart['subtotal'], 2) }}</span>
+                                </div>
+                                @foreach ($cart['gst_breakdown'] as $slab)
+                                    <div class="flex justify-between text-[#6E685F]">
+                                        <span>GST @ {{ rtrim(rtrim(number_format((float) ($slab['rate'] ?? 0), 2), '0'), '.') }}% {{ $isExclusiveGst ? '(Added)' : '(Incl.)' }}</span>
+                                        <span class="font-medium text-[#1A1715]">₹{{ number_format($slab['gst'] ?? 0, 2) }}</span>
+                                    </div>
+                                @endforeach
+                            </div>
+                        @endif
                         <div class="flex justify-between text-[#6E685F]">
                             <span>Insured Pan-India Shipping</span>
                             <span class="font-medium text-[#1A1715]">{{ $cart['shipping'] === 0 ? 'FREE' : '₹' . $cart['shipping'] }}</span>
                         </div>
                         <div class="border-t border-[#1A1715]/10 pt-4 flex justify-between items-baseline">
                             <span class="font-khand text-2xl uppercase font-bold text-[#1A1715]">Total</span>
-                            <span class="font-khand text-3xl font-bold text-[#1A1715]">₹{{ number_format($cart['total']) }}</span>
+                            <span class="font-khand text-3xl font-bold text-[#1A1715]">₹{{ number_format($cart['total'], ($isExclusiveGst && fmod((float) $cart['total'], 1.0) !== 0.0) ? 2 : 0) }}</span>
                         </div>
                     </div>
 

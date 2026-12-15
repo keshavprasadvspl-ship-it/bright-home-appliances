@@ -229,7 +229,13 @@
                         Save ₹{{ number_format(max(0, $orig - $curr)) }}
                     </span>
                 </div>
-                <p class="text-[11px] text-[#6E685F] mt-0.5">Inclusive of all taxes. Free shipping above ₹{{ $settings['free_shipping_min'] ?? 999 }}.</p>
+                @php
+                    $productGstRate = rtrim(rtrim(number_format((float) ($product['gst_rate'] ?? ($settings['gst_default_rate'] ?? 12)), 2), '0'), '.');
+                    $isExclusiveGst = ($settings['gst_mode'] ?? 'inclusive') === 'exclusive';
+                @endphp
+                <p class="text-[11px] text-[#6E685F] mt-0.5">
+                    {{ $isExclusiveGst ? ('+ ' . $productGstRate . '% GST applicable at checkout') : ('Inclusive of ' . $productGstRate . '% GST') }}. Free shipping above ₹{{ $settings['free_shipping_min'] ?? 999 }}.
+                </p>
             </div>
 
             <!-- Size / Variant Selector -->

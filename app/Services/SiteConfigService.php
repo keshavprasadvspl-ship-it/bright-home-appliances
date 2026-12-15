@@ -101,6 +101,25 @@ class SiteConfigService
             'coupon_discount' => 10,
             'warranty_years' => 5,
 
+            // GST & Tax Rules (Product & Category Specific)
+            'gst_mode' => 'inclusive', // 'inclusive' (India MRP incl. GST) | 'exclusive' (added on top at checkout)
+            'gst_default_rate' => 12,
+            'gst_category_rates' => [
+                'non-stick' => 5,
+                'tawa' => 5,
+                'frypan' => 5,
+                'kadhai' => 5,
+                'hexa' => 5,
+                'appam' => 5,
+                'toaster' => 5,
+                'hard-anodised' => 12,
+                'tri-ply' => 12,
+                'cooker' => 12,
+                'gift-set' => 12,
+                'mixers' => 18,
+                'blenders' => 18,
+            ],
+
             // Section 1: Hero Banner
             'banner_title' => 'WELCOME TO BRIGHT',
             'banner_subtitle' => 'Engineered For Healthier, Faster Indian Cooking with S.A.S Tri-Ply Cladding',
@@ -233,6 +252,9 @@ class SiteConfigService
             File::makeDirectory(dirname($path), 0755, true);
         }
         self::clearMemoryCache('settings');
+        self::clearMemoryCache('products');
+        self::clearMemoryCache('categories:0');
+        self::clearMemoryCache('categories:1');
         return File::put($path, json_encode($merged, JSON_PRETTY_PRINT)) !== false;
     }
 
@@ -1465,7 +1487,53 @@ class SiteConfigService
         $product['is_visible'] = array_key_exists('is_visible', $product) ? (bool) $product['is_visible'] : true;
         $product['show_on_home'] = array_key_exists('show_on_home', $product) ? (bool) $product['show_on_home'] : true;
 
+        $customGst = null;
+        if (array_key_exists('gst_custom_rate', $product) && $product['gst_custom_rate'] !== '' && $product['gst_custom_rate'] !== null) {
+            $customGst = (float) $product['gst_custom_rate'];
+        }
+        $product['gst_custom_rate'] = $customGst;
+        $product['gst_rate'] = self::resolveProductGstRate($product);
+
         return $product;
+    }
+
+    /**
+     * Resolve effective GST rate (%) for a product from explicit product override,
+     * category GST mapping, or electronics/non-stick rules.
+     */
+    public static function resolveProductGstRate(array $product, ?array $settings = null): float
+    {
+        if (array_key_exists('gst_custom_rate', $product) && $product['gst_custom_rate'] !== '' && $product['gst_custom_rate'] !== null) {
+            return max(0.0, min(100.0, (float) $product['gst_custom_rate']));
+        }
+
+        $settings = $settings ?? self::getSettings();
+        $catRates = $settings['gst_category_rates'] ?? [];
+        $defaultRate = (float) ($settings['gst_default_rate'] ?? 12);
+
+        $cat = strtolower((string) ($product['category'] ?? ''));
+        $sub = strtolower((string) ($product['subcategory'] ?? ''));
+
+        if ($cat !== '' && array_key_exists($cat, $catRates) && $catRates[$cat] !== '' && $catRates[$cat] !== null) {
+            return (float) $catRates[$cat];
+        }
+        if ($sub !== '' && array_key_exists($sub, $catRates) && $catRates[$sub] !== '' && $catRates[$sub] !== null) {
+            return (float) $catRates[$sub];
+        }
+
+        $text = strtolower(
+            ($product['name'] ?? '') . ' ' .
+            ($product['product_type'] ?? '') . ' ' .
+            ($product['compatibility'] ?? '')
+        );
+        if (str_contains($text, 'mixer') || str_contains($text, 'blender') || str_contains($text, '230v') || str_contains($text, 'watt') || in_array($cat, ['mixers', 'blenders'], true)) {
+            return (float) ($catRates['mixers'] ?? 18);
+        }
+        if ($cat === 'non-stick') {
+            return (float) ($catRates['non-stick'] ?? 5);
+        }
+
+        return $defaultRate;
     }
 
     /**
@@ -1975,6 +2043,10 @@ class SiteConfigService
             $defaultsBySlug[$d['slug']] = $d;
         }
 
+        $gstSettings = self::getSettings();
+        $gstCatRates = $gstSettings['gst_category_rates'] ?? [];
+        $gstDefaultRate = (float) ($gstSettings['gst_default_rate'] ?? 12);
+
         // Normalize categories and hide legacy induction-base from customer-facing nav
         $products = self::getProducts();
         foreach ($categories as &$cat) {
@@ -1991,6 +2063,13 @@ class SiteConfigService
             }
             if ($slug === 'induction-base') {
                 $cat['is_visible'] = false;
+            }
+            if (array_key_exists($slug, $gstCatRates) && $gstCatRates[$slug] !== '' && $gstCatRates[$slug] !== null) {
+                $cat['gst_rate'] = (float) $gstCatRates[$slug];
+            } elseif (!array_key_exists('gst_rate', $cat) || $cat['gst_rate'] === '' || $cat['gst_rate'] === null) {
+                $cat['gst_rate'] = in_array($slug, ['mixers', 'blenders'], true) ? 18.0 : (in_array($slug, ['non-stick', 'tawa', 'frypan', 'kadhai', 'hexa', 'appam', 'toaster'], true) ? 5.0 : $gstDefaultRate);
+            } else {
+                $cat['gst_rate'] = (float) $cat['gst_rate'];
             }
 
             $cat['product_count'] = count(array_filter($products, function ($p) use ($slug) {
@@ -2221,6 +2300,14 @@ class SiteConfigService
         }
 
         self::saveCategoriesToFile($categories);
+
+        if (array_key_exists('gst_rate', $data) && $data['gst_rate'] !== '' && $data['gst_rate'] !== null) {
+            $settings = self::getSettings();
+            $rates = $settings['gst_category_rates'] ?? [];
+            $rates[$slug] = (float) $data['gst_rate'];
+            self::saveSettings(['gst_category_rates' => $rates]);
+        }
+
         return $data;
     }
 
@@ -2245,6 +2332,7 @@ class SiteConfigService
         }
         self::clearMemoryCache('categories:0');
         self::clearMemoryCache('categories:1');
+        self::clearMemoryCache('products');
         return File::put($path, json_encode($categories, JSON_PRETTY_PRINT)) !== false;
     }
 

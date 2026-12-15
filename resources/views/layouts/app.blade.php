@@ -464,6 +464,10 @@
                     <span>Promo Discount</span>
                     <span id="cart-discount">-₹0</span>
                 </div>
+                <div id="cart-gst-row" class="hidden flex justify-between text-xs text-slate-500">
+                    <span id="cart-gst-label">GST Breakdown</span>
+                    <span id="cart-gst-total" class="font-medium text-[#1A1715]">₹0</span>
+                </div>
                 <div class="flex justify-between text-slate-600">
                     <span>Shipping</span>
                     <span id="cart-shipping" class="font-medium text-[#1A1715]">FREE</span>

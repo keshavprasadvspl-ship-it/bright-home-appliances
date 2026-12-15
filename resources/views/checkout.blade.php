@@ -77,9 +77,13 @@
                 </div>
                 
                 <div class="space-y-2.5">
-                    @php($hasDefault = collect($gateways)->contains(fn ($g) => !empty($g['is_default'])))
+                    @php
+                        $hasDefault = collect($gateways)->contains(fn ($g) => !empty($g['is_default']));
+                    @endphp
                     @foreach($gateways as $idx => $gw)
-                        @php($isChecked = !empty($gw['is_default']) || (!$hasDefault && $loop->first))
+                        @php
+                            $isChecked = !empty($gw['is_default']) || (!$hasDefault && $loop->first);
+                        @endphp
                         <label class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-[#1A1715]/15 bg-[#F8F8F4] cursor-pointer hover:border-[#ED1C24] transition-colors">
                             <div class="flex items-center gap-3 min-w-0">
                                 <input type="radio" name="payment_gateway" value="{{ $gw['key'] }}" {{ $isChecked ? 'checked' : '' }} class="accent-[#ED1C24] size-4 shrink-0">
@@ -116,7 +120,7 @@
                                 <div class="min-w-0">
                                     <span class="font-bold text-[#1A1715] block truncate">{{ $item['name'] }}</span>
                                     <span class="text-[#6E685F]">
-                                        @if(!empty($item['size'])) Size: {{ $item['size'] }} • @endif Qty: {{ $item['quantity'] }}
+                                        @if(!empty($item['size'])) Size: {{ $item['size'] }} • @endif Qty: {{ $item['quantity'] }} • GST {{ rtrim(rtrim(number_format((float) ($item['gst_rate'] ?? 12), 2), '0'), '.') }}%
                                     </span>
                                 </div>
                             </div>
@@ -136,13 +140,30 @@
                             <span>-₹{{ number_format($cart['discount']) }}</span>
                         </div>
                     @endif
+                    @php
+                        $isExclusiveGst = ($cart['gst_mode'] ?? 'inclusive') === 'exclusive';
+                    @endphp
+                    @if (!empty($cart['gst_breakdown']))
+                        <div class="py-1.5 my-1 border-y border-dashed border-[#1A1715]/15 space-y-1 text-xs">
+                            <div class="flex justify-between text-[#6E685F]">
+                                <span>Taxable Value</span>
+                                <span class="font-medium text-[#1A1715]">₹{{ number_format($cart['taxable_amount'] ?? $cart['subtotal'], 2) }}</span>
+                            </div>
+                            @foreach ($cart['gst_breakdown'] as $slab)
+                                <div class="flex justify-between text-[#6E685F]">
+                                    <span>GST @ {{ rtrim(rtrim(number_format((float) ($slab['rate'] ?? 0), 2), '0'), '.') }}% {{ $isExclusiveGst ? '(Added)' : '(Incl.)' }}</span>
+                                    <span class="font-medium text-[#1A1715]">₹{{ number_format($slab['gst'] ?? 0, 2) }}</span>
+                                </div>
+                            @endforeach
+                        </div>
+                    @endif
                     <div class="flex justify-between text-[#6E685F]">
                         <span>Pan-India Shipping</span>
                         <span class="font-medium text-[#1A1715]">{{ ($cart['shipping'] ?? 0) === 0 ? 'FREE' : '₹' . $cart['shipping'] }}</span>
                     </div>
                     <div class="border-t border-[#1A1715]/10 pt-3 flex justify-between items-baseline">
                         <span class="font-khand text-xl uppercase font-bold text-[#1A1715]">Total Payable</span>
-                        <span class="font-khand text-3xl font-bold text-[#ED1C24]">₹{{ number_format($cart['total']) }}</span>
+                        <span class="font-khand text-3xl font-bold text-[#ED1C24]">₹{{ number_format($cart['total'], ($isExclusiveGst && fmod((float) $cart['total'], 1.0) !== 0.0) ? 2 : 0) }}</span>
                     </div>
                 </div>
 

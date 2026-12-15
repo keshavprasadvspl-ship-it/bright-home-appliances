@@ -25,6 +25,7 @@
         @php
             $prodCategories = collect($products)->map(fn($item) => $item['category_name'] ?? ucfirst($item['category'] ?? ''))->filter()->unique()->sort()->values();
             $prodSeries = collect($products)->map(fn($item) => $item['series'] ?? '')->filter()->unique()->sort()->values();
+            $prodGstRates = collect($products)->map(fn($item) => (string) ($item['gst_rate'] ?? 12))->unique()->sort(SORT_NUMERIC)->values();
         @endphp
         <div class="p-4 border-b border-slate-800 bg-slate-900/40 flex flex-wrap items-center gap-2.5">
             <div class="relative flex-1 min-w-[200px]">
@@ -58,6 +59,12 @@
                 <option value="yes">Induction Ready</option>
                 <option value="no">Non-Induction</option>
             </select>
+            <select data-filter-select="gst" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+                <option value="all">All GST Slabs</option>
+                @foreach($prodGstRates as $gr)
+                    <option value="{{ $gr }}">{{ $gr }}% GST</option>
+                @endforeach
+            </select>
             <span data-filter-count class="text-[11px] font-mono px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700"></span>
             <button type="button" data-filter-reset class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 border border-slate-700 cursor-pointer">Reset</button>
         </div>
@@ -86,6 +93,7 @@
                             data-filter-stock="{{ ($p['in_stock'] ?? true) ? 'in_stock' : 'out_of_stock' }}"
                             data-filter-home="{{ $rowShowHome }}"
                             data-filter-induction="{{ !empty($p['induction_compatible']) ? 'yes' : 'no' }}"
+                            data-filter-gst="{{ (string) ($p['gst_rate'] ?? 12) }}"
                             class="hover:bg-slate-800/40 transition-colors">
                             <td class="py-3.5 px-4">
                                 <div class="flex items-center gap-3">
@@ -119,6 +127,11 @@
                                 @if(!empty($p['original_price']))
                                     <div class="text-xs text-slate-500 line-through">₹{{ number_format($p['original_price']) }}</div>
                                 @endif
+                                <div class="mt-1">
+                                    <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                                        {{ rtrim(rtrim(number_format((float) ($p['gst_rate'] ?? 12), 2), '0'), '.') }}% GST{{ ($p['gst_custom_rate'] ?? null) !== null ? ' (Custom)' : '' }}
+                                    </span>
+                                </div>
                             </td>
                             <td class="py-3.5 px-4">
                                 @php

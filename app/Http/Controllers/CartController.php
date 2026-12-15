@@ -21,6 +21,10 @@ class CartController extends Controller
             'discount' => 0,
             'coupon' => null,
             'shipping' => 0,
+            'gst_mode' => $settings['gst_mode'] ?? 'inclusive',
+            'taxable_amount' => 0,
+            'gst_total' => 0,
+            'gst_breakdown' => [],
             'total' => 0,
             'free_shipping_threshold' => $threshold,
             'free_shipping_remaining' => $threshold,
@@ -33,21 +37,50 @@ class CartController extends Controller
     }
 
     /**
-     * Recalculate cart totals
+     * Sync & return session cart with latest pricing & GST rules
+     */
+    public static function syncSessionCart(Request $request): array
+    {
+        $instance = new self();
+        $cart = $instance->getCart($request);
+        $instance->calculateCart($cart);
+        $request->session()->put('cart', $cart);
+
+        return $cart;
+    }
+
+    /**
+     * Recalculate cart totals & per-product GST breakdown
      */
     private function calculateCart(&$cart)
     {
         $settings = SiteConfigService::getSettings();
         $threshold = (int) ($settings['free_shipping_min'] ?? 999);
+        $gstMode = ($settings['gst_mode'] ?? 'inclusive') === 'exclusive' ? 'exclusive' : 'inclusive';
         $cart['free_shipping_threshold'] = $threshold;
+        $cart['gst_mode'] = $gstMode;
+
+        $productsById = [];
+        foreach (CookwareController::getProducts() as $p) {
+            if (isset($p['id'])) {
+                $productsById[(int) $p['id']] = $p;
+            }
+        }
 
         $subtotal = 0;
         $count = 0;
 
-        foreach ($cart['items'] as $item) {
+        foreach ($cart['items'] as $key => &$item) {
+            $pid = (int) ($item['id'] ?? 0);
+            if (isset($productsById[$pid])) {
+                $item['gst_rate'] = (float) ($productsById[$pid]['gst_rate'] ?? ($item['gst_rate'] ?? 12));
+            } else {
+                $item['gst_rate'] = (float) ($item['gst_rate'] ?? ($settings['gst_default_rate'] ?? 12));
+            }
             $subtotal += $item['price'] * $item['quantity'];
             $count += $item['quantity'];
         }
+        unset($item);
 
         $cart['subtotal'] = $subtotal;
         $cart['item_count'] = $count;
@@ -66,6 +99,47 @@ class CartController extends Controller
         }
         $cart['discount'] = $discount;
 
+        // Per-item GST calculation (5% Non-Stick, 18% Mixers/Electronics, etc.)
+        $netFactor = $subtotal > 0 ? max(0, ($subtotal - $discount) / $subtotal) : 1;
+        $taxableTotal = 0.0;
+        $gstTotal = 0.0;
+        $gstBreakdown = [];
+
+        foreach ($cart['items'] as &$item) {
+            $rate = (float) ($item['gst_rate'] ?? 12);
+            $lineGross = (float) $item['price'] * (int) $item['quantity'];
+            $lineNet = $lineGross * $netFactor;
+
+            if ($gstMode === 'exclusive') {
+                $lineTaxable = round($lineNet, 2);
+                $lineGst = round($lineNet * ($rate / 100), 2);
+            } else {
+                $lineTaxable = $rate > 0 ? round($lineNet / (1 + ($rate / 100)), 2) : round($lineNet, 2);
+                $lineGst = round($lineNet - $lineTaxable, 2);
+            }
+
+            $item['gst_amount'] = $lineGst;
+            $taxableTotal += $lineTaxable;
+            $gstTotal += $lineGst;
+
+            $rateKey = (string) $rate;
+            if (!isset($gstBreakdown[$rateKey])) {
+                $gstBreakdown[$rateKey] = [
+                    'rate' => $rate,
+                    'taxable' => 0.0,
+                    'gst' => 0.0,
+                ];
+            }
+            $gstBreakdown[$rateKey]['taxable'] = round($gstBreakdown[$rateKey]['taxable'] + $lineTaxable, 2);
+            $gstBreakdown[$rateKey]['gst'] = round($gstBreakdown[$rateKey]['gst'] + $lineGst, 2);
+        }
+        unset($item);
+
+        ksort($gstBreakdown, SORT_NUMERIC);
+        $cart['taxable_amount'] = round($taxableTotal, 2);
+        $cart['gst_total'] = round($gstTotal, 2);
+        $cart['gst_breakdown'] = array_values($gstBreakdown);
+
         // Shipping logic
         $remaining = max(0, $threshold - ($subtotal - $discount));
         $cart['free_shipping_remaining'] = $remaining;
@@ -76,7 +150,11 @@ class CartController extends Controller
             $cart['shipping'] = ($remaining === 0) ? 0 : 199;
         }
 
-        $cart['total'] = max(0, $subtotal - $discount + $cart['shipping']);
+        if ($gstMode === 'exclusive') {
+            $cart['total'] = round(max(0, $subtotal - $discount + $cart['gst_total'] + $cart['shipping']), 2);
+        } else {
+            $cart['total'] = max(0, $subtotal - $discount + $cart['shipping']);
+        }
     }
 
     /**
@@ -171,6 +249,7 @@ class CartController extends Controller
                 'image' => $resolvedImage,
                 'quantity' => $quantity,
                 'weight' => $resolvedWeight,
+                'gst_rate' => (float) ($product['gst_rate'] ?? 12),
             ];
         }
 

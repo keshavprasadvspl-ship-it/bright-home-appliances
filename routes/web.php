@@ -102,11 +102,12 @@ Route::prefix('admin')->middleware(AdminAuthMiddleware::class)->group(function (
     Route::post('/bulk-inquiries/{id}/status', [AdminController::class, 'updateBulkInquiryStatus'])->name('admin.bulk.status');
     Route::post('/contacts/{id}/delete', [AdminController::class, 'deleteContact'])->name('admin.contacts.delete');
 
-    // Coupons & Shipping Threshold
+    // Coupons, Shipping Threshold & GST Tax Rules
     Route::get('/coupons', [AdminController::class, 'coupons'])->name('admin.coupons');
     Route::post('/coupons', [AdminController::class, 'storeCoupon'])->name('admin.coupons.store');
     Route::post('/coupons/shipping', [AdminController::class, 'updateShippingThreshold'])->name('admin.coupons.shipping');
     Route::post('/coupons/{code}/delete', [AdminController::class, 'deleteCoupon'])->name('admin.coupons.delete');
+    Route::post('/gst', [AdminController::class, 'updateGstSettings'])->name('admin.gst.update');
 
     // Culinary Recipes
     Route::get('/recipes', [AdminController::class, 'recipes'])->name('admin.recipes');

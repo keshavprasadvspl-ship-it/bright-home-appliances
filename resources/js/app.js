@@ -463,7 +463,7 @@ function renderCart(cart) {
                 <div class="flex-1 min-w-0">
                     <p class="text-xs font-semibold tracking-wider uppercase text-[#C49746]">${item.category}${seriesText}</p>
                     <a href="/cookware/${item.slug}" class="text-sm font-bold text-[#1A1715] hover:underline line-clamp-1">${item.name}</a>
-                    <p class="text-xs text-[#6E685F] mt-0.5">${sizeBadge}${item.weight || ''}</p>
+                    <p class="text-xs text-[#6E685F] mt-0.5">${sizeBadge}${item.weight || ''}${item.gst_rate !== undefined ? ` <span class="inline-block text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 ml-1">GST ${item.gst_rate}%</span>` : ''}</p>
                     <div class="flex items-center justify-between mt-2">
                         <div class="inline-flex items-center border border-[#1A1715]/20 rounded-lg bg-[#F7F5EE]">
                             <button type="button" onclick="updateCartItem('${key}', ${item.quantity - 1})" class="px-2.5 py-0.5 text-sm hover:bg-[#1A1715]/10 rounded-l-lg transition cursor-pointer">−</button>
@@ -487,12 +487,28 @@ function renderCart(cart) {
     const subtotalEl = document.getElementById('cart-subtotal');
     const discountRow = document.getElementById('cart-discount-row');
     const discountEl = document.getElementById('cart-discount');
+    const gstRow = document.getElementById('cart-gst-row');
+    const gstLabelEl = document.getElementById('cart-gst-label');
+    const gstTotalEl = document.getElementById('cart-gst-total');
     const shippingEl = document.getElementById('cart-shipping');
     const totalEl = document.getElementById('cart-total');
 
     if (subtotalEl) subtotalEl.textContent = `₹${cart.subtotal.toLocaleString('en-IN')}`;
     if (shippingEl) shippingEl.textContent = cart.shipping === 0 ? 'FREE' : `₹${cart.shipping}`;
-    if (totalEl) totalEl.textContent = `₹${cart.total.toLocaleString('en-IN')}`;
+    if (totalEl) totalEl.textContent = `₹${Number(cart.total || 0).toLocaleString('en-IN')}`;
+
+    if (gstRow && gstLabelEl && gstTotalEl) {
+        const slabs = Array.isArray(cart.gst_breakdown) ? cart.gst_breakdown : [];
+        if (slabs.length > 0 && Number(cart.gst_total || 0) > 0) {
+            gstRow.classList.remove('hidden');
+            const slabStr = slabs.map(s => `${s.rate}%`).join(' + ');
+            const modeTag = cart.gst_mode === 'exclusive' ? 'Added' : 'Incl.';
+            gstLabelEl.textContent = `GST (${slabStr} ${modeTag})`;
+            gstTotalEl.textContent = `₹${Number(cart.gst_total).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        } else {
+            gstRow.classList.add('hidden');
+        }
+    }
 
     if (discountRow && discountEl) {
         if (cart.discount > 0) {

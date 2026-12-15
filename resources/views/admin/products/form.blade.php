@@ -117,7 +117,7 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-4">
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Base SKU</label>
                             <input type="text" name="sku" value="{{ old('sku', $product['sku'] ?? '') }}" placeholder="e.g. BHA-TP-001" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white font-mono text-xs focus:ring-2 focus:ring-red-500 outline-none">
@@ -129,6 +129,22 @@
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Original / MRP (₹)</label>
                             <input type="number" step="1" name="original_price" value="{{ old('original_price', $product['original_price'] ?? 3200) }}" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-400 text-sm focus:ring-2 focus:ring-red-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">GST Rate (%)</label>
+                            @php
+                                $customGstVal = old('gst_rate', $product['gst_custom_rate'] ?? '');
+                                $resolvedGstHint = $product['gst_rate'] ?? null;
+                            @endphp
+                            <input type="number" step="0.01" min="0" max="100" list="gst-slab-presets" name="gst_rate" value="{{ $customGstVal }}" placeholder="Auto{{ $resolvedGstHint !== null ? ' (' . $resolvedGstHint . '%)' : ' (Cat.)' }}" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-amber-300 font-mono text-sm focus:ring-2 focus:ring-red-500 outline-none">
+                            <datalist id="gst-slab-presets">
+                                <option value="0">0% GST (Exempt)</option>
+                                <option value="5">5% GST (Non-Stick Cookware)</option>
+                                <option value="12">12% GST (Standard Cookware)</option>
+                                <option value="18">18% GST (Mixers &amp; Electronics)</option>
+                                <option value="28">28% GST</option>
+                            </datalist>
+                            <span class="block text-[10px] text-slate-400 mt-1">Leave blank to auto-use Category GST (5% Non-Stick / 18% Mixers).</span>
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Badge (Optional)</label>

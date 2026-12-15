@@ -136,6 +136,7 @@
                                     Qty: {{ $item['quantity'] ?? 1 }}
                                     @if(!empty($item['size'])) • {{ $item['size'] }} @endif
                                     @if(!empty($item['weight'])) • {{ $item['weight'] }} @endif
+                                    • GST {{ rtrim(rtrim(number_format((float) ($item['gst_rate'] ?? 12), 2), '0'), '.') }}%
                                 </span>
                             </div>
                         </div>
@@ -154,6 +155,23 @@
                     <div class="flex justify-between text-emerald-700 font-medium">
                         <span>Promo Discount</span>
                         <span>-₹{{ number_format($order['discount']) }}</span>
+                    </div>
+                @endif
+                @php
+                    $orderExclusiveGst = ($order['gst_mode'] ?? 'inclusive') === 'exclusive';
+                @endphp
+                @if (!empty($order['gst_breakdown']))
+                    <div class="py-1.5 my-1 border-y border-dashed border-[#1A1715]/15 space-y-1">
+                        <div class="flex justify-between text-[#6E685F]">
+                            <span>Taxable Value</span>
+                            <span class="font-medium text-[#1A1715]">₹{{ number_format($order['taxable_amount'] ?? ($order['subtotal'] ?? 0), 2) }}</span>
+                        </div>
+                        @foreach ($order['gst_breakdown'] as $slab)
+                            <div class="flex justify-between text-[#6E685F]">
+                                <span>GST @ {{ rtrim(rtrim(number_format((float) ($slab['rate'] ?? 0), 2), '0'), '.') }}% {{ $orderExclusiveGst ? '(Added)' : '(Incl.)' }}</span>
+                                <span class="font-medium text-[#1A1715]">₹{{ number_format($slab['gst'] ?? 0, 2) }}</span>
+                            </div>
+                        @endforeach
                     </div>
                 @endif
                 <div class="flex justify-between text-[#6E685F]">

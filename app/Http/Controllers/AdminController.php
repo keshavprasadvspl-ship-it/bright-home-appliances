@@ -122,6 +122,7 @@ class AdminController extends Controller
             'badge' => 'nullable|string|max:50',
             'description' => 'nullable|string|max:300',
             'parent_slug' => 'nullable|string|max:100',
+            'gst_rate' => 'nullable|numeric|min:0|max:100',
         ]);
 
         if (empty($validated['slug'])) {
@@ -129,6 +130,11 @@ class AdminController extends Controller
         }
         $validated['parent_slug'] = !empty($validated['parent_slug']) ? $validated['parent_slug'] : null;
         $validated['is_visible'] = $request->has('is_visible');
+        if ($request->filled('gst_rate')) {
+            $validated['gst_rate'] = (float) $validated['gst_rate'];
+        } else {
+            unset($validated['gst_rate']);
+        }
 
         SiteConfigService::saveCategory($validated);
 
@@ -553,6 +559,7 @@ class AdminController extends Controller
             'material' => 'nullable|string|max:100',
             'price' => 'required|numeric|min:0',
             'original_price' => 'nullable|numeric|min:0',
+            'gst_rate' => 'nullable|numeric|min:0|max:100',
             'badge' => 'nullable|string|max:50',
             'accent_tag' => 'nullable|string|max:50',
             'image' => 'nullable|string|max:255',
@@ -727,6 +734,7 @@ class AdminController extends Controller
             'material' => $validated['material'] ?? 'Stainless Steel',
             'price' => (float) $validated['price'],
             'original_price' => (float) ($validated['original_price'] ?: $validated['price'] * 1.25),
+            'gst_custom_rate' => $request->filled('gst_rate') ? (float) $validated['gst_rate'] : null,
             'badge' => $validated['badge'] ?? '',
             'accent_color' => '#ED1C24',
             'accent_tag' => $validated['accent_tag'] ?? 'Authentic Quality',
@@ -787,7 +795,7 @@ class AdminController extends Controller
 
         $callback = function () use ($orders) {
             $out = fopen('php://output', 'w');
-            fputcsv($out, ['Order Number', 'Date', 'Customer Name', 'Email', 'Phone', 'City', 'State', 'Payment Method', 'Subtotal', 'Discount', 'Shipping', 'Total', 'Status', 'Items']);
+            fputcsv($out, ['Order Number', 'Date', 'Customer Name', 'Email', 'Phone', 'City', 'State', 'Payment Method', 'Subtotal', 'Taxable Amount', 'GST Total', 'Discount', 'Shipping', 'Total', 'Status', 'Items']);
             foreach ($orders as $order) {
                 $cust = $order['customer'] ?? [];
                 $items = collect($order['items'] ?? [])->map(fn ($i) => ($i['name'] ?? 'Item') . ' x' . ($i['quantity'] ?? 1))->implode('; ');
@@ -801,6 +809,8 @@ class AdminController extends Controller
                     $cust['state'] ?? '',
                     $order['payment_method'] ?? '',
                     $order['subtotal'] ?? 0,
+                    $order['taxable_amount'] ?? ($order['subtotal'] ?? 0),
+                    $order['gst_total'] ?? 0,
                     $order['discount'] ?? 0,
                     $order['shipping'] ?? 0,
                     $order['total'] ?? 0,
@@ -838,7 +848,47 @@ class AdminController extends Controller
     {
         $coupons = SiteConfigService::getCoupons();
         $settings = SiteConfigService::getSettings();
-        return view('admin.coupons', compact('coupons', 'settings'));
+        $categories = SiteConfigService::getCategories(false);
+        return view('admin.coupons', compact('coupons', 'settings', 'categories'));
+    }
+
+    public function updateGstSettings(Request $request)
+    {
+        $validated = $request->validate([
+            'gst_mode' => 'required|string|in:inclusive,exclusive',
+            'gst_default_rate' => 'required|numeric|min:0|max:100',
+            'category_gst' => 'nullable|array',
+            'category_gst.*' => 'nullable|numeric|min:0|max:100',
+        ]);
+
+        $settings = SiteConfigService::getSettings();
+        $rates = $settings['gst_category_rates'] ?? [];
+        foreach (($validated['category_gst'] ?? []) as $slug => $rateVal) {
+            if ($rateVal !== null && $rateVal !== '') {
+                $rates[(string) $slug] = (float) $rateVal;
+            }
+        }
+
+        SiteConfigService::saveSettings([
+            'gst_mode' => $validated['gst_mode'],
+            'gst_default_rate' => (float) $validated['gst_default_rate'],
+            'gst_category_rates' => $rates,
+        ]);
+
+        // Also sync saved categories file if present so categories.blade.php and storefront match
+        if (\Illuminate\Support\Facades\File::exists(SiteConfigService::getCategoriesPath())) {
+            $cats = SiteConfigService::getCategories(false);
+            foreach ($cats as &$c) {
+                $cSlug = $c['slug'] ?? '';
+                if (isset($rates[$cSlug])) {
+                    $c['gst_rate'] = (float) $rates[$cSlug];
+                }
+            }
+            unset($c);
+            SiteConfigService::saveCategoriesToFile($cats);
+        }
+
+        return redirect()->route('admin.coupons')->with('success', 'GST tax slabs and category rates updated across storefront & checkout!');
     }
 
     public function storeCoupon(Request $request)

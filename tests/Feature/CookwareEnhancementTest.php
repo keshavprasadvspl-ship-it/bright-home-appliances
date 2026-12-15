@@ -200,7 +200,7 @@ class CookwareEnhancementTest extends TestCase
 
         // New Admin views render cleanly
         $this->get('/admin/orders')->assertStatus(200)->assertSee('Customer Orders');
-        $this->get('/admin/coupons')->assertStatus(200)->assertSee('Promo Coupons & Shipping Rules');
+        $this->get('/admin/coupons')->assertStatus(200)->assertSee('Promo Coupons, Shipping & GST Rules');
         $this->get('/admin/recipes')->assertStatus(200)->assertSee('Culinary Recipes & Guides Manager');
         $this->get('/admin/media')->assertStatus(200)->assertSee('Image & Media Asset Library');
         $this->get('/admin/deploy')->assertStatus(200)->assertSee('Git Deploy, Cache & Backup Center');
@@ -433,6 +433,69 @@ class CookwareEnhancementTest extends TestCase
             $response = $this->get($uri);
             $this->assertNotEquals(404, $response->getStatusCode(), "Admin route {$uri} returned 404");
             $this->assertEquals(200, $response->getStatusCode(), "Admin route {$uri} failed");
+        }
+    }
+
+    public function test_product_specific_gst_rates_and_admin_configuration(): void
+    {
+        $origSettings = SiteConfigService::getSettings();
+        $origCatsExisted = file_exists(SiteConfigService::getCategoriesPath());
+        $origCats = $origCatsExisted ? file_get_contents(SiteConfigService::getCategoriesPath()) : null;
+
+        // Verify Non-Stick defaults to 5% GST and Mixer Grinder defaults to 18% GST
+        $nonStick = SiteConfigService::findProduct(2);
+        $mixer = SiteConfigService::findProduct(23);
+        $this->assertEquals(5.0, (float) $nonStick['gst_rate']);
+        $this->assertEquals(18.0, (float) $mixer['gst_rate']);
+
+        // Product pages display respective GST rates
+        $this->get('/cookware/' . $nonStick['slug'])->assertStatus(200)->assertSee('5% GST');
+        $this->get('/cookware/' . $mixer['slug'])->assertStatus(200)->assertSee('18% GST');
+
+        // Mixed cart computes separate 5% & 18% GST breakdown slabs cleanly
+        $this->postJson('/api/cart/add', ['product_id' => 2, 'quantity' => 1])->assertStatus(200);
+        $mixerAdd = $this->postJson('/api/cart/add', ['product_id' => 23, 'quantity' => 1])->assertStatus(200);
+        $cart = $mixerAdd->json('cart');
+
+        $this->assertEquals('inclusive', $cart['gst_mode']);
+        $this->assertCount(2, $cart['gst_breakdown']);
+        $this->assertEquals(5, $cart['gst_breakdown'][0]['rate']);
+        $this->assertEquals(18, $cart['gst_breakdown'][1]['rate']);
+
+        $this->get('/cart')->assertStatus(200)->assertSee('GST @ 5%')->assertSee('GST @ 18%');
+        $this->get('/checkout')->assertStatus(200)->assertSee('GST @ 5%')->assertSee('GST @ 18%');
+
+        // Admin panel GST settings page renders & updates exclusive mode + category rate
+        $user = new \App\Models\User([
+            'name' => 'Test Admin',
+            'email' => 'admin@brighthome.in',
+        ]);
+        $this->actingAs($user);
+
+        $this->get('/admin/coupons')->assertStatus(200)->assertSee('GST Tax Configuration');
+
+        $this->post('/admin/gst', [
+            'gst_mode' => 'exclusive',
+            'gst_default_rate' => 12,
+            'category_gst' => [
+                'non-stick' => 5,
+                'mixers' => 18,
+            ],
+        ])->assertRedirect('/admin/coupons');
+
+        // Exclusive GST adds gst_total on top of subtotal + shipping
+        $synced = $this->getJson('/api/cart')->assertStatus(200)->json('cart');
+        $this->assertEquals('exclusive', $synced['gst_mode']);
+        $this->assertEquals(
+            round($synced['subtotal'] - $synced['discount'] + $synced['gst_total'] + $synced['shipping'], 2),
+            $synced['total']
+        );
+
+        // Restore original settings & categories file
+        SiteConfigService::saveSettings($origSettings);
+        if ($origCatsExisted && $origCats !== null) {
+            file_put_contents(SiteConfigService::getCategoriesPath(), $origCats);
+            SiteConfigService::clearMemoryCache();
         }
     }
 }

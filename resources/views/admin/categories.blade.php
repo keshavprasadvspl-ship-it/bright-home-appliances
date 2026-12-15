@@ -49,6 +49,7 @@
                         <th class="py-3 px-6">Category</th>
                         <th class="py-3 px-6">Slug / Parent</th>
                         <th class="py-3 px-6">Visibility</th>
+                        <th class="py-3 px-6">GST %</th>
                         <th class="py-3 px-6">Badge Tag</th>
                         <th class="py-3 px-6 text-center">Products</th>
                         <th class="py-3 px-6 text-right">Actions</th>
@@ -80,6 +81,11 @@
                                     <span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700 font-semibold">Hidden</span>
                                 @endif
                             </td>
+                            <td class="py-4 px-6 text-xs">
+                                <span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30 font-mono font-bold">
+                                    {{ rtrim(rtrim(number_format((float) ($cat['gst_rate'] ?? 12), 2), '0'), '.') }}%
+                                </span>
+                            </td>
                             <td class="py-4 px-6">
                                 @if (!empty($cat['badge']))
                                     <span class="px-2.5 py-1 rounded-md text-[11px] font-bold text-white bg-red-600/80 shadow-xs">
@@ -110,7 +116,7 @@
                         </tr>
                     @endforeach
                     <tr data-filter-empty class="hidden">
-                        <td colspan="6" class="py-8 text-center text-xs text-slate-400">No categories match your search/filter.</td>
+                        <td colspan="7" class="py-8 text-center text-xs text-slate-400">No categories match your search/filter.</td>
                     </tr>
                 </tbody>
             </table>
@@ -149,7 +155,7 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-5">
                 <div>
                     <label class="block text-xs font-semibold uppercase text-slate-300 mb-1.5">Parent Category (Nested)</label>
                     <select id="cat-parent" name="parent_slug" class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white focus:outline-none focus:border-red-500">
@@ -158,6 +164,11 @@
                             <option value="{{ $pCat['slug'] }}">{{ $pCat['name'] }} ({{ $pCat['slug'] }})</option>
                         @endforeach
                     </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-300 mb-1.5">GST Rate (%)</label>
+                    <input type="number" step="0.01" min="0" max="100" id="cat-gst" name="gst_rate" value="12" placeholder="e.g. 5 or 18" class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm font-mono text-white placeholder-slate-500 focus:outline-none focus:border-red-500">
                 </div>
 
                 <div>
@@ -305,6 +316,7 @@
         document.getElementById('cat-badge').value = cat.badge || '';
         document.getElementById('cat-desc').value = cat.description || '';
         document.getElementById('cat-parent').value = cat.parent_slug || '';
+        document.getElementById('cat-gst').value = cat.gst_rate !== undefined && cat.gst_rate !== null ? cat.gst_rate : 12;
         document.getElementById('cat-visible').checked = cat.is_visible !== false;
         document.getElementById('form-heading').textContent = 'Edit Category: ' + (cat.name || '');
         document.getElementById('cat-submit-btn').textContent = 'Update Category';
@@ -319,6 +331,7 @@
         document.getElementById('cat-badge').value = '';
         document.getElementById('cat-desc').value = '';
         document.getElementById('cat-parent').value = '';
+        document.getElementById('cat-gst').value = 12;
         document.getElementById('cat-visible').checked = true;
         document.getElementById('form-heading').textContent = 'Create New Category';
         document.getElementById('cat-submit-btn').textContent = 'Save Category';
