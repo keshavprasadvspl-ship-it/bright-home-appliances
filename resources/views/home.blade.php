@@ -8,7 +8,7 @@
     <!-- PALMO-AUTHENTIC 3D UTENSIL SEQUENCE (Continuous sticky scrollytelling)      -->
     <!-- Encompasses Hero -> Benefits Orbit -> 3D Cutaway Metallurgy Dissection   -->
     <!-- ========================================================================= -->
-    <div id="utensil-sequence" class="relative w-full z-10">
+    <div id="utensil-sequence" class="relative w-full z-10" style="background-color: var(--bg-ivory, #F7F5F0);">
         
         <!-- Pinned Utensil 3D WebGL Canvas Stage (Sticky Top 0 across sequence sections; NO negative margin on sticky box) -->
         <div id="utensil-canvas-pin" class="sticky top-0 left-0 w-full h-screen z-2 pointer-events-none flex items-center justify-center overflow-hidden">
@@ -55,13 +55,13 @@
         <!-- Scroll Content Track (Negative top margin overlaps the sticky canvas without shrinking sticky's own margin-box!) -->
         <div class="relative w-full pointer-events-auto z-10" style="margin-top: -100vh;">
             
-            <!-- SECTION 1: HERO (Warm Ivory Backdrop #F7F5F0) -->
-            <section id="Hero" class="min-h-[calc(100vh-92px)] w-full px-3 sm:px-4 md:px-5 flex flex-col justify-between py-4 md:py-6 relative max-w-[1320px] mx-auto" style="background: radial-gradient(circle at 68% 45%, rgba(247,245,240,0.85) 0%, rgba(247,245,240,0.45) 60%, transparent 100%);">
+            <!-- SECTION 1: HERO (Transparent over z-2 WebGL canvas so 3D object has zero white veil) -->
+            <section id="Hero" class="min-h-[calc(100vh-100px)] w-full px-3 sm:px-4 md:px-5 bg-transparent flex flex-col justify-between py-2.5 md:py-4 relative max-w-[1320px] mx-auto">
 
                 <!-- Interactive 360° Drag Hitbox over 3D Cookware Stage -->
                 <div id="hero-3d-drag-zone"
                      title="Drag horizontally or vertically to rotate 3D cookware 360°"
-                     class="absolute inset-x-0 md:left-[44%] top-4 bottom-24 z-5 cursor-grab active:cursor-grabbing select-none"
+                     class="absolute inset-x-0 md:left-[44%] top-4 bottom-20 z-5 cursor-grab active:cursor-grabbing select-none"
                      style="touch-action: pan-y;"></div>
 
                 @php
@@ -69,8 +69,8 @@
                     $activeModelKey = $defaultModelKey ?? ($featuredProd['model_key'] ?? 'frypan');
                 @endphp
 
-                <div class="relative z-10 max-w-xl pt-1 md:pt-2">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F7F5F0] border border-[#C4A16A]/50 text-[11px] font-bold uppercase tracking-wider text-[#252525] mb-3 shadow-xs">
+                <div class="relative z-10 max-w-xl pt-0.5 md:pt-1">
+                    <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-white/95 border border-[#C4A16A]/50 text-[10.5px] font-bold uppercase tracking-wider text-[#252525] mb-2 shadow-xs">
                         <span class="size-1.5 rounded-full bg-[#E4000F] animate-ping"></span>
                         <span>Be Right Buy Bright</span>
                         @if(!empty($featuredProd['series']))
@@ -79,16 +79,16 @@
                         @endif
                     </div>
 
-                    <h1 class="text-3xl sm:text-4xl lg:text-[44px] font-bold leading-[1.08] tracking-tight text-[#252525]">
+                    <h1 class="text-2xl sm:text-3xl lg:text-[38px] font-bold leading-[1.08] tracking-tight text-[#252525]">
                         {{ $settings['banner_title'] ?? 'Bring Quality to Every Kitchen.' }}
-                        <span class="block text-xl sm:text-2xl lg:text-[28px] font-extrabold text-[#E4000F] mt-1.5">{{ $featuredProd['name'] ?? 'S.A.S Tri-Ply Cookware' }}</span>
+                        <span class="block text-lg sm:text-xl lg:text-[23px] font-extrabold text-[#E4000F] mt-1">{{ $featuredProd['name'] ?? 'S.A.S Tri-Ply Cookware' }}</span>
                     </h1>
 
-                    <p class="mt-2.5 text-sm sm:text-base text-[#686868] leading-relaxed max-w-lg">
+                    <p class="mt-2 text-xs sm:text-sm text-[#686868] leading-snug max-w-lg">
                         {{ $featuredProd['subtitle'] ?? ($settings['banner_subtitle'] ?? 'Quality Cookware. Thoughtful Design. Better Everyday Living.') }}
                     </p>
 
-                    <div class="mt-3 space-y-1 font-medium text-xs sm:text-sm text-[#252525]">
+                    <div class="mt-2.5 space-y-0.5 font-medium text-xs sm:text-[13px] text-[#252525]">
                         <div class="flex items-center gap-2">
                             <span class="text-[#E4000F] font-bold">✓</span>
                             <span>{{ $settings['hero_bullet_1'] ?? 'Food Grade SS 304 cooking surface — 100% reaction-free' }}</span>
@@ -104,26 +104,26 @@
                     </div>
 
                     <!-- Category Quick Pills -->
-                    <div class="mt-3.5 flex flex-wrap items-center gap-1.5">
-                        <a href="{{ route('catalog', ['category' => 'non-stick']) }}" class="px-3 py-1 rounded-full bg-white hover:bg-[#E4000F] hover:text-white text-[#252525] text-[11px] font-bold uppercase tracking-wider border border-[#252525]/10 shadow-xs transition-all">Non-Stick</a>
-                        <a href="{{ route('catalog', ['category' => 'hard-anodised']) }}" class="px-3 py-1 rounded-full bg-white hover:bg-[#E4000F] hover:text-white text-[#252525] text-[11px] font-bold uppercase tracking-wider border border-[#252525]/10 shadow-xs transition-all">Hard Anodised</a>
-                        <a href="{{ route('catalog', ['category' => 'tri-ply']) }}" class="px-3 py-1 rounded-full bg-white hover:bg-[#E4000F] hover:text-white text-[#252525] text-[11px] font-bold uppercase tracking-wider border border-[#252525]/10 shadow-xs transition-all">S.A.S Tri-Ply</a>
+                    <div class="mt-3 flex flex-wrap items-center gap-1.5">
+                        <a href="{{ route('catalog', ['category' => 'non-stick']) }}" class="px-3 py-1 rounded-full bg-white hover:bg-[#E4000F] hover:text-white text-[#252525] text-[10.5px] font-bold uppercase tracking-wider border border-[#252525]/10 shadow-xs transition-all">Non-Stick</a>
+                        <a href="{{ route('catalog', ['category' => 'hard-anodised']) }}" class="px-3 py-1 rounded-full bg-white hover:bg-[#E4000F] hover:text-white text-[#252525] text-[10.5px] font-bold uppercase tracking-wider border border-[#252525]/10 shadow-xs transition-all">Hard Anodised</a>
+                        <a href="{{ route('catalog', ['category' => 'tri-ply']) }}" class="px-3 py-1 rounded-full bg-white hover:bg-[#E4000F] hover:text-white text-[#252525] text-[10.5px] font-bold uppercase tracking-wider border border-[#252525]/10 shadow-xs transition-all">S.A.S Tri-Ply</a>
                     </div>
                 </div>
 
                 <!-- Hero Bottom Details & CTAs -->
-                <div class="relative z-10 flex flex-col md:flex-row items-start md:items-end justify-between gap-4 pt-4 border-t border-[#252525]/10 mt-auto">
-                    <div class="max-w-md">
-                        <p class="text-xs text-[#686868] leading-relaxed">
+                <div class="relative z-10 flex flex-col md:flex-row items-start md:items-end justify-between gap-3 pt-3 border-t border-[#252525]/10 mt-auto">
+                    <div class="max-w-xl">
+                        <p class="text-[11px] sm:text-xs text-[#686868] leading-snug">
                             Quality Cookware. Thoughtful Design. Better Everyday Living. Backed by a 5-year manufacturer replacement warranty.
                         </p>
-                        <div class="mt-3 flex flex-wrap items-center gap-2.5">
-                            <a href="{{ route('catalog') }}" class="px-5 py-2.5 min-h-[44px] rounded-lg bg-[#E4000F] hover:bg-red-700 text-white font-semibold text-sm transition-all shadow-sm flex items-center gap-2 active:scale-95">
+                        <div class="mt-2 flex flex-wrap items-center gap-2">
+                            <a href="{{ route('catalog') }}" class="px-4 py-2 min-h-[40px] rounded-lg bg-[#E4000F] hover:bg-red-700 text-white font-semibold text-xs sm:text-sm transition-all shadow-sm flex items-center gap-1.5 active:scale-95 whitespace-nowrap">
                                 <span>SHOP ALL PRODUCTS</span>
-                                <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                                <svg class="size-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                             </a>
-                            <a href="{{ $featuredProd ? route('product.show', $featuredProd['slug']) : route('catalog') }}" class="px-4 py-2.5 min-h-[44px] rounded-lg bg-[#252525] hover:bg-black text-white font-medium text-xs sm:text-sm transition-colors flex items-center gap-1.5 shadow-xs">
-                                <span>Explore {{ $featuredProd['name'] ?? 'Featured' }}</span>
+                            <a href="{{ $featuredProd ? route('product.show', $featuredProd['slug']) : route('catalog') }}" class="px-4 py-2 min-h-[40px] rounded-lg bg-[#252525] hover:bg-black text-white font-medium text-xs transition-colors flex items-center gap-1.5 shadow-xs whitespace-nowrap">
+                                <span>Explore {{ \Illuminate\Support\Str::limit($featuredProd['name'] ?? 'Featured', 32) }}</span>
                             </a>
                         </div>
                     </div>

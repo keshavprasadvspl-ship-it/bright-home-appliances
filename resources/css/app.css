@@ -25,6 +25,7 @@
 
     [data-theme="night"] {
         --bg-main: #0D0C0B;
+        --bg-ivory: #13110F;
         --bg-warm: #1A1816;
         --bg-card: #161412;
         --bg-header: rgba(18, 16, 14, 0.92);
@@ -39,6 +40,7 @@
 
     [data-theme="bright"] {
         --bg-main: #FFFBF2;
+        --bg-ivory: #FEF6E4;
         --bg-warm: #FEF0D5;
         --bg-card: #FFFFFF;
         --bg-header: rgba(255, 251, 242, 0.94);
@@ -53,6 +55,7 @@
 
     [data-theme="light"] {
         --bg-main: #FFFFFF;
+        --bg-ivory: #F8FAFC;
         --bg-warm: #F1F5F9;
         --bg-card: #F8FAFC;
         --bg-header: rgba(255, 255, 255, 0.95);

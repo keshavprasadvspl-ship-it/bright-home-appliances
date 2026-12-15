@@ -176,10 +176,7 @@
                         <path d="M8 7.5l4-4" stroke-width="1.6"/>
                     </svg>
                 </span>
-                <div class="flex items-center gap-1.5">
-                    <img src="{{ asset($settings['logo_url'] ?? '/images/bright_logo.png') }}" alt="{{ $settings['brand_name'] ?? 'Bright Home' }}" class="h-7 md:h-8 w-auto object-contain group-hover:scale-105 transition-transform duration-300">
-                    <span class="text-[10px] font-bold text-[#686868] -mt-3">®</span>
-                </div>
+                <img src="{{ asset($settings['logo_url'] ?? '/images/bright_logo.png') }}" alt="{{ $settings['brand_name'] ?? 'Bright Home' }}" class="h-7 md:h-8 w-auto object-contain group-hover:scale-105 transition-transform duration-300">
             </a>
 
             <!-- Desktop Navigation Links (Consolidated: Home | Cookware | Cookers | Appliances | Collections | About Us | Contact) -->
