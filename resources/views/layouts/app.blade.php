@@ -521,10 +521,15 @@
                 </div>
             </div>
 
-            <a href="{{ route('cart.index') }}" class="w-full py-3.5 bg-[#ED1C24] hover:bg-red-700 text-white font-heading text-xl uppercase tracking-wider font-bold rounded-xl flex items-center justify-center gap-2 transition-all duration-300 shadow-lg active:scale-98">
-                <span>Proceed to Checkout</span>
-                <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-            </a>
+            <div class="grid grid-cols-1 gap-2">
+                <a href="{{ route('checkout') }}" class="w-full py-3.5 bg-[#ED1C24] hover:bg-red-700 text-white font-heading text-xl uppercase tracking-wider font-bold rounded-xl flex items-center justify-center gap-2 transition-all duration-300 shadow-lg active:scale-98">
+                    <span>Proceed to Checkout</span>
+                    <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+                <a href="{{ route('cart.index') }}" class="w-full py-2 text-center text-xs font-bold uppercase tracking-wider text-slate-600 hover:text-[#ED1C24] transition-colors">
+                    View Full Shopping Bag
+                </a>
+            </div>
             <p class="text-[11px] text-center text-slate-500">🔒 100% Genuine Bright Home Cookware • 5-Year Replacement Warranty</p>
         </div>
     </aside>

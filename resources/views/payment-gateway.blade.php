@@ -23,8 +23,12 @@
                 </div>
             </div>
             <div class="text-right">
+                @php
+                    $orderTotal = (float) ($order['total'] ?? 0);
+                    $totalDecimals = fmod($orderTotal, 1.0) !== 0.0 ? 2 : 0;
+                @endphp
                 <span class="text-[10px] uppercase tracking-wider opacity-80 block">Amount Payable</span>
-                <span class="font-khand text-3xl font-bold">₹{{ number_format($order['total'] ?? 0) }}</span>
+                <span class="font-khand text-3xl font-bold">₹{{ number_format($orderTotal, $totalDecimals) }}</span>
             </div>
         </div>
 
@@ -69,7 +73,7 @@
                         You are in <strong>{{ $modeLabel }}</strong> mode. Choose an outcome below to test the animated Order Success or Payment Failed flow for <strong>{{ $order['customer']['first_name'] ?? 'Customer' }}</strong>.
                     </p>
                     <div class="text-[11px] font-mono text-slate-500">
-                        Paying: <strong>₹{{ number_format($order['total']) }}</strong> • {{ count($order['items'] ?? []) }} item(s)
+                        Paying: <strong>₹{{ number_format($orderTotal, $totalDecimals) }}</strong> • {{ count($order['items'] ?? []) }} item(s)
                     </div>
                 </div>
             </div>

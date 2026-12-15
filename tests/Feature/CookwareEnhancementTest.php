@@ -148,10 +148,13 @@ class CookwareEnhancementTest extends TestCase
         $cartKey = $product['id'] . ':' . $secondVariant['id'];
         $this->assertEquals('5.0 Litre Capacity', $cart['items'][$cartKey]['size']);
 
-        // Cart page renders selected variant size & SKU
+        // Cart page renders selected variant size & SKU and links straight to /checkout (no legacy Lohar alert)
         $cartPage = $this->get('/cart');
         $cartPage->assertStatus(200);
         $cartPage->assertSee('5.0 Litre Capacity');
+        $cartPage->assertSee(route('checkout'), false);
+        $cartPage->assertDontSee('Lohar & Co.');
+        $cartPage->assertDontSee('simulateCheckout');
     }
 
     public function test_admin_pages_render_without_errors_when_authenticated(): void

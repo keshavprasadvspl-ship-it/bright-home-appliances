@@ -1,22 +1,22 @@
 @extends('layouts.app')
 
-@section('title', 'Culinary Bag & Checkout — LOHAR & CO.')
+@section('title', 'Shopping Bag & Checkout — ' . ($settings['brand_name'] ?? 'Bright Home Appliances'))
 
 @section('content')
 <div class="px-4 md:px-10 py-6 md:py-8 max-w-6xl mx-auto">
     
     <div class="mb-6">
-        <span class="font-hand text-2xl text-[#C49746] block">Direct from the foundry</span>
-        <h1 class="text-title-lg text-[#1A1715]">YOUR CULINARY BAG</h1>
+        <span class="font-hand text-2xl text-[#ED1C24] block">Direct From Manufacturer</span>
+        <h1 class="text-title-lg text-[#1A1715]">YOUR SHOPPING BAG</h1>
     </div>
 
     @if (empty($cart['items']))
         <div class="p-16 rounded-3xl bg-white border border-[#1A1715]/10 text-center max-w-lg mx-auto shadow-sm">
-            <div class="size-20 rounded-full bg-[#EFECE0] text-[#C49746] flex items-center justify-center mx-auto mb-4">
+            <div class="size-20 rounded-full bg-[#EFECE0] text-[#ED1C24] flex items-center justify-center mx-auto mb-4">
                 <svg class="size-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
             </div>
             <h3 class="font-khand text-2xl uppercase font-bold text-[#1A1715]">Your Bag is Currently Empty</h3>
-            <p class="text-sm text-[#6E685F] mt-1 mb-8">Ready to rediscover pure slow cooking? Explore our hand-casted tawas and tri-ply kadhais.</p>
+            <p class="text-sm text-[#6E685F] mt-1 mb-8">Explore our non-stick tawas, hard anodised cookware, and S.A.S tri-ply kadhais.</p>
             <a href="{{ route('catalog') }}" class="btn-hand-drawn text-lg">
                 <span>Explore Cookware</span>
                 <svg class="border-path" viewBox="0 0 200 60" fill="none" stroke="currentColor" stroke-width="2">
@@ -79,12 +79,12 @@
 
                 <!-- Shipping perks banner -->
                 <div class="p-6 rounded-2xl bg-[#EFECE0] border border-[#1A1715]/10 flex items-center gap-4">
-                    <div class="size-10 rounded-xl bg-[#1A1715] text-[#C49746] flex items-center justify-center shrink-0">
+                    <div class="size-10 rounded-xl bg-[#1A1715] text-[#FFB900] flex items-center justify-center shrink-0">
                         <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
                     </div>
                     <div class="text-xs">
-                        <strong class="text-[#1A1715] font-bold block">Reinforced Wooden Keepsake Crating</strong>
-                        <span class="text-[#6E685F]">Every tawa and pot is individually wrapped in organic cotton and safely crated to prevent any transit shocks.</span>
+                        <strong class="text-[#1A1715] font-bold block">Factory-Direct Quality Packaging</strong>
+                        <span class="text-[#6E685F]">Every piece of cookware is individually inspected for ISO 9001:2015 standards and cushioned for safe delivery across India.</span>
                     </div>
                 </div>
             </div>
@@ -96,8 +96,8 @@
 
                     <!-- Promo Code Form -->
                     <form onsubmit="applyPageCoupon(event)" class="flex gap-2">
-                        <input type="text" id="page-coupon-input" value="{{ $cart['coupon'] ?? '' }}" placeholder="Coupon code (FIRSTROTI)" class="flex-1 px-4 py-2.5 text-xs uppercase tracking-wider rounded-xl border border-[#1A1715]/20 bg-[#F7F5EE] focus:outline-none focus:ring-1 focus:ring-[#C49746]">
-                        <button type="submit" class="px-5 py-2.5 bg-[#1A1715] text-[#F7F5EE] font-khand text-sm uppercase tracking-wider font-bold rounded-xl hover:bg-[#C49746] hover:text-[#1A1715] transition-colors cursor-pointer">Apply</button>
+                        <input type="text" id="page-coupon-input" value="{{ $cart['coupon'] ?? '' }}" placeholder="Coupon code (BRIGHT10)" class="flex-1 px-4 py-2.5 text-xs uppercase tracking-wider rounded-xl border border-[#1A1715]/20 bg-[#F7F5EE] focus:outline-none focus:ring-1 focus:ring-[#ED1C24]">
+                        <button type="submit" class="px-5 py-2.5 bg-[#1A1715] text-[#F7F5EE] font-khand text-sm uppercase tracking-wider font-bold rounded-xl hover:bg-[#ED1C24] hover:text-white transition-colors cursor-pointer">Apply</button>
                     </form>
                     <div id="page-coupon-msg" class="text-xs text-emerald-700 font-medium">
                         @if (!empty($cart['coupon']))
@@ -112,7 +112,7 @@
                         </div>
                         @if ($cart['discount'] > 0)
                             <div class="flex justify-between text-emerald-700 font-medium">
-                                <span>Heritage Promo ({{ $cart['coupon'] }})</span>
+                                <span>Promo Discount ({{ $cart['coupon'] }})</span>
                                 <span>-₹{{ number_format($cart['discount']) }}</span>
                             </div>
                         @endif
@@ -143,14 +143,14 @@
                         </div>
                     </div>
 
-                    <!-- Checkout Simulation Button -->
-                    <button type="button" onclick="simulateCheckout()" class="w-full py-4 bg-[#1A1715] text-[#F7F5EE] font-khand text-xl uppercase tracking-wider font-bold rounded-xl hover:bg-[#C49746] hover:text-[#1A1715] transition-all cursor-pointer shadow-xl flex items-center justify-center gap-2">
-                        <span>Complete Insured Order</span>
+                    <!-- Proceed to Checkout (PhonePe Test / Configured Gateways) -->
+                    <a href="{{ route('checkout') }}" class="w-full py-4 bg-[#ED1C24] hover:bg-red-700 text-white font-khand text-xl uppercase tracking-wider font-bold rounded-xl transition-all cursor-pointer shadow-xl flex items-center justify-center gap-2 active:scale-98">
+                        <span>Proceed to Checkout</span>
                         <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                    </button>
+                    </a>
 
                     <p class="text-[11px] text-center text-[#6E685F] pt-2">
-                        🔒 Encrypted checkout • UPI, Cards, NetBanking, COD available
+                        🔒 Encrypted checkout • Test PhonePe UPI, Cards, NetBanking &amp; COD available
                     </p>
                 </div>
             </div>
@@ -184,10 +184,6 @@
         } catch (err) {
             console.error(err);
         }
-    }
-
-    function simulateCheckout() {
-        alert("🎉 Thank you for testing the Lohar & Co. Heirloom Cookware project! In a production deployment, this proceeds to Razorpay / Stripe / PhonePe payment gateway.");
     }
 </script>
 @endsection
