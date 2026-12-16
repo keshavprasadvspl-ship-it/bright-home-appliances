@@ -97,9 +97,9 @@
                     <div>
                         <label class="block text-xs uppercase font-khand font-bold tracking-wider text-[#1A1715] mb-2">Registered Product</label>
                         <select name="product_name" required class="w-full px-4 py-3 rounded-xl border border-[#1A1715]/20 bg-[#F7F5EE] text-sm focus:outline-none focus:ring-1 focus:ring-red-500">
-                            <option value="Bright S.A.S Tri-Ply Deep Kadai (24cm)">Bright S.A.S Tri-Ply Deep Kadai (24cm)</option>
+                            <option value="Bright Tri-Ply Deep Kadai (24cm)">Bright Tri-Ply Deep Kadai (24cm)</option>
                             <option value="Bright Concave Dosa & Roti Tawa (4mm Heavy Gauge)">Bright Concave Dosa & Roti Tawa (4mm Heavy Gauge)</option>
-                            <option value="Bright S.A.S Tri-Ply Outer Lid Pressure Cooker (5 Litre)">Bright S.A.S Tri-Ply Outer Lid Pressure Cooker (5 Litre)</option>
+                            <option value="Bright Tri-Ply Outer Lid Pressure Cooker (5 Litre)">Bright Tri-Ply Outer Lid Pressure Cooker (5 Litre)</option>
                             <option value="Bright Tri-Ply Hexa Honeycomb Non-Stick Fry Pan (24cm)">Bright Tri-Ply Hexa Honeycomb Non-Stick Fry Pan (24cm)</option>
                             <option value="Bright Heavy Duty Commercial Mixer Grinder (1000W)">Bright Heavy Duty Commercial Mixer Grinder (1000W)</option>
                         </select>

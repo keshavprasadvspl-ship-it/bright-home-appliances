@@ -139,7 +139,7 @@ class SiteConfigService
             'badge_1_label' => 'Warranty',
             'badge_1_desc' => 'Full replacement',
             'badge_2_val' => '2.5MM',
-            'badge_2_label' => 'S.A.S Cladding',
+            'badge_2_label' => 'Tri-Ply Cladding',
             'badge_2_desc' => 'Zero hotspots',
             'badge_3_val' => '100%',
             'badge_3_label' => 'Food Grade',
@@ -164,10 +164,10 @@ class SiteConfigService
             'catalog_tagline' => 'CERTIFIED COOKWARE & APPLIANCES',
             'catalog_title' => 'SIGNATURE BRIGHT PRODUCTS',
 
-            // Section 6: Why S.A.S Tri-Ply
+            // Section 6: Why Tri-Ply
             'why_tagline' => 'HEALTHIER COOKING',
-            'why_title' => 'WHY S.A.S TRI-PLY REPLACES TRADITIONAL NON-STICK PANS',
-            'why_desc1' => 'Conventional non-stick pans utilize thin synthetic sprays that scratch and degrade at high temperatures. Bright Home Appliances S.A.S Tri-Ply bonds surgical 304 stainless steel with a high-conductivity aluminium core under extreme hydraulic pressure.',
+            'why_title' => 'WHY TRI-PLY REPLACES TRADITIONAL NON-STICK PANS',
+            'why_desc1' => 'Conventional non-stick pans utilize thin synthetic sprays that scratch and degrade at high temperatures. Bright Home Appliances Tri-Ply bonds surgical 304 stainless steel with a high-conductivity aluminium core under extreme hydraulic pressure.',
             'why_desc2' => 'The result is a low-stick, indestructible cooking surface that will never peel or leach toxic fumes, backed by an authentic 5-year manufacturer replacement guarantee.',
             'why_bullet1' => 'Zero Toxic PFAS / PFOA',
             'why_bullet2' => 'Metal Spoon Safe',
@@ -180,7 +180,7 @@ class SiteConfigService
 
             // Theme & Appearance Defaults
             'default_theme' => 'day',
-            'default_home_product_id' => 9, // Bright Hexa-Grid Honeycomb Fry Pan (24cm)
+            'default_home_product_id' => 1, // Bright Hexa Honeycomb Tri-Ply Fry Pan
 
             // Homepage Section Visibility Controls (Show / Hide)
             'show_hero_showcase' => false,
@@ -219,7 +219,7 @@ class SiteConfigService
             'cat_anodised_title' => 'Hard Anodised Cookware',
             'cat_anodised_subtitle' => 'Thermal-hardened 3.25mm–3.5mm virgin aluminium vessels and pressure cookers engineered for high-flame endurance.',
             'cat_anodised_banner' => '/images/bright_banner_anodized.jpg',
-            'cat_triply_title' => 'S.A.S Tri-Ply Cookware',
+            'cat_triply_title' => 'Tri-Ply Cookware',
             'cat_triply_subtitle' => 'Surgical SS 304 interior bonded to a 99.5% pure aluminium core and magnetic SS 430 induction armor.',
             'cat_triply_banner' => '/images/triply_kadhai.jpg',
         ];
@@ -268,934 +268,15 @@ class SiteConfigService
      */
     public static function getDefaultProducts(): array
     {
-        return [
-            [
-                'id' => 1,
-                'slug' => 'bright-sas-triply-deep-kadai',
-                'name' => 'Bright S.A.S Tri-Ply Deep Kadai (with Glass Lid)',
-                'subtitle' => '2.5mm Stainless-Aluminium-Stainless Tri-Ply with Stay-Cool Cast Handles',
-                'category' => 'sas-cookware',
-                'category_name' => 'S.A.S Cookware',
-                'material' => 'S.A.S Tri-Ply Steel (SS304 / Al / SS430)',
-                'price' => 2690,
-                'original_price' => 3450,
-                'badge' => 'Bestseller',
-                'accent_color' => '#ED1C24',
-                'accent_tag' => '2.5mm S.A.S Clad',
-                'image' => '/images/bright_kadai.jpg',
-                'images' => [
-                    '/images/bright_kadai.jpg',
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/07/deep-kadai-3.jpg',
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/07/DEEP-KADAI-2.jpg'
-                ],
-                'model_key' => 'kadhai',
-                'diameter' => '24 cm (2.6 Litre)',
-                'weight' => '1.07 kg',
-                'thickness' => '2.5 mm S.A.S Tri-Ply',
-                'compatibility' => 'Gas, Induction, Ceramic, Electric, Dishwasher Safe',
-                'description' => 'Engineered with Stainless-Aluminium-Stainless (S.A.S) Tri-Ply technology. Food-grade 304 stainless steel interior is 100% non-reactive with acidic curries, while the pure aluminium core conducts heat seamlessly to the flared rim. Requires 25% less fuel and minimal oil.',
-                'benefits' => [
-                    'Food Grade 304 Surgical Stainless Steel inner cooking layer',
-                    '99.5% Pure Aluminium thermal core guarantees zero hotspot burning',
-                    'Magnetic SS 430 outer armor provides full induction compatibility',
-                    'Naturally low-stick interior makes cleaning effortless',
-                    '5 Years Comprehensive Bright Home Manufacturer Warranty'
-                ],
-                'layers' => [
-                    ['title' => 'Induction 430 Stainless Base', 'desc' => 'Durable magnetic outer layer engineered for induction cooktops and gas flames.'],
-                    ['title' => '99.5% Pure Aluminium Core', 'desc' => 'Conducts heat 300% faster than cast iron, spreading warmth right to the rim.'],
-                    ['title' => 'Surgical 304 Stainless Steel', 'desc' => 'Ultra-hygienic non-reactive cooking surface. No harmful chemical coatings.']
-                ],
-                'rating' => 4.96,
-                'reviews_count' => 482,
-                'in_stock' => true,
-            ],
-            [
-                'id' => 2,
-                'slug' => 'bright-concave-dosa-tawa-induction-base',
-                'name' => 'Bright Concave Dosa & Roti Tawa (Induction Base)',
-                'subtitle' => '4mm Heavy Gauge with Superior Thermal Distribution & Ergonomic Grip',
-                'category' => 'tawa',
-                'category_name' => 'Tawas and Griddles',
-                'material' => '4mm Heavy Gauge Multi-Clad',
-                'price' => 1450,
-                'original_price' => 1890,
-                'badge' => 'Kitchen Essential',
-                'accent_color' => '#4C5462',
-                'accent_tag' => '4mm Heavy Base',
-                'image' => 'https://brighthomeappliances.in/wp-content/uploads/2021/08/induction-base-concave-tawa-with-ss-rode.jpg',
-                'images' => [
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/08/induction-base-concave-tawa-with-ss-rode.jpg',
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/08/concave-tawa-2.jpg',
-                    '/images/cast_iron_tawa.jpg'
-                ],
-                'model_key' => 'tawa',
-                'diameter' => '280 mm (11 Inch)',
-                'weight' => '1.45 kg',
-                'thickness' => '4.0 mm Heavy Base',
-                'compatibility' => 'Gas, Induction, Glass Top, Hot Plate',
-                'description' => 'Meticulously lathe-machined for the crispiest paper dosas, rotis, parathas, and cheelas. The 4mm induction base distributes heat evenly without center bulging or edge burning, paired with a reinforced stay-cool Bakelite handle.',
-                'benefits' => [
-                    'Heavy 4mm thick base prevents oil pooling and center warping',
-                    'Induction base with high-density magnetic dots for instant response',
-                    'Smooth concave curvature makes batter spreading completely effortless',
-                    'Triple-riveted ergonomic stay-cool handle with stainless steel bracket',
-                    '3-layer scratch-resistant low-stick coating for guilt-free cooking'
-                ],
-                'layers' => [
-                    ['title' => 'Magnetic Contact Disc', 'desc' => 'Precision patterned stainless induction plate firmly bonded to bottom.'],
-                    ['title' => 'Heavy 4mm Thermal Body', 'desc' => 'High-mass thermal alloy provides sustained uniform radiant heat.'],
-                    ['title' => 'Low-Stick Mineral Surface', 'desc' => 'Durable low-stick matrix allows sliding dosas with just drops of oil.']
-                ],
-                'rating' => 4.93,
-                'reviews_count' => 319,
-                'in_stock' => true,
-            ],
-            [
-                'id' => 3,
-                'slug' => 'concave-tawa-with-ss-rod-3mm',
-                'name' => 'Concave Tawa With SS Rod - 3mm Heavy Gauge',
-                'subtitle' => 'Traditional Concave Shape with Stainless Steel Stay-Cool Support Rod',
-                'category' => 'tawa',
-                'category_name' => 'Tawas and Griddles',
-                'material' => '3mm Extra Heavy Virgin Aluminium',
-                'price' => 1290,
-                'original_price' => 1650,
-                'badge' => 'Heavy Gauge',
-                'accent_color' => '#ED1C24',
-                'accent_tag' => '3mm Heavy Base',
-                'image' => 'https://brighthomeappliances.in/wp-content/uploads/2021/08/concave-tawa-with-ss-rcd.jpg',
-                'images' => [
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/08/concave-tawa-with-ss-rcd.jpg',
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/08/concave-tawa-2.jpg'
-                ],
-                'model_key' => 'tawa',
-                'diameter' => '260 mm',
-                'weight' => '1.15 kg',
-                'thickness' => '3.0 mm',
-                'compatibility' => 'Gas Stoves & Ceramic Tops',
-                'description' => 'Bright heavy gauge concave tawa designed for making puffed rotis, fulkas, and chapatis. Fitted with sturdy stainless steel rod reinforcement for extra durability.',
-                'benefits' => [
-                    'Heavy 3mm virgin aluminium construction prevents warping',
-                    'Ergonomic stainless steel bracket with heat-resistant handle',
-                    'Even thermal conduction ensures rotis cook evenly across the surface'
-                ],
-                'layers' => [
-                    ['title' => 'Virgin Aluminium Body', 'desc' => 'High purity aluminium for quick and uniform heating.'],
-                    ['title' => 'Hardened Coating', 'desc' => 'Multi-layer durable non-stick coating for effortless sliding.']
-                ],
-                'rating' => 4.90,
-                'reviews_count' => 210,
-                'in_stock' => true,
-            ],
-            [
-                'id' => 4,
-                'slug' => 'dosa-tawa-gold-series',
-                'name' => 'Bright Dosa Tawa - Gold Series',
-                'subtitle' => 'Premium Multi-Coated Flat Dosa Tawa with Superior Release',
-                'category' => 'tawa',
-                'category_name' => 'Tawas and Griddles',
-                'material' => 'Premium Heavy Base Mineral Non-Stick',
-                'price' => 1590,
-                'original_price' => 1990,
-                'badge' => 'Gold Series',
-                'accent_color' => '#FFB900',
-                'accent_tag' => 'Gold Edition',
-                'image' => 'https://brighthomeappliances.in/wp-content/uploads/2021/08/dosa-tawa-a.jpg',
-                'images' => [
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/08/dosa-tawa-a.jpg',
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/08/super-flat-tawa.jpg'
-                ],
-                'model_key' => 'tawa',
-                'diameter' => '280 mm',
-                'weight' => '1.30 kg',
-                'thickness' => '3.25 mm',
-                'compatibility' => 'Gas & Hot Plate Friendly',
-                'description' => 'Gold Series high-durability dosa tawa offering flawless non-stick performance for dosas, uttapams, and crepes with negligible oil requirement.',
-                'benefits' => [
-                    'Gold Series ultra-smooth non-stick surface',
-                    'Wide flat cooking base for large crisp dosas',
-                    'Scratch-resistant matrix for extended lifespan'
-                ],
-                'layers' => [
-                    ['title' => 'Heavy Gauge Base', 'desc' => 'Prevents thermal shock and keeps tawa flat over high flame.'],
-                    ['title' => 'Gold Non-Stick Coating', 'desc' => 'Engineered for smooth release and easy clean up.']
-                ],
-                'rating' => 4.92,
-                'reviews_count' => 175,
-                'in_stock' => true,
-            ],
-            [
-                'id' => 5,
-                'slug' => 'super-flat-tawa-gold-series',
-                'name' => 'Super Flat Tawa - Gold Series',
-                'subtitle' => 'Rimless Design for Easy Flipping of Dosas & Crepes',
-                'category' => 'tawa',
-                'category_name' => 'Tawas and Griddles',
-                'material' => 'Heavy Non-Stick Flat Griddle',
-                'price' => 1490,
-                'original_price' => 1890,
-                'badge' => 'Chef Favorite',
-                'accent_color' => '#FFB900',
-                'accent_tag' => 'Super Flat',
-                'image' => 'https://brighthomeappliances.in/wp-content/uploads/2021/08/super-flat-tawa.jpg',
-                'images' => [
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/08/super-flat-tawa.jpg',
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/08/flat-tawa.jpg'
-                ],
-                'model_key' => 'tawa',
-                'diameter' => '300 mm (12 Inch)',
-                'weight' => '1.40 kg',
-                'thickness' => '3.5 mm',
-                'compatibility' => 'Gas, Glass Top, Electric',
-                'description' => 'Rimless flat surface allows spatulas to slide effortlessly underneath dosas, pancakes, and parathas without damaging edges.',
-                'benefits' => [
-                    'Edge-free flat griddle design allows 360-degree spatula access',
-                    'High thermal retention for uniform golden browning',
-                    'Heavy-duty handle with stainless flame protector'
-                ],
-                'layers' => [
-                    ['title' => 'Machined Aluminium Core', 'desc' => 'Distributes flame heat from center to edge evenly.']
-                ],
-                'rating' => 4.91,
-                'reviews_count' => 140,
-                'in_stock' => true,
-            ],
-            [
-                'id' => 6,
-                'slug' => 'induction-tapper-fry-pan',
-                'name' => 'Induction Tapper Fry Pan',
-                'subtitle' => 'Slanted Sidewalls for Effortless Tossing & Sautéing',
-                'category' => 'frypan',
-                'category_name' => 'Fry Pan & Saute Pan',
-                'material' => 'Heavy Gauge Induction Clad Aluminium',
-                'price' => 1350,
-                'original_price' => 1750,
-                'badge' => 'Induction Ready',
-                'accent_color' => '#ED1C24',
-                'accent_tag' => 'Induction Base',
-                'image' => 'https://brighthomeappliances.in/wp-content/uploads/2021/07/tapper-fry-pan.jpg',
-                'images' => [
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/07/tapper-fry-pan.jpg',
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/07/fry-pan.jpg'
-                ],
-                'model_key' => 'frypan',
-                'diameter' => '24 cm (1.7 Litre)',
-                'weight' => '0.95 kg',
-                'thickness' => '3.0 mm',
-                'compatibility' => 'Gas & Induction Friendly',
-                'description' => 'Bright Induction Tapper Fry Pan features flared walls that allow steam to escape rapidly, creating perfect sear marks on vegetables and meats.',
-                'benefits' => [
-                    'Induction base with magnetic plate for efficient heating',
-                    'Tapered rim makes omelette and cutlet flipping easy',
-                    'Stay-cool riveted handle with thumb grip'
-                ],
-                'layers' => [
-                    ['title' => 'Induction Armor Base', 'desc' => 'Stainless plate bonded to base for dual cooktop use.']
-                ],
-                'rating' => 4.88,
-                'reviews_count' => 165,
-                'in_stock' => true,
-            ],
-            [
-                'id' => 7,
-                'slug' => 'induction-fry-pan',
-                'name' => 'Bright Induction Fry Pan',
-                'subtitle' => 'Versatile Deep Fry Pan for Searing, Shallow Frying & Sauces',
-                'category' => 'frypan',
-                'category_name' => 'Fry Pan & Saute Pan',
-                'material' => 'Induction Multi-Clad Non-Stick',
-                'price' => 1420,
-                'original_price' => 1800,
-                'badge' => 'All-Rounder',
-                'accent_color' => '#4C5462',
-                'accent_tag' => 'Daily Essential',
-                'image' => 'https://brighthomeappliances.in/wp-content/uploads/2021/07/fry-pan.jpg',
-                'images' => [
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/07/fry-pan.jpg',
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/07/fry-pan-with-glass-lid.jpg'
-                ],
-                'model_key' => 'frypan',
-                'diameter' => '26 cm (2.1 Litre)',
-                'weight' => '1.05 kg',
-                'thickness' => '3.0 mm',
-                'compatibility' => 'Induction, Gas, Electric',
-                'description' => 'High-capacity fry pan engineered for versatile Indian stir-fries, cutlet preparation, and tempering spices with high thermal control.',
-                'benefits' => [
-                    'Induction friendly magnetic bottom plate',
-                    'Deep sidewalls prevent oil splatters',
-                    'Comfortable stay-cool handle'
-                ],
-                'layers' => [
-                    ['title' => 'Alloy Body', 'desc' => 'Seamless heat flow eliminates hot spots.']
-                ],
-                'rating' => 4.89,
-                'reviews_count' => 152,
-                'in_stock' => true,
-            ],
-            [
-                'id' => 8,
-                'slug' => 'square-grill-pan-alu-casting',
-                'name' => 'Square Grill Pan (Aluminium Casting) - Unique Series',
-                'subtitle' => 'Heavy Cast Ribs for Authentic Barbeque Char Marks & Fat Drainage',
-                'category' => 'frypan',
-                'category_name' => 'Fry Pan & Saute Pan',
-                'material' => 'Die-Cast Heavy Aluminium',
-                'price' => 1890,
-                'original_price' => 2450,
-                'badge' => 'Cast Series',
-                'accent_color' => '#4C5462',
-                'accent_tag' => 'Die-Cast Grill',
-                'image' => 'https://brighthomeappliances.in/wp-content/uploads/2021/07/SQUARE-GRILL-PAN-BIG-A.jpg',
-                'images' => [
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/07/SQUARE-GRILL-PAN-BIG-A.jpg',
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/08/TAPPER-GRILL-PAN-1.jpg'
-                ],
-                'model_key' => 'frypan',
-                'diameter' => '28 x 28 cm Square',
-                'weight' => '1.60 kg',
-                'thickness' => '4.5 mm Cast Base',
-                'compatibility' => 'Gas & Ceramic Tops',
-                'description' => 'Heavy die-cast aluminium square grill pan. Elevated ridges drain away excess oils while imprinting appetizing charred restaurant-style grill lines onto paneer tikka, sandwiches, and kebabs.',
-                'benefits' => [
-                    'Heavy die-cast body retains heat for superior searing',
-                    'High-profile ridges elevate food above dripping oils',
-                    'Corner pour spouts for safe removal of excess fat'
-                ],
-                'layers' => [
-                    ['title' => 'Cast Thermal Body', 'desc' => 'Uniform radiant cast aluminium holds intense heat.']
-                ],
-                'rating' => 4.95,
-                'reviews_count' => 218,
-                'in_stock' => true,
-            ],
-            [
-                'id' => 9,
-                'slug' => 'bright-hexa-grid-honeycomb-fry-pan',
-                'name' => 'Bright Hexa-Grid Honeycomb Fry Pan (24cm)',
-                'subtitle' => 'Tri-Ply Steel with Laser-Etched Hexagon Non-Stick Matrix & Metal-Spoon Safe',
-                'category' => 'hexa',
-                'category_name' => 'Hexa Cookware',
-                'material' => 'Tri-Ply Steel with Hexa Grid',
-                'price' => 2250,
-                'original_price' => 2890,
-                'badge' => 'New Launch',
-                'accent_color' => '#FFB900',
-                'accent_tag' => 'Metal Spoon Safe',
-                'image' => '/images/bright_banner_gold.jpg',
-                'images' => [
-                    '/images/bright_banner_gold.jpg',
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/07/fry-pan.jpg'
-                ],
-                'model_key' => 'frypan',
-                'diameter' => '24 cm (1.8 Litre)',
-                'weight' => '1.10 kg',
-                'thickness' => '2.8 mm Tri-Ply Hexa',
-                'compatibility' => 'Gas, Induction, Oven safe up to 260°C',
-                'description' => 'Combines the searing capability of stainless steel with the slide of non-stick. The raised hexagonal stainless steel ridge shields the recessed non-stick valleys against scratches from metal spoons and spatulas.',
-                'benefits' => [
-                    'Laser-etched stainless honeycomb protects non-stick coating from scratches',
-                    '100% safe to use with stainless steel spoons and turners',
-                    'Cast stainless hollow handle stays cool on the stovetop',
-                    'Dishwasher safe and effortless to wipe clean'
-                ],
-                'layers' => [
-                    ['title' => 'Induction Magnetic Exterior', 'desc' => 'Mirror-finish stainless steel base for high-efficiency induction cooking.'],
-                    ['title' => 'Full Clad Aluminium Core', 'desc' => 'Seamless thermal conductivity right across base and sidewalls.'],
-                    ['title' => 'Hexa Laser Matrix Interior', 'desc' => 'Protective stainless steel peaks shielding ceramic valleys.']
-                ],
-                'rating' => 4.91,
-                'reviews_count' => 195,
-                'in_stock' => true,
-            ],
-            [
-                'id' => 10,
-                'slug' => 'deep-kadai-glass-lid-unique-series',
-                'name' => 'Bright Deep Kadai with Glass Lid – Unique Series',
-                'subtitle' => 'Heavy Base Deep Kadai with Tempered Glass Lid & Steam Vent',
-                'category' => 'kadhai',
-                'category_name' => 'Kadai',
-                'material' => 'Heavy Gauge Non-Stick Kadai with Toughened Glass Lid',
-                'price' => 1850,
-                'original_price' => 2350,
-                'badge' => 'Bestseller',
-                'accent_color' => '#ED1C24',
-                'accent_tag' => 'With Glass Lid',
-                'image' => 'https://brighthomeappliances.in/wp-content/uploads/2021/07/deep-kadai-3.jpg',
-                'images' => [
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/07/deep-kadai-3.jpg',
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/07/DEEP-KADAI-2.jpg',
-                    '/images/bright_kadai.jpg'
-                ],
-                'model_key' => 'kadhai',
-                'diameter' => '24 cm (2.5 Litre)',
-                'weight' => '1.35 kg',
-                'thickness' => '3.0 mm',
-                'compatibility' => 'Gas & Ceramic Stovetops',
-                'description' => 'Bright Unique Series Deep Kadai features steep sloping walls ideal for deep frying samosas and pooris, and simmering rich curries. Includes a shatter-resistant tempered glass lid to observe cooking.',
-                'benefits' => [
-                    'Tempered glass lid preserves moisture and cooking aromas',
-                    '3-layer scratch-resistant non-stick inner surface',
-                    'Dual stay-cool side handles riveted for safety'
-                ],
-                'layers' => [
-                    ['title' => 'Heavy Thermal Base', 'desc' => 'Maintains oil temperature steady during deep frying.']
-                ],
-                'rating' => 4.93,
-                'reviews_count' => 280,
-                'in_stock' => true,
-            ],
-            [
-                'id' => 11,
-                'slug' => 'induction-deep-kadai',
-                'name' => 'Bright Induction Deep Kadai',
-                'subtitle' => 'Induction-Compatible Deep Wok for Rapid Boiling & Sautéing',
-                'category' => 'kadhai',
-                'category_name' => 'Kadai',
-                'material' => 'Induction Bonded Aluminium',
-                'price' => 1750,
-                'original_price' => 2250,
-                'badge' => 'Induction Base',
-                'accent_color' => '#4C5462',
-                'accent_tag' => 'Induction Ready',
-                'image' => 'https://brighthomeappliances.in/wp-content/uploads/2021/07/deep-kadai.jpg',
-                'images' => [
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/07/deep-kadai.jpg',
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/07/DEEP-KADAI-2.jpg'
-                ],
-                'model_key' => 'kadhai',
-                'diameter' => '26 cm (2.8 Litre)',
-                'weight' => '1.20 kg',
-                'thickness' => '3.0 mm',
-                'compatibility' => 'Gas, Induction, Electric',
-                'description' => 'Features a heavy induction bottom plate allowing quick heat transfer on modern induction cooktops as well as traditional gas burners.',
-                'benefits' => [
-                    'Precision bonded magnetic induction base',
-                    'Sturdy dual handles with ergonomic finger rest',
-                    'Food slides effortlessly with minimum cooking fat'
-                ],
-                'layers' => [
-                    ['title' => 'Induction Base', 'desc' => 'Stainless plate provides immediate induction coupling.']
-                ],
-                'rating' => 4.89,
-                'reviews_count' => 164,
-                'in_stock' => true,
-            ],
-            [
-                'id' => 12,
-                'slug' => 'appachetty-classique-series',
-                'name' => 'Appachetty – Classique Series',
-                'subtitle' => 'Traditional Bowl-Shaped Pan with Lid for Authentic Soft-Center Appams',
-                'category' => 'kadhai',
-                'category_name' => 'Kadai',
-                'material' => 'Non-Stick Aluminium with Lid',
-                'price' => 1190,
-                'original_price' => 1550,
-                'badge' => 'Traditional',
-                'accent_color' => '#ED1C24',
-                'accent_tag' => 'With Lid',
-                'image' => 'https://brighthomeappliances.in/wp-content/uploads/2021/07/APPACHETTY-1.jpg',
-                'images' => [
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/07/APPACHETTY-1.jpg',
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/07/deep-kadai-3.jpg'
-                ],
-                'model_key' => 'kadhai',
-                'diameter' => '210 mm',
-                'weight' => '0.85 kg',
-                'thickness' => '2.8 mm',
-                'compatibility' => 'Gas Stovetop',
-                'description' => 'Specialized curved bowl structure concentrates batter at the bottom for thick fluffy centers while spreading crisp lace-like edges around the perimeter. Comes complete with a snug-fitting lid.',
-                'benefits' => [
-                    'Deep rounded bowl shapes authentic Kerala-style appams',
-                    'Fitted lid traps steam to cook batter without flipping',
-                    'Reinforced stay-cool side handles'
-                ],
-                'layers' => [
-                    ['title' => 'Curved Pan Body', 'desc' => 'Engineered radius for automatic batter settling.']
-                ],
-                'rating' => 4.90,
-                'reviews_count' => 142,
-                'in_stock' => true,
-            ],
-            [
-                'id' => 13,
-                'slug' => 'multi-purpose-kadai-induction-base',
-                'name' => 'Multi Purpose Kadai (Induction Base)',
-                'subtitle' => 'Hard Anodized All-Rounder Kadai with Heavy Riveted Handles',
-                'category' => 'kadhai',
-                'category_name' => 'Kadai',
-                'material' => 'Hard Anodized Aluminium with Induction Base',
-                'price' => 2150,
-                'original_price' => 2790,
-                'badge' => 'Hard Anodized',
-                'accent_color' => '#4C5462',
-                'accent_tag' => 'Heavy Anodized',
-                'image' => 'https://brighthomeappliances.in/wp-content/uploads/2021/08/multi-purposr-kadai.jpg',
-                'images' => [
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/08/multi-purposr-kadai.jpg',
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/07/MULTI-KADAI.jpg'
-                ],
-                'model_key' => 'kadhai',
-                'diameter' => '26 cm (3.2 Litre)',
-                'weight' => '1.55 kg',
-                'thickness' => '3.5 mm Hard Anodized',
-                'compatibility' => 'Gas & Induction Compatible',
-                'description' => 'Tough electrolytic hard-anodized surface that never pits or scratches, combined with an induction magnetic plate for universal cooktop versatility.',
-                'benefits' => [
-                    'Extra-hard anodized surface is safe with metal ladles',
-                    'Non-toxic and non-reactive with acidic tomato gravies',
-                    '5 Years Warranty'
-                ],
-                'layers' => [
-                    ['title' => 'Induction Armor', 'desc' => 'Bonded stainless bottom disc.'],
-                    ['title' => 'Hard Anodized Body', 'desc' => 'Diamond-hard surface 2x stronger than steel.']
-                ],
-                'rating' => 4.94,
-                'reviews_count' => 205,
-                'in_stock' => true,
-            ],
-            [
-                'id' => 14,
-                'slug' => 'appam-patra-12-gold-700-gms',
-                'name' => 'Appam Patra - 12 Cavities (Gold Series)',
-                'subtitle' => '700 Gram Heavy Gauge Paniyaram Pan with Stainless Steel Lid',
-                'category' => 'appam',
-                'category_name' => 'Appam Series',
-                'material' => 'Heavy Aluminium with Non-Stick Cavities',
-                'price' => 950,
-                'original_price' => 1250,
-                'badge' => 'Gold Series',
-                'accent_color' => '#FFB900',
-                'accent_tag' => '12 Cavities',
-                'image' => 'https://brighthomeappliances.in/wp-content/uploads/2021/07/GOLD-SERIES-APPAM-A.jpg',
-                'images' => [
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/07/GOLD-SERIES-APPAM-A.jpg',
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/07/appam-product-new3.jpg'
-                ],
-                'model_key' => 'tawa',
-                'diameter' => '24 cm (12 Cavities)',
-                'weight' => '0.70 kg',
-                'thickness' => 'Heavy Gauge',
-                'compatibility' => 'Gas Stovetop',
-                'description' => 'Bright Gold Series 12-cavity appam patra for preparing authentic south-Indian paniyaram, unniyappam, and vegetable bite snacks with golden crispy exteriors and soft centers.',
-                'benefits' => [
-                    '12 hemispherical cavities with uniform radiant heating',
-                    'Includes stainless steel lid with center knob',
-                    'Non-stick finish allows easy turning with wooden skewers'
-                ],
-                'layers' => [
-                    ['title' => 'Cast Cavity Base', 'desc' => 'Even heat to all 12 cups simultaneously.']
-                ],
-                'rating' => 4.91,
-                'reviews_count' => 310,
-                'in_stock' => true,
-            ],
-            [
-                'id' => 15,
-                'slug' => 'appam-patra-ss-rod-with-lid-12-cavities',
-                'name' => 'Appam Patra S.S. Rod with Lid (12 Cavities)',
-                'subtitle' => 'Reinforced Stainless Rod Construction with Heavy Gauge Body',
-                'category' => 'appam',
-                'category_name' => 'Appam Series',
-                'material' => 'Aluminium with Stainless Steel Support Rod',
-                'price' => 890,
-                'original_price' => 1190,
-                'badge' => 'Reinforced',
-                'accent_color' => '#ED1C24',
-                'accent_tag' => 'SS Rod Handle',
-                'image' => 'https://brighthomeappliances.in/wp-content/uploads/2021/07/appam-product-new3.jpg',
-                'images' => [
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/07/appam-product-new3.jpg',
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/07/appam-product-new1.jpg'
-                ],
-                'model_key' => 'tawa',
-                'diameter' => '24 cm (12 Cavities)',
-                'weight' => '0.65 kg',
-                'thickness' => 'Standard Gauge',
-                'compatibility' => 'Gas Stovetop',
-                'description' => 'Features high-tensile stainless steel rod handles that stay cool on open gas trivets, paired with high-release non-stick coated cavities.',
-                'benefits' => [
-                    'Reinforced stainless steel side rod handles',
-                    'Snug stainless steel lid for fast steam baking',
-                    'Effortless release with just a single drop of ghee per cup'
-                ],
-                'layers' => [
-                    ['title' => 'Deep Molded Cavities', 'desc' => 'Precise semi-spherical molds for round appams.']
-                ],
-                'rating' => 4.88,
-                'reviews_count' => 188,
-                'in_stock' => true,
-            ],
-            [
-                'id' => 16,
-                'slug' => 'grill-toaster',
-                'name' => 'Bright Grill Toaster',
-                'subtitle' => 'Direct Stovetop Sandwich Toaster with Deep Ribbed Grill Plates',
-                'category' => 'toaster',
-                'category_name' => 'Toaster Series',
-                'material' => 'Die-Cast Aluminium with Non-Stick Coating',
-                'price' => 720,
-                'original_price' => 950,
-                'badge' => 'Snack Maker',
-                'accent_color' => '#ED1C24',
-                'accent_tag' => 'Crisp Grill Lines',
-                'image' => 'https://brighthomeappliances.in/wp-content/uploads/2021/08/grill-toaster.jpg',
-                'images' => [
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/08/grill-toaster.jpg',
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/07/gas-toaster.jpg'
-                ],
-                'model_key' => 'tawa',
-                'diameter' => 'Standard Sandwich Size',
-                'weight' => '0.55 kg',
-                'thickness' => 'Die-Cast',
-                'compatibility' => 'Gas Stoves',
-                'description' => 'Create golden, crunchy café-style grilled cheese sandwiches directly on your gas flame. Long heat-resistant handles keep hands protected while the locking latch compresses fillings securely.',
-                'benefits' => [
-                    'Interlocking clasp seals sandwich edges tightly',
-                    'Ribbed grill plates impart restaurant-style char marks',
-                    'Non-stick interior prevents cheese from burning to plates'
-                ],
-                'layers' => [
-                    ['title' => 'Cast Clamshell', 'desc' => 'Dual interlocking plates seal sandwich edges cleanly.']
-                ],
-                'rating' => 4.90,
-                'reviews_count' => 245,
-                'in_stock' => true,
-            ],
-            [
-                'id' => 17,
-                'slug' => 'gas-toaster',
-                'name' => 'Bright Gas Toaster',
-                'subtitle' => 'Classic Flat Stovetop Sandwich Press with Heat Deflector Handles',
-                'category' => 'toaster',
-                'category_name' => 'Toaster Series',
-                'material' => 'Die-Cast Aluminium Non-Stick',
-                'price' => 590,
-                'original_price' => 790,
-                'badge' => 'Budget Choice',
-                'accent_color' => '#4C5462',
-                'accent_tag' => 'Quick Toast',
-                'image' => 'https://brighthomeappliances.in/wp-content/uploads/2021/07/gas-toaster.jpg',
-                'images' => [
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/07/gas-toaster.jpg',
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/08/grill-toaster.jpg'
-                ],
-                'model_key' => 'tawa',
-                'diameter' => 'Standard Sandwich Size',
-                'weight' => '0.48 kg',
-                'thickness' => 'Die-Cast',
-                'compatibility' => 'Gas Flame',
-                'description' => 'Lightweight, portable sandwich maker for everyday breakfast. Toasts bread to crisp perfection in under 3 minutes over gentle flame.',
-                'benefits' => [
-                    'Fast 2-minute stovetop sandwich preparation',
-                    'Heat-insulated handles with secure latch ring',
-                    'Effortless to wipe clean'
-                ],
-                'layers' => [
-                    ['title' => 'Flat Press Plates', 'desc' => 'Spreads heat evenly across bread crust.']
-                ],
-                'rating' => 4.86,
-                'reviews_count' => 160,
-                'in_stock' => true,
-            ],
-            [
-                'id' => 18,
-                'slug' => 'bright-triply-stainless-steel-pressure-cooker',
-                'name' => 'Bright Tri-Ply Stainless Steel Pressure Cooker (3L / 5L)',
-                'subtitle' => 'Outer Lid S.A.S Body with Precision Whistle Weight & Dual Safety Valves',
-                'category' => 'cooker',
-                'category_name' => 'Pressure Cooker',
-                'material' => 'S.A.S Tri-Ply Stainless Steel',
-                'price' => 3190,
-                'original_price' => 3990,
-                'badge' => 'Chef Choice',
-                'accent_color' => '#ED1C24',
-                'accent_tag' => '3L / 5L S.A.S',
-                'image' => '/images/bright_banner_anodized.jpg',
-                'images' => [
-                    '/images/bright_banner_anodized.jpg',
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/08/BRIGHT-MARVEL-COOKER-3-LTR-1.jpg',
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/08/BRIGHT-POPULAR-5-LTR-COOKER-1.jpg'
-                ],
-                'model_key' => 'cooker',
-                'diameter' => '3.0 Litre Capacity',
-                'weight' => '2.15 kg',
-                'thickness' => '3.0 mm Tri-Ply clad',
-                'compatibility' => 'Gas, Induction, Radiant, Halogen',
-                'description' => 'Next-generation energy-saving Tri-Ply pressure cooker. Cooks up to 40% faster than conventional cookers while retaining all vital nutrients. The 304 food-grade stainless steel interior prevents any food discoloration or metallic taste.',
-                'benefits' => [
-                    'Precision-weighted stainless whistle valve with controlled steam release',
-                    'Encapsulated Tri-Ply bottom prevents dal and rice from scorching at base',
-                    'Secondary metallic safety release plug and gasket release system (GRS)',
-                    'Heavy-duty Bakelite handles with heat-deflector flame guards',
-                    '5 Years Bright Home Manufacturer Warranty'
-                ],
-                'layers' => [
-                    ['title' => 'SS 430 Magnetic Base', 'desc' => 'Induction responsive outer shell resistant to scratches and impact.'],
-                    ['title' => 'Pure Aluminium Core', 'desc' => 'Prevents hotspots, cooking lentils and biryanis perfectly without burning.'],
-                    ['title' => 'SS 304 Food Grade Inner', 'desc' => 'Zero chemical leaching, 100% hygienic and easy to sterilize.']
-                ],
-                'rating' => 4.95,
-                'reviews_count' => 264,
-                'in_stock' => true,
-            ],
-            [
-                'id' => 19,
-                'slug' => 'marvel-5-ltr-cooker',
-                'name' => 'Bright Marvel 5 Ltr Hard-Anodized Pressure Cooker',
-                'subtitle' => 'Heavy Hard-Anodized Outer Lid Cooker with Flame Proof Handles',
-                'category' => 'cooker',
-                'category_name' => 'Pressure Cooker',
-                'material' => 'Hard Anodized Virgin Aluminium',
-                'price' => 2650,
-                'original_price' => 3350,
-                'badge' => 'Heavy Duty',
-                'accent_color' => '#4C5462',
-                'accent_tag' => '5 Litre Capacity',
-                'image' => 'https://brighthomeappliances.in/wp-content/uploads/2021/08/BRIGHT-MARVEL-COOKER-5-LTR.jpg',
-                'images' => [
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/08/BRIGHT-MARVEL-COOKER-5-LTR.jpg',
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/08/BRIGHT-MARVEL-COOKER-3-LTR-1.jpg'
-                ],
-                'model_key' => 'cooker',
-                'diameter' => '5.0 Litre',
-                'weight' => '2.30 kg',
-                'thickness' => '3.5 mm Hard Anodized',
-                'compatibility' => 'Gas & Traditional Stovetops',
-                'description' => 'Dark obsidian hard-anodized surface absorbs heat faster than plain aluminium, reducing cooking time while resisting scratches from metal ladles.',
-                'benefits' => [
-                    'Hard anodized body will not corrode, tarnish, or react with foods',
-                    'Controlled Gasket Release System for failsafe pressure relief',
-                    'Heavy-gauge virgin aluminium body withstands extreme internal pressures'
-                ],
-                'layers' => [
-                    ['title' => 'Hard Anodized Shell', 'desc' => 'Rapid heat absorption cuts cooking fuel consumption.']
-                ],
-                'rating' => 4.92,
-                'reviews_count' => 210,
-                'in_stock' => true,
-            ],
-            [
-                'id' => 20,
-                'slug' => 'popular-5-ltr-cooker',
-                'name' => 'Bright Popular 5 Ltr Hard-Anodized Pressure Cooker',
-                'subtitle' => 'Reliable Outer Lid Daily Cooker with Long-Life Gasket',
-                'category' => 'cooker',
-                'category_name' => 'Pressure Cooker',
-                'material' => 'Hard Anodized Aluminium',
-                'price' => 2450,
-                'original_price' => 3100,
-                'badge' => 'Value Pick',
-                'accent_color' => '#ED1C24',
-                'accent_tag' => 'Popular 5L',
-                'image' => 'https://brighthomeappliances.in/wp-content/uploads/2021/08/BRIGHT-POPULAR-5-LTR-COOKER-1.jpg',
-                'images' => [
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/08/BRIGHT-POPULAR-5-LTR-COOKER-1.jpg',
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/08/BRIGHT-POPULAR-3-LTR-COOKER-1.jpg'
-                ],
-                'model_key' => 'cooker',
-                'diameter' => '5.0 Litre',
-                'weight' => '2.10 kg',
-                'thickness' => '3.25 mm',
-                'compatibility' => 'Gas Cooktop',
-                'description' => 'Bright Popular Series is trusted by thousands of Indian households for preparing everyday dal, rice, mutton, and vegetable biryanis safely and consistently.',
-                'benefits' => [
-                    'Lead-free safety valve with fusible alloy trigger',
-                    'Double screw handles that will never loosen with age',
-                    'Food grade food contact surface'
-                ],
-                'layers' => [
-                    ['title' => 'Durable Base', 'desc' => 'Uniform heat spread prevents scorching.']
-                ],
-                'rating' => 4.90,
-                'reviews_count' => 195,
-                'in_stock' => true,
-            ],
-            [
-                'id' => 21,
-                'slug' => 'magic-bullet-15-pcs-450-w',
-                'name' => 'Bright Magic Bullet (15 Pcs) 450 W Mixer Grinder',
-                'subtitle' => 'Compact High-Torque Multi-Cup Blender with Blending & Cross Blades',
-                'category' => 'mixers',
-                'category_name' => 'Mixers New',
-                'material' => 'ABS Polymer & Stainless Steel Blades',
-                'price' => 2890,
-                'original_price' => 3690,
-                'badge' => 'Complete 15-Pc Set',
-                'accent_color' => '#ED1C24',
-                'accent_tag' => '15 Pc Set',
-                'image' => 'https://brighthomeappliances.in/wp-content/uploads/2024/06/BRIGHT-MAGIC-BULLET-MIXER-15-PCS-SET.jpg',
-                'images' => [
-                    'https://brighthomeappliances.in/wp-content/uploads/2024/06/BRIGHT-MAGIC-BULLET-MIXER-15-PCS-SET.jpg',
-                    'https://brighthomeappliances.in/wp-content/uploads/2024/06/bullet.jpg'
-                ],
-                'model_key' => 'cooker',
-                'diameter' => '15 Piece Comprehensive Kit',
-                'weight' => '2.60 kg',
-                'thickness' => 'Unbreakable Cups',
-                'compatibility' => '230V AC ~ 50Hz Standard Household Outlet',
-                'description' => 'The complete 15-piece Magic Bullet system chops, mixes, blends, whips, and grinds in 10 seconds or less. Comes with multiple cups, flip-top travel lids, stay-fresh resealable lids, and party mugs.',
-                'benefits' => [
-                    'High-speed 450W cyclonic motor breaks down cell walls of fruits and vegetables',
-                    'Stainless steel extractor cross blades and milling flat blade',
-                    'BPA-free dishwasher-safe cups with to-go sipping rings'
-                ],
-                'layers' => [
-                    ['title' => 'Cyclonic Power Base', 'desc' => 'Delivers up to 20,000 RPM high torque.'],
-                    ['title' => 'Nutrient Extractor Blade', 'desc' => 'Hardened 304 steel blades pulverize seeds and skins.']
-                ],
-                'rating' => 4.94,
-                'reviews_count' => 320,
-                'in_stock' => true,
-            ],
-            [
-                'id' => 22,
-                'slug' => 'nutri-bullet-2-pcs-450-w',
-                'name' => 'Bright Nutri Bullet (2 Pcs) 450 W High-Speed Blender',
-                'subtitle' => 'Personal Nutrition Extractor with Heavy Extraction Blade',
-                'category' => 'mixers',
-                'category_name' => 'Mixers New',
-                'material' => 'Food Grade Polycarbonate & Stainless Steel',
-                'price' => 2290,
-                'original_price' => 2890,
-                'badge' => 'Daily Smoothie',
-                'accent_color' => '#FFB900',
-                'accent_tag' => '450W Motor',
-                'image' => 'https://brighthomeappliances.in/wp-content/uploads/2024/06/NUTRI-BULLET-1.png',
-                'images' => [
-                    'https://brighthomeappliances.in/wp-content/uploads/2024/06/NUTRI-BULLET-1.png',
-                    'https://brighthomeappliances.in/wp-content/uploads/2024/06/nutri-bullet-2-orange.jpg'
-                ],
-                'model_key' => 'cooker',
-                'diameter' => 'Tall Cup (700ml)',
-                'weight' => '1.80 kg',
-                'thickness' => 'Heavy Duty ABS',
-                'compatibility' => '230V AC Household Outlet',
-                'description' => 'Engineered for healthy lifestyle enthusiasts. Effortlessly pulverizes leafy greens, chia seeds, frozen berries, and protein shakes in seconds.',
-                'benefits' => [
-                    '450-watt heavy torque motor base',
-                    'Easy push-and-twist hands-free operation',
-                    'Compact countertop footprint takes minimal kitchen space'
-                ],
-                'layers' => [
-                    ['title' => 'Cyclonic Motor Drive', 'desc' => 'Spins ingredients into vortex for ultra-smooth texture.']
-                ],
-                'rating' => 4.91,
-                'reviews_count' => 198,
-                'in_stock' => true,
-            ],
-            [
-                'id' => 23,
-                'slug' => 'crystal-550-w-mixer',
-                'name' => 'Bright Crystal 550 W Heavy Duty Mixer Grinder',
-                'subtitle' => '100% Copper Motor with 3 Stainless Steel Jars & Overload Protection',
-                'category' => 'mixers',
-                'category_name' => 'Mixers New',
-                'material' => 'High-Grade Shockproof ABS & Stainless Steel Jars',
-                'price' => 2950,
-                'original_price' => 3800,
-                'badge' => 'Power Performer',
-                'accent_color' => '#ED1C24',
-                'accent_tag' => '550W Copper Motor',
-                'image' => 'https://brighthomeappliances.in/wp-content/uploads/2024/06/BRIGHT-CRYSTAL-MIXER.jpg',
-                'images' => [
-                    'https://brighthomeappliances.in/wp-content/uploads/2024/06/BRIGHT-CRYSTAL-MIXER.jpg',
-                    'https://brighthomeappliances.in/wp-content/uploads/2024/06/BRIGHT-GOLDY-MIXER.jpg'
-                ],
-                'model_key' => 'cooker',
-                'diameter' => '3 Jars (Liquidizing, Grinding, Chutney)',
-                'weight' => '3.80 kg',
-                'thickness' => 'Heavy Gauge SS Jars',
-                'compatibility' => '230V AC ~ 50Hz',
-                'description' => 'Bright Crystal 550W Mixer Grinder is custom built for demanding Indian grinding chores: stubborn dried turmeric, sambar masalas, and fluffy idli-vada batters.',
-                'benefits' => [
-                    '100% copper wound motor with thermal overload circuit breaker',
-                    '3 hygienic mirror-finish stainless steel jars with silicone dome lids',
-                    'Rotary 3-speed selector with pulse switch for precision control',
-                    '2 Years Comprehensive Manufacturer Warranty'
-                ],
-                'layers' => [
-                    ['title' => 'Copper Motor Core', 'desc' => 'High torque motor with overload protection.'],
-                    ['title' => 'Heavy SS 304 Jars', 'desc' => 'Laser-balanced multi-functional stainless blades.']
-                ],
-                'rating' => 4.96,
-                'reviews_count' => 345,
-                'in_stock' => true,
-            ],
-            [
-                'id' => 24,
-                'slug' => 'bright-hand-blender-turbo',
-                'name' => 'Bright Turbo 300W Hand Blender',
-                'subtitle' => 'Slim Ergonomic Immersion Blender with Stainless Steel Stem & Whisker',
-                'category' => 'blenders',
-                'category_name' => 'Blenders New',
-                'material' => 'Stainless Steel Stem & ABS Body',
-                'price' => 1390,
-                'original_price' => 1790,
-                'badge' => 'Turbo Blend',
-                'accent_color' => '#ED1C24',
-                'accent_tag' => '300W Turbo',
-                'image' => 'https://brighthomeappliances.in/wp-content/uploads/2024/06/bullet.jpg',
-                'images' => [
-                    'https://brighthomeappliances.in/wp-content/uploads/2024/06/bullet.jpg',
-                    'https://brighthomeappliances.in/wp-content/uploads/2024/06/EON-1.jpg'
-                ],
-                'model_key' => 'cooker',
-                'diameter' => 'Immersion Stick 38cm',
-                'weight' => '0.75 kg',
-                'thickness' => 'Food Grade SS Stem',
-                'compatibility' => '230V AC standard plug',
-                'description' => 'Blend boiling soups, purees, milkshakes, and dal directly inside your cooking pots without having to cool and transfer liquids.',
-                'benefits' => [
-                    'Heat-resistant surgical stainless steel blending stem',
-                    'Dual speed control with soft-touch buttons',
-                    'Anti-splash blade guard prevents mess on kitchen tiles'
-                ],
-                'layers' => [
-                    ['title' => 'Stainless Blending Shaft', 'desc' => 'Submersible in boiling hot gravies safely.']
-                ],
-                'rating' => 4.87,
-                'reviews_count' => 128,
-                'in_stock' => true,
-            ],
-            [
-                'id' => 25,
-                'slug' => 'bright-kitchen-gift-set-3pc',
-                'name' => 'Bright Executive 3-Piece Cookware Gift Set',
-                'subtitle' => 'Complete Kitchen Starter: Deep Kadai with Lid + Dosa Tawa + Fry Pan',
-                'category' => 'gift-set',
-                'category_name' => 'Gift Set',
-                'material' => 'Multi-Clad Heavy Non-Stick Set',
-                'price' => 3490,
-                'original_price' => 4600,
-                'badge' => 'Gift Edition',
-                'accent_color' => '#ED1C24',
-                'accent_tag' => '3-Pc Festive Box',
-                'image' => 'https://brighthomeappliances.in/wp-content/uploads/2021/07/Cat-2-4.jpg',
-                'images' => [
-                    'https://brighthomeappliances.in/wp-content/uploads/2021/07/Cat-2-4.jpg',
-                    '/images/bright_banner_gold.jpg',
-                    '/images/bright_kadai.jpg'
-                ],
-                'model_key' => 'kadhai',
-                'diameter' => '3 Piece Boxed Set',
-                'weight' => '3.90 kg',
-                'thickness' => 'Heavy Gauge',
-                'compatibility' => 'Gas & Induction Friendly',
-                'description' => 'The quintessential wedding, housewarming, and festive gift package. Contains Bright\'s top three kitchen essentials: 24cm Deep Kadai with Glass Lid, 28cm Dosa Tawa, and 24cm Fry Pan in a luxury presentation box.',
-                'benefits' => [
-                    'Includes all 3 fundamental everyday cookware items',
-                    'Elegantly packaged in premium full-color presentation gift box',
-                    'Backed by 5-Year Comprehensive Warranty across all 3 units'
-                ],
-                'layers' => [
-                    ['title' => 'Triple Kitchen Set', 'desc' => 'Coordinated aesthetic and matched culinary performance.']
-                ],
-                'rating' => 4.97,
-                'reviews_count' => 380,
-                'in_stock' => true,
-            ]
-        ];
+        $catalogPath = base_path('database/data/brighthome_products.php');
+        if (File::exists($catalogPath)) {
+            $loaded = require $catalogPath;
+            if (is_array($loaded) && count($loaded) > 0) {
+                return $loaded;
+            }
+        }
+
+        return [];
     }
 
     /**
@@ -1303,7 +384,7 @@ class SiteConfigService
             } elseif (str_contains($nameLower, 'classique series')) {
                 $series = 'Classique Series';
             } elseif (str_contains($nameLower, 's.a.s') || str_contains($nameLower, 'tri-ply')) {
-                $series = 'S.A.S Tri-Ply Series';
+                $series = 'Tri-Ply Series';
             } elseif (str_contains($nameLower, 'marvel')) {
                 $series = 'Marvel Series';
             } elseif (str_contains($nameLower, 'popular')) {
@@ -1376,9 +457,9 @@ class SiteConfigService
             'hard-anodised' => 'Hard Anodised',
             'tri-ply' => 'Tri-Ply',
             'cooker' => 'Pressure Cooker',
-            'mixers' => 'Mixers New',
-            'blenders' => 'Blenders New',
-            'gift-set' => 'Gift Set',
+            'mixers' => 'Mixers & Grinders',
+            'blenders' => 'Blenders & Choppers',
+            'gift-set' => 'Gift Sets',
         ];
         $categoryName = $catDisplayNames[$category] ?? ($product['category_name'] ?? ucfirst($category));
 
@@ -1896,7 +977,7 @@ class SiteConfigService
                 'slug' => 'tri-ply',
                 'name' => 'Tri-Ply',
                 'icon' => '✨',
-                'badge' => 'S.A.S Clad',
+                'badge' => 'Tri-Ply Clad',
                 'description' => 'Surgical SS 304 interior bonded to 99.5% pure aluminium core and SS 430 induction armor.',
                 'parent_slug' => null,
                 'is_featured_home' => true,
@@ -1967,38 +1048,38 @@ class SiteConfigService
                 'slug' => 'cooker',
                 'name' => 'Pressure Cooker',
                 'icon' => '💨',
-                'badge' => '3L / 5L',
-                'description' => 'Outer lid S.A.S Tri-Ply, Marvel, and Popular series pressure cookers.',
+                'badge' => '2L–12L',
+                'description' => 'Marvel & Popular Hard-Anodised and Induction Base pressure cookers plus Tri-Ply cooker.',
                 'parent_slug' => null,
                 'is_featured_home' => false,
                 'is_visible' => true,
             ],
             [
                 'slug' => 'mixers',
-                'name' => 'Mixers New',
+                'name' => 'Mixers & Grinders',
                 'icon' => '🌪️',
-                'badge' => '450W–550W',
-                'description' => 'Heavy duty copper motor mixer grinders, Magic Bullet, and Nutri Bullet.',
+                'badge' => '450W–2000W',
+                'description' => 'Bullet mini-mixers, 550W–1000W domestic mixer grinders & 1200W–2000W Hotel Chef mixers.',
                 'parent_slug' => null,
                 'is_featured_home' => false,
                 'is_visible' => true,
             ],
             [
                 'slug' => 'blenders',
-                'name' => 'Blenders New',
-                'icon' => '🥣',
-                'badge' => 'Immersion',
-                'description' => 'High-speed stick hand blenders with stainless steel stems.',
+                'name' => 'Blenders & Choppers',
+                'icon' => '⚡',
+                'badge' => '250W–400W',
+                'description' => 'Candy hand blenders, Aprila 400W beater & electric vegetable choppers.',
                 'parent_slug' => null,
                 'is_featured_home' => false,
                 'is_visible' => true,
             ],
             [
                 'slug' => 'gift-set',
-                'name' => 'Gift Set',
+                'name' => 'Gift Sets',
                 'icon' => '🎁',
-                'badge' => 'Festive Sets',
-                'description' => '3-piece coordinated executive cookware sets in premium gift boxes.',
+                'badge' => '2 & 3 Pcs',
+                'description' => 'Bright 2-Piece, 3-Piece & Induction Gift Sets in litho gift boxes.',
                 'parent_slug' => null,
                 'is_featured_home' => false,
                 'is_visible' => true,
@@ -2128,21 +1209,26 @@ class SiteConfigService
     public static function getDefaultSeries(): array
     {
         return [
-            ['slug' => 'classic-series', 'name' => 'Classic Series', 'category_slug' => 'non-stick', 'badge' => 'Everyday Heavy Gauge'],
-            ['slug' => 'gold-series', 'name' => 'Gold Series', 'category_slug' => 'non-stick', 'badge' => 'Mineral Release'],
-            ['slug' => 'hexa-series', 'name' => 'Hexa Series', 'category_slug' => 'non-stick', 'badge' => 'Laser-Etched Grid'],
-            ['slug' => 'unique-series', 'name' => 'Unique Series', 'category_slug' => 'non-stick', 'badge' => 'Die-Cast & Deep'],
-            ['slug' => 'classique-series', 'name' => 'Classique Series', 'category_slug' => 'non-stick', 'badge' => 'Traditional'],
-            ['slug' => 'sas-tri-ply-series', 'name' => 'S.A.S Tri-Ply Series', 'category_slug' => 'tri-ply', 'badge' => 'SS 304 / Al / SS 430'],
-            ['slug' => 'marvel-series', 'name' => 'Marvel Series', 'category_slug' => 'hard-anodised', 'badge' => '3.5mm Hard Anodised'],
-            ['slug' => 'popular-series', 'name' => 'Popular Series', 'category_slug' => 'hard-anodised', 'badge' => '3.25mm Hard Anodised'],
-            ['slug' => 'appam-series', 'name' => 'Appam Series', 'category_slug' => 'non-stick', 'badge' => '12 Cavity'],
-            ['slug' => 'toaster-series', 'name' => 'Toaster Series', 'category_slug' => 'non-stick', 'badge' => 'Die-Cast'],
-            ['slug' => 'executive-series', 'name' => 'Executive Series', 'category_slug' => 'gift-set', 'badge' => 'Gift Edition'],
-            ['slug' => 'magic-series', 'name' => 'Magic Series', 'category_slug' => 'mixers', 'badge' => '450W'],
-            ['slug' => 'nutri-series', 'name' => 'Nutri Series', 'category_slug' => 'mixers', 'badge' => 'High-Speed'],
-            ['slug' => 'crystal-series', 'name' => 'Crystal Series', 'category_slug' => 'mixers', 'badge' => '550W Copper'],
-            ['slug' => 'turbo-series', 'name' => 'Turbo Series', 'category_slug' => 'blenders', 'badge' => '300W Immersion'],
+            ['slug' => 'hexa-series', 'name' => 'Hexa Series', 'category_slug' => 'tri-ply', 'badge' => 'Honeycomb 4-Layer'],
+            ['slug' => 'tri-ply-series', 'name' => 'Tri-Ply Series', 'category_slug' => 'tri-ply', 'badge' => 'SS 304 / Al / SS 430'],
+            ['slug' => 'classique-series', 'name' => 'Classique Series', 'category_slug' => 'non-stick', 'badge' => '2.6mm Everyday'],
+            ['slug' => 'gold-series', 'name' => 'Gold Series', 'category_slug' => 'non-stick', 'badge' => '4mm Heavy Base'],
+            ['slug' => 'unique-series', 'name' => 'Unique Series', 'category_slug' => 'non-stick', 'badge' => '3mm Non-Stick'],
+            ['slug' => 'premium-series', 'name' => 'Premium Series', 'category_slug' => 'non-stick', 'badge' => 'Premium Finish'],
+            ['slug' => 'forge-series', 'name' => 'Forge Series', 'category_slug' => 'non-stick', 'badge' => '3-Layer Hammertone'],
+            ['slug' => 'tiny-miny-series', 'name' => 'Tiny Miny Series', 'category_slug' => 'non-stick', 'badge' => 'Compact Daily'],
+            ['slug' => 'appam-series', 'name' => 'Appam Series', 'category_slug' => 'non-stick', 'badge' => '7 & 12 Cavity'],
+            ['slug' => 'toaster-series', 'name' => 'Toaster Series', 'category_slug' => 'non-stick', 'badge' => 'Stovetop Grill'],
+            ['slug' => 'induction-series', 'name' => 'Induction Series', 'category_slug' => 'non-stick', 'badge' => '3mm Induction'],
+            ['slug' => 'heavy-4mm-series', 'name' => 'Heavy 4mm Series', 'category_slug' => 'non-stick', 'badge' => '4mm Base'],
+            ['slug' => 'hard-anodised-series', 'name' => 'Hard Anodised Series', 'category_slug' => 'hard-anodised', 'badge' => 'Tougher Than Steel'],
+            ['slug' => 'marvel-series', 'name' => 'Marvel Series', 'category_slug' => 'hard-anodised', 'badge' => 'Marvel Cooker'],
+            ['slug' => 'popular-series', 'name' => 'Popular Series', 'category_slug' => 'hard-anodised', 'badge' => 'Popular Cooker'],
+            ['slug' => 'gift-edition', 'name' => 'Gift Edition', 'category_slug' => 'gift-set', 'badge' => 'Gift Box'],
+            ['slug' => 'mixer-grinder-series', 'name' => 'Mixer Grinder Series', 'category_slug' => 'mixers', 'badge' => '450W–1000W'],
+            ['slug' => 'bullet-mini-series', 'name' => 'Bullet & Mini Series', 'category_slug' => 'mixers', 'badge' => 'Compact 450W'],
+            ['slug' => 'commercial-series', 'name' => 'Commercial Series', 'category_slug' => 'mixers', 'badge' => '1200W–2000W'],
+            ['slug' => 'hand-blender-series', 'name' => 'Hand Blender Series', 'category_slug' => 'blenders', 'badge' => '250W–400W'],
         ];
     }
 
@@ -2213,18 +1299,21 @@ class SiteConfigService
         return [
             ['slug' => 'dosa-tawa', 'name' => 'Dosa Tawa', 'group' => 'tawa'],
             ['slug' => 'concave-tawa', 'name' => 'Concave Tawa', 'group' => 'tawa'],
-            ['slug' => 'flat-tawa', 'name' => 'Flat Tawa', 'group' => 'tawa'],
+            ['slug' => 'flat-tawa-griddle', 'name' => 'Flat Tawa / Griddle', 'group' => 'tawa'],
             ['slug' => 'fry-pan', 'name' => 'Fry Pan', 'group' => 'frypan'],
             ['slug' => 'grill-pan', 'name' => 'Grill Pan', 'group' => 'frypan'],
-            ['slug' => 'kadai', 'name' => 'Kadai', 'group' => 'kadhai'],
-            ['slug' => 'deep-kadai', 'name' => 'Deep Kadai', 'group' => 'kadhai'],
-            ['slug' => 'casserole', 'name' => 'Casserole', 'group' => 'kadhai'],
-            ['slug' => 'handi', 'name' => 'Handi', 'group' => 'kadhai'],
+            ['slug' => 'sauce-pan', 'name' => 'Sauce Pan', 'group' => 'frypan'],
+            ['slug' => 'kadai', 'name' => 'Kadai', 'group' => 'kadai-deep'],
+            ['slug' => 'deep-kadai', 'name' => 'Deep Kadai', 'group' => 'kadai-deep'],
+            ['slug' => 'casserole', 'name' => 'Casserole', 'group' => 'kadai-deep'],
+            ['slug' => 'handi', 'name' => 'Handi', 'group' => 'kadai-deep'],
             ['slug' => 'appam-patra', 'name' => 'Appam Patra', 'group' => 'appam'],
             ['slug' => 'toaster', 'name' => 'Toaster', 'group' => 'toaster'],
             ['slug' => 'pressure-cooker', 'name' => 'Pressure Cooker', 'group' => 'cooker'],
             ['slug' => 'mixer-grinder', 'name' => 'Mixer Grinder', 'group' => 'mixers'],
+            ['slug' => 'mini-mixer-bullet', 'name' => 'Mini Mixer / Bullet', 'group' => 'mixers'],
             ['slug' => 'hand-blender', 'name' => 'Hand Blender', 'group' => 'blenders'],
+            ['slug' => 'chopper', 'name' => 'Chopper', 'group' => 'blenders'],
             ['slug' => 'gift-set', 'name' => 'Gift Set', 'group' => 'gift-set'],
         ];
     }
@@ -2406,7 +1495,7 @@ class SiteConfigService
                     ⚙️
                 </div>
                 <h4 class="font-heading font-bold text-lg text-slate-900 mb-1">Tooling & Engineering</h4>
-                <p class="text-xs text-slate-500 leading-relaxed">Heavy-gauge die masters ensuring micron-level accuracy for 2.5mm and 4mm S.A.S Tri-Ply impact cladding.</p>
+                <p class="text-xs text-slate-500 leading-relaxed">Heavy-gauge die masters ensuring micron-level accuracy for 2.5mm and 4mm Tri-Ply impact cladding.</p>
             </div>
             <div class="p-6 rounded-2xl bg-white border border-slate-200 hover:border-red-500/50 hover:shadow-xl transition-all">
                 <div class="size-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-2xl mb-4">
@@ -2546,8 +1635,8 @@ class SiteConfigService
             <div class="relative">
                 <span class="absolute -left-[31px] top-1.5 size-4 rounded-full bg-[#ED1C24] ring-4 ring-red-100"></span>
                 <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#ED1C24] text-white">2022</span>
-                <h4 class="font-heading font-bold text-base text-slate-900 mt-1">Exhaustive S.A.S Tri-Ply Launch</h4>
-                <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">Introduced an exhaustive range of S.A.S Tri-Ply Stainless Steel Cookware engineered for 100% healthy, non-reactive cooking.</p>
+                <h4 class="font-heading font-bold text-base text-slate-900 mt-1">Exhaustive Tri-Ply Launch</h4>
+                <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">Introduced an exhaustive range of Tri-Ply Stainless Steel Cookware engineered for 100% healthy, non-reactive cooking.</p>
             </div>
         </div>
     </div>
@@ -2627,7 +1716,7 @@ class SiteConfigService
                 'banner_image' => 'https://brighthomeappliances.in/wp-content/uploads/2021/10/bright-about-banner.jpg',
                 'banner_title' => 'PRODUCT PORTFOLIO',
                 'tagline' => 'Innovative Cookware, Safety-Certified Cookers & High-Performance Appliances',
-                'meta_description' => 'Product Portfolio - Bright Home Appliances. Explore Tawas, Kadai, Pressure Cookers, Mixers, and S.A.S Cookware with heavy gauge specifications.',
+                'meta_description' => 'Product Portfolio - Bright Home Appliances. Explore Tawas, Kadai, Pressure Cookers, Mixers, and Tri-Ply Cookware with heavy gauge specifications.',
                 'lead_quote' => 'Our diversified product catalog spans heavy-duty cookware, safety-certified pressure cookers, and powerful motor appliances tailored for traditional Indian culinary recipes.',
                 'content_html' => '<div class="space-y-12">
     <!-- Catalog Highlight Intro -->
@@ -2657,7 +1746,7 @@ class SiteConfigService
         <!-- Series 2 -->
         <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl transition-all p-6 space-y-4">
             <span class="text-4xl block">🍲</span>
-            <h3 class="font-heading font-bold text-xl text-slate-900">S.A.S Tri-Ply Kadai</h3>
+            <h3 class="font-heading font-bold text-xl text-slate-900">Tri-Ply Kadai</h3>
             <p class="text-xs text-slate-600 leading-relaxed">
                 3-Layer edge-to-edge cladding (SS 304 / Aluminium / SS 430). Deep contour shape with stay-cool cast handles and toughened glass lid.
             </p>
@@ -3275,8 +2364,8 @@ class SiteConfigService
             ],
             [
                 'id' => 2,
-                'title' => 'Slow-Simmered Kadai Paneer in S.A.S Tri-Ply',
-                'cookware' => 'Bright S.A.S Tri-Ply Deep Kadai with Glass Lid',
+                'title' => 'Slow-Simmered Kadai Paneer in Tri-Ply',
+                'cookware' => 'Bright Tri-Ply Deep Kadai with Glass Lid',
                 'prep_time' => '15 mins',
                 'cook_time' => '20 mins',
                 'difficulty' => 'Classic Indian',
@@ -3290,7 +2379,7 @@ class SiteConfigService
                     '1 tbsp Kasuri Methi and fresh cream',
                 ],
                 'steps' => [
-                    'Heat 2 tbsp oil in the Bright S.A.S Tri-Ply Kadai on medium flame.',
+                    'Heat 2 tbsp oil in the Bright Tri-Ply Kadai on medium flame.',
                     'Roast coarsely crushed whole spices until deeply aromatic; the aluminium core prevents spices from burning.',
                     'Add tomato puree and ginger-garlic paste. Cook until glossy oil separates naturally.',
                     'Toss in crunchy capsicum and soft paneer cubes. Simmer covered with the glass lid for 5 minutes.',

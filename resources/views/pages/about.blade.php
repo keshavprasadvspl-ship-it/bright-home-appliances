@@ -25,7 +25,7 @@
                 {{ $page['banner_title'] ?? ($heading ?? ($page['title'] ?? 'Over Three Decades of Culinary Excellence & Trust')) }}
             </h1>
             <p class="text-slate-300 text-sm md:text-base leading-relaxed font-light">
-                {{ $page['tagline'] ?? ($subheading ?? 'The word Bright is synonymous with trust and uncompromising quality. We manufacture durable, fuel-efficient S.A.S Tri-Ply cookware and kitchen appliances engineered for authentic Indian cooking.') }}
+                {{ $page['tagline'] ?? ($subheading ?? 'The word Bright is synonymous with trust and uncompromising quality. We manufacture durable, fuel-efficient Tri-Ply cookware and kitchen appliances engineered for authentic Indian cooking.') }}
             </p>
         </div>
         <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-red-600/15 rounded-full blur-3xl pointer-events-none"></div>

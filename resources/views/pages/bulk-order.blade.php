@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Bulk Orders & Institutional Inquiries — ' . ($settings['brand_name'] ?? 'Bright Home Appliances'))
-@section('meta_desc', 'Special wholesale pricing and custom corporate branding on Bright Home Appliances S.A.S Tri-Ply Cookware, Pressure Cookers, and Kitchen Sets.')
+@section('meta_desc', 'Special wholesale pricing and custom corporate branding on Bright Home Appliances Tri-Ply Cookware, Pressure Cookers, and Kitchen Sets.')
 
 @section('content')
 <div class="w-full max-w-[1600px] mx-auto px-3 sm:px-4 md:px-5 py-4 md:py-6">
@@ -23,7 +23,7 @@
                 Wholesale, Corporate Gifting & Institutional Bulk Supply
             </h1>
             <p class="text-slate-300 text-sm md:text-base leading-relaxed font-light">
-                Equip your commercial kitchen, hotel chain, restaurant group, or delight employees & clients with authentic Bright Home Appliances S.A.S Tri-Ply cookware gift sets. Benefit from direct factory wholesale pricing and tailored logo embossing.
+                Equip your commercial kitchen, hotel chain, restaurant group, or delight employees & clients with authentic Bright Home Appliances Tri-Ply cookware gift sets. Benefit from direct factory wholesale pricing and tailored logo embossing.
             </p>
         </div>
         <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-red-600/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -122,7 +122,7 @@
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Product Series of Interest *</label>
                             <select name="product_interest" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-red-500 outline-none bg-white">
-                                <option value="S.A.S Tri-Ply Cookware (Kadai / Fry Pan)">S.A.S Tri-Ply Cookware (Kadai / Fry Pan)</option>
+                                <option value="Tri-Ply Cookware (Kadai / Fry Pan)">Tri-Ply Cookware (Kadai / Fry Pan)</option>
                                 <option value="Induction Dosa & Roti Tawas">Induction Dosa & Roti Tawas</option>
                                 <option value="Pressure Cookers (Marvel & Popular)">Pressure Cookers (Marvel & Popular)</option>
                                 <option value="Commercial Mixer Grinders">Commercial Mixer Grinders</option>

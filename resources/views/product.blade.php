@@ -213,6 +213,16 @@
                         <span class="text-[#6E685F]">Quality Standard</span>
                         <span class="font-bold text-emerald-700">{{ !empty($product['iso_certified']) ? 'ISO 9001:2015 Certified' : 'Bright Quality Tested' }}</span>
                     </div>
+                    @if(!empty($product['specs']) && is_array($product['specs']))
+                        @foreach($product['specs'] as $specKey => $specVal)
+                            @if(!empty($specVal) && stripos((string) $specKey, 'MRP') === false)
+                                <div class="flex justify-between py-2 border-b border-black/10 gap-3">
+                                    <span class="text-[#6E685F]">{{ $specKey }}</span>
+                                    <span class="font-bold text-[#1A1715] text-right">{{ $specVal }}</span>
+                                </div>
+                            @endif
+                        @endforeach
+                    @endif
                 </div>
             </div>
         </div>

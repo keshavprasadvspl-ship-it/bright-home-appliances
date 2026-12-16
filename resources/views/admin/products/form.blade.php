@@ -27,7 +27,7 @@
                 <div class="space-y-4">
                     <div>
                         <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Product Title *</label>
-                        <input type="text" name="name" required value="{{ old('name', $product['name'] ?? '') }}" placeholder="e.g. Bright S.A.S Tri-Ply Deep Kadai (with Glass Lid)" class="w-full px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-sm focus:ring-2 focus:ring-red-500 outline-none">
+                        <input type="text" name="name" required value="{{ old('name', $product['name'] ?? '') }}" placeholder="e.g. Bright Tri-Ply Deep Kadai (with Glass Lid)" class="w-full px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-sm focus:ring-2 focus:ring-red-500 outline-none">
                     </div>
 
                     <div>
@@ -93,7 +93,7 @@
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">3D Model Animation Key *</label>
                             <select name="model_key" required class="w-full px-3.5 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-sm font-mono text-purple-300 font-bold focus:ring-2 focus:ring-red-500 outline-none">
-                                <option value="kadhai" {{ old('model_key', $product['model_key'] ?? '') === 'kadhai' ? 'selected' : '' }}>kadhai (S.A.S Deep Kadai 3D)</option>
+                                <option value="kadhai" {{ old('model_key', $product['model_key'] ?? '') === 'kadhai' ? 'selected' : '' }}>kadhai (Tri-Ply Deep Kadai 3D)</option>
                                 <option value="tawa" {{ old('model_key', $product['model_key'] ?? '') === 'tawa' ? 'selected' : '' }}>tawa (Concave / Flat Dosa Tawa 3D)</option>
                                 <option value="cooker" {{ old('model_key', $product['model_key'] ?? '') === 'cooker' ? 'selected' : '' }}>cooker (Tri-Ply Pressure Cooker 3D)</option>
                                 <option value="frypan" {{ old('model_key', $product['model_key'] ?? '') === 'frypan' ? 'selected' : '' }}>frypan (Hexa Honeycomb Fry Pan 3D)</option>
@@ -160,7 +160,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
                     <div>
                         <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Material</label>
-                        <input type="text" name="material" value="{{ old('material', $product['material'] ?? 'S.A.S Tri-Ply Clad') }}" class="w-full px-3.5 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs focus:ring-2 focus:ring-red-500 outline-none">
+                        <input type="text" name="material" value="{{ old('material', $product['material'] ?? 'Tri-Ply Clad') }}" class="w-full px-3.5 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs focus:ring-2 focus:ring-red-500 outline-none">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Size / Capacity</label>

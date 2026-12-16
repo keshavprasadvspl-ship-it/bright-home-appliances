@@ -16,7 +16,7 @@
                 <svg class="size-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
             </div>
             <h3 class="font-khand text-2xl uppercase font-bold text-[#1A1715]">Your Bag is Currently Empty</h3>
-            <p class="text-sm text-[#6E685F] mt-1 mb-8">Explore our non-stick tawas, hard anodised cookware, and S.A.S tri-ply kadhais.</p>
+            <p class="text-sm text-[#6E685F] mt-1 mb-8">Explore our non-stick tawas, hard anodised cookware, and tri-ply kadhais.</p>
             <a href="{{ route('catalog') }}" class="btn-hand-drawn text-lg">
                 <span>Explore Cookware</span>
                 <svg class="border-path" viewBox="0 0 200 60" fill="none" stroke="currentColor" stroke-width="2">

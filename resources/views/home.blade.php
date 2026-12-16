@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', ($settings['brand_name'] ?? 'Bright Home Appliances') . ' — S.A.S Tri-Ply Cookware, Dosa Tawa & Pressure Cookers')
+@section('title', ($settings['brand_name'] ?? 'Bright Home Appliances') . ' — Tri-Ply Cookware, Dosa Tawa & Pressure Cookers')
 
 @section('content')
 
@@ -81,7 +81,7 @@
 
                     <h1 class="text-2xl sm:text-3xl lg:text-[38px] font-bold leading-[1.08] tracking-tight text-[#252525]">
                         {{ $settings['banner_title'] ?? 'Bring Quality to Every Kitchen.' }}
-                        <span class="block text-lg sm:text-xl lg:text-[23px] font-extrabold text-[#E4000F] mt-1">{{ $featuredProd['name'] ?? 'S.A.S Tri-Ply Cookware' }}</span>
+                        <span class="block text-lg sm:text-xl lg:text-[23px] font-extrabold text-[#E4000F] mt-1">{{ $featuredProd['name'] ?? 'Tri-Ply Cookware' }}</span>
                     </h1>
 
                     <p class="mt-2 text-xs sm:text-sm text-[#686868] leading-snug max-w-lg">
@@ -107,7 +107,7 @@
                     <div class="mt-3 flex flex-wrap items-center gap-1.5">
                         <a href="{{ route('catalog', ['category' => 'non-stick']) }}" class="px-3 py-1 rounded-full bg-white hover:bg-[#E4000F] hover:text-white text-[#252525] text-[10.5px] font-bold uppercase tracking-wider border border-[#252525]/10 shadow-xs transition-all">Non-Stick</a>
                         <a href="{{ route('catalog', ['category' => 'hard-anodised']) }}" class="px-3 py-1 rounded-full bg-white hover:bg-[#E4000F] hover:text-white text-[#252525] text-[10.5px] font-bold uppercase tracking-wider border border-[#252525]/10 shadow-xs transition-all">Hard Anodised</a>
-                        <a href="{{ route('catalog', ['category' => 'tri-ply']) }}" class="px-3 py-1 rounded-full bg-white hover:bg-[#E4000F] hover:text-white text-[#252525] text-[10.5px] font-bold uppercase tracking-wider border border-[#252525]/10 shadow-xs transition-all">S.A.S Tri-Ply</a>
+                        <a href="{{ route('catalog', ['category' => 'tri-ply']) }}" class="px-3 py-1 rounded-full bg-white hover:bg-[#E4000F] hover:text-white text-[#252525] text-[10.5px] font-bold uppercase tracking-wider border border-[#252525]/10 shadow-xs transition-all">Tri-Ply</a>
                     </div>
                 </div>
 
@@ -174,10 +174,10 @@
                             <span class="text-[9px] text-[#4C5462]">{{ $settings['badge_1_desc'] ?? ($settings['badge_1_sub'] ?? 'Full replacement') }}</span>
                         </div>
 
-                        <!-- Badge 2: 2.5 MM S.A.S Clad -->
+                        <!-- Badge 2: 2.5 MM Tri-Ply Clad -->
                         <div id="benefit-badge-2" class="curved-floating-badge size-24 sm:size-28 md:size-30 p-2.5 absolute transition-transform duration-75 shadow-xl border-4 border-[#ED1C24] bg-[#1A1715] text-white">
                             <span class="font-heading text-xl sm:text-2xl md:text-3xl font-extrabold text-[#FF5A1F] leading-none">{{ $settings['badge_2_val'] ?? '2.5MM' }}</span>
-                            <span class="font-heading text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-white mt-1">{{ $settings['badge_2_label'] ?? ($settings['badge_2_lbl'] ?? 'S.A.S Cladding') }}</span>
+                            <span class="font-heading text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-white mt-1">{{ $settings['badge_2_label'] ?? ($settings['badge_2_lbl'] ?? 'Tri-Ply Cladding') }}</span>
                             <span class="text-[9px] text-slate-300">{{ $settings['badge_2_desc'] ?? ($settings['badge_2_sub'] ?? 'Zero hotspots') }}</span>
                         </div>
 
@@ -282,8 +282,8 @@
         $homeSections = array_values(array_filter([
             !empty($settings['show_triply_section'] ?? true) ? [
                 'slug' => 'tri-ply',
-                'eyebrow' => 'S.A.S Tri-Ply • Hexa Tri-Ply Series',
-                'title' => $settings['cat_triply_title'] ?? 'S.A.S Tri-Ply Cookware',
+                'eyebrow' => 'Tri-Ply • Hexa Tri-Ply Series',
+                'title' => $settings['cat_triply_title'] ?? 'Tri-Ply Cookware',
                 'subtitle' => $settings['cat_triply_subtitle'] ?? 'Food-grade SS 304 interior bonded to a 99.5% pure aluminium core and SS 430 induction base.',
                 'banner' => $settings['cat_triply_banner'] ?? '/images/triply_kadhai.jpg',
                 'total' => count($triPlyProducts ?? []),
@@ -402,7 +402,7 @@
                 <div>
                     <span class="text-[11px] font-bold uppercase tracking-widest text-[#C4A16A] block">Our Featured Collections</span>
                     <h2 class="text-title-lg text-[#252525] mt-1">Find Your Perfect Collection.</h2>
-                    <p class="text-xs sm:text-sm text-[#686868] mt-1">Explore Classique, Unique, Gold, Hexa, S.A.S Tri-Ply, and Marvel collections crafted for everyday Indian kitchens.</p>
+                    <p class="text-xs sm:text-sm text-[#686868] mt-1">Explore Classique, Unique, Gold, Hexa, Tri-Ply, and Marvel collections crafted for everyday Indian kitchens.</p>
                 </div>
                 <a href="{{ route('catalog') }}" class="px-5 py-2.5 min-h-[44px] rounded-lg bg-[#252525] hover:bg-[#E4000F] text-white font-semibold text-xs uppercase tracking-wider transition-colors inline-flex items-center gap-2 self-start md:self-auto">
                     <span>Explore Collections →</span>
@@ -710,10 +710,10 @@
             <div class="lg:col-span-6 space-y-3.5">
                 <span class="text-[11px] font-bold uppercase tracking-widest text-[#ED1C24]">HEALTHIER COOKING</span>
                 <h2 class="text-2xl md:text-3xl font-extrabold text-[#1A1715] leading-tight">
-                    {{ $settings['why_title'] ?? 'WHY S.A.S TRI-PLY REPLACES TRADITIONAL NON-STICK PANS' }}
+                    {{ $settings['why_title'] ?? 'WHY TRI-PLY REPLACES TRADITIONAL NON-STICK PANS' }}
                 </h2>
                 <p class="text-sm md:text-base text-[#4C5462] leading-relaxed">
-                    {{ $settings['why_desc_1'] ?? 'Conventional non-stick pans utilize thin synthetic sprays that scratch and degrade at high temperatures. Bright Home Appliances S.A.S Tri-Ply bonds surgical 304 stainless steel with a high-conductivity aluminium core under extreme hydraulic pressure.' }}
+                    {{ $settings['why_desc_1'] ?? 'Conventional non-stick pans utilize thin synthetic sprays that scratch and degrade at high temperatures. Bright Home Appliances Tri-Ply bonds surgical 304 stainless steel with a high-conductivity aluminium core under extreme hydraulic pressure.' }}
                 </p>
                 <p class="text-sm md:text-base text-[#4C5462] leading-relaxed">
                     {{ $settings['why_desc_2'] ?? 'The result is a low-stick, indestructible cooking surface that will never peel or leach toxic fumes, backed by an authentic 5-year manufacturer replacement guarantee.' }}

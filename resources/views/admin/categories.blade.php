@@ -203,7 +203,7 @@
                     <h4 class="font-bold text-lg text-white">Product Series Manager ({{ count($seriesList ?? []) }})</h4>
                     <span data-filter-count class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700"></span>
                 </div>
-                <p class="text-xs text-slate-400">Manage series like Classic Series, Gold Series, Hexa Series, S.A.S Tri-Ply Series.</p>
+                <p class="text-xs text-slate-400">Manage series like Classic Series, Gold Series, Hexa Series, Tri-Ply Series.</p>
                 <div class="flex items-center gap-2">
                     <input type="search" data-filter-search placeholder="Search series name or tag..." class="flex-1 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-400">
                     <button type="button" data-filter-reset class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700 cursor-pointer">Reset</button>

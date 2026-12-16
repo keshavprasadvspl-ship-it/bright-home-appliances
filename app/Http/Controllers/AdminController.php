@@ -265,7 +265,7 @@ class AdminController extends Controller
             'catalog_tagline' => 'nullable|string|max:100',
             'catalog_title' => 'nullable|string|max:120',
 
-            // Why S.A.S Tri-Ply
+            // Why Tri-Ply
             'why_tagline' => 'nullable|string|max:100',
             'why_title' => 'nullable|string|max:150',
             'why_desc1' => 'nullable|string|max:600',

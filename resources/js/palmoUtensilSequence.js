@@ -1,7 +1,7 @@
 // BRIGHT HOME APPLIANCES - Continuous Photorealistic 3D WebGL Showcase Engine
 // Features Studio HDR Environment Map, Procedural Brushed Metal, Hexa Honeycomb & Cast Textures,
-// Real-time PBR Reflections, Contact Ground Shadows, and 90° S.A.S Tri-Ply Metallurgy Cutaway.
-// Supports dynamic scaling, smooth camera damping, and procedural models for S.A.S Kadai, Tawa, Cooker & Fry Pan.
+// Real-time PBR Reflections, Contact Ground Shadows, and 90° Tri-Ply Metallurgy Cutaway.
+// Supports dynamic scaling, smooth camera damping, and procedural models for Kadai, Tawa, Cooker & Fry Pan.
 
 import * as THREE from 'three';
 
@@ -55,7 +55,7 @@ export class PalmoUtensilSequence {
         // Product metadata dictionary tailored to Bright Home Appliances
         this.products = {
             kadhai: {
-                title: 'Bright S.A.S Tri-Ply Deep Kadai (2.6L)',
+                title: 'Bright Tri-Ply Deep Kadai (2.6L)',
                 desc: 'Constructed with food grade 304 surgical steel, a high-efficiency 99.5% pure aluminium core, and induction magnetic 430 outer armor. Distributes radiant heat 360° up to the flared rim.',
                 l1: 'Magnetic 430 Induction Armor',
                 l2: '99.5% Pure Aluminium Thermal Core',
@@ -449,7 +449,7 @@ export class PalmoUtensilSequence {
     }
 
     /**
-     * 1. 3D BRIGHT S.A.S TRI-PLY DEEP KADHAI
+     * 1. 3D BRIGHT TRI-PLY DEEP KADHAI
      */
     createKadhai3D() {
         const root = new THREE.Group();

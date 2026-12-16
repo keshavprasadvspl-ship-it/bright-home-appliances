@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', ($settings['brand_name'] ?? 'Bright Home Appliances') . ' — S.A.S Tri-Ply Cookware, Tawas & Pressure Cookers')</title>
+    <title>@yield('title', ($settings['brand_name'] ?? 'Bright Home Appliances') . ' — Tri-Ply Cookware, Tawas & Pressure Cookers')</title>
     <meta name="description" content="@yield('meta_desc', ($settings['brand_tagline'] ?? 'Trust, Quality & Innovation in Indian Kitchens') . ' — Stainless-Aluminium-Stainless Tri-Ply kadhais, induction dosa tawas, and heavy duty cookers.')">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231A1715'/%3E%3Ccircle cx='28' cy='32' r='16' fill='none' stroke='%23ED1C24' stroke-width='4'/%3E%3Ccircle cx='28' cy='32' r='9' fill='%23FFB900' opacity='0.9'/%3E%3Cpath d='M44 32h12' stroke='%23FFFFFF' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 
@@ -117,7 +117,7 @@
             <span class="text-xl md:text-2xl text-[#ED1C24] font-normal">%</span>
         </div>
         <div class="fixed bottom-8 right-8 md:bottom-12 md:right-12 z-20 hidden md:block text-xs uppercase tracking-widest text-white/60 font-heading">
-            S.A.S Tri-Ply Cookware & Appliances
+            Tri-Ply Cookware & Appliances
         </div>
     </section>
 
@@ -485,7 +485,7 @@
                     <svg class="size-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
                 </div>
                 <h4 class="font-heading text-xl uppercase font-bold text-[#1A1715]">Your Bag is Empty</h4>
-                <p class="text-xs text-[#4C5462] max-w-xs mt-1 mb-6">Explore our S.A.S Tri-Ply Kadhais, induction dosa tawas, and cookers.</p>
+                <p class="text-xs text-[#4C5462] max-w-xs mt-1 mb-6">Explore our Tri-Ply Kadhais, induction dosa tawas, and cookers.</p>
                 <a href="{{ route('catalog') }}" class="px-6 py-2.5 rounded-xl bg-[#ED1C24] text-white font-bold text-sm shadow-md hover:bg-red-700 transition-colors">
                     Explore Catalog
                 </a>
@@ -568,7 +568,7 @@
                     <ul class="space-y-2 text-sm text-slate-300">
                         <li><a href="{{ route('catalog', ['category' => 'non-stick']) }}" class="hover:text-[#E4000F] transition-colors">Non-Stick Cookware</a></li>
                         <li><a href="{{ route('catalog', ['category' => 'hard-anodised']) }}" class="hover:text-[#E4000F] transition-colors">Hard Anodised Series</a></li>
-                        <li><a href="{{ route('catalog', ['category' => 'tri-ply']) }}" class="hover:text-[#E4000F] transition-colors">S.A.S Tri-Ply Cookware</a></li>
+                        <li><a href="{{ route('catalog', ['category' => 'tri-ply']) }}" class="hover:text-[#E4000F] transition-colors">Tri-Ply Cookware</a></li>
                         <li><a href="{{ route('catalog', ['category' => 'tawa']) }}" class="hover:text-[#E4000F] transition-colors">Tawas &amp; Griddles</a></li>
                         <li><a href="{{ route('catalog', ['category' => 'kadhai']) }}" class="hover:text-[#E4000F] transition-colors">Kadai &amp; Deep Cookware</a></li>
                         <li><a href="{{ route('catalog', ['category' => 'cooker']) }}" class="hover:text-[#E4000F] transition-colors">Pressure Cookers</a></li>

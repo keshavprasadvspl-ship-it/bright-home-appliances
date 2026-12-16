@@ -39,7 +39,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-semibold uppercase text-slate-300 mb-1.5">Hero Subtitle</label>
-                    <input type="text" name="banner_subtitle" value="{{ old('banner_subtitle', $settings['banner_subtitle'] ?? 'Engineered For Healthier, Faster Indian Cooking with S.A.S Tri-Ply Cladding') }}" required class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white focus:outline-none focus:border-red-500">
+                    <input type="text" name="banner_subtitle" value="{{ old('banner_subtitle', $settings['banner_subtitle'] ?? 'Engineered For Healthier, Faster Indian Cooking with Tri-Ply Cladding') }}" required class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white focus:outline-none focus:border-red-500">
                 </div>
             </div>
 
@@ -195,7 +195,7 @@
                 </div>
                 <div class="p-4 rounded-xl bg-slate-800/70 border border-slate-700/60 space-y-2">
                     <span class="text-xs font-bold text-amber-400">3. Tri-Ply Banner</span>
-                    <input type="text" name="cat_triply_title" value="{{ old('cat_triply_title', $settings['cat_triply_title'] ?? 'S.A.S Tri-Ply Cookware') }}" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white" placeholder="Title">
+                    <input type="text" name="cat_triply_title" value="{{ old('cat_triply_title', $settings['cat_triply_title'] ?? 'Tri-Ply Cookware') }}" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white" placeholder="Title">
                     <input type="text" name="cat_triply_banner" value="{{ old('cat_triply_banner', $settings['cat_triply_banner'] ?? '/images/triply_kadhai.jpg') }}" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono text-white" placeholder="Banner URL">
                     <textarea name="cat_triply_subtitle" rows="2" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-300">{{ old('cat_triply_subtitle', $settings['cat_triply_subtitle'] ?? '') }}</textarea>
                 </div>
@@ -250,7 +250,7 @@
                 <div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700/60 space-y-2">
                     <span class="text-xs font-bold text-red-400">Badge 2</span>
                     <input type="text" name="badge_2_val" value="{{ old('badge_2_val', $settings['badge_2_val'] ?? '2.5MM') }}" placeholder="Val: 2.5MM" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
-                    <input type="text" name="badge_2_label" value="{{ old('badge_2_label', $settings['badge_2_label'] ?? 'S.A.S Cladding') }}" placeholder="Label: S.A.S Clad" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+                    <input type="text" name="badge_2_label" value="{{ old('badge_2_label', $settings['badge_2_label'] ?? 'Tri-Ply Cladding') }}" placeholder="Label: Tri-Ply Clad" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
                     <input type="text" name="badge_2_desc" value="{{ old('badge_2_desc', $settings['badge_2_desc'] ?? 'Zero hotspots') }}" placeholder="Desc: Zero hotspots" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
                 </div>
 
@@ -344,7 +344,7 @@
             </div>
         </div>
 
-        <!-- 6. Why S.A.S Tri-Ply Section (Section 6) -->
+        <!-- 6. Why Tri-Ply Section (Section 6) -->
         <div class="bg-[#1E293B] rounded-2xl border border-slate-800 p-6 md:p-8 space-y-6 shadow-sm">
             <div class="border-b border-slate-800 pb-4">
                 <span class="text-xs font-bold uppercase tracking-wider text-red-400 block mb-1">Section 6</span>
@@ -359,7 +359,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-semibold uppercase text-slate-300 mb-1.5">Main Title</label>
-                    <input type="text" name="why_title" value="{{ old('why_title', $settings['why_title'] ?? 'WHY S.A.S TRI-PLY REPLACES TRADITIONAL NON-STICK PANS') }}" class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white">
+                    <input type="text" name="why_title" value="{{ old('why_title', $settings['why_title'] ?? 'WHY TRI-PLY REPLACES TRADITIONAL NON-STICK PANS') }}" class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white">
                 </div>
             </div>
 

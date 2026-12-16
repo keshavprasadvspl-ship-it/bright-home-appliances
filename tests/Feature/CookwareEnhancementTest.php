@@ -12,11 +12,12 @@ class CookwareEnhancementTest extends TestCase
         $response = $this->get('/');
 
         $response->assertStatus(200);
-        $response->assertSee('Bright Hexa-Grid Honeycomb Fry Pan');
+        $response->assertSee('Bright Hexa Honeycomb Tri-Ply Fry Pan');
         $response->assertSee("window.DEFAULT_3D_PRODUCT = 'frypan'", false);
         $response->assertSee('Non-Stick Cookware');
         $response->assertSee('Hard Anodised Cookware');
-        $response->assertSee('S.A.S Tri-Ply Cookware');
+        $response->assertSee('Tri-Ply Cookware');
+        $response->assertDontSee('S.A.S');
         $response->assertSee('?category=tri-ply', false);
         $response->assertSee('?category=hard-anodised', false);
         $response->assertSee('?category=non-stick', false);
@@ -59,10 +60,10 @@ class CookwareEnhancementTest extends TestCase
         $legacy->assertSee('Induction Compatible Filter Active');
 
         // Verify combined category + series filtering & facet counts on SSR and JSON API
-        $kadaiClassic = $this->get('/cookware?category=kadhai&series=Classic+Series');
-        $kadaiClassic->assertStatus(200)->assertSee('KADAI & DEEP COOKWARE')->assertDontSee('BRIGHT MARVEL 5 LTR');
+        $kadaiClassique = $this->get('/cookware?category=kadhai&series=Classique+Series');
+        $kadaiClassique->assertStatus(200)->assertSee('KADAI & DEEP COOKWARE')->assertDontSee('Marvel 5 Ltr');
 
-        $apiFacet = $this->getJson('/api/products?category=kadhai&series=Classic+Series')->assertStatus(200);
+        $apiFacet = $this->getJson('/api/products?category=kadhai&series=Classique+Series')->assertStatus(200);
         $apiFacet->assertJsonPath('category_name', 'Kadai & Deep Cookware')
             ->assertJsonStructure(['series_counts', 'product_type_counts', 'induction_count', 'products']);
         $this->assertGreaterThan(1, count($apiFacet->json('series_counts')));
@@ -70,10 +71,10 @@ class CookwareEnhancementTest extends TestCase
 
     public function test_category_listing_combines_all_series_for_non_stick_hard_anodised_and_tri_ply(): void
     {
-        $nonStick = $this->getJson('/api/products?category=non-stick&per_page=50')->assertStatus(200)->json();
+        $nonStick = $this->getJson('/api/products?category=non-stick&per_page=100')->assertStatus(200)->json();
         $nonStickSeries = array_unique(array_column($nonStick['products'], 'series'));
         $this->assertGreaterThanOrEqual(4, count($nonStickSeries));
-        $this->assertContains('Classic Series', $nonStickSeries);
+        $this->assertContains('Classique Series', $nonStickSeries);
         $this->assertContains('Gold Series', $nonStickSeries);
         $this->assertContains('Hexa Series', $nonStickSeries);
         $this->assertContains('Unique Series', $nonStickSeries);
@@ -85,7 +86,7 @@ class CookwareEnhancementTest extends TestCase
 
         $triPly = $this->getJson('/api/products?category=tri-ply&per_page=50')->assertStatus(200)->json();
         $tpSeries = array_unique(array_column($triPly['products'], 'series'));
-        $this->assertContains('S.A.S Tri-Ply Series', $tpSeries);
+        $this->assertContains('Tri-Ply Series', $tpSeries);
         $this->assertContains('Hexa Series', $tpSeries);
     }
 
@@ -99,7 +100,7 @@ class CookwareEnhancementTest extends TestCase
         $dosaTawa = $this->getJson('/api/products?q=Dosa+Tawa&per_page=50')->assertStatus(200)->json();
         $this->assertGreaterThanOrEqual(3, $dosaTawa['total']);
         $dosaSeries = array_unique(array_column($dosaTawa['products'], 'series'));
-        $this->assertContains('Classic Series', $dosaSeries);
+        $this->assertContains('Classique Series', $dosaSeries);
         $this->assertContains('Gold Series', $dosaSeries);
 
         $dosaIds = array_column($dosaTawa['products'], 'id');
@@ -111,29 +112,29 @@ class CookwareEnhancementTest extends TestCase
         $kadaiGroup = $this->getJson('/api/products?product_type=kadai-deep&per_page=50')->assertStatus(200)->json();
         $this->assertGreaterThanOrEqual(5, $kadaiGroup['total']);
 
-        // Product with 2 sizes (3L / 5L)
-        $detail = $this->get('/cookware/bright-triply-stainless-steel-pressure-cooker');
+        // Product with multiple sizes from brighthomeappliances.in (deep-kadai-6)
+        $detail = $this->get('/cookware/deep-kadai-6');
         $detail->assertStatus(200);
-        $detail->assertSee('3.0 Litre Capacity');
-        $detail->assertSee('5.0 Litre Capacity');
+        $detail->assertSee('1.2 ltrs');
+        $detail->assertSee('1.5 ltrs');
         $detail->assertSee('ISO 9001:2015');
         $detail->assertSee('detail-buy-now-btn', false);
         $detail->assertSee('Hover to Zoom');
         $detail->assertDontSee('3D Interactive Model');
 
         // Non-Stick product detail shows coating technology card
-        $nsDetail = $this->get('/cookware/bright-concave-dosa-tawa-induction-base');
+        $nsDetail = $this->get('/cookware/concave-tawa-ind-base');
         $nsDetail->assertStatus(200);
         $nsDetail->assertSee('Non-Stick Coating Technology');
         $nsDetail->assertSee('PFOA-Free');
 
         // Product API
-        $this->getJson('/api/products/bright-sas-triply-deep-kadai')
+        $this->getJson('/api/products/deep-kadai-6')
             ->assertStatus(200)
             ->assertJsonPath('product.category', 'tri-ply');
 
         // Add specific variant to cart and verify
-        $product = SiteConfigService::findProduct('bright-triply-stainless-steel-pressure-cooker');
+        $product = SiteConfigService::findProduct('deep-kadai-6');
         $secondVariant = $product['variants'][1];
 
         $addRes = $this->postJson('/api/cart/add', [
@@ -146,12 +147,12 @@ class CookwareEnhancementTest extends TestCase
         $cart = $addRes->json('cart');
         $this->assertEquals(2, $cart['item_count']);
         $cartKey = $product['id'] . ':' . $secondVariant['id'];
-        $this->assertEquals('5.0 Litre Capacity', $cart['items'][$cartKey]['size']);
+        $this->assertEquals($secondVariant['size'], $cart['items'][$cartKey]['size']);
 
         // Cart page renders selected variant size & SKU and links straight to /checkout (no legacy Lohar alert)
         $cartPage = $this->get('/cart');
         $cartPage->assertStatus(200);
-        $cartPage->assertSee('5.0 Litre Capacity');
+        $cartPage->assertSee($secondVariant['size']);
         $cartPage->assertSee(route('checkout'), false);
         $cartPage->assertDontSee('Lohar & Co.');
         $cartPage->assertDontSee('simulateCheckout');
@@ -177,18 +178,19 @@ class CookwareEnhancementTest extends TestCase
         $this->get('/admin/products/1/edit')->assertStatus(200)->assertSee('Product Sizes & Variants', false);
 
         // Test Make Default & Toggle Visibility endpoints (and restore cleanly)
-        $this->post('/admin/products/1/make-default')->assertRedirect('/admin/products');
-        $this->get('/')->assertSee("window.DEFAULT_3D_PRODUCT = 'kadhai'", false);
         $this->post('/admin/products/9/make-default')->assertRedirect('/admin/products');
+        $this->get('/')->assertSee("window.DEFAULT_3D_PRODUCT = 'kadhai'", false);
+        $this->post('/admin/products/1/make-default')->assertRedirect('/admin/products');
         $this->get('/')->assertSee("window.DEFAULT_3D_PRODUCT = 'frypan'", false);
 
-        // Toggle show_on_home off then back on
+        // Toggle show_on_home off then back on cleanly (preserving original state)
+        $origShowOnHome = (bool) (SiteConfigService::findProduct(25)['show_on_home'] ?? false);
         $this->post('/admin/products/25/toggle-visibility', ['field' => 'show_on_home'])->assertRedirect('/admin/products');
-        $p25Hidden = SiteConfigService::findProduct(25);
-        $this->assertFalse($p25Hidden['show_on_home']);
+        $toggled = SiteConfigService::findProduct(25);
+        $this->assertSame(!$origShowOnHome, (bool) $toggled['show_on_home']);
         $this->post('/admin/products/25/toggle-visibility', ['field' => 'show_on_home'])->assertRedirect('/admin/products');
-        $p25Shown = SiteConfigService::findProduct(25);
-        $this->assertTrue($p25Shown['show_on_home']);
+        $restored = SiteConfigService::findProduct(25);
+        $this->assertSame($origShowOnHome, (bool) $restored['show_on_home']);
     }
 
     public function test_admin_operations_deploy_coupons_recipes_media_and_backup(): void
@@ -474,8 +476,8 @@ class CookwareEnhancementTest extends TestCase
         $origCats = $origCatsExisted ? file_get_contents(SiteConfigService::getCategoriesPath()) : null;
 
         // Verify Non-Stick defaults to 5% GST and Mixer Grinder defaults to 18% GST
-        $nonStick = SiteConfigService::findProduct(2);
-        $mixer = SiteConfigService::findProduct(23);
+        $nonStick = SiteConfigService::findProduct(60);
+        $mixer = SiteConfigService::findProduct(143);
         $this->assertEquals(5.0, (float) $nonStick['gst_rate']);
         $this->assertEquals(18.0, (float) $mixer['gst_rate']);
 
@@ -484,8 +486,8 @@ class CookwareEnhancementTest extends TestCase
         $this->get('/cookware/' . $mixer['slug'])->assertStatus(200)->assertSee('18% GST');
 
         // Mixed cart computes separate 5% & 18% GST breakdown slabs cleanly
-        $this->postJson('/api/cart/add', ['product_id' => 2, 'quantity' => 1])->assertStatus(200);
-        $mixerAdd = $this->postJson('/api/cart/add', ['product_id' => 23, 'quantity' => 1])->assertStatus(200);
+        $this->postJson('/api/cart/add', ['product_id' => 60, 'quantity' => 1])->assertStatus(200);
+        $mixerAdd = $this->postJson('/api/cart/add', ['product_id' => 143, 'quantity' => 1])->assertStatus(200);
         $cart = $mixerAdd->json('cart');
 
         $this->assertEquals('inclusive', $cart['gst_mode']);

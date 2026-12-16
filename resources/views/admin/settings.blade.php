@@ -323,7 +323,7 @@
                     <!-- Headline & Button Mockup -->
                     <div class="space-y-3">
                         <div id="preview-heading" class="text-base font-extrabold uppercase tracking-wide leading-tight" style="font-family: {{ $settings['font_heading'] ?? 'Raleway' }}, sans-serif; color: {{ $settings['text_color'] ?? '#1A1715' }};">
-                            S.A.S Tri-Ply Deep Kadai
+                            Tri-Ply Deep Kadai
                         </div>
                         <div id="preview-body" class="text-xs text-slate-600" style="font-family: {{ $settings['font_body'] ?? 'Inter' }}, sans-serif;">
                             Food Grade SS 304 interior with high-efficiency aluminium core.

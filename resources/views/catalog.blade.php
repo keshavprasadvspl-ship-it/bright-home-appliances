@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', ($searchQuery !== '' ? 'Search: ' . $searchQuery : ($selectedCategory !== 'all' ? ucwords(str_replace('-', ' ', $selectedCategory)) : 'All Cookware & Appliances')) . ' — ' . ($settings['brand_name'] ?? 'Bright Home Appliances'))
-@section('meta_desc', 'Browse Bright Home Appliances Non-Stick, Hard Anodised, S.A.S Tri-Ply cookware, Tawas & Griddles, Kadai & Deep cookware, and Pressure Cookers across all series.')
+@section('meta_desc', 'Browse Bright Home Appliances Non-Stick, Hard Anodised, Tri-Ply cookware, Tawas & Griddles, Kadai & Deep cookware, and Pressure Cookers across all series.')
 
 @push('head')
 @php
@@ -55,7 +55,7 @@
                 @endif
             </h1>
             <p class="text-xs sm:text-sm text-[#4C5462] leading-relaxed">
-                Explore complete cookware lines across Classic, Gold, Hexa, Unique, Marvel, and S.A.S Tri-Ply series. Filter by category, vessel type, series, or induction compatibility.
+                Explore complete cookware lines across Classic, Gold, Hexa, Unique, Marvel, and Tri-Ply series. Filter by category, vessel type, series, or induction compatibility.
             </p>
         </div>
 
