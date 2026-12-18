@@ -32,6 +32,18 @@ class CookwareEnhancementTest extends TestCase
         $response->assertSee('data-theme-option="light"', false);
         $response->assertDontSee('?category=induction-base');
         $response->assertDontSee('category=induction-base');
+
+        // Legacy server JSON containing stale S.A.S. values is automatically sanitized
+        $origSettings = SiteConfigService::getSettings();
+        SiteConfigService::saveSettings([
+            'cat_triply_title' => 'S.A.S Tri-Ply Cookware',
+            'why_title' => 'WHY S.A.S. TRI-PLY REPLACES NON-STICK',
+            'badge_2_label' => 'S.A.S Cladding',
+        ]);
+        $this->get('/')->assertStatus(200)
+            ->assertSee('Tri-Ply Cookware')
+            ->assertDontSee('S.A.S');
+        SiteConfigService::saveSettings($origSettings);
     }
 
     public function test_theme_persistence_api_accepts_valid_themes_and_rejects_invalid(): void

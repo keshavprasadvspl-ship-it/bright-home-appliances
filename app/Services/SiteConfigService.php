@@ -226,6 +226,19 @@ class SiteConfigService
     }
 
     /**
+     * Strip legacy S.A.S. branding tokens from loaded configuration, catalog, and CMS strings.
+     */
+    private static function stripSasText(string $text): string
+    {
+        if (stripos($text, 's.a.s') === false && stripos($text, 'sas)') === false) {
+            return $text;
+        }
+        $clean = preg_replace('/\s*\(\s*S\.?A\.?S\.?\s*\)/i', '', $text) ?? $text;
+        $clean = preg_replace('/(?<![A-Za-z])S\.A\.S\.?(?![A-Za-z])\s*/i', '', $clean) ?? $clean;
+        return trim((string) (preg_replace('/\s{2,}/', ' ', $clean) ?? $clean));
+    }
+
+    /**
      * Get active settings with fallback to defaults
      */
     public static function getSettings(): array
@@ -240,6 +253,12 @@ class SiteConfigService
             $data = json_decode(File::get($path), true);
             if (is_array($data)) {
                 $result = array_merge($result, $data);
+            }
+        }
+
+        foreach ($result as $k => $v) {
+            if (is_string($v)) {
+                $result[$k] = self::stripSasText($v);
             }
         }
 
@@ -558,11 +577,27 @@ class SiteConfigService
             }
         }
 
+        $product['name'] = self::stripSasText((string) ($product['name'] ?? ''));
+        if (!empty($product['subtitle'])) {
+            $product['subtitle'] = self::stripSasText((string) $product['subtitle']);
+        }
+        if (!empty($product['material'])) {
+            $product['material'] = self::stripSasText((string) $product['material']);
+        }
+        if (!empty($product['accent_tag'])) {
+            $product['accent_tag'] = self::stripSasText((string) $product['accent_tag']);
+        }
+        if (!empty($product['thickness'])) {
+            $product['thickness'] = self::stripSasText((string) $product['thickness']);
+        }
+        if (!empty($product['description'])) {
+            $product['description'] = self::stripSasText((string) $product['description']);
+        }
         $product['category'] = $category;
-        $product['category_name'] = $categoryName;
+        $product['category_name'] = self::stripSasText($categoryName);
         $product['subcategory'] = $subcategory;
         $product['secondary_categories'] = array_values(array_unique($secondaryCategories));
-        $product['series'] = $series;
+        $product['series'] = self::stripSasText($series);
         $product['product_type'] = $productType;
         $product['sku'] = $sku;
         $product['induction_compatible'] = $inductionCompatible;
@@ -1136,6 +1171,11 @@ class SiteConfigService
         // Normalize categories and hide legacy induction-base from customer-facing nav
         $products = self::getProducts();
         foreach ($categories as &$cat) {
+            foreach (['name', 'badge', 'description'] as $cKey) {
+                if (!empty($cat[$cKey]) && is_string($cat[$cKey])) {
+                    $cat[$cKey] = self::stripSasText($cat[$cKey]);
+                }
+            }
             $slug = $cat['slug'] ?? '';
             $def = $defaultsBySlug[$slug] ?? [];
             if (!array_key_exists('is_visible', $cat)) {
@@ -1248,6 +1288,11 @@ class SiteConfigService
         }
         $products = self::getProducts();
         foreach ($list as &$s) {
+            foreach (['name', 'badge'] as $sKey) {
+                if (!empty($s[$sKey]) && is_string($s[$sKey])) {
+                    $s[$sKey] = self::stripSasText($s[$sKey]);
+                }
+            }
             $sName = strtolower($s['name'] ?? '');
             $s['product_count'] = count(array_filter($products, fn($p) => strtolower($p['series'] ?? '') === $sName));
         }
@@ -1825,15 +1870,26 @@ class SiteConfigService
         }
 
         $path = self::getPagesPath();
+        $pages = null;
         if (File::exists($path)) {
             $data = json_decode(File::get($path), true);
             if (is_array($data) && !empty($data)) {
-                return self::$memoryCache['pages'] = $data;
+                $pages = $data;
             }
         }
-        $defaults = self::getDefaultPages();
-        self::savePagesToFile($defaults);
-        return self::$memoryCache['pages'] = $defaults;
+        if ($pages === null) {
+            $pages = self::getDefaultPages();
+            self::savePagesToFile($pages);
+        }
+        foreach ($pages as &$pg) {
+            foreach (['title', 'badge', 'banner_title', 'tagline', 'meta_description', 'lead_quote', 'content_html'] as $pKey) {
+                if (!empty($pg[$pKey]) && is_string($pg[$pKey])) {
+                    $pg[$pKey] = self::stripSasText($pg[$pKey]);
+                }
+            }
+        }
+        unset($pg);
+        return self::$memoryCache['pages'] = $pages;
     }
 
     /**
@@ -2416,7 +2472,19 @@ class SiteConfigService
     public static function getRecipes(): array
     {
         $list = self::readJsonStore('recipes.json', []);
-        return !empty($list) ? $list : self::getDefaultRecipes();
+        $recipes = !empty($list) ? $list : self::getDefaultRecipes();
+        foreach ($recipes as &$r) {
+            foreach (['title', 'cookware', 'description'] as $rKey) {
+                if (!empty($r[$rKey]) && is_string($r[$rKey])) {
+                    $r[$rKey] = self::stripSasText($r[$rKey]);
+                }
+            }
+            if (!empty($r['steps']) && is_array($r['steps'])) {
+                $r['steps'] = array_map(fn($step) => is_string($step) ? self::stripSasText($step) : $step, $r['steps']);
+            }
+        }
+        unset($r);
+        return $recipes;
     }
 
     public static function saveRecipe(array $recipe): array
