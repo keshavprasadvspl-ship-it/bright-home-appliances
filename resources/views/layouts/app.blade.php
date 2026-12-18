@@ -137,71 +137,56 @@
                 <img src="{{ asset($settings['logo_url'] ?? '/images/bright_logo.png') }}" alt="{{ $settings['brand_name'] ?? 'Bright Home' }}" class="h-7 md:h-8 w-auto object-contain group-hover:scale-105 transition-transform duration-300">
             </a>
 
-            <!-- Desktop Navigation Links -->
-            <nav class="hidden xl:flex items-center gap-3 text-[12.5px] font-semibold tracking-normal font-heading shrink-0">
-                <a href="{{ route('home') }}" class="transition-colors hover:text-[#E4000F] py-1 {{ request()->routeIs('home') ? 'text-[#E4000F] font-bold border-b-2 border-[#E4000F]' : 'text-[#252525]' }}">Home</a>
+            <!-- Streamlined Desktop Navigation Links (6 Clean Top-Level Items) -->
+            <nav class="hidden xl:flex items-center gap-4 text-[13px] font-semibold tracking-normal font-heading shrink-0">
+                <a href="{{ route('home') }}" class="transition-colors hover:text-[#E4000F] py-1 whitespace-nowrap {{ request()->routeIs('home') ? 'text-[#E4000F] font-bold border-b-2 border-[#E4000F]' : 'text-[#252525]' }}">Home</a>
 
-                <!-- Cookware Dropdown -->
+                <!-- Unified Products Mega-Dropdown (Cookware, Cookers, Appliances & Catalog) -->
                 <div class="relative group">
-                    <a href="{{ route('catalog', ['category' => 'non-stick']) }}" class="flex items-center gap-1 transition-colors hover:text-[#E4000F] py-2 text-[#252525] {{ in_array(request()->input('category'), ['non-stick', 'hard-anodised', 'tri-ply', 'tawa', 'frypan', 'kadhai', 'hexa', 'appam', 'toaster']) ? 'text-[#E4000F] font-bold' : '' }}">
-                        <span>Cookware</span>
+                    <a href="{{ route('catalog') }}" class="flex items-center gap-1 transition-colors hover:text-[#E4000F] py-2 text-[#252525] whitespace-nowrap {{ request()->routeIs('catalog') && !request()->filled('series') ? 'text-[#E4000F] font-bold' : '' }}">
+                        <span>Products</span>
                         <svg class="size-3 text-slate-400 group-hover:text-[#E4000F] group-hover:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
                     </a>
-                    <div class="absolute left-0 top-full pt-1.5 w-72 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-950">
-                        <div class="bg-white rounded-xl shadow-2xl border border-[#252525]/10 p-2 overflow-hidden text-xs normal-case font-sans space-y-1">
-                            <div class="px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#E4000F]">Core Cookware Lines</div>
-                            @foreach(collect($categories)->whereIn('slug', ['non-stick', 'hard-anodised', 'tri-ply']) as $coreCat)
-                                <a href="{{ route('catalog', ['category' => $coreCat['slug']]) }}" class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-red-50 hover:text-[#E4000F] text-[#252525] font-bold transition-colors">
-                                    <span>{{ $coreCat['icon'] ?? '✨' }} {{ $coreCat['name'] }}</span>
-                                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#F0F0EE] text-[#686868]">{{ $coreCat['product_count'] ?? 0 }}</span>
-                                </a>
-                            @endforeach
-                            <div class="border-t border-[#F0F0EE] my-1 pt-1 px-3 text-[10px] font-bold uppercase tracking-widest text-[#686868]">By Vessel Type</div>
-                            @foreach(collect($categories)->whereIn('slug', ['tawa', 'frypan', 'kadhai', 'hexa', 'appam', 'toaster']) as $subCat)
-                                <a href="{{ route('catalog', ['category' => $subCat['slug']]) }}" class="flex items-center justify-between px-3 py-1.5 rounded-lg hover:bg-red-50 hover:text-[#E4000F] text-[#252525] font-medium transition-colors">
-                                    <span>{{ $subCat['name'] }}</span>
-                                    <span class="text-[10px] text-[#686868]">{{ $subCat['product_count'] ?? 0 }}</span>
-                                </a>
-                            @endforeach
+                    <div class="absolute left-0 top-full pt-1.5 w-[440px] opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-950">
+                        <div class="bg-white rounded-xl shadow-2xl border border-[#252525]/10 p-3.5 text-xs normal-case font-sans space-y-3">
+                            <a href="{{ route('catalog') }}" class="flex items-center justify-between px-3 py-2 rounded-lg bg-[#252525] hover:bg-[#E4000F] text-white font-bold transition-colors">
+                                <span>Explore All Products Catalog</span>
+                                <span>→</span>
+                            </a>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="space-y-1">
+                                    <div class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-[#E4000F]">Core Cookware</div>
+                                    @foreach(collect($categories)->whereIn('slug', ['non-stick', 'hard-anodised', 'tri-ply']) as $coreCat)
+                                        <a href="{{ route('catalog', ['category' => $coreCat['slug']]) }}" class="flex items-center justify-between px-2 py-1.5 rounded-lg hover:bg-red-50 hover:text-[#E4000F] text-[#252525] font-semibold transition-colors">
+                                            <span>{{ $coreCat['name'] }}</span>
+                                            <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#F0F0EE] text-[#686868]">{{ $coreCat['product_count'] ?? 0 }}</span>
+                                        </a>
+                                    @endforeach
+                                    <div class="px-2 pt-2 text-[10px] font-bold uppercase tracking-widest text-[#686868]">Cookers &amp; Appliances</div>
+                                    @foreach(collect($categories)->whereIn('slug', ['cooker', 'mixers', 'blenders', 'gift-set']) as $appCat)
+                                        <a href="{{ route('catalog', ['category' => $appCat['slug']]) }}" class="flex items-center justify-between px-2 py-1.5 rounded-lg hover:bg-red-50 hover:text-[#E4000F] text-[#252525] font-medium transition-colors">
+                                            <span>{{ $appCat['name'] }}</span>
+                                            <span class="text-[10px] text-[#686868]">{{ $appCat['product_count'] ?? 0 }}</span>
+                                        </a>
+                                    @endforeach
+                                </div>
+                                <div class="space-y-1 border-l border-[#F0F0EE] pl-2.5">
+                                    <div class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-[#686868]">By Vessel Type</div>
+                                    @foreach(collect($categories)->whereIn('slug', ['tawa', 'frypan', 'kadhai', 'hexa', 'appam', 'toaster']) as $subCat)
+                                        <a href="{{ route('catalog', ['category' => $subCat['slug']]) }}" class="flex items-center justify-between px-2 py-1.5 rounded-lg hover:bg-red-50 hover:text-[#E4000F] text-[#252525] font-medium transition-colors">
+                                            <span>{{ $subCat['name'] }}</span>
+                                            <span class="text-[10px] text-[#686868]">{{ $subCat['product_count'] ?? 0 }}</span>
+                                        </a>
+                                    @endforeach
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Cookers Dropdown -->
+                <!-- Collections Dropdown -->
                 <div class="relative group">
-                    <a href="{{ route('catalog', ['category' => 'cooker']) }}" class="flex items-center gap-1 transition-colors hover:text-[#E4000F] py-2 text-[#252525] {{ request()->input('category') === 'cooker' ? 'text-[#E4000F] font-bold' : '' }}">
-                        <span>Cookers</span>
-                        <svg class="size-3 text-slate-400 group-hover:text-[#E4000F] group-hover:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
-                    </a>
-                    <div class="absolute left-0 top-full pt-1.5 w-56 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-950">
-                        <div class="bg-white rounded-xl shadow-2xl border border-[#252525]/10 py-1.5 overflow-hidden text-xs normal-case font-sans">
-                            <a href="{{ route('catalog', ['category' => 'cooker']) }}" class="block px-4 py-2 hover:bg-red-50 hover:text-[#E4000F] text-[#252525] font-medium border-b border-[#F0F0EE]">Pressure Cookers</a>
-                            <a href="{{ route('catalog', ['category' => 'cooker', 'induction' => 1]) }}" class="block px-4 py-2 hover:bg-red-50 hover:text-[#E4000F] text-[#252525] font-medium">Induction Ready Cookers</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Kitchen Appliances Dropdown -->
-                <div class="relative group">
-                    <a href="{{ route('catalog', ['category' => 'mixers']) }}" class="flex items-center gap-1 transition-colors hover:text-[#E4000F] py-2 text-[#252525] {{ in_array(request()->input('category'), ['mixers', 'blenders', 'gift-set']) ? 'text-[#E4000F] font-bold' : '' }}">
-                        <span>Appliances</span>
-                        <svg class="size-3 text-slate-400 group-hover:text-[#E4000F] group-hover:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
-                    </a>
-                    <div class="absolute left-0 top-full pt-1.5 w-52 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-950">
-                        <div class="bg-white rounded-xl shadow-2xl border border-[#252525]/10 py-1.5 overflow-hidden text-xs normal-case font-sans">
-                            @foreach(collect($categories)->whereIn('slug', ['mixers', 'blenders', 'gift-set']) as $appCat)
-                                <a href="{{ route('catalog', ['category' => $appCat['slug']]) }}" class="flex items-center justify-between px-4 py-2 hover:bg-red-50 hover:text-[#E4000F] text-[#252525] font-medium transition-colors border-b border-[#F0F0EE] last:border-b-0">
-                                    <span>{{ $appCat['name'] }}</span>
-                                    <span class="text-[10px] text-[#686868]">{{ $appCat['product_count'] ?? 0 }}</span>
-                                </a>
-                            @endforeach
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Collections Dropdown (Series-driven with Champagne Gold accent) -->
-                <div class="relative group">
-                    <a href="{{ route('catalog') }}" class="flex items-center gap-1 transition-colors hover:text-[#E4000F] py-2 text-[#252525] {{ request()->filled('series') ? 'text-[#E4000F] font-bold' : '' }}">
+                    <a href="{{ route('catalog') }}" class="flex items-center gap-1 transition-colors hover:text-[#E4000F] py-2 text-[#252525] whitespace-nowrap {{ request()->filled('series') ? 'text-[#E4000F] font-bold' : '' }}">
                         <span>Collections</span>
                         <svg class="size-3 text-[#C4A16A] group-hover:text-[#E4000F] group-hover:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
                     </a>
@@ -220,10 +205,10 @@
                     </div>
                 </div>
 
-                <!-- About Us Dropdown -->
+                <!-- About Dropdown -->
                 <div class="relative group">
-                    <a href="{{ route('about.profile') }}" class="flex items-center gap-1 transition-colors hover:text-[#E4000F] py-2 text-[#252525] {{ request()->routeIs('about.*') ? 'text-[#E4000F] font-bold' : '' }}">
-                        <span>About Us</span>
+                    <a href="{{ route('about.profile') }}" class="flex items-center gap-1 transition-colors hover:text-[#E4000F] py-2 text-[#252525] whitespace-nowrap {{ request()->routeIs('about.*') ? 'text-[#E4000F] font-bold' : '' }}">
+                        <span>About</span>
                         <svg class="size-3 text-slate-400 group-hover:text-[#E4000F] group-hover:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
                     </a>
                     <div class="absolute left-0 top-full pt-1.5 w-52 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-950">
@@ -236,34 +221,28 @@
                     </div>
                 </div>
 
-                <!-- Contact & Bulk Enquiry Dropdown -->
-                <div class="relative group">
-                    <a href="{{ route('contact') }}" class="flex items-center gap-1 transition-colors hover:text-[#E4000F] py-2 {{ request()->routeIs('contact') || request()->routeIs('bulk.order') ? 'text-[#E4000F] font-bold' : 'text-[#252525]' }}">
-                        <span>Contact</span>
-                        <svg class="size-3 text-slate-400 group-hover:text-[#E4000F] group-hover:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
-                    </a>
-                    <div class="absolute left-0 top-full pt-1.5 w-48 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-950">
-                        <div class="bg-white rounded-xl shadow-2xl border border-[#252525]/10 py-1.5 overflow-hidden text-xs normal-case font-sans">
-                            <a href="{{ route('contact') }}" class="block px-4 py-2 hover:bg-red-50 hover:text-[#E4000F] text-[#252525] font-medium border-b border-[#F0F0EE]">Contact Us</a>
-                            <a href="{{ route('bulk.order') }}" class="block px-4 py-2 hover:bg-red-50 hover:text-[#E4000F] text-[#252525] font-medium border-b border-[#F0F0EE]">Bulk Order Enquiry</a>
-                            <a href="{{ route('warranty') }}" class="block px-4 py-2 hover:bg-red-50 hover:text-[#E4000F] text-[#252525] font-medium">Warranty Registration</a>
-                        </div>
-                    </div>
-                </div>
-
                 <!-- Separate Top-Level Warranty Registration Link -->
                 <a href="{{ route('warranty') }}" class="transition-colors hover:text-[#E4000F] py-1 whitespace-nowrap {{ request()->routeIs('warranty') ? 'text-[#E4000F] font-bold border-b-2 border-[#E4000F]' : 'text-[#252525]' }}">
                     Warranty
                 </a>
 
-                <!-- Explore Catalog CTA -->
-                <a href="{{ route('catalog') }}" class="px-3 py-1.5 rounded-lg bg-[#252525] hover:bg-[#E4000F] text-white font-semibold text-xs transition-all shadow-xs whitespace-nowrap {{ request()->routeIs('catalog') && !request()->has('category') ? 'ring-2 ring-[#FACC15]' : '' }}">
-                    Catalog
-                </a>
+                <!-- Contact & Bulk Enquiry Dropdown -->
+                <div class="relative group">
+                    <a href="{{ route('contact') }}" class="flex items-center gap-1 transition-colors hover:text-[#E4000F] py-2 whitespace-nowrap {{ request()->routeIs('contact') || request()->routeIs('bulk.order') ? 'text-[#E4000F] font-bold' : 'text-[#252525]' }}">
+                        <span>Contact</span>
+                        <svg class="size-3 text-slate-400 group-hover:text-[#E4000F] group-hover:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+                    </a>
+                    <div class="absolute right-0 top-full pt-1.5 w-48 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-950">
+                        <div class="bg-white rounded-xl shadow-2xl border border-[#252525]/10 py-1.5 overflow-hidden text-xs normal-case font-sans">
+                            <a href="{{ route('contact') }}" class="block px-4 py-2 hover:bg-red-50 hover:text-[#E4000F] text-[#252525] font-medium border-b border-[#F0F0EE]">Contact Us</a>
+                            <a href="{{ route('bulk.order') }}" class="block px-4 py-2 hover:bg-red-50 hover:text-[#E4000F] text-[#252525] font-medium">Bulk Order Enquiry</a>
+                        </div>
+                    </div>
+                </div>
             </nav>
 
-            <!-- Global Search Bar (Desktop) -->
-            <div class="hidden md:block relative flex-1 max-w-[190px] lg:max-w-[220px]">
+            <!-- Global Search Bar (Desktop — Spacious & Uncrowded) -->
+            <div class="hidden md:block relative flex-1 max-w-[280px]">
                 <form action="{{ route('catalog') }}" method="GET" class="relative" id="global-search-form">
                     <input
                         type="search"
