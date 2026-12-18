@@ -43,9 +43,9 @@
                 margin: 0 !important;
                 padding: 0 !important;
                 width: 100% !important;
-                height: auto !important;
-                font-size: 10px !important;
-                line-height: 1.28 !important;
+                height: 100% !important;
+                font-size: 10.5px !important;
+                line-height: 1.32 !important;
             }
             .no-print {
                 display: none !important;
@@ -53,19 +53,40 @@
             .invoice-sheet {
                 width: 100% !important;
                 max-width: 100% !important;
+                min-height: 281mm !important;
+                height: 281mm !important;
+                display: flex !important;
+                flex-direction: column !important;
                 box-shadow: none !important;
-                border: 1px solid #CBD5E1 !important;
+                border: 1px solid #94A3B8 !important;
                 border-radius: 4px !important;
                 margin: 0 !important;
                 overflow: hidden !important;
+                box-sizing: border-box !important;
                 page-break-after: avoid !important;
                 break-after: avoid !important;
             }
             .invoice-inner {
-                padding: 10px 12px !important;
+                flex: 1 1 auto !important;
+                height: 100% !important;
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-between !important;
+                gap: 10px !important;
+                padding: 14px 16px !important;
             }
             .invoice-table-wrap {
+                flex: 1 1 auto !important;
+                display: flex !important;
+                flex-direction: column !important;
                 overflow: visible !important;
+            }
+            .invoice-table-wrap table {
+                height: 100% !important;
+            }
+            .invoice-filler-row {
+                display: table-row !important;
+                height: 100% !important;
             }
             .invoice-print-row {
                 display: flex !important;
@@ -152,7 +173,7 @@
             <div class="space-y-1 max-w-md">
                 <div class="flex items-center gap-2.5">
                     <img src="{{ asset($seller['logo_url']) }}" alt="{{ $seller['brand_name'] }}" class="h-8 w-auto object-contain">
-                    <span class="px-2 py-0.5 rounded border border-slate-300 bg-slate-50 text-[9.5px] font-bold uppercase tracking-wider text-slate-700">
+                    <span class="px-2 py-0.5 rounded border border-slate-300 bg-slate-50 text-[9.5px] font-bold uppercase tracking-wider text-slate-700 whitespace-nowrap">
                         {{ !empty($seller['isi_number']) ? 'ISI Certified (' . $seller['isi_number'] . ')' : 'ISI Certified Quality' }}
                     </span>
                 </div>
@@ -290,6 +311,9 @@
                             <td class="py-1.5 px-2 text-right font-bold text-slate-900 tabular-nums whitespace-nowrap">{{ number_format($line['total'], 2) }}</td>
                         </tr>
                     @endforeach
+                    <tr class="invoice-filler-row hidden">
+                        <td colspan="{{ $isIntra ? 10 : 9 }}" class="h-full p-0 border-0"></td>
+                    </tr>
                 </tbody>
                 <tfoot>
                     <tr class="bg-slate-100 border-t-2 border-slate-300 font-bold text-slate-900 text-[10px]">
@@ -437,18 +461,26 @@
         const sheet = document.getElementById('invoice-sheet');
         if (!sheet) return;
         sheet.style.zoom = '';
-        // A4 printable height at 96 DPI (~283mm minus 12mm margin) is ~1025px
-        const maxA4HeightPx = 1020;
-        const h = sheet.scrollHeight;
-        if (h > maxA4HeightPx) {
-            const scale = Math.max(0.62, Math.floor((maxA4HeightPx / h) * 100) / 100);
+        sheet.style.height = '';
+        sheet.style.minHeight = '';
+        // A4 printable height at 96 DPI (~283mm minus 12mm margin) is ~1040px
+        const maxA4HeightPx = 1040;
+        const naturalHeight = sheet.scrollHeight;
+        if (naturalHeight > maxA4HeightPx) {
+            sheet.style.height = 'auto';
+            sheet.style.minHeight = '0';
+            const scale = Math.max(0.62, Math.floor((maxA4HeightPx / naturalHeight) * 100) / 100);
             sheet.style.zoom = String(scale);
         }
     }
 
     function resetA4Scale() {
         const sheet = document.getElementById('invoice-sheet');
-        if (sheet) sheet.style.zoom = '';
+        if (sheet) {
+            sheet.style.zoom = '';
+            sheet.style.height = '';
+            sheet.style.minHeight = '';
+        }
     }
 
     function printSinglePageInvoice() {

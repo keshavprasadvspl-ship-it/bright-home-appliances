@@ -6,7 +6,7 @@
 <style>
     @page {
         size: A4 portrait;
-        margin: 10mm;
+        margin: 8mm;
     }
     @media print {
         header, footer, nav, #palmo-loader, #mobile-menu-overlay, #cart-overlay, #cart-drawer, #karchi-cursor-wrapper, .no-print {
@@ -17,21 +17,63 @@
             color: #1F2937 !important;
             margin: 0 !important;
             padding: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
         }
+        .warranty-page-wrap {
+            max-width: 100% !important;
+            width: 100% !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
         #warranty-certificate-card {
             box-shadow: none !important;
-            margin: 0 auto !important;
+            margin: 0 !important;
+            width: 100% !important;
             max-width: 100% !important;
+            height: 277mm !important;
+            min-height: 277mm !important;
+            display: flex !important;
+            flex-direction: column !important;
             background: #FFFFFF !important;
             color: #1F2937 !important;
+            padding: 14px !important;
+            box-sizing: border-box !important;
             page-break-inside: avoid;
             break-inside: avoid;
+        }
+        #warranty-certificate-card .warranty-print-inner {
+            flex: 1 1 auto !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: space-between !important;
+            padding: 28px 32px !important;
+        }
+        #warranty-certificate-card .warranty-print-row {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+        }
+        #warranty-certificate-card .warranty-sign-col {
+            text-align: right !important;
         }
         #warranty-certificate-card .grid {
             display: grid !important;
             grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            gap: 14px !important;
+            padding-top: 20px !important;
+            padding-bottom: 20px !important;
+        }
+        #warranty-certificate-card .warranty-span-2 {
+            grid-column: span 2 / span 2 !important;
+        }
+        #warranty-certificate-card .warranty-record-badge {
+            background-color: #FEF9C3 !important;
+            color: #713F12 !important;
+            border: 1px solid #CA8A04 !important;
         }
         #warranty-certificate-card .bg-\[\#F8FAFC\],
         #warranty-certificate-card .bg-\[\#FEF9E7\]\/60 {
@@ -39,15 +81,18 @@
             color: #1F2937 !important;
         }
         #warranty-certificate-card h2,
-        #warranty-certificate-card span,
         #warranty-certificate-card p,
         #warranty-certificate-card strong {
+            color: #1F2937 !important;
+        }
+        #warranty-certificate-card .grid span,
+        #warranty-certificate-card .warranty-sign-col span {
             color: #1F2937 !important;
         }
     }
 </style>
 
-<div class="w-full max-w-4xl mx-auto px-4 sm:px-6 md:px-8 py-6 md:py-10">
+<div class="warranty-page-wrap w-full max-w-4xl mx-auto px-4 sm:px-6 md:px-8 py-6 md:py-10">
 
     <div class="no-print text-center max-w-2xl mx-auto mb-8">
         <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3 bg-[#FEF9C3] text-[#854D0E] border border-[#FACC15]/60">
@@ -63,10 +108,10 @@
         <!-- Official Certificate of Authenticity View -->
         <div id="warranty-certificate-card" class="relative rounded-2xl bg-white border-2 border-[#C4A16A] shadow-xl overflow-hidden mb-10 p-4 sm:p-6">
             <!-- Subtle Inner Gold/Slate Frame -->
-            <div class="rounded-xl border border-[#252525]/15 p-6 sm:p-10 relative overflow-hidden">
+            <div class="warranty-print-inner rounded-xl border border-[#252525]/15 p-6 sm:p-8 relative overflow-hidden">
 
                 <!-- Certificate Top Header: Brand Logo + Official Warranty Seal -->
-                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-6 border-b border-[#252525]/10">
+                <div class="warranty-print-row flex flex-col sm:flex-row items-center justify-between gap-4 pb-5 border-b border-[#252525]/10">
                     <div class="flex items-center gap-3">
                         <img src="{{ asset($settings['logo_url'] ?? '/images/bright_logo.png') }}" alt="{{ $settings['brand_name'] ?? 'Bright Home Appliances' }}" class="h-10 w-auto object-contain bg-white p-1 rounded-lg">
                         <div class="text-left">
@@ -82,20 +127,20 @@
                 </div>
 
                 <!-- Main Certificate Title -->
-                <div class="text-center py-6 space-y-2">
-                    <span class="inline-block px-3 py-0.5 rounded bg-[#252525] text-[#FACC15] text-[11px] font-bold uppercase tracking-widest">
+                <div class="text-center py-4 sm:py-5 space-y-1.5">
+                    <span class="warranty-record-badge inline-block px-3.5 py-1 rounded-full bg-[#FEF9C3] border border-[#CA8A04]/50 text-[#713F12] text-[11px] font-bold uppercase tracking-widest">
                         Official Registration Record
                     </span>
                     <h2 class="text-title-lg sm:text-3xl font-extrabold tracking-tight text-[#1F2937] uppercase">
                         Certificate of Authenticity
                     </h2>
-                    <p class="text-sm text-[#52525B] max-w-xl mx-auto">
+                    <p class="text-xs sm:text-sm text-[#52525B] max-w-xl mx-auto">
                         Issued to verify authentic manufacturing quality and active replacement warranty coverage.
                     </p>
                 </div>
 
                 <!-- Structured Metadata Grid -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 py-6 border-y border-[#252525]/10">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 py-5 border-y border-[#252525]/10">
                     <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#252525]/10">
                         <span class="text-[10px] font-bold uppercase tracking-wider text-[#686868] block">Certificate Serial</span>
                         <span class="font-mono text-sm font-extrabold text-[#1F2937] mt-1 block tracking-wide whitespace-nowrap">{{ $certificate['serial_number'] }}</span>
@@ -114,7 +159,7 @@
                             <span class="text-[11px] text-[#52525B] block">Valid Until: {{ $certificate['valid_until'] }}</span>
                         @endif
                     </div>
-                    <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#252525]/10 sm:col-span-2">
+                    <div class="warranty-span-2 p-3.5 rounded-xl bg-[#F8FAFC] border border-[#252525]/10 sm:col-span-2">
                         <span class="text-[10px] font-bold uppercase tracking-wider text-[#686868] block">Registered Product Model</span>
                         <span class="text-sm font-bold text-[#1F2937] mt-1 block leading-snug">{{ $certificate['product_name'] }}</span>
                     </div>
@@ -135,7 +180,7 @@
                 </div>
 
                 <!-- Bottom Metadata & Signatory -->
-                <div class="pt-4 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 border-t border-[#252525]/10 text-xs">
+                <div class="warranty-print-row pt-4 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 border-t border-[#252525]/10 text-xs">
                     <div class="space-y-1 text-[#52525B]">
                         <p><strong class="text-[#1F2937]">Issued On:</strong> {{ $certificate['issued_at'] }}</p>
                         @if(!empty($certificate['email']))
@@ -144,7 +189,7 @@
                         <p class="text-[11px]">Customer Support: {{ $settings['phone'] ?? '+91 9322233356' }} • {{ $settings['email'] ?? 'marketing.brighthomeappliances@gmail.com' }}</p>
                     </div>
 
-                    <div class="sm:text-right shrink-0">
+                    <div class="warranty-sign-col sm:text-right shrink-0">
                         <div class="inline-block border-b border-[#252525]/30 pb-1 mb-1">
                             <span class="font-heading text-base font-bold text-[#1F2937] tracking-wide">Bright Quality Control</span>
                         </div>
