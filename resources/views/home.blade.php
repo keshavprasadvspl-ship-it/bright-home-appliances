@@ -351,7 +351,7 @@
                 @endforeach
             </div>
 
-            <!-- 4-Category Quick Discovery Cards (Cookware, Pressure Cookers, Special Cookware, Kitchen Appliances) -->
+            <!-- 4-Category Quick Discovery Cards (Cookware, Pressure Cookers, Authentic Indian Cookware, Kitchen Appliances) -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
                 <a href="{{ route('catalog', ['category' => 'tawa']) }}" class="p-4 rounded-xl bg-[#F7F5F0] hover:bg-[#E8E3DA] border border-[#252525]/10 transition-colors flex items-center justify-between gap-2 group">
                     <div>
@@ -367,12 +367,12 @@
                     </div>
                     <span class="text-xl group-hover:translate-x-0.5 transition-transform">💨</span>
                 </a>
-                <a href="{{ route('catalog', ['category' => 'hexa']) }}" class="p-4 rounded-xl bg-[#F7F5F0] hover:bg-[#E8E3DA] border border-[#252525]/10 transition-colors flex items-center justify-between gap-2 group">
+                <a href="{{ route('catalog', ['category' => 'non-stick']) }}" class="p-4 rounded-xl bg-[#F7F5F0] hover:bg-[#E8E3DA] border border-[#252525]/10 transition-colors flex items-center justify-between gap-2 group">
                     <div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-[#C4A16A] block">Hexa • Appam • Toaster</span>
-                        <span class="font-heading font-semibold text-sm sm:text-base text-[#252525]">Special Cookware</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-[#C4A16A] block leading-snug">Handi • Appam Patra • Hand Toaster • Mini Uttapam • Patri • Tawa</span>
+                        <span class="font-heading font-semibold text-sm sm:text-base text-[#252525]">Authentic Indian Cookware</span>
                     </div>
-                    <span class="text-xl group-hover:translate-x-0.5 transition-transform">🔷</span>
+                    <span class="text-xl group-hover:translate-x-0.5 transition-transform shrink-0">🥘</span>
                 </a>
                 <a href="{{ route('catalog', ['category' => 'mixers']) }}" class="p-4 rounded-xl bg-[#F7F5F0] hover:bg-[#E8E3DA] border border-[#252525]/10 transition-colors flex items-center justify-between gap-2 group">
                     <div>
