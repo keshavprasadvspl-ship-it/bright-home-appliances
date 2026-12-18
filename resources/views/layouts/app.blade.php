@@ -138,7 +138,7 @@
             </a>
 
             <!-- Desktop Navigation Links -->
-            <nav class="hidden xl:flex items-center gap-3.5 text-[13px] font-semibold tracking-normal font-heading shrink-0">
+            <nav class="hidden xl:flex items-center gap-3 text-[12.5px] font-semibold tracking-normal font-heading shrink-0">
                 <a href="{{ route('home') }}" class="transition-colors hover:text-[#E4000F] py-1 {{ request()->routeIs('home') ? 'text-[#E4000F] font-bold border-b-2 border-[#E4000F]' : 'text-[#252525]' }}">Home</a>
 
                 <!-- Cookware Dropdown -->
@@ -251,14 +251,19 @@
                     </div>
                 </div>
 
+                <!-- Separate Top-Level Warranty Registration Link -->
+                <a href="{{ route('warranty') }}" class="transition-colors hover:text-[#E4000F] py-1 whitespace-nowrap {{ request()->routeIs('warranty') ? 'text-[#E4000F] font-bold border-b-2 border-[#E4000F]' : 'text-[#252525]' }}">
+                    Warranty
+                </a>
+
                 <!-- Explore Catalog CTA -->
-                <a href="{{ route('catalog') }}" class="px-3.5 py-1.5 rounded-lg bg-[#252525] hover:bg-[#E4000F] text-white font-semibold text-xs transition-all shadow-xs {{ request()->routeIs('catalog') && !request()->has('category') ? 'ring-2 ring-[#FACC15]' : '' }}">
+                <a href="{{ route('catalog') }}" class="px-3 py-1.5 rounded-lg bg-[#252525] hover:bg-[#E4000F] text-white font-semibold text-xs transition-all shadow-xs whitespace-nowrap {{ request()->routeIs('catalog') && !request()->has('category') ? 'ring-2 ring-[#FACC15]' : '' }}">
                     Catalog
                 </a>
             </nav>
 
             <!-- Global Search Bar (Desktop) -->
-            <div class="hidden md:block relative flex-1 max-w-[240px] lg:max-w-xs">
+            <div class="hidden md:block relative flex-1 max-w-[190px] lg:max-w-[220px]">
                 <form action="{{ route('catalog') }}" method="GET" class="relative" id="global-search-form">
                     <input
                         type="search"
@@ -411,7 +416,10 @@
                 </div>
             </div>
 
-            <div class="flex items-center gap-4 pt-2">
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+                <a href="{{ route('warranty') }}" data-menu-link class="font-heading text-lg font-bold uppercase tracking-tight hover:text-[#FACC15] transition-colors text-[#FACC15]">
+                    Warranty Registration
+                </a>
                 <a href="{{ route('contact') }}" data-menu-link class="font-heading text-lg font-bold uppercase tracking-tight hover:text-[#ED1C24] transition-colors">
                     Contact Us
                 </a>
