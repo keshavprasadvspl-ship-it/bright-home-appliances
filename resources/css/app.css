@@ -4,12 +4,12 @@
     :root,
     [data-theme="day"] {
         --bg-main: #FFFFFF;
-        --bg-ivory: #FFFDF2;
-        --bg-warm: #FEF9E7;
-        --bg-beige: #FEF3C7;
+        --bg-ivory: #FAF9F5;
+        --bg-warm: #F5F4F0;
+        --bg-beige: #EDEBE4;
         --bg-card: #FFFFFF;
         --bg-header: rgba(255, 255, 255, 0.97);
-        --hero-surface: linear-gradient(180deg, #FEF9C3 0%, #FFFDF5 58%, #FFFFFF 100%);
+        --hero-surface: linear-gradient(180deg, #FAF9F5 0%, #FFFFFF 70%);
         --fg-dark: #1F2937;
         --fg-charcoal: #27272A;
         --fg-muted: #52525B;
@@ -18,7 +18,7 @@
         --secondary-color: #27272A;
         --accent-color: #FACC15;
         --brass: #CA8A04;
-        --brass-light: #FEF9C3;
+        --brass-light: #FEFCE8;
         --copper: #B85D19;
         --cast-iron: #27272A;
         --patina: #4A5B52;
@@ -43,17 +43,17 @@
     }
 
     [data-theme="bright"] {
-        --bg-main: #FFFDF7;
-        --bg-ivory: #FEF3C7;
-        --bg-warm: #FEF9E7;
-        --bg-beige: #FDE68A;
+        --bg-main: #FFFFFF;
+        --bg-ivory: #FFFDF7;
+        --bg-warm: #FFFBEB;
+        --bg-beige: #FEF3C7;
         --bg-card: #FFFFFF;
-        --bg-header: rgba(255, 253, 245, 0.97);
-        --hero-surface: linear-gradient(180deg, #FDE68A 0%, #FEF3C7 55%, #FFFBEB 100%);
+        --bg-header: rgba(255, 255, 255, 0.97);
+        --hero-surface: linear-gradient(180deg, #FFFDF5 0%, #FFFFFF 75%);
         --fg-dark: #1F2937;
         --fg-charcoal: #27272A;
         --fg-muted: #4B5563;
-        --border-subtle: rgba(202, 138, 4, 0.18);
+        --border-subtle: rgba(202, 138, 4, 0.16);
         --primary-color: #E4000F;
         --secondary-color: #CA8A04;
         --accent-color: #FACC15;
