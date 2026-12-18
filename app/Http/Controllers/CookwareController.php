@@ -656,8 +656,8 @@ class CookwareController extends Controller
     public function sitemap()
     {
         $products = self::getProducts();
-        $categories = SiteConfigService::getVisibleCategories();
-        $seriesList = SiteConfigService::getSeriesList();
+        $categories = SiteConfigService::getCategories(true);
+        $seriesList = SiteConfigService::getSeries();
         $today = date('Y-m-d');
 
         $xml = [];

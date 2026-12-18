@@ -1,14 +1,15 @@
 @extends('layouts.app')
 
 @php
+    $hasSeriesFilter = $selectedSeries !== '' && $selectedSeries !== 'all';
     $catTitleLabel = $searchQuery !== ''
         ? 'Search: ' . $searchQuery
-        : ($selectedSeries !== ''
+        : ($hasSeriesFilter
             ? $selectedSeries . ' Cookware'
             : ($selectedCategory !== 'all' ? ucwords(str_replace('-', ' ', $selectedCategory)) . ' Cookware' : 'All Cookware & Kitchen Appliances'));
     $canonicalCatUrl = $selectedCategory !== 'all'
         ? route('catalog', ['category' => $selectedCategory])
-        : ($selectedSeries !== '' ? route('catalog', ['series' => $selectedSeries]) : route('catalog'));
+        : ($hasSeriesFilter ? route('catalog', ['series' => $selectedSeries]) : route('catalog'));
 @endphp
 
 @section('title', $catTitleLabel . ' — ' . ($settings['brand_name'] ?? 'Bright Home Appliances'))
