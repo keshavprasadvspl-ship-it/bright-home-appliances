@@ -4,15 +4,21 @@
 
 @section('content')
 <style>
+    @page {
+        size: A4 portrait;
+        margin: 10mm;
+    }
     @media print {
-        header, footer, nav, #palmo-loader, #mobile-menu-overlay, #cart-overlay, #cart-drawer, .no-print {
+        header, footer, nav, #palmo-loader, #mobile-menu-overlay, #cart-overlay, #cart-drawer, #karchi-cursor-wrapper, .no-print {
             display: none !important;
         }
-        body, main {
+        html, body, main {
             background: #FFFFFF !important;
             color: #1F2937 !important;
             margin: 0 !important;
             padding: 0 !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
         }
         #warranty-certificate-card {
             box-shadow: none !important;
@@ -21,6 +27,11 @@
             background: #FFFFFF !important;
             color: #1F2937 !important;
             page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        #warranty-certificate-card .grid {
+            display: grid !important;
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
         }
         #warranty-certificate-card .bg-\[\#F8FAFC\],
         #warranty-certificate-card .bg-\[\#FEF9E7\]\/60 {
