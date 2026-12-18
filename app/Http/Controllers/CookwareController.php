@@ -339,32 +339,40 @@ class CookwareController extends Controller
     {
         $registered = false;
         $certificate = null;
+        $products = self::getProducts();
 
         if ($request->isMethod('post')) {
             $data = $request->validate([
                 'customer_name' => 'required|string|max:100',
-                'email' => 'required|email',
-                'phone' => 'required|string',
-                'product_name' => 'required|string',
+                'email' => 'required|email|max:120',
+                'phone' => 'required|string|max:30',
+                'product_name' => 'required|string|max:200',
                 'purchase_date' => 'required|date',
-                'order_id' => 'required|string',
+                'order_id' => 'required|string|max:80',
             ]);
+
+            $purchaseTs = strtotime($data['purchase_date']) ?: time();
+            $settings = SiteConfigService::getSettings();
+            $years = max(1, (int) ($settings['warranty_years'] ?? 5));
 
             $registered = true;
             $certificate = [
-                'serial_number' => 'BRIGHT-' . strtoupper(substr(md5($data['order_id'] . time()), 0, 8)),
-                'customer_name' => $data['customer_name'],
-                'product_name' => $data['product_name'],
-                'purchase_date' => $data['purchase_date'],
-                'order_id' => $data['order_id'],
-                'warranty_period' => '5 Years Comprehensive Replacement Warranty',
+                'serial_number' => 'BRIGHT-' . strtoupper(substr(md5($data['order_id'] . $data['email'] . time()), 0, 8)),
+                'customer_name' => trim($data['customer_name']),
+                'email' => trim($data['email']),
+                'phone' => trim($data['phone']),
+                'product_name' => trim($data['product_name']),
+                'purchase_date' => date('d M Y', $purchaseTs),
+                'valid_until' => date('d M Y', strtotime("+{$years} years", $purchaseTs)),
+                'order_id' => trim($data['order_id']),
+                'warranty_period' => $years . ' Years',
                 'issued_at' => date('d M Y'),
                 'foundry_signature' => 'Quality Assurance Officer, Bright Home Appliances',
             ];
             SiteConfigService::saveWarranty($certificate);
         }
 
-        return view('warranty', compact('registered', 'certificate'));
+        return view('warranty', compact('registered', 'certificate', 'products'));
     }
 
     /**

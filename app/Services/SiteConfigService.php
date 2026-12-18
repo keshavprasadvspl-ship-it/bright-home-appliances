@@ -2157,8 +2157,16 @@ class SiteConfigService
         $isIntraState = $sellerState !== '' && $customerState !== '' && strcasecmp($sellerState, $customerState) === 0;
 
         $gstMode = ($order['gst_mode'] ?? ($settings['gst_mode'] ?? 'inclusive')) === 'exclusive' ? 'exclusive' : 'inclusive';
+        $items = array_values($order['items'] ?? []);
+        $computedSubtotal = 0.0;
+        foreach ($items as $it) {
+            $computedSubtotal += ((float) ($it['price'] ?? 0)) * max(1, (int) ($it['quantity'] ?? 1));
+        }
         $subtotal = (float) ($order['subtotal'] ?? 0);
-        $discount = (float) ($order['discount'] ?? 0);
+        if ($subtotal <= 0 && $computedSubtotal > 0) {
+            $subtotal = round($computedSubtotal, 2);
+        }
+        $discount = min($subtotal, max(0.0, (float) ($order['discount'] ?? 0)));
         $netFactor = $subtotal > 0 ? max(0, ($subtotal - $discount) / $subtotal) : 1.0;
 
         $lines = [];
@@ -2169,13 +2177,15 @@ class SiteConfigService
         $sgstSum = 0.0;
         $igstSum = 0.0;
 
-        foreach (array_values($order['items'] ?? []) as $idx => $item) {
+        foreach ($items as $idx => $item) {
             $qty = max(1, (int) ($item['quantity'] ?? 1));
             $unitPrice = (float) ($item['price'] ?? 0);
             $lineGross = round($unitPrice * $qty, 2);
             $lineDiscount = round($lineGross * (1 - $netFactor), 2);
             $lineNet = round(max(0, $lineGross - $lineDiscount), 2);
-            $rate = (float) ($item['gst_rate'] ?? ($settings['gst_default_rate'] ?? 12));
+            $rate = (isset($item['gst_rate']) && $item['gst_rate'] !== '')
+                ? (float) $item['gst_rate']
+                : self::resolveProductGstRate($item, $settings);
 
             if ($gstMode === 'exclusive') {
                 $taxable = $lineNet;
@@ -2245,7 +2255,10 @@ class SiteConfigService
         }
 
         ksort($slabs, SORT_NUMERIC);
-        $grandTotal = (float) ($order['total'] ?? ($taxableSum + ($gstMode === 'exclusive' ? $gstSum : 0) + (float) ($order['shipping'] ?? 0)));
+        $shipping = (float) ($order['shipping'] ?? 0);
+        $calculatedTotal = round($taxableSum + $gstSum + $shipping, 2);
+        $grandTotal = isset($order['total']) ? round((float) $order['total'], 2) : $calculatedTotal;
+        $roundOff = round($grandTotal - $calculatedTotal, 2);
 
         return [
             'invoice_number' => 'INV-' . ($order['order_number'] ?? date('Ymd')),
@@ -2277,7 +2290,8 @@ class SiteConfigService
             'sgst_total' => $sgstSum,
             'igst_total' => $igstSum,
             'gst_total' => $gstSum,
-            'shipping' => (float) ($order['shipping'] ?? 0),
+            'shipping' => $shipping,
+            'round_off' => $roundOff,
             'grand_total' => $grandTotal,
             'amount_in_words' => self::amountInWords($grandTotal),
         ];

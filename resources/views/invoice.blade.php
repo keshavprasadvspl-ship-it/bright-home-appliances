@@ -11,12 +11,12 @@
     <style>
         @page {
             size: A4 portrait;
-            margin: 10mm;
+            margin: 8mm;
         }
         body {
             font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
-            color: #111827;
-            background: #EEF0F3;
+            color: #111827 !important;
+            background: #EEF0F3 !important;
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
         }
@@ -24,11 +24,16 @@
             width: 100%;
             max-width: 210mm;
             margin: 0 auto;
-            background: #FFFFFF;
+            background: #FFFFFF !important;
+            color: #111827 !important;
             box-shadow: 0 20px 50px rgba(15, 23, 42, 0.10);
         }
         .tabular-nums {
             font-variant-numeric: tabular-nums;
+        }
+        .print-break-avoid {
+            break-inside: avoid;
+            page-break-inside: avoid;
         }
         @media print {
             body {
@@ -43,10 +48,14 @@
                 max-width: 100% !important;
                 box-shadow: none !important;
                 border: none !important;
+                border-radius: 0 !important;
                 margin: 0 !important;
             }
             .invoice-inner {
                 padding: 0 !important;
+            }
+            .invoice-table-wrap {
+                overflow: visible !important;
             }
         }
     </style>
@@ -101,7 +110,7 @@
     <div class="invoice-inner p-6 sm:p-8 space-y-5 text-[12px] leading-snug">
 
         <!-- 1. Seller Header & TAX INVOICE Banner -->
-        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b-2 border-slate-900">
+        <div class="print-break-avoid flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b-2 border-slate-900">
             <div class="space-y-1.5 max-w-md">
                 <div class="flex items-center gap-3">
                     <img src="{{ asset($seller['logo_url']) }}" alt="{{ $seller['brand_name'] }}" class="h-9 w-auto object-contain">
@@ -141,7 +150,7 @@
         </div>
 
         <!-- 2. Invoice Metadata & Customer Address Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-12 border border-slate-300 rounded-lg overflow-hidden">
+        <div class="print-break-avoid grid grid-cols-1 sm:grid-cols-12 border border-slate-300 rounded-lg overflow-hidden">
             <!-- Billed To / Shipped To -->
             <div class="sm:col-span-7 p-3.5 sm:border-r border-b sm:border-b-0 border-slate-300 space-y-1 bg-slate-50/60">
                 <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Billed &amp; Shipped To</div>
@@ -188,75 +197,88 @@
         </div>
 
         <!-- 3. Itemized Product & GST Breakdown Table -->
-        <div class="border border-slate-300 rounded-lg overflow-hidden">
-            <table class="w-full text-left border-collapse text-[11px]">
+        <div class="invoice-table-wrap border border-slate-300 rounded-lg overflow-x-auto">
+            <table class="w-full min-w-[640px] print:min-w-full text-left border-collapse text-[10.5px]">
                 <thead>
-                    <tr class="bg-slate-900 text-white uppercase tracking-wider text-[10px]">
-                        <th class="py-2 px-2.5 w-8 text-center">#</th>
-                        <th class="py-2 px-2.5">Item Description</th>
-                        <th class="py-2 px-2 text-center">HSN</th>
-                        <th class="py-2 px-2 text-center">Qty</th>
-                        <th class="py-2 px-2 text-right">Rate (₹)</th>
-                        <th class="py-2 px-2 text-right">Taxable (₹)</th>
-                        <th class="py-2 px-2 text-center">GST %</th>
+                    <tr class="bg-slate-900 text-white uppercase tracking-wider text-[9.5px]">
+                        <th class="py-2 px-2 w-7 text-center">#</th>
+                        <th class="py-2 px-2">Item Description</th>
+                        <th class="py-2 px-1.5 text-center">HSN</th>
+                        <th class="py-2 px-1.5 text-center">Qty</th>
+                        <th class="py-2 px-1.5 text-right">Rate (₹)</th>
+                        <th class="py-2 px-1.5 text-right">Taxable (₹)</th>
+                        <th class="py-2 px-1.5 text-center">GST</th>
                         @if($isIntra)
-                            <th class="py-2 px-2 text-right">CGST (₹)</th>
-                            <th class="py-2 px-2 text-right">SGST (₹)</th>
+                            <th class="py-2 px-1.5 text-right">CGST (₹)</th>
+                            <th class="py-2 px-1.5 text-right">SGST (₹)</th>
                         @else
-                            <th class="py-2 px-2 text-right">IGST (₹)</th>
+                            <th class="py-2 px-1.5 text-right">IGST (₹)</th>
                         @endif
-                        <th class="py-2 px-2.5 text-right">Amount (₹)</th>
+                        <th class="py-2 px-2 text-right">Total (₹)</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-200">
                     @foreach($invoice['lines'] as $line)
+                        @php
+                            $rateStr = rtrim(rtrim(number_format($line['gst_rate'], 2), '0'), '.');
+                            $halfRateStr = rtrim(rtrim(number_format($line['gst_rate'] / 2, 2), '0'), '.');
+                        @endphp
                         <tr class="align-top">
-                            <td class="py-2.5 px-2.5 text-center font-mono text-slate-500">{{ $line['sr'] }}</td>
-                            <td class="py-2.5 px-2.5">
-                                <div class="font-bold text-slate-900">{{ $line['name'] }}</div>
-                                <div class="text-[10px] text-slate-500">
+                            <td class="py-2 px-2 text-center font-mono text-slate-500">{{ $line['sr'] }}</td>
+                            <td class="py-2 px-2">
+                                <div class="font-bold text-slate-900 leading-snug">{{ $line['name'] }}</div>
+                                <div class="text-[9.5px] text-slate-500 mt-0.5">
                                     @if(!empty($line['size'])) Size: {{ $line['size'] }} @endif
                                     @if(!empty($line['sku'])) • SKU: {{ $line['sku'] }} @endif
                                     @if(!empty($line['series'])) • {{ $line['series'] }} @endif
                                     @if($line['discount'] > 0) • Disc: -₹{{ number_format($line['discount'], 2) }} @endif
                                 </div>
                             </td>
-                            <td class="py-2.5 px-2 text-center font-mono text-slate-700">{{ $line['hsn'] }}</td>
-                            <td class="py-2.5 px-2 text-center font-semibold tabular-nums">{{ $line['qty'] }}</td>
-                            <td class="py-2.5 px-2 text-right tabular-nums">{{ number_format($line['unit_price'], 2) }}</td>
-                            <td class="py-2.5 px-2 text-right tabular-nums">{{ number_format($line['taxable'], 2) }}</td>
-                            <td class="py-2.5 px-2 text-center font-mono font-semibold">{{ rtrim(rtrim(number_format($line['gst_rate'], 2), '0'), '.') }}%</td>
+                            <td class="py-2 px-1.5 text-center font-mono text-slate-700">{{ $line['hsn'] }}</td>
+                            <td class="py-2 px-1.5 text-center font-semibold tabular-nums">{{ $line['qty'] }}</td>
+                            <td class="py-2 px-1.5 text-right tabular-nums">{{ number_format($line['unit_price'], 2) }}</td>
+                            <td class="py-2 px-1.5 text-right tabular-nums">{{ number_format($line['taxable'], 2) }}</td>
+                            <td class="py-2 px-1.5 text-center font-mono font-semibold">{{ $rateStr }}%</td>
                             @if($isIntra)
-                                <td class="py-2.5 px-2 text-right tabular-nums">{{ number_format($line['cgst'], 2) }}</td>
-                                <td class="py-2.5 px-2 text-right tabular-nums">{{ number_format($line['sgst'], 2) }}</td>
+                                <td class="py-2 px-1.5 text-right tabular-nums">
+                                    <div>{{ number_format($line['cgst'], 2) }}</div>
+                                    <div class="text-[8.5px] text-slate-400">{{ $halfRateStr }}%</div>
+                                </td>
+                                <td class="py-2 px-1.5 text-right tabular-nums">
+                                    <div>{{ number_format($line['sgst'], 2) }}</div>
+                                    <div class="text-[8.5px] text-slate-400">{{ $halfRateStr }}%</div>
+                                </td>
                             @else
-                                <td class="py-2.5 px-2 text-right tabular-nums">{{ number_format($line['igst'], 2) }}</td>
+                                <td class="py-2 px-1.5 text-right tabular-nums">
+                                    <div>{{ number_format($line['igst'], 2) }}</div>
+                                    <div class="text-[8.5px] text-slate-400">{{ $rateStr }}%</div>
+                                </td>
                             @endif
-                            <td class="py-2.5 px-2.5 text-right font-bold text-slate-900 tabular-nums">{{ number_format($line['total'], 2) }}</td>
+                            <td class="py-2 px-2 text-right font-bold text-slate-900 tabular-nums">{{ number_format($line['total'], 2) }}</td>
                         </tr>
                     @endforeach
                 </tbody>
                 <tfoot>
-                    <tr class="bg-slate-100 border-t-2 border-slate-300 font-bold text-slate-900 text-[11px]">
-                        <td colspan="3" class="py-2 px-2.5 text-right uppercase text-[10px] text-slate-600">Subtotals</td>
-                        <td class="py-2 px-2 text-center tabular-nums">{{ collect($invoice['lines'])->sum('qty') }}</td>
-                        <td class="py-2 px-2"></td>
-                        <td class="py-2 px-2 text-right tabular-nums">{{ number_format($invoice['taxable_total'], 2) }}</td>
-                        <td class="py-2 px-2"></td>
+                    <tr class="bg-slate-100 border-t-2 border-slate-300 font-bold text-slate-900 text-[10.5px]">
+                        <td colspan="3" class="py-2 px-2 text-right uppercase text-[9.5px] text-slate-600">Items Subtotals</td>
+                        <td class="py-2 px-1.5 text-center tabular-nums">{{ collect($invoice['lines'])->sum('qty') }}</td>
+                        <td class="py-2 px-1.5"></td>
+                        <td class="py-2 px-1.5 text-right tabular-nums">{{ number_format($invoice['taxable_total'], 2) }}</td>
+                        <td class="py-2 px-1.5"></td>
                         @if($isIntra)
-                            <td class="py-2 px-2 text-right tabular-nums">{{ number_format($invoice['cgst_total'], 2) }}</td>
-                            <td class="py-2 px-2 text-right tabular-nums">{{ number_format($invoice['sgst_total'], 2) }}</td>
+                            <td class="py-2 px-1.5 text-right tabular-nums">{{ number_format($invoice['cgst_total'], 2) }}</td>
+                            <td class="py-2 px-1.5 text-right tabular-nums">{{ number_format($invoice['sgst_total'], 2) }}</td>
                         @else
-                            <td class="py-2 px-2 text-right tabular-nums">{{ number_format($invoice['igst_total'], 2) }}</td>
+                            <td class="py-2 px-1.5 text-right tabular-nums">{{ number_format($invoice['igst_total'], 2) }}</td>
                         @endif
-                        <td class="py-2 px-2.5 text-right tabular-nums">{{ number_format(collect($invoice['lines'])->sum('total'), 2) }}</td>
+                        <td class="py-2 px-2 text-right tabular-nums">{{ number_format(collect($invoice['lines'])->sum('total'), 2) }}</td>
                     </tr>
                 </tfoot>
             </table>
         </div>
 
         <!-- 4. GST Rate-Wise Summary + Grand Totals -->
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-stretch">
+        <div class="print-break-avoid grid grid-cols-1 sm:grid-cols-12 gap-4 items-stretch">
             <!-- Left: Tax Slab Breakdown + Amount in Words -->
             <div class="sm:col-span-7 flex flex-col justify-between gap-3">
                 @if(!empty($invoice['slabs']))
@@ -339,6 +361,12 @@
                         <span>Shipping &amp; Packaging</span>
                         <span class="font-semibold text-slate-900 tabular-nums">{{ $invoice['shipping'] <= 0 ? 'FREE' : '₹' . number_format($invoice['shipping'], 2) }}</span>
                     </div>
+                    @if(abs($invoice['round_off'] ?? 0) >= 0.01)
+                        <div class="flex justify-between text-slate-500">
+                            <span>Rounding Adj.</span>
+                            <span class="tabular-nums">{{ ($invoice['round_off'] > 0 ? '+' : '') . '₹' . number_format($invoice['round_off'], 2) }}</span>
+                        </div>
+                    @endif
                 </div>
 
                 <div class="border-t-2 border-slate-900 pt-2.5 flex justify-between items-baseline">
@@ -349,7 +377,7 @@
         </div>
 
         <!-- 5. Declaration, Warranty & Signatory -->
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 pt-3 border-t border-slate-300 text-[10.5px] text-slate-600">
+        <div class="print-break-avoid grid grid-cols-1 sm:grid-cols-12 gap-4 pt-3 border-t border-slate-300 text-[10.5px] text-slate-600">
             <div class="sm:col-span-8 space-y-1.5">
                 <div>
                     <strong class="uppercase text-slate-800 block">Declaration &amp; Warranty Terms:</strong>

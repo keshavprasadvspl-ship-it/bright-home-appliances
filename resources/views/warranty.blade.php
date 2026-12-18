@@ -1,125 +1,221 @@
 @extends('layouts.app')
 
-@section('title', 'Warranty Registration & Certificate — ' . ($settings['site_name'] ?? 'Bright Home Appliances'))
+@section('title', 'Warranty Registration & Certificate — ' . ($settings['brand_name'] ?? 'Bright Home Appliances'))
 
 @section('content')
-<div class="px-4 md:px-10 py-6 md:py-8 max-w-4xl mx-auto">
-    
-    <div class="text-center max-w-2xl mx-auto mb-7">
-        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3 text-white" style="background-color: var(--primary-color);">
-            🛡️ 5-Year Comprehensive Warranty Protection
+<style>
+    @media print {
+        header, footer, nav, #palmo-loader, #mobile-menu-overlay, #cart-overlay, #cart-drawer, .no-print {
+            display: none !important;
+        }
+        body, main {
+            background: #FFFFFF !important;
+            color: #1F2937 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        #warranty-certificate-card {
+            box-shadow: none !important;
+            margin: 0 auto !important;
+            max-width: 100% !important;
+            background: #FFFFFF !important;
+            color: #1F2937 !important;
+            page-break-inside: avoid;
+        }
+        #warranty-certificate-card .bg-\[\#F8FAFC\],
+        #warranty-certificate-card .bg-\[\#FEF9E7\]\/60 {
+            background: #F8FAFC !important;
+            color: #1F2937 !important;
+        }
+        #warranty-certificate-card h2,
+        #warranty-certificate-card span,
+        #warranty-certificate-card p,
+        #warranty-certificate-card strong {
+            color: #1F2937 !important;
+        }
+    }
+</style>
+
+<div class="w-full max-w-4xl mx-auto px-4 sm:px-6 md:px-8 py-6 md:py-10">
+
+    <div class="no-print text-center max-w-2xl mx-auto mb-8">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3 bg-[#FEF9C3] text-[#854D0E] border border-[#FACC15]/60">
+            🛡️ {{ $settings['warranty_years'] ?? 5 }}-Year Comprehensive Warranty Protection
         </span>
-        <h1 class="text-title-lg text-[#1A1715]">REGISTER YOUR {{ strtoupper($settings['brand_name'] ?? 'BRIGHT HOME') }} COOKWARE</h1>
-        <p class="font-sans text-sm md:text-base text-[#6E685F] mt-2">
-            Every product manufactured by {{ $settings['site_name'] ?? 'Bright Home Appliances' }} undergoes rigorous quality checks. Register your purchase below to activate your replacement warranty and generate your official Certificate of Authenticity.
+        <h1 class="text-title-lg text-[#1F2937]">Register Your {{ $settings['brand_name'] ?? 'Bright Home' }} Cookware</h1>
+        <p class="text-sm md:text-base text-[#52525B] mt-2 leading-relaxed">
+            Every product manufactured by {{ $settings['brand_name'] ?? 'Bright Home Appliances' }} undergoes stringent metallurgical checks. Register your purchase below to activate your replacement warranty and generate your official Certificate of Authenticity.
         </p>
     </div>
 
     @if ($registered && $certificate)
-        <!-- Generated Certificate View -->
-        <div class="p-8 md:p-14 rounded-3xl bg-[#FFFDF9] border-4 shadow-2xl relative overflow-hidden mb-12" style="border-color: var(--primary-color);">
-            <div class="absolute inset-4 border pointer-events-none rounded-2xl" style="border-color: rgba(237, 28, 36, 0.2);"></div>
+        <!-- Official Certificate of Authenticity View -->
+        <div id="warranty-certificate-card" class="relative rounded-2xl bg-white border-2 border-[#C4A16A] shadow-xl overflow-hidden mb-10 p-4 sm:p-6">
+            <!-- Subtle Inner Gold/Slate Frame -->
+            <div class="rounded-xl border border-[#252525]/15 p-6 sm:p-10 relative overflow-hidden">
 
-            <div class="text-center space-y-4 relative z-10">
-                <div class="size-16 rounded-full text-white flex items-center justify-center mx-auto shadow-md" style="background-color: var(--primary-color);">
-                    <svg class="size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="9"/>
-                        <path d="M12 7v10M7 12h10"/>
-                    </svg>
-                </div>
-                
-                <h3 class="font-khand text-4xl uppercase font-bold tracking-widest text-[#1A1715]">CERTIFICATE OF AUTHENTICITY</h3>
-                <p class="font-hand text-xl" style="color: var(--primary-color);">{{ $settings['site_name'] ?? 'Bright Home Appliances' }} • Manufacturer Warranty Deed</p>
-                
-                <div class="my-8 py-6 border-y border-black/10 grid grid-cols-2 md:grid-cols-4 gap-6 text-left">
-                    <div>
-                        <span class="text-[10px] uppercase font-mono text-[#6E685F] block">Certificate Serial</span>
-                        <span class="font-khand text-lg font-bold text-[#1A1715]">{{ $certificate['serial_number'] }}</span>
+                <!-- Certificate Top Header: Brand Logo + Official Warranty Seal -->
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-6 border-b border-[#252525]/10">
+                    <div class="flex items-center gap-3">
+                        <img src="{{ asset($settings['logo_url'] ?? '/images/bright_logo.png') }}" alt="{{ $settings['brand_name'] ?? 'Bright Home Appliances' }}" class="h-10 w-auto object-contain bg-white p-1 rounded-lg">
+                        <div class="text-left">
+                            <span class="text-xs font-bold uppercase tracking-widest text-[#CA8A04] block">Manufacturer Warranty Deed</span>
+                            <span class="text-sm font-bold text-[#1F2937]">{{ $settings['brand_name'] ?? 'Bright Home Appliances' }}</span>
+                        </div>
                     </div>
-                    <div>
-                        <span class="text-[10px] uppercase font-mono text-[#6E685F] block">Registered Custodian</span>
-                        <span class="font-khand text-lg font-bold text-[#1A1715]">{{ $certificate['customer_name'] }}</span>
-                    </div>
-                    <div>
-                        <span class="text-[10px] uppercase font-mono text-[#6E685F] block">Cookware Model</span>
-                        <span class="font-khand text-base font-bold text-[#1A1715] leading-tight">{{ $certificate['product_name'] }}</span>
-                    </div>
-                    <div>
-                        <span class="text-[10px] uppercase font-mono text-[#6E685F] block">Warranty Period</span>
-                        <span class="font-khand text-lg font-bold text-emerald-800">5 Years</span>
+
+                    <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold uppercase tracking-wider shrink-0">
+                        <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span>{{ !empty($settings['isi_number']) ? 'ISI (' . $settings['isi_number'] . ') Verified' : 'ISI Quality Verified' }}</span>
                     </div>
                 </div>
 
-                <p class="text-xs text-[#6E685F] max-w-xl mx-auto leading-relaxed italic">
-                    "This deed certifies that this product was engineered using certified Food-Grade Stainless Steel and precision metallurgy according to the manufacturing standards of {{ $settings['site_name'] ?? 'Bright Home Appliances' }}. It is warranted against manufacturing defects for 5 years."
-                </p>
+                <!-- Main Certificate Title -->
+                <div class="text-center py-6 space-y-2">
+                    <span class="inline-block px-3 py-0.5 rounded bg-[#252525] text-[#FACC15] text-[11px] font-bold uppercase tracking-widest">
+                        Official Registration Record
+                    </span>
+                    <h2 class="text-title-lg sm:text-3xl font-extrabold tracking-tight text-[#1F2937] uppercase">
+                        Certificate of Authenticity
+                    </h2>
+                    <p class="text-sm text-[#52525B] max-w-xl mx-auto">
+                        Issued to verify authentic manufacturing quality and active replacement warranty coverage.
+                    </p>
+                </div>
 
-                <div class="pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-[#1A1715]/70 gap-4">
-                    <div class="text-left">
-                        <span class="block font-bold">Issued on: {{ $certificate['issued_at'] }}</span>
-                        <span>Order Reference: {{ $certificate['order_id'] }}</span>
+                <!-- Structured Metadata Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 py-6 border-y border-[#252525]/10">
+                    <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#252525]/10">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-[#686868] block">Certificate Serial</span>
+                        <span class="font-mono text-sm font-extrabold text-[#1F2937] mt-1 block tracking-wide whitespace-nowrap">{{ $certificate['serial_number'] }}</span>
                     </div>
-                    <div class="text-center md:text-right">
-                        <span class="font-hand text-2xl text-[#1A1715] block">{{ $certificate['foundry_signature'] ?? 'Quality Director Seal' }}</span>
-                        <span class="text-[10px] uppercase tracking-wider font-bold" style="color: var(--primary-color);">Chief Quality Controller</span>
+                    <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#252525]/10">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-[#686868] block">Registered Owner</span>
+                        <span class="text-sm font-bold text-[#1F2937] mt-1 block">{{ $certificate['customer_name'] }}</span>
+                        @if(!empty($certificate['phone']))
+                            <span class="text-[11px] text-[#52525B] block">{{ $certificate['phone'] }}</span>
+                        @endif
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#252525]/10">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-[#686868] block">Warranty Coverage</span>
+                        <span class="text-sm font-extrabold text-emerald-700 mt-1 block">{{ $certificate['warranty_period'] ?? '5 Years' }} Replacement</span>
+                        @if(!empty($certificate['valid_until']))
+                            <span class="text-[11px] text-[#52525B] block">Valid Until: {{ $certificate['valid_until'] }}</span>
+                        @endif
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#252525]/10 sm:col-span-2">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-[#686868] block">Registered Product Model</span>
+                        <span class="text-sm font-bold text-[#1F2937] mt-1 block leading-snug">{{ $certificate['product_name'] }}</span>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#252525]/10">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-[#686868] block">Invoice / Order Reference</span>
+                        <span class="font-mono text-sm font-bold text-[#1F2937] mt-1 block break-all">{{ $certificate['order_id'] }}</span>
+                        @if(!empty($certificate['purchase_date']))
+                            <span class="text-[11px] text-[#52525B] block">Purchased: {{ $certificate['purchase_date'] }}</span>
+                        @endif
+                    </div>
+                </div>
+
+                <!-- Certification Statement -->
+                <div class="my-6 p-4 sm:p-5 rounded-xl bg-[#FEF9E7]/60 border border-[#FACC15]/40 text-center">
+                    <p class="text-xs sm:text-sm text-[#374151] max-w-2xl mx-auto leading-relaxed">
+                        "This certificate confirms that the product listed above was crafted using verified food-grade materials and precision metallurgy conforming to {{ $settings['brand_name'] ?? 'Bright Home Appliances' }} quality standards, and is covered against manufacturing defects for {{ $certificate['warranty_period'] ?? '5 Years' }} from the date of purchase."
+                    </p>
+                </div>
+
+                <!-- Bottom Metadata & Signatory -->
+                <div class="pt-4 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 border-t border-[#252525]/10 text-xs">
+                    <div class="space-y-1 text-[#52525B]">
+                        <p><strong class="text-[#1F2937]">Issued On:</strong> {{ $certificate['issued_at'] }}</p>
+                        @if(!empty($certificate['email']))
+                            <p><strong class="text-[#1F2937]">Registered Email:</strong> {{ $certificate['email'] }}</p>
+                        @endif
+                        <p class="text-[11px]">Customer Support: {{ $settings['phone'] ?? '+91 9322233356' }} • {{ $settings['email'] ?? 'marketing.brighthomeappliances@gmail.com' }}</p>
+                    </div>
+
+                    <div class="sm:text-right shrink-0">
+                        <div class="inline-block border-b border-[#252525]/30 pb-1 mb-1">
+                            <span class="font-heading text-base font-bold text-[#1F2937] tracking-wide">Bright Quality Control</span>
+                        </div>
+                        <span class="block text-xs font-semibold text-[#1F2937]">Quality Assurance Officer</span>
+                        <span class="block text-[10px] font-bold uppercase tracking-wider text-[#E4000F]">{{ $settings['brand_name'] ?? 'Bright Home Appliances' }}</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Print button -->
-            <div class="mt-8 text-center relative z-10 pt-4 border-t border-black/10">
-                <button type="button" onclick="window.print()" class="px-6 py-2.5 text-white font-khand text-lg uppercase tracking-wider font-bold rounded-xl transition-all cursor-pointer shadow-md hover:opacity-90" style="background-color: var(--primary-color);">
-                    🖨️ Print Warranty Deed
+            <!-- Action Buttons (Hidden in Print) -->
+            <div class="no-print mt-6 flex flex-wrap items-center justify-center gap-3">
+                <button type="button" onclick="window.print()" class="px-6 py-2.5 bg-[#E4000F] hover:bg-red-700 text-white font-heading text-sm uppercase tracking-wider font-bold rounded-xl transition-all cursor-pointer shadow-md flex items-center gap-2">
+                    <span>🖨️ Print / Save PDF Certificate</span>
                 </button>
+                <a href="{{ route('warranty') }}" class="px-5 py-2.5 bg-[#F8FAFC] hover:bg-[#E8E3DA] text-[#1F2937] font-heading text-sm uppercase tracking-wider font-semibold rounded-xl border border-[#252525]/15 transition-colors">
+                    Register Another Product
+                </a>
             </div>
         </div>
     @else
-        <!-- Registration Form -->
-        <div class="p-8 md:p-12 rounded-3xl bg-white border border-[#1A1715]/10 shadow-xl">
-            <form action="{{ route('warranty') }}" method="POST" class="space-y-6">
+        <!-- Registration Form Card -->
+        <div class="p-6 sm:p-8 md:p-10 rounded-2xl bg-white border border-[#252525]/10 shadow-lg space-y-6">
+            @if ($errors->any())
+                <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs space-y-1">
+                    <strong class="font-bold uppercase tracking-wider block">Please check the following details:</strong>
+                    <ul class="list-disc pl-4 space-y-0.5">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            <form action="{{ route('warranty') }}" method="POST" class="space-y-5">
                 @csrf
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
-                        <label class="block text-xs uppercase font-khand font-bold tracking-wider text-[#1A1715] mb-2">Full Customer Name</label>
-                        <input type="text" name="customer_name" required placeholder="e.g. Ramesh Patel" class="w-full px-4 py-3 rounded-xl border border-[#1A1715]/20 bg-[#F7F5EE] text-sm focus:outline-none focus:ring-1 focus:ring-red-500">
+                        <label class="block text-xs uppercase font-heading font-bold tracking-wider text-[#1F2937] mb-1.5">Full Customer Name *</label>
+                        <input type="text" name="customer_name" value="{{ old('customer_name') }}" required placeholder="e.g. Ramesh Patel" class="w-full px-4 py-2.5 rounded-xl border border-[#252525]/20 bg-[#F8FAFC] text-sm text-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#E4000F] focus:bg-white">
                     </div>
                     <div>
-                        <label class="block text-xs uppercase font-khand font-bold tracking-wider text-[#1A1715] mb-2">Email Address</label>
-                        <input type="email" name="email" required placeholder="e.g. ramesh@example.com" class="w-full px-4 py-3 rounded-xl border border-[#1A1715]/20 bg-[#F7F5EE] text-sm focus:outline-none focus:ring-1 focus:ring-red-500">
+                        <label class="block text-xs uppercase font-heading font-bold tracking-wider text-[#1F2937] mb-1.5">Email Address *</label>
+                        <input type="email" name="email" value="{{ old('email') }}" required placeholder="e.g. ramesh@example.com" class="w-full px-4 py-2.5 rounded-xl border border-[#252525]/20 bg-[#F8FAFC] text-sm text-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#E4000F] focus:bg-white">
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
-                        <label class="block text-xs uppercase font-khand font-bold tracking-wider text-[#1A1715] mb-2">Contact Phone</label>
-                        <input type="tel" name="phone" required placeholder="+91 98765 43210" class="w-full px-4 py-3 rounded-xl border border-[#1A1715]/20 bg-[#F7F5EE] text-sm focus:outline-none focus:ring-1 focus:ring-red-500">
+                        <label class="block text-xs uppercase font-heading font-bold tracking-wider text-[#1F2937] mb-1.5">Contact Phone *</label>
+                        <input type="tel" name="phone" value="{{ old('phone') }}" required placeholder="+91 98765 43210" class="w-full px-4 py-2.5 rounded-xl border border-[#252525]/20 bg-[#F8FAFC] text-sm text-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#E4000F] focus:bg-white">
                     </div>
                     <div>
-                        <label class="block text-xs uppercase font-khand font-bold tracking-wider text-[#1A1715] mb-2">Registered Product</label>
-                        <select name="product_name" required class="w-full px-4 py-3 rounded-xl border border-[#1A1715]/20 bg-[#F7F5EE] text-sm focus:outline-none focus:ring-1 focus:ring-red-500">
-                            <option value="Bright Tri-Ply Deep Kadai (24cm)">Bright Tri-Ply Deep Kadai (24cm)</option>
-                            <option value="Bright Concave Dosa & Roti Tawa (4mm Heavy Gauge)">Bright Concave Dosa & Roti Tawa (4mm Heavy Gauge)</option>
-                            <option value="Bright Tri-Ply Outer Lid Pressure Cooker (5 Litre)">Bright Tri-Ply Outer Lid Pressure Cooker (5 Litre)</option>
-                            <option value="Bright Tri-Ply Hexa Honeycomb Non-Stick Fry Pan (24cm)">Bright Tri-Ply Hexa Honeycomb Non-Stick Fry Pan (24cm)</option>
-                            <option value="Bright Heavy Duty Commercial Mixer Grinder (1000W)">Bright Heavy Duty Commercial Mixer Grinder (1000W)</option>
+                        <label class="block text-xs uppercase font-heading font-bold tracking-wider text-[#1F2937] mb-1.5">Registered Product Model *</label>
+                        <select name="product_name" required class="w-full px-4 py-2.5 rounded-xl border border-[#252525]/20 bg-[#F8FAFC] text-sm text-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#E4000F] focus:bg-white">
+                            @foreach(($products ?? []) as $prodItem)
+                                @php
+                                    $optLabel = ($prodItem['name'] ?? 'Bright Cookware') . (!empty($prodItem['series']) ? ' — ' . $prodItem['series'] : '');
+                                @endphp
+                                <option value="{{ $optLabel }}" {{ old('product_name') === $optLabel ? 'selected' : '' }}>{{ $optLabel }}</option>
+                            @endforeach
+                            @if(empty($products))
+                                <option value="Bright Hexa-Grid Honeycomb Fry Pan (24cm)">Bright Hexa-Grid Honeycomb Fry Pan (24cm)</option>
+                                <option value="Bright Tri-Ply Deep Kadai">Bright Tri-Ply Deep Kadai</option>
+                            @endif
                         </select>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
-                        <label class="block text-xs uppercase font-khand font-bold tracking-wider text-[#1A1715] mb-2">Purchase Date</label>
-                        <input type="date" name="purchase_date" value="{{ date('Y-m-d') }}" required class="w-full px-4 py-3 rounded-xl border border-[#1A1715]/20 bg-[#F7F5EE] text-sm focus:outline-none focus:ring-1 focus:ring-red-500">
+                        <label class="block text-xs uppercase font-heading font-bold tracking-wider text-[#1F2937] mb-1.5">Purchase Date *</label>
+                        <input type="date" name="purchase_date" value="{{ old('purchase_date', date('Y-m-d')) }}" required class="w-full px-4 py-2.5 rounded-xl border border-[#252525]/20 bg-[#F8FAFC] text-sm text-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#E4000F] focus:bg-white">
                     </div>
                     <div>
-                        <label class="block text-xs uppercase font-khand font-bold tracking-wider text-[#1A1715] mb-2">Invoice / Order ID</label>
-                        <input type="text" name="order_id" required placeholder="e.g. BHT-84920" class="w-full px-4 py-3 rounded-xl border border-[#1A1715]/20 bg-[#F7F5EE] text-sm focus:outline-none focus:ring-1 focus:ring-red-500">
+                        <label class="block text-xs uppercase font-heading font-bold tracking-wider text-[#1F2937] mb-1.5">Invoice / Order ID *</label>
+                        <input type="text" name="order_id" value="{{ old('order_id') }}" required placeholder="e.g. BRIGHT-84920" class="w-full px-4 py-2.5 rounded-xl border border-[#252525]/20 bg-[#F8FAFC] text-sm text-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#E4000F] focus:bg-white">
                     </div>
                 </div>
 
-                <div class="pt-4">
-                    <button type="submit" class="w-full py-4 text-white font-khand text-xl uppercase tracking-wider font-bold rounded-xl transition-all cursor-pointer shadow-lg hover:opacity-90 active:scale-98" style="background-color: var(--primary-color);">
-                        Activate 5-Year Warranty & Generate Certificate
+                <div class="pt-2">
+                    <button type="submit" class="w-full py-3.5 bg-[#E4000F] hover:bg-red-700 text-white font-heading text-base uppercase tracking-wider font-bold rounded-xl transition-all cursor-pointer shadow-md active:scale-99">
+                        Activate {{ $settings['warranty_years'] ?? 5 }}-Year Warranty &amp; Generate Certificate
                     </button>
                 </div>
             </form>
