@@ -1,7 +1,22 @@
 @extends('layouts.app')
 
-@section('title', ($searchQuery !== '' ? 'Search: ' . $searchQuery : ($selectedCategory !== 'all' ? ucwords(str_replace('-', ' ', $selectedCategory)) : 'All Cookware & Appliances')) . ' — ' . ($settings['brand_name'] ?? 'Bright Home Appliances'))
-@section('meta_desc', 'Browse Bright Home Appliances Non-Stick, Hard Anodised, Tri-Ply cookware, Tawas & Griddles, Kadai & Deep cookware, and Pressure Cookers across all series.')
+@php
+    $catTitleLabel = $searchQuery !== ''
+        ? 'Search: ' . $searchQuery
+        : ($selectedSeries !== ''
+            ? $selectedSeries . ' Cookware'
+            : ($selectedCategory !== 'all' ? ucwords(str_replace('-', ' ', $selectedCategory)) . ' Cookware' : 'All Cookware & Kitchen Appliances'));
+    $canonicalCatUrl = $selectedCategory !== 'all'
+        ? route('catalog', ['category' => $selectedCategory])
+        : ($selectedSeries !== '' ? route('catalog', ['series' => $selectedSeries]) : route('catalog'));
+@endphp
+
+@section('title', $catTitleLabel . ' — ' . ($settings['brand_name'] ?? 'Bright Home Appliances'))
+@section('meta_desc', 'Explore ' . $catTitleLabel . ' by Bright Home Appliances: Tri-Ply Stainless Steel, Non-Stick Dosa Tawa, Hard Anodised Kadai, Handi, Appam Patra, Mini Uttapam, Patri Tawa & Pressure Cookers.')
+@section('canonical', $canonicalCatUrl)
+@if($searchQuery !== '')
+    @section('robots', 'noindex, follow')
+@endif
 
 @push('head')
 @php
@@ -10,11 +25,33 @@
         '@type' => 'BreadcrumbList',
         'itemListElement' => [
             ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
-            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Cookware', 'item' => route('catalog')],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => $catTitleLabel, 'item' => $canonicalCatUrl],
+        ],
+    ];
+    $itemListElements = [];
+    foreach (array_slice($paginatedProducts ?? ($products ?? []), 0, 12) as $idx => $itemProd) {
+        if (!empty($itemProd['slug'])) {
+            $itemListElements[] = [
+                '@type' => 'ListItem',
+                'position' => $idx + 1,
+                'url' => route('product.show', $itemProd['slug']),
+                'name' => $itemProd['name'] ?? 'Bright Cookware',
+            ];
+        }
+    }
+    $catalogItemListSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'CollectionPage',
+        'name' => $catTitleLabel,
+        'url' => $canonicalCatUrl,
+        'mainEntity' => [
+            '@type' => 'ItemList',
+            'itemListElement' => $itemListElements,
         ],
     ];
 @endphp
 <script type="application/ld+json">{!! json_encode($breadcrumbCatalogSchema, JSON_UNESCAPED_SLASHES) !!}</script>
+<script type="application/ld+json">{!! json_encode($catalogItemListSchema, JSON_UNESCAPED_SLASHES) !!}</script>
 @endpush
 
 @section('content')

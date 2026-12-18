@@ -649,5 +649,69 @@ class CookwareController extends Controller
 
         return redirect()->route('bulk.order')->with('success', 'Thank you for your bulk inquiry! Our institutional sales team will prepare a tailored quotation within 24 hours.');
     }
+
+    /**
+     * Dynamic XML Sitemap (Homepage, Categories, Series, Informational Pages & All Visible Products)
+     */
+    public function sitemap()
+    {
+        $products = self::getProducts();
+        $categories = SiteConfigService::getVisibleCategories();
+        $seriesList = SiteConfigService::getSeriesList();
+        $today = date('Y-m-d');
+
+        $xml = [];
+        $xml[] = '<?xml version="1.0" encoding="UTF-8"?>';
+        $xml[] = '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">';
+
+        $addUrl = function (string $loc, string $changefreq, string $priority, ?string $image = null, ?string $title = null) use (&$xml, $today) {
+            $xml[] = '  <url>';
+            $xml[] = '    <loc>' . e($loc) . '</loc>';
+            $xml[] = '    <lastmod>' . $today . '</lastmod>';
+            $xml[] = '    <changefreq>' . $changefreq . '</changefreq>';
+            $xml[] = '    <priority>' . $priority . '</priority>';
+            if ($image) {
+                $xml[] = '    <image:image>';
+                $xml[] = '      <image:loc>' . e($image) . '</image:loc>';
+                if ($title) {
+                    $xml[] = '      <image:title>' . e($title) . '</image:title>';
+                }
+                $xml[] = '    </image:image>';
+            }
+            $xml[] = '  </url>';
+        };
+
+        $addUrl(route('home'), 'daily', '1.0');
+        $addUrl(route('catalog'), 'daily', '0.95');
+
+        foreach ($categories as $cat) {
+            if (!empty($cat['slug']) && $cat['slug'] !== 'induction-base') {
+                $addUrl(route('catalog', ['category' => $cat['slug']]), 'weekly', '0.85');
+            }
+        }
+        foreach ($seriesList as $ser) {
+            if (!empty($ser['name']) && ($ser['product_count'] ?? 0) > 0) {
+                $addUrl(route('catalog', ['series' => $ser['name']]), 'weekly', '0.80');
+            }
+        }
+
+        foreach (['about.profile', 'about.quality', 'about.team', 'about.portfolio', 'warranty', 'contact', 'bulk.order', 'seasoning', 'recipes'] as $infoRoute) {
+            $addUrl(route($infoRoute), 'monthly', '0.70');
+        }
+
+        foreach ($products as $product) {
+            if (empty($product['slug'])) {
+                continue;
+            }
+            $imgUrl = !empty($product['image']) ? asset($product['image']) : null;
+            $addUrl(route('product.show', $product['slug']), 'weekly', '0.85', $imgUrl, $product['name'] ?? null);
+        }
+
+        $xml[] = '</urlset>';
+
+        return response(implode("\n", $xml), 200, [
+            'Content-Type' => 'application/xml; charset=UTF-8',
+        ]);
+    }
 }
 

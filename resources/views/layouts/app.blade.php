@@ -1,11 +1,26 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="{{ $activeTheme ?? 'day' }}" class="h-full scroll-smooth antialiased">
+@php
+    $seoBrand = $settings['brand_name'] ?? 'Bright Home Appliances';
+    $seoTitle = trim($__env->yieldContent('title')) ?: ($seoBrand . ' — Tri-Ply Cookware, Dosa Tawa & Pressure Cookers');
+    $seoDesc = trim($__env->yieldContent('meta_desc')) ?: (($settings['brand_tagline'] ?? 'Trust, Quality & Innovation in Indian Kitchens') . ' — Tri-Ply kadhais, non-stick dosa tawas, hard anodised cookware, appam patras, and pressure cookers.');
+    $seoKeywords = trim($__env->yieldContent('meta_keywords')) ?: ($settings['seo_keywords'] ?? 'Bright Home Appliances, Tri-Ply cookware, Non-Stick dosa tawa, Hard Anodised kadai, Appam patra, Handi, Mixer grinder, Mumbai cookware');
+    $seoImage = trim($__env->yieldContent('og_image')) ?: asset($settings['logo_url'] ?? '/images/bright_logo.png');
+    $seoCanonical = trim($__env->yieldContent('canonical')) ?: url()->current();
+    $seoRobots = trim($__env->yieldContent('robots')) ?: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+@endphp
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', ($settings['brand_name'] ?? 'Bright Home Appliances') . ' — Tri-Ply Cookware, Tawas & Pressure Cookers')</title>
-    <meta name="description" content="@yield('meta_desc', ($settings['brand_tagline'] ?? 'Trust, Quality & Innovation in Indian Kitchens') . ' — Stainless-Aluminium-Stainless Tri-Ply kadhais, induction dosa tawas, and heavy duty cookers.')">
+    <title>{{ $seoTitle }}</title>
+    <meta name="description" content="{{ \Illuminate\Support\Str::limit(strip_tags($seoDesc), 160, '') }}">
+    <meta name="keywords" content="{{ $seoKeywords }}">
+    <meta name="robots" content="{{ $seoRobots }}">
+    <link rel="canonical" href="{{ $seoCanonical }}">
+    @if(!empty($settings['google_site_verification']))
+        <meta name="google-site-verification" content="{{ $settings['google_site_verification'] }}">
+    @endif
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231A1715'/%3E%3Ccircle cx='28' cy='32' r='16' fill='none' stroke='%23ED1C24' stroke-width='4'/%3E%3Ccircle cx='28' cy='32' r='9' fill='%23FFB900' opacity='0.9'/%3E%3Cpath d='M44 32h12' stroke='%23FFFFFF' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 
     <!-- Zero-flash persisted theme & repeat-visit loader skip -->
@@ -28,11 +43,18 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Open Graph -->
-    <meta property="og:title" content="{{ $settings['brand_name'] ?? 'Bright Home Appliances' }}">
-    <meta property="og:description" content="{{ $settings['brand_tagline'] ?? 'Be Right Buy Bright. Quality Cookware. Thoughtful Design. Better Everyday Living.' }}">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="{{ asset($settings['logo_url'] ?? '/images/bright_logo.png') }}">
+    <!-- Open Graph & Twitter Cards -->
+    <meta property="og:site_name" content="{{ $seoBrand }}">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:title" content="{{ $seoTitle }}">
+    <meta property="og:description" content="{{ \Illuminate\Support\Str::limit(strip_tags($seoDesc), 160, '') }}">
+    <meta property="og:url" content="{{ $seoCanonical }}">
+    <meta property="og:type" content="@yield('og_type', 'website')">
+    <meta property="og:image" content="{{ $seoImage }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $seoTitle }}">
+    <meta name="twitter:description" content="{{ \Illuminate\Support\Str::limit(strip_tags($seoDesc), 160, '') }}">
+    <meta name="twitter:image" content="{{ $seoImage }}">
 
     <!-- Dynamic Theme Styling & CSS Variables -->
     <style>

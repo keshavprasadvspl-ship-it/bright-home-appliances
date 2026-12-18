@@ -1,6 +1,75 @@
 @extends('layouts.app')
 
-@section('title', ($settings['brand_name'] ?? 'Bright Home Appliances') . ' — Tri-Ply Cookware, Dosa Tawa & Pressure Cookers')
+@section('title', ($settings['brand_name'] ?? 'Bright Home Appliances') . ' — Tri-Ply Cookware, Non-Stick Dosa Tawa, Kadai & Pressure Cookers')
+@section('meta_desc', 'Explore Bright Home Appliances Tri-Ply cookware, Non-Stick Dosa Tawa, Hard Anodised Kadai, Handi, Appam Patra, Hand Toaster, Mini Uttapam, Pressure Cookers & Mixers.')
+@section('canonical', route('home'))
+
+@push('head')
+@php
+    $orgSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'HomeGoodsStore',
+        'name' => $settings['brand_name'] ?? 'Bright Home Appliances',
+        'url' => route('home'),
+        'logo' => asset($settings['logo_url'] ?? '/images/bright_logo.png'),
+        'image' => asset($settings['logo_url'] ?? '/images/bright_logo.png'),
+        'telephone' => $settings['phone'] ?? '+91 9322233356',
+        'email' => $settings['email'] ?? 'marketing.brighthomeappliances@gmail.com',
+        'address' => [
+            '@type' => 'PostalAddress',
+            'streetAddress' => '1/6, Road No. 09, Old Siddharth Nagar, Goregaon (West)',
+            'addressLocality' => 'Mumbai',
+            'addressRegion' => 'Maharashtra',
+            'postalCode' => '400104',
+            'addressCountry' => 'IN',
+        ],
+    ];
+    $websiteSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'WebSite',
+        'name' => $settings['brand_name'] ?? 'Bright Home Appliances',
+        'url' => route('home'),
+        'potentialAction' => [
+            '@type' => 'SearchAction',
+            'target' => route('catalog') . '?q={search_term_string}',
+            'query-input' => 'required name=search_term_string',
+        ],
+    ];
+    $faqSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'mainEntity' => [
+            [
+                '@type' => 'Question',
+                'name' => 'What are the 3 layers in Bright Tri-Ply cookware?',
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => 'Bright Tri-Ply cookware features a Food Grade SS304 cooking surface with a protective etched hexagonal matrix, a 19500 aluminium core for fast even heat conduction, and a Magnetic SS 430 induction base.',
+                ],
+            ],
+            [
+                '@type' => 'Question',
+                'name' => 'Are Bright Non-Stick Dosa Tawas and Appam Patras PFOA-free and induction compatible?',
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => 'Yes, Bright Non-Stick cookware uses PFOA-free multi-layer release coatings across Classic, Gold, Hexa, and Unique series, with induction-ready models engineered for gas and induction stoves.',
+                ],
+            ],
+            [
+                '@type' => 'Question',
+                'name' => 'How do I register my Bright Home Appliances 5-year warranty?',
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => 'You can register your cookware online using your invoice/order number on the Warranty Registration page to generate an official printable Certificate of Authenticity.',
+                ],
+            ],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($orgSchema, JSON_UNESCAPED_SLASHES) !!}</script>
+<script type="application/ld+json">{!! json_encode($websiteSchema, JSON_UNESCAPED_SLASHES) !!}</script>
+<script type="application/ld+json">{!! json_encode($faqSchema, JSON_UNESCAPED_SLASHES) !!}</script>
+@endpush
 
 @section('content')
 

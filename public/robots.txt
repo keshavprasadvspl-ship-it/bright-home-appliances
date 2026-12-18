@@ -1,2 +1,10 @@
 User-agent: *
-Disallow:
+Disallow: /admin
+Disallow: /cart
+Disallow: /checkout
+Disallow: /payment
+Disallow: /order-confirmation
+Disallow: /order-invoice
+Disallow: /api/
+
+Sitemap: https://brighthome.centralpointptg.com/sitemap.xml

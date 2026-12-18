@@ -2,6 +2,9 @@
 
 @section('title', (!empty($product['meta_title']) ? $product['meta_title'] : $product['name']) . ' — ' . ($settings['brand_name'] ?? 'Bright Home Appliances'))
 @section('meta_desc', !empty($product['meta_description']) ? $product['meta_description'] : ($product['description'] ?? $product['subtitle'] ?? ''))
+@section('canonical', route('product.show', $product['slug']))
+@section('og_type', 'product')
+@section('og_image', asset($product['image'] ?? '/images/bright_kadai.jpg'))
 
 @push('head')
 @php
@@ -15,6 +18,9 @@
         'image' => asset($product['image'] ?? '/images/bright_kadai.jpg'),
         'description' => $product['description'] ?? ($product['subtitle'] ?? ''),
         'sku' => $firstSchemaSku,
+        'mpn' => $firstSchemaSku,
+        'category' => $product['category_name'] ?? 'Cookware',
+        'material' => $product['material'] ?? 'Food-Grade Stainless Steel / Aluminium',
         'brand' => [
             '@type' => 'Brand',
             'name' => $settings['brand_name'] ?? 'Bright Home Appliances',

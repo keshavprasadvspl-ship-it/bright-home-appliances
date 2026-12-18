@@ -5,6 +5,9 @@ use App\Http\Controllers\CookwareController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\AdminController;
 
+// SEO XML Sitemap
+Route::get('/sitemap.xml', [CookwareController::class, 'sitemap'])->name('sitemap');
+
 // Main navigation routes
 Route::get('/', [CookwareController::class, 'index'])->name('home');
 Route::get('/cookware', [CookwareController::class, 'catalog'])->name('catalog');

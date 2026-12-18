@@ -82,6 +82,8 @@ class AdminController extends Controller
             'default_theme' => 'nullable|string|in:day,night,bright,light',
             'free_shipping_min' => 'nullable|numeric|min:0',
             'warranty_years' => 'nullable|integer|min:1|max:25',
+            'google_site_verification' => 'nullable|string|max:120',
+            'seo_keywords' => 'nullable|string|max:500',
         ]);
 
         // Handle uploaded logo if provided
