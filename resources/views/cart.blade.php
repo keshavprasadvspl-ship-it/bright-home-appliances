@@ -84,7 +84,7 @@
                     </div>
                     <div class="text-xs">
                         <strong class="text-[#1A1715] font-bold block">Factory-Direct Quality Packaging</strong>
-                        <span class="text-[#6E685F]">Every piece of cookware is individually inspected for ISO 9001:2015 standards and cushioned for safe delivery across India.</span>
+                        <span class="text-[#6E685F]">Every piece of cookware is individually inspected for ISI quality standards and cushioned for safe delivery across India.</span>
                     </div>
                 </div>
             </div>

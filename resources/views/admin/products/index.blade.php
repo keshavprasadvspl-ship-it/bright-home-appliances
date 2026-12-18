@@ -119,7 +119,7 @@
                                 <div class="text-[10px] text-slate-400 mt-0.5">
                                     {{ count($p['variants'] ?? []) ?: 1 }} size(s)
                                     @if(!empty($p['induction_compatible'])) • ⚡ Induction @endif
-                                    @if(!empty($p['iso_certified'])) • ISO @endif
+                                    @if(!empty($p['iso_certified'])) • ISI @endif
                                 </div>
                             </td>
                             <td class="py-3.5 px-4">

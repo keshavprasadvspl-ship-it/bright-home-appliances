@@ -29,8 +29,8 @@
         <!-- Top Right Quality / Induction Indicators -->
         <div class="absolute {{ $isCompact ? 'top-2 right-2 gap-0.5' : 'top-2.5 right-2.5 gap-1' }} z-20 flex flex-col items-end">
             @if($isIso)
-                <span class="{{ $isCompact ? 'px-1.5 py-0.5 text-[8px]' : 'px-2 py-0.5 text-[9px]' }} rounded-md bg-emerald-700/90 text-white font-bold uppercase tracking-wider shadow-xs" title="ISO 9001:2015 Certified Manufacturing">
-                    ISO 9001
+                <span class="{{ $isCompact ? 'px-1.5 py-0.5 text-[8.5px]' : 'px-2 py-0.5 text-[9.5px]' }} rounded-md bg-emerald-700/90 text-white font-bold uppercase tracking-wider shadow-xs" title="ISI Certified Manufacturing Quality">
+                    {{ !empty($settings['isi_number']) ? 'ISI ' . $settings['isi_number'] : 'ISI Certified' }}
                 </span>
             @endif
             @if($isInduction && !$isCompact)
@@ -88,15 +88,15 @@
                     <span class="text-xs text-[#686868] line-through ml-1">₹{{ number_format($product['original_price']) }}</span>
                 @endif
             </div>
-            <div class="flex items-center gap-1 shrink-0">
+            <div class="flex items-center gap-1.5 shrink-0">
+                <a href="{{ route('product.show', $product['slug']) }}" class="{{ $isCompact ? 'px-2 py-1 text-[10px]' : 'px-3 py-1.5 text-xs' }} bg-[#F7F5F0] hover:bg-[#252525] hover:text-white text-[#252525] font-semibold rounded-lg border border-[#252525]/10 transition-colors">
+                    Specs
+                </a>
                 @if(!$isCompact)
-                    <a href="{{ route('product.show', $product['slug']) }}" class="px-2.5 py-1.5 bg-[#F7F5F0] hover:bg-[#E8E3DA] text-[#252525] text-xs font-medium rounded-lg border border-[#252525]/10 transition-colors">
-                        Sizes
-                    </a>
+                    <button type="button" data-add-to-cart data-product-id="{{ $product['id'] }}" class="px-2.5 py-1.5 text-xs rounded-lg bg-[#252525] hover:bg-[#E4000F] text-white font-semibold transition-colors cursor-pointer shadow-xs active:scale-95" title="Add to Enquiry Bag">
+                        + Bag
+                    </button>
                 @endif
-                <button type="button" data-add-to-cart data-product-id="{{ $product['id'] }}" class="{{ $isCompact ? 'px-2 py-1 text-[10px]' : 'px-3 py-1.5 text-xs' }} rounded-lg bg-[#E4000F] hover:bg-red-700 text-white font-semibold transition-colors cursor-pointer shadow-xs active:scale-95">
-                    + Bag
-                </button>
             </div>
         </div>
     </div>

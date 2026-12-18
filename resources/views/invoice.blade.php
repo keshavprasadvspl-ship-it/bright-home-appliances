@@ -106,7 +106,7 @@
                 <div class="flex items-center gap-3">
                     <img src="{{ asset($seller['logo_url']) }}" alt="{{ $seller['brand_name'] }}" class="h-9 w-auto object-contain">
                     <span class="px-2 py-0.5 rounded border border-slate-300 bg-slate-50 text-[10px] font-bold uppercase tracking-wider text-slate-700">
-                        {{ $seller['iso_number'] }} Certified
+                        {{ !empty($seller['isi_number']) ? 'ISI Certified (' . $seller['isi_number'] . ')' : 'ISI Certified Quality' }}
                     </span>
                 </div>
                 <div class="text-sm font-extrabold uppercase tracking-tight text-slate-900 pt-1">

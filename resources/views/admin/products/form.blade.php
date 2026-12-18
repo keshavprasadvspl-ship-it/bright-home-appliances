@@ -183,8 +183,8 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Certifications (Comma Separated)</label>
-                        @php $certStr = implode(', ', $product['certifications'] ?? ['ISO 9001:2015']); @endphp
-                        <input type="text" name="certifications_raw" value="{{ old('certifications_raw', $certStr) }}" placeholder="ISO 9001:2015, Food Grade SS 304, PFOA-Free Non-Stick" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs focus:ring-2 focus:ring-red-500 outline-none">
+                        @php $certStr = implode(', ', $product['certifications'] ?? ['ISI Certified']); @endphp
+                        <input type="text" name="certifications_raw" value="{{ old('certifications_raw', $certStr) }}" placeholder="ISI Certified, Food Grade SS 304, PFOA-Free Non-Stick" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs focus:ring-2 focus:ring-red-500 outline-none">
                     </div>
                 </div>
 
@@ -195,7 +195,7 @@
                     </label>
                     <label class="inline-flex items-center gap-2 cursor-pointer">
                         <input type="checkbox" name="iso_certified" value="1" {{ old('iso_certified', $product['iso_certified'] ?? true) ? 'checked' : '' }} class="size-4 accent-emerald-500 rounded">
-                        <span class="font-semibold">✓ ISO 9001:2015 Certified</span>
+                        <span class="font-semibold">✓ ISI Certified Standard</span>
                     </label>
                 </div>
             </div>

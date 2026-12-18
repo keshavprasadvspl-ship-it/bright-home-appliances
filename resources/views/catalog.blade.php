@@ -33,8 +33,8 @@
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 border-b border-black/10 mb-4">
         <div class="space-y-1.5 max-w-2xl">
             <div class="flex flex-wrap items-center gap-2">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-white bg-[#ED1C24]">
-                    ✓ ISO 9001:2015 Certified
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-white bg-[#252525]">
+                    ✓ {{ !empty($settings['isi_number']) ? 'ISI Certified (' . $settings['isi_number'] . ')' : 'ISI Certified' }}
                 </span>
                 @if($inductionOnly)
                     <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-800 border border-amber-500/30">
@@ -448,7 +448,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const sizeLabel = variantCount > 1 ? `${variantCount} Sizes Available` : esc(p.diameter || 'Standard');
         const origHtml = (p.original_price && p.original_price > p.price)
             ? `<span class="text-xs text-slate-400 line-through ml-1">₹${Number(p.original_price).toLocaleString('en-IN')}</span>` : '';
-        const isoBadge = p.iso_certified ? `<span class="px-2 py-0.5 rounded-md bg-emerald-700/90 text-white text-[9px] font-bold uppercase tracking-wider">ISO 9001</span>` : '';
+        const isoBadge = p.iso_certified ? `<span class="px-2 py-0.5 rounded-md bg-emerald-700/90 text-white text-[9px] font-bold uppercase tracking-wider">{{ !empty($settings['isi_number']) ? 'ISI ' . addslashes($settings['isi_number']) : 'ISI Certified' }}</span>` : '';
         const indBadge = p.induction_compatible ? `<span class="px-2 py-0.5 rounded-md bg-[#E8E3DA] text-[#252525] border border-[#C4A16A]/40 text-[9px] font-bold uppercase tracking-wider">⚡ Induction</span>` : '';
 
         return `

@@ -92,7 +92,7 @@
                 <span class="font-hand text-2xl text-[#ED1C24] block">Order confirmed — {{ $settings['brand_name'] ?? 'Bright Home Appliances' }}</span>
                 <h1 class="text-title-md text-[#1A1715]">THANK YOU, {{ strtoupper($order['customer']['first_name'] ?? 'CUSTOMER') }}!</h1>
                 <p class="text-xs md:text-sm text-[#4C5462] max-w-lg mx-auto leading-relaxed">
-                    Your order <strong>#{{ $order['order_number'] }}</strong> is confirmed and queued for dispatch after our ISO 9001:2015 final quality check.
+                    Your order <strong>#{{ $order['order_number'] }}</strong> is confirmed and queued for dispatch after our ISI final quality check.
                     @if(!empty($order['transaction_id']))
                         <br><span class="text-[11px] font-mono text-emerald-700">Transaction ID: {{ $order['transaction_id'] }}</span>
                     @endif

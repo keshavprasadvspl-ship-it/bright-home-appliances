@@ -119,7 +119,7 @@
 
                         @if(!empty($product['iso_certified']))
                             <div class="absolute top-4 right-4 z-10 px-2.5 py-1 rounded-xl bg-emerald-700/95 text-white text-[10px] font-bold uppercase tracking-wider shadow-md pointer-events-none">
-                                ✓ ISO 9001:2015
+                                ✓ {{ !empty($settings['isi_number']) ? 'ISI ' . $settings['isi_number'] : 'ISI Certified' }}
                             </div>
                         @endif
 
@@ -211,7 +211,7 @@
                     </div>
                     <div class="flex justify-between py-2 border-b border-black/10">
                         <span class="text-[#6E685F]">Quality Standard</span>
-                        <span class="font-bold text-emerald-700">{{ !empty($product['iso_certified']) ? 'ISO 9001:2015 Certified' : 'Bright Quality Tested' }}</span>
+                        <span class="font-bold text-emerald-700">{{ !empty($product['iso_certified']) ? (!empty($settings['isi_number']) ? 'ISI Certified (' . $settings['isi_number'] . ')' : 'ISI Certified') : 'Bright Quality Tested' }}</span>
                     </div>
                     @if(!empty($product['specs']) && is_array($product['specs']))
                         @foreach($product['specs'] as $specKey => $specVal)
@@ -242,7 +242,7 @@
                     </span>
                 </div>
                 <h1 class="text-title-md text-[#1A1715]">{{ $product['name'] }}</h1>
-                <p class="text-xs text-[#6E685F] mt-1 leading-snug">{{ $product['subtitle'] ?? '' }}</p>
+                <p class="text-sm text-[#52525B] mt-1.5 leading-relaxed">{{ $product['subtitle'] ?? '' }}</p>
 
                 <!-- Rating, SKU & Compact Certifications -->
                 <div class="flex flex-wrap items-center justify-between gap-2 mt-2">
@@ -270,26 +270,29 @@
             </div>
 
             <!-- Price & Offers -->
-            <div class="p-3.5 rounded-xl bg-[#EFECE0] border border-[#1A1715]/10">
-                <div class="flex flex-wrap items-baseline gap-2.5">
-                    <span id="detail-price" class="font-khand text-3xl font-bold text-[#1A1715]">₹{{ number_format($defaultVariant['price'] ?? $product['price'] ?? 0) }}</span>
+                <div class="p-3.5 rounded-xl bg-[#EFECE0] border border-[#1A1715]/10">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2">
+                        <div class="flex flex-wrap items-baseline gap-2.5">
+                            <span id="detail-price" class="font-khand text-2xl sm:text-3xl font-bold text-[#1A1715]">₹{{ number_format($defaultVariant['price'] ?? $product['price'] ?? 0) }}</span>
+                            @php
+                                $orig = (float) ($defaultVariant['original_price'] ?? $product['original_price'] ?? 0);
+                                $curr = (float) ($defaultVariant['price'] ?? $product['price'] ?? 0);
+                            @endphp
+                            <span id="detail-original-price" class="font-khand text-base text-[#6E685F] line-through {{ $orig > $curr ? '' : 'hidden' }}">₹{{ number_format($orig) }}</span>
+                            <span id="detail-savings" class="px-2 py-0.5 rounded bg-emerald-700 text-white font-bold text-[10px] uppercase font-khand {{ $orig > $curr ? '' : 'hidden' }}">
+                                MRP Diff ₹{{ number_format(max(0, $orig - $curr)) }}
+                            </span>
+                        </div>
+                        <span class="text-[11px] font-semibold text-[#6E685F]">Recommended MRP</span>
+                    </div>
                     @php
-                        $orig = (float) ($defaultVariant['original_price'] ?? $product['original_price'] ?? 0);
-                        $curr = (float) ($defaultVariant['price'] ?? $product['price'] ?? 0);
+                        $productGstRate = rtrim(rtrim(number_format((float) ($product['gst_rate'] ?? ($settings['gst_default_rate'] ?? 12)), 2), '0'), '.');
+                        $isExclusiveGst = ($settings['gst_mode'] ?? 'inclusive') === 'exclusive';
                     @endphp
-                    <span id="detail-original-price" class="font-khand text-lg text-[#6E685F] line-through {{ $orig > $curr ? '' : 'hidden' }}">₹{{ number_format($orig) }}</span>
-                    <span id="detail-savings" class="px-2 py-0.5 rounded bg-emerald-700 text-white font-bold text-[11px] uppercase font-khand {{ $orig > $curr ? '' : 'hidden' }}">
-                        Save ₹{{ number_format(max(0, $orig - $curr)) }}
-                    </span>
+                    <p class="text-[11.5px] text-[#6E685F] mt-1">
+                        {{ $isExclusiveGst ? ('+ ' . $productGstRate . '% GST applicable') : ('Inclusive of ' . $productGstRate . '% GST') }}. Free Express delivery info available at enquiry.
+                    </p>
                 </div>
-                @php
-                    $productGstRate = rtrim(rtrim(number_format((float) ($product['gst_rate'] ?? ($settings['gst_default_rate'] ?? 12)), 2), '0'), '.');
-                    $isExclusiveGst = ($settings['gst_mode'] ?? 'inclusive') === 'exclusive';
-                @endphp
-                <p class="text-[11px] text-[#6E685F] mt-0.5">
-                    {{ $isExclusiveGst ? ('+ ' . $productGstRate . '% GST applicable at checkout') : ('Inclusive of ' . $productGstRate . '% GST') }}. Free shipping above ₹{{ $settings['free_shipping_min'] ?? 999 }}.
-                </p>
-            </div>
 
             <!-- Size / Variant Selector -->
             <div class="p-3.5 rounded-xl bg-white border border-[#1A1715]/10 space-y-2">
@@ -360,7 +363,7 @@
             </div>
 
             <!-- Description -->
-            <div class="text-xs sm:text-sm text-[#1A1715]/85 leading-relaxed bg-white p-4 rounded-xl border border-[#1A1715]/10">
+            <div class="text-sm text-[#1A1715]/90 leading-relaxed bg-white p-4 sm:p-5 rounded-xl border border-[#1A1715]/10">
                 <p>{{ $product['description'] ?? '' }}</p>
             </div>
 

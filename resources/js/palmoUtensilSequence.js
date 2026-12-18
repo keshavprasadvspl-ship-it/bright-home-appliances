@@ -56,10 +56,10 @@ export class PalmoUtensilSequence {
         this.products = {
             kadhai: {
                 title: 'Bright Tri-Ply Deep Kadai (2.6L)',
-                desc: 'Constructed with food grade 304 surgical steel, a high-efficiency 99.5% pure aluminium core, and induction magnetic 430 outer armor. Distributes radiant heat 360° up to the flared rim.',
+                desc: 'Constructed with Food Grade SS304 etched hexagonal surface, a high-efficiency 19500 aluminium core for heat conduction, and magnetic 430 induction armor.',
                 l1: 'Magnetic 430 Induction Armor',
-                l2: '99.5% Pure Aluminium Thermal Core',
-                l3: 'Food Grade 304 Stainless Interior'
+                l2: 'Aluminium Core for Heat Conduction (19500 Aluminium)',
+                l3: 'Food Grade SS304 – Protective Etched Hexagonal Matrix'
             },
             tawa: {
                 title: 'Bright Concave Dosa & Roti Tawa (280mm)',
@@ -70,17 +70,17 @@ export class PalmoUtensilSequence {
             },
             cooker: {
                 title: 'Bright Tri-Ply Outer Lid Pressure Cooker (3L)',
-                desc: '3-layer encapsulated body cooks up to 40% faster while keeping nutrients intact. Features precision whistle weight, gasket release system, and flame-guarded handles.',
-                l1: 'SS 430 Heavy Induction Bottom',
-                l2: 'Rapid Conduction Aluminium Core',
-                l3: 'Food Grade 304 Non-Reactive Inner'
+                desc: '3-layer encapsulated body cooks efficiently while preserving natural flavors. Features 19500 aluminium core for heat conduction and SS304 food-contact interior.',
+                l1: 'Magnetic 430 Induction Armor',
+                l2: 'Aluminium Core for Heat Conduction (19500 Aluminium)',
+                l3: 'Food Grade SS304 – Protective Etched Hexagonal Matrix'
             },
             frypan: {
                 title: 'Bright Hexa-Grid Honeycomb Fry Pan (24cm)',
-                desc: 'Laser-etched stainless steel hexagonal ridges shield recessed German non-stick valleys against scratches. Metal spoon friendly with ergonomic cast hollow handle.',
-                l1: 'Induction Ready Stainless Base',
-                l2: 'Full Clad Thermal Aluminium Core',
-                l3: 'Hexa Protective Laser-Etched Matrix'
+                desc: 'Food Grade SS304 with protective etched hexagonal matrix shields the cooking surface, bonded over a 19500 aluminium core for even heat conduction.',
+                l1: 'Magnetic 430 Induction Armor',
+                l2: 'Aluminium Core for Heat Conduction (19500 Aluminium)',
+                l3: 'Food Grade SS304 – Protective Etched Hexagonal Matrix'
             }
         };
 
@@ -209,10 +209,10 @@ export class PalmoUtensilSequence {
     }
 
     setupLighting() {
-        const ambient = new THREE.AmbientLight(0xfff6ea, 1.25);
+        const ambient = new THREE.AmbientLight(0xfff5dc, 1.3);
         this.scene.add(ambient);
 
-        const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+        const keyLight = new THREE.DirectionalLight(0xfff9eb, 2.3);
         keyLight.position.set(16, 24, 18);
         keyLight.castShadow = true;
         keyLight.shadow.mapSize.width = 512;
@@ -220,15 +220,15 @@ export class PalmoUtensilSequence {
         keyLight.shadow.bias = -0.0005;
         this.scene.add(keyLight);
 
-        const fillLight = new THREE.DirectionalLight(0xfff0e2, 1.2);
+        const fillLight = new THREE.DirectionalLight(0xffe7aa, 1.25);
         fillLight.position.set(-18, 14, 14);
         this.scene.add(fillLight);
 
-        const rimLight = new THREE.DirectionalLight(0xddeeff, 2.0);
+        const rimLight = new THREE.DirectionalLight(0xfff0d4, 2.1);
         rimLight.position.set(0, 18, -20);
         this.scene.add(rimLight);
 
-        const bounceLight = new THREE.DirectionalLight(0xfff5e6, 0.6);
+        const bounceLight = new THREE.DirectionalLight(0xfff5e6, 0.7);
         bounceLight.position.set(0, -15, 10);
         this.scene.add(bounceLight);
     }
@@ -278,35 +278,52 @@ export class PalmoUtensilSequence {
         this.textures.castIronNormal.wrapT = THREE.RepeatWrapping;
         this.textures.castIronNormal.repeat.set(4, 4);
 
-        // 3. Hexa Honeycomb Pattern Canvas
+        // 3. Protective Etched Hexagonal Matrix Maps (Warm Golden SS304 + Crisp Hex Relief)
         const hexCanvas = document.createElement('canvas');
         hexCanvas.width = 256;
         hexCanvas.height = 256;
         const hCtx = hexCanvas.getContext('2d');
-        hCtx.fillStyle = '#222222';
+        hCtx.fillStyle = '#cfbc8f';
         hCtx.fillRect(0, 0, 256, 256);
-        hCtx.strokeStyle = '#cccccc';
-        hCtx.lineWidth = 2;
-        const hexR = 14;
+        hCtx.strokeStyle = '#fff5d6';
+        hCtx.lineWidth = 2.4;
+
+        const hexBumpCanvas = document.createElement('canvas');
+        hexBumpCanvas.width = 256;
+        hexBumpCanvas.height = 256;
+        const hbCtx = hexBumpCanvas.getContext('2d');
+        hbCtx.fillStyle = '#404040';
+        hbCtx.fillRect(0, 0, 256, 256);
+        hbCtx.strokeStyle = '#ffffff';
+        hbCtx.lineWidth = 2.6;
+
+        const hexR = 12;
         for (let y = 0; y < 270; y += hexR * 1.5) {
             for (let x = 0; x < 270; x += hexR * Math.sqrt(3)) {
                 const ox = (Math.round(y / (hexR * 1.5)) % 2 === 0) ? 0 : (hexR * Math.sqrt(3)) / 2;
-                hCtx.beginPath();
-                for (let a = 0; a < 6; a++) {
-                    const angle = (a * 60) * Math.PI / 180;
-                    const px = (x + ox) + hexR * Math.cos(angle);
-                    const py = y + hexR * Math.sin(angle);
-                    if (a === 0) hCtx.moveTo(px, py);
-                    else hCtx.lineTo(px, py);
-                }
-                hCtx.closePath();
-                hCtx.stroke();
+                [hCtx, hbCtx].forEach((ctx) => {
+                    ctx.beginPath();
+                    for (let a = 0; a < 6; a++) {
+                        const angle = (a * 60) * Math.PI / 180;
+                        const px = (x + ox) + hexR * Math.cos(angle);
+                        const py = y + hexR * Math.sin(angle);
+                        if (a === 0) ctx.moveTo(px, py);
+                        else ctx.lineTo(px, py);
+                    }
+                    ctx.closePath();
+                    ctx.stroke();
+                });
             }
         }
         this.textures.hexaGrid = new THREE.CanvasTexture(hexCanvas);
         this.textures.hexaGrid.wrapS = THREE.RepeatWrapping;
         this.textures.hexaGrid.wrapT = THREE.RepeatWrapping;
-        this.textures.hexaGrid.repeat.set(8, 8);
+        this.textures.hexaGrid.repeat.set(9, 9);
+
+        this.textures.hexaBump = new THREE.CanvasTexture(hexBumpCanvas);
+        this.textures.hexaBump.wrapS = THREE.RepeatWrapping;
+        this.textures.hexaBump.wrapT = THREE.RepeatWrapping;
+        this.textures.hexaBump.repeat.set(9, 9);
 
         // 4. Soft Ground Contact Shadow Texture
         const shadowCanvas = document.createElement('canvas');
@@ -324,18 +341,19 @@ export class PalmoUtensilSequence {
 
     buildMaterials() {
         this.mats = {
-            // Mirror-Polished 304 Surgical Stainless Steel
+            // Top Layer: Food Grade SS304 (Slightly Golden Metallic + Protective Etched Hexagonal Matrix)
             steelMirrorInner: new THREE.MeshStandardMaterial({
-                color: 0xf5f7fa,
-                metalness: 0.95,
-                roughness: 0.12,
-                envMapIntensity: 2.2,
-                bumpMap: this.textures.brushedRadial,
-                bumpScale: 0.015,
+                color: 0xf6e6b8,
+                metalness: 0.88,
+                roughness: 0.16,
+                envMapIntensity: 2.3,
+                map: this.textures.hexaGrid,
+                bumpMap: this.textures.hexaBump,
+                bumpScale: 0.045,
                 side: THREE.DoubleSide
             }),
 
-            // Brushed Magnetic 430 Stainless Base
+            // Bottom Layer: Brushed Magnetic 430 Stainless Base (Unchanged steel finish)
             steelBrushedOuter: new THREE.MeshStandardMaterial({
                 color: 0xdde0e4,
                 metalness: 0.92,
@@ -346,13 +364,14 @@ export class PalmoUtensilSequence {
                 side: THREE.DoubleSide
             }),
 
-            // Vivid 99.5% Pure Aluminum Thermal Core (Glowing Orange)
+            // Middle Layer: 19500 Aluminium Core for Heat Conduction (Yellow/Golden Metallic)
             thermalCoreOrange: new THREE.MeshStandardMaterial({
-                color: 0xff6600,
-                emissive: 0xff4800,
-                emissiveIntensity: 0.45,
-                metalness: 0.20,
-                roughness: 0.35,
+                color: 0xf5c518,
+                emissive: 0x7c5c00,
+                emissiveIntensity: 0.28,
+                metalness: 0.80,
+                roughness: 0.20,
+                envMapIntensity: 2.1,
                 side: THREE.DoubleSide
             }),
 
@@ -381,12 +400,12 @@ export class PalmoUtensilSequence {
                 envMapIntensity: 2.2
             }),
 
-            // Stay-Cool Cast Handles
+            // Stay-Cool Stamped & Cast Handles
             castHandle: new THREE.MeshStandardMaterial({
-                color: 0xc8cdd2,
-                metalness: 0.92,
-                roughness: 0.28,
-                envMapIntensity: 1.8
+                color: 0xe2e5ea,
+                metalness: 0.94,
+                roughness: 0.22,
+                envMapIntensity: 2.0
             }),
 
             // Heat-Resistant Black Bakelite
@@ -396,12 +415,15 @@ export class PalmoUtensilSequence {
                 roughness: 0.35
             }),
 
-            // Laser-Etched Hexa Matrix Material
+            // Laser-Etched Hexa Matrix Material (Golden Metallic SS304 + Etched Hex Ridges)
             hexaMatrix: new THREE.MeshStandardMaterial({
-                color: 0x3a3c40,
-                metalness: 0.82,
-                roughness: 0.28,
+                color: 0xd4c089,
+                metalness: 0.86,
+                roughness: 0.20,
+                envMapIntensity: 2.2,
                 map: this.textures.hexaGrid,
+                bumpMap: this.textures.hexaBump,
+                bumpScale: 0.055,
                 side: THREE.DoubleSide
             })
         };
@@ -479,16 +501,16 @@ export class PalmoUtensilSequence {
         outerMesh.receiveShadow = true;
         fullGroup.add(outerMesh);
 
-        const innerPoints = points.map(p => new THREE.Vector2(p.x * 0.965, p.y + 0.28));
+        const innerPoints = points.map(p => new THREE.Vector2(p.x * 0.938, p.y + 0.48));
         const innerGeo = new THREE.LatheGeometry(innerPoints, 72, 0, Math.PI * 2);
         const innerMesh = new THREE.Mesh(innerGeo, this.mats.steelMirrorInner);
         fullGroup.add(innerMesh);
 
-        // Handles on both sides
-        this.addDeluxeLoopHandle(fullGroup, radius + 0.35, depth * 0.65, 0);
-        this.addDeluxeLoopHandle(fullGroup, radius + 0.35, depth * 0.65, Math.PI);
+        // Authentic Bright flat stamped loop handles on both sides matching bright_kadai.jpg
+        this.addDeluxeLoopHandle(fullGroup, radius + 0.25, depth * 0.72, 0);
+        this.addDeluxeLoopHandle(fullGroup, radius + 0.25, depth * 0.72, Math.PI);
 
-        // Cutaway Group (90° slice)
+        // Cutaway Group (90° slice with distinctly separated 3 layers)
         const cutawayGroup = new THREE.Group();
         cutawayGroup.name = 'cutawayGroup';
 
@@ -499,7 +521,7 @@ export class PalmoUtensilSequence {
         const cutOuterMesh = new THREE.Mesh(cutOuterGeo, this.mats.steelBrushedOuter);
         cutawayGroup.add(cutOuterMesh);
 
-        const corePoints = points.map(p => new THREE.Vector2(p.x * 0.982, p.y + 0.14));
+        const corePoints = points.map(p => new THREE.Vector2(p.x * 0.968, p.y + 0.24));
         const cutCoreGeo = new THREE.LatheGeometry(corePoints, 72, startA, sweepA);
         const cutCoreMesh = new THREE.Mesh(cutCoreGeo, this.mats.thermalCoreOrange);
         cutawayGroup.add(cutCoreMesh);
@@ -509,7 +531,7 @@ export class PalmoUtensilSequence {
         cutawayGroup.add(cutInnerMesh);
 
         this.addRealisticCutawayCaps(cutawayGroup, points, startA, startA + sweepA);
-        this.addDeluxeLoopHandle(cutawayGroup, radius + 0.35, depth * 0.65, Math.PI);
+        this.addDeluxeLoopHandle(cutawayGroup, radius + 0.25, depth * 0.72, Math.PI);
 
         root.add(fullGroup);
         root.add(cutawayGroup);
@@ -704,17 +726,28 @@ export class PalmoUtensilSequence {
         const handleMesh = new THREE.Mesh(handleGeo, this.mats.castHandle);
         fullGroup.add(handleMesh);
 
-        // Cutaway Group
+        // Cutaway Group (Distinct 3-Layer Tri-Ply Slice)
         const cutawayGroup = new THREE.Group();
         cutawayGroup.name = 'cutawayGroup';
 
-        const cutOuterGeo = new THREE.LatheGeometry(points, 72, Math.PI * 0.25, Math.PI * 1.5);
+        const startF = Math.PI * 0.25;
+        const sweepF = Math.PI * 1.5;
+
+        const cutOuterGeo = new THREE.LatheGeometry(points, 72, startF, sweepF);
         const cutOuterMesh = new THREE.Mesh(cutOuterGeo, this.mats.steelBrushedOuter);
         cutawayGroup.add(cutOuterMesh);
 
-        const cutCoreGeo = new THREE.LatheGeometry(innerPoints, 72, Math.PI * 0.25, Math.PI * 1.5);
+        const corePoints = points.map(p => new THREE.Vector2(p.x * 0.968, p.y + 0.22));
+        const cutCoreGeo = new THREE.LatheGeometry(corePoints, 72, startF, sweepF);
         const cutCoreMesh = new THREE.Mesh(cutCoreGeo, this.mats.thermalCoreOrange);
         cutawayGroup.add(cutCoreMesh);
+
+        const cutInnerPoints = points.map(p => new THREE.Vector2(p.x * 0.938, p.y + 0.44));
+        const cutInnerGeo = new THREE.LatheGeometry(cutInnerPoints, 72, startF, sweepF);
+        const cutInnerMesh = new THREE.Mesh(cutInnerGeo, this.mats.hexaMatrix);
+        cutawayGroup.add(cutInnerMesh);
+
+        this.addRealisticCutawayCaps(cutawayGroup, points, startF, startF + sweepF);
 
         root.add(fullGroup);
         root.add(cutawayGroup);
@@ -724,33 +757,56 @@ export class PalmoUtensilSequence {
         return root;
     }
 
+    /**
+     * Flat-Profile Stamped Stainless Ear Loop Handle (Matching bright_kadai.jpg original proportions)
+     */
     addDeluxeLoopHandle(parent, radius, height, angle) {
-        const curve = new THREE.CubicBezierCurve3(
-            new THREE.Vector3(0, 0, -2.6),
-            new THREE.Vector3(3.6, 2.0, -1.9),
-            new THREE.Vector3(3.6, 2.0, 1.9),
-            new THREE.Vector3(0, 0, 2.6)
-        );
-        const tubeGeo = new THREE.TubeGeometry(curve, 32, 0.48, 16, false);
-        const handleMesh = new THREE.Mesh(tubeGeo, this.mats.castHandle);
+        // 2D flat strap U-loop plan extruded gently in height for authentic flat-profile ear handle
+        const strapShape = new THREE.Shape();
+        strapShape.moveTo(0, -3.1);
+        strapShape.lineTo(1.6, -2.95);
+        strapShape.quadraticCurveTo(4.0, -2.6, 4.0, 0);
+        strapShape.quadraticCurveTo(4.0, 2.6, 1.6, 2.95);
+        strapShape.lineTo(0, 3.1);
+        strapShape.lineTo(0, 2.0);
+        strapShape.lineTo(1.3, 1.9);
+        strapShape.quadraticCurveTo(2.75, 1.75, 2.75, 0);
+        strapShape.quadraticCurveTo(2.75, -1.75, 1.3, -1.9);
+        strapShape.lineTo(0, -2.0);
+        strapShape.closePath();
+
+        const loopGeo = new THREE.ExtrudeGeometry(strapShape, {
+            depth: 0.24,
+            bevelEnabled: true,
+            bevelThickness: 0.05,
+            bevelSize: 0.05,
+            bevelSegments: 3
+        });
+        loopGeo.rotateX(Math.PI / 2);
+
+        const loopMesh = new THREE.Mesh(loopGeo, this.mats.castHandle);
+        loopMesh.castShadow = true;
+        // Subtle 14-degree ergonomic upward tilt matching original physical photo
+        loopMesh.rotation.z = 0.24;
 
         const group = new THREE.Group();
         group.position.set(Math.cos(angle) * radius, height, Math.sin(angle) * radius);
         group.rotation.y = -angle;
-        group.add(handleMesh);
+        group.add(loopMesh);
 
-        const mountGeo = new THREE.BoxGeometry(0.8, 1.4, 6.2);
-        const mountMesh = new THREE.Mesh(mountGeo, this.mats.castHandle);
-        mountMesh.position.set(-0.2, 0, 0);
-        group.add(mountMesh);
+        // Two flared riveted mounting brackets flush against kadai upper rim
+        const plateGeo = new THREE.BoxGeometry(0.45, 0.95, 1.35);
+        [-2.5, 2.5].forEach((zOff) => {
+            const plate = new THREE.Mesh(plateGeo, this.mats.castHandle);
+            plate.position.set(-0.15, -0.05, zOff);
+            group.add(plate);
 
-        const rivetGeo = new THREE.CylinderGeometry(0.38, 0.38, 0.5, 6);
-        rivetGeo.rotateX(Math.PI / 2);
-        const rivet1 = new THREE.Mesh(rivetGeo, this.mats.goldenBrass);
-        rivet1.position.set(0, 0, -2.2);
-        const rivet2 = new THREE.Mesh(rivetGeo, this.mats.goldenBrass);
-        rivet2.position.set(0, 0, 2.2);
-        group.add(rivet1, rivet2);
+            const rivetGeo = new THREE.CylinderGeometry(0.28, 0.28, 0.45, 16);
+            rivetGeo.rotateZ(Math.PI / 2);
+            const rivet = new THREE.Mesh(rivetGeo, this.mats.steelBrushedOuter);
+            rivet.position.set(-0.22, -0.05, zOff);
+            group.add(rivet);
+        });
 
         parent.add(group);
     }
@@ -766,9 +822,9 @@ export class PalmoUtensilSequence {
                 const z1_o = Math.sin(angle) * p1.x;
                 const y1_o = p1.y;
 
-                const x1_i = Math.cos(angle) * (p1.x * 0.965);
-                const z1_i = Math.sin(angle) * (p1.x * 0.965);
-                const y1_i = p1.y + 0.28;
+                const x1_i = Math.cos(angle) * (p1.x * 0.938);
+                const z1_i = Math.sin(angle) * (p1.x * 0.938);
+                const y1_i = p1.y + 0.48;
 
                 const x2_o = Math.cos(angle) * p2.x;
                 const z2_o = Math.sin(angle) * p2.x;

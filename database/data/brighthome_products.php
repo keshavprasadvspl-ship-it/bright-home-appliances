@@ -136,7 +136,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Food Grade SS 304',
       2 => 'PFOA Free',
       3 => 'Induction Ready',
@@ -293,7 +293,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Food Grade SS 304',
       2 => 'PFOA Free',
       3 => 'Induction Ready',
@@ -473,7 +473,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Food Grade SS 304',
       2 => 'PFOA Free',
       3 => 'Induction Ready',
@@ -618,7 +618,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Food Grade SS 304',
       2 => 'PFOA Free',
       3 => 'Induction Ready',
@@ -764,7 +764,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Food Grade SS 304',
       2 => 'PFOA Free',
       3 => 'Induction Ready',
@@ -898,7 +898,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Food Grade SS 304',
       2 => 'PFOA Free',
       3 => 'Induction Ready',
@@ -1044,7 +1044,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Food Grade SS 304',
       2 => 'PFOA Free',
       3 => 'Induction Ready',
@@ -1222,7 +1222,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Food Grade SS 304',
       2 => 'Induction Ready',
     ),
@@ -1425,7 +1425,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Food Grade SS 304',
       2 => 'Induction Ready',
     ),
@@ -1620,7 +1620,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Food Grade SS 304',
       2 => 'Induction Ready',
     ),
@@ -1740,7 +1740,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Food Grade SS 304',
       2 => 'Induction Ready',
     ),
@@ -1896,7 +1896,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Food Grade SS 304',
       2 => 'Induction Ready',
     ),
@@ -2029,7 +2029,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Food Grade SS 304',
       2 => 'Induction Ready',
     ),
@@ -2198,7 +2198,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Food Grade SS 304',
       2 => 'Induction Ready',
     ),
@@ -2388,7 +2388,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Food Grade SS 304',
       2 => 'Induction Ready',
     ),
@@ -2580,7 +2580,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Food Grade SS 304',
       2 => 'Induction Ready',
     ),
@@ -2703,7 +2703,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -2818,7 +2818,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
     ),
     'rating' => 4.89,
@@ -2932,7 +2932,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
     ),
     'rating' => 4.86,
@@ -3046,7 +3046,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
     ),
     'rating' => 4.84,
@@ -3160,7 +3160,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
     ),
     'rating' => 4.82,
@@ -3270,7 +3270,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -3385,7 +3385,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
     ),
     'rating' => 4.93,
@@ -3524,7 +3524,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
     ),
     'rating' => 4.9,
@@ -3652,7 +3652,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
     ),
     'rating' => 4.87,
@@ -3780,7 +3780,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
     ),
     'rating' => 4.85,
@@ -3908,7 +3908,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -4048,7 +4048,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
     ),
     'rating' => 4.95,
@@ -4153,7 +4153,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
     ),
     'rating' => 4.92,
@@ -4258,7 +4258,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
     ),
     'rating' => 4.89,
@@ -4363,7 +4363,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -4498,7 +4498,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -4657,7 +4657,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -4805,7 +4805,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -4953,7 +4953,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -5064,7 +5064,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -5180,7 +5180,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
     ),
     'rating' => 4.94,
@@ -5288,7 +5288,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -5413,7 +5413,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -5537,7 +5537,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -5685,7 +5685,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -5833,7 +5833,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -6022,7 +6022,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
     ),
     'rating' => 4.92,
@@ -6186,7 +6186,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
     ),
     'rating' => 4.91,
@@ -6338,7 +6338,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
     ),
     'rating' => 4.87,
@@ -6484,7 +6484,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -6644,7 +6644,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -6804,7 +6804,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -6952,7 +6952,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -7136,7 +7136,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -7283,7 +7283,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -7417,7 +7417,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -7546,7 +7546,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -7675,7 +7675,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -7804,7 +7804,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -7932,7 +7932,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -8045,7 +8045,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
     ),
     'rating' => 4.96,
@@ -8179,7 +8179,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -8300,7 +8300,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -8423,7 +8423,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -8547,7 +8547,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -8685,7 +8685,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -8820,7 +8820,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -8955,7 +8955,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -9079,7 +9079,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -9207,7 +9207,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
     ),
     'rating' => 4.89,
@@ -9341,7 +9341,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -9480,7 +9480,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
     ),
     'rating' => 4.93,
@@ -9614,7 +9614,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -9723,7 +9723,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
     ),
     'rating' => 4.9,
@@ -9831,7 +9831,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -9940,7 +9940,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -10049,7 +10049,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -10158,7 +10158,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -10270,7 +10270,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'PFOA Free',
       2 => 'Induction Ready',
     ),
@@ -10319,7 +10319,7 @@ return array (
     'description' => 'Aluminium is a naturally good conductor of heat, making it fuel efficient but also a soft and a reactive metal. To overcome these deficits, Aluminium is Hard-Anodised. Hard-Anodizing itself is not a coating but an integral part of the metal built molecule by electro chemical process. This transforms the soft aluminium surface to a stable and extremely durable. It becomes tougher than stainless steel.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Compatible with both Gas Stove & Induction Cooktop',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -10441,7 +10441,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Induction Ready',
     ),
     'rating' => 4.84,
@@ -10565,7 +10565,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Induction Ready',
     ),
     'rating' => 4.83,
@@ -10690,7 +10690,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Induction Ready',
     ),
     'rating' => 4.92,
@@ -10886,7 +10886,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Induction Ready',
     ),
     'rating' => 4.9,
@@ -10989,7 +10989,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Induction Ready',
     ),
     'rating' => 4.85,
@@ -11037,7 +11037,7 @@ return array (
     'description' => 'inner box size.0.990.990.1320.132 9 10 11 12 Thickness (3mm) (3mm) (3mm) (3mm) Article Wt. 0.409 0.465 0.56 0.668 Inner Box wt. with Article 0.507 0.563 0.692 0.796 Outer Box Size 22.5 x 13.5 x 20 25.5 x 15.25x 23.25 27 X 16 X 23½ 27 X 16 X 23½ Pack Qty. 36 36 36 36 Gross Wt. 18.252 20.268 24.912 28.656 Capacity. 0.5 Ltr 1 Ltr 1.5 Ltr 2 Ltr Greater heat retention capabilities Durable and long lasting 12 months Warranty Fuel efficient Scratch free S.S Rod Handles for providing strong support Non-Staining Metal Spatula friendly Easy to clean and maintain',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Compatible with both Gas Stove & Induction Cooktop',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -11123,7 +11123,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Induction Ready',
     ),
     'rating' => 4.82,
@@ -11168,10 +11168,10 @@ return array (
     'weight' => '1.008 kg',
     'thickness' => '3mm',
     'compatibility' => 'Gas Stove & Induction Cooktop Compatible',
-    'description' => 'Bright Hard-Anodised Multi Purpose Kadai Induction Base (Induction Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Compatible with both Gas Stove & Induction Cooktop. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Bright Hard-Anodised Multi Purpose Kadai Induction Base (Induction Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Compatible with both Gas Stove & Induction Cooktop. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Compatible with both Gas Stove & Induction Cooktop',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -11221,7 +11221,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Induction Ready',
     ),
     'rating' => 4.93,
@@ -11324,7 +11324,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Induction Ready',
     ),
     'rating' => 4.91,
@@ -11372,7 +11372,7 @@ return array (
     'description' => 'Aluminium is a naturally good conductor of heat, making it fuel efficient but also a soft and a reactive metal. To overcome these deficits, Aluminium is Hard-Anodised. Hard-Anodizing itself is not a coating but an integral part of the metal built molecule by electro chemical process. This transforms the soft aluminium surface to a stable and extremely durable. It becomes tougher than stainless steel.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Compatible with both Gas Stove & Induction Cooktop',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -11434,7 +11434,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Induction Ready',
     ),
     'rating' => 4.89,
@@ -11482,7 +11482,7 @@ return array (
     'description' => 'Aluminium is a naturally good conductor of heat, making it fuel efficient but also a soft and a reactive metal. To overcome these deficits, Aluminium is Hard-Anodised. Hard-Anodizing itself is not a coating but an integral part of the metal built molecule by electro chemical process. This transforms the soft aluminium surface to a stable and extremely durable. It becomes tougher than stainless steel.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Compatible with both Gas Stove & Induction Cooktop',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -11569,7 +11569,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Induction Ready',
     ),
     'rating' => 4.87,
@@ -11617,7 +11617,7 @@ return array (
     'description' => 'Aluminium is a naturally good conductor of heat, making it fuel efficient but also a soft and a reactive metal. To overcome these deficits, Aluminium is Hard-Anodised. Hard-Anodizing itself is not a coating but an integral part of the metal built molecule by electro chemical process. This transforms the soft aluminium surface to a stable and extremely durable. It becomes tougher than stainless steel.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Compatible with both Gas Stove & Induction Cooktop',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -11739,7 +11739,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Induction Ready',
     ),
     'rating' => 4.85,
@@ -11787,7 +11787,7 @@ return array (
     'description' => 'Aluminium is a naturally good conductor of heat, making it fuel efficient but also a soft and a reactive metal. To overcome these deficits, Aluminium is Hard-Anodised. Hard-Anodizing itself is not a coating but an integral part of the metal built molecule by electro chemical process. This transforms the soft aluminium surface to a stable and extremely durable. It becomes tougher than stainless steel.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Compatible with both Gas Stove & Induction Cooktop',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -11861,7 +11861,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Induction Ready',
     ),
     'rating' => 4.83,
@@ -11909,7 +11909,7 @@ return array (
     'description' => 'Aluminium is a naturally good conductor of heat, making it fuel efficient but also a soft and a reactive metal. To overcome these deficits, Aluminium is Hard-Anodised. Hard-Anodizing itself is not a coating but an integral part of the metal built molecule by electro chemical process. This transforms the soft aluminium surface to a stable and extremely durable. It becomes tougher than stainless steel.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Compatible with both Gas Stove & Induction Cooktop',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -11995,7 +11995,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Induction Ready',
     ),
     'rating' => 4.96,
@@ -12040,10 +12040,10 @@ return array (
     'weight' => '2.630 kgs',
     'thickness' => '3.25 mm Hard Anodised',
     'compatibility' => 'Gas Stove Compatible',
-    'description' => 'Popular 12 Ltr Hard-Anodised Pressure Cooker (Popular Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Popular 12 Ltr Hard-Anodised Pressure Cooker (Popular Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -12096,7 +12096,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.85,
     'reviews_count' => 398,
@@ -12140,10 +12140,10 @@ return array (
     'weight' => '2.580 kgs',
     'thickness' => '3.25 mm Hard Anodised',
     'compatibility' => 'Gas Stove Compatible',
-    'description' => 'Popular 10 Ltr Hard-Anodised Pressure Cooker (Popular Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Popular 10 Ltr Hard-Anodised Pressure Cooker (Popular Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -12196,7 +12196,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.84,
     'reviews_count' => 397,
@@ -12240,10 +12240,10 @@ return array (
     'weight' => '2.000 kgs',
     'thickness' => '3.25 mm Hard Anodised',
     'compatibility' => 'Gas Stove Compatible',
-    'description' => 'Popular Senior Pan (Popular Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Popular Senior Pan (Popular Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -12296,7 +12296,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.83,
     'reviews_count' => 396,
@@ -12340,10 +12340,10 @@ return array (
     'weight' => '2.240 kgs',
     'thickness' => '3.25 mm Hard Anodised',
     'compatibility' => 'Gas Stove Compatible',
-    'description' => 'Popular 7.5 Ltr Hard-Anodised Pressure Cooker (Popular Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Popular 7.5 Ltr Hard-Anodised Pressure Cooker (Popular Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -12396,7 +12396,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.82,
     'reviews_count' => 395,
@@ -12440,10 +12440,10 @@ return array (
     'weight' => '1.640 kgs',
     'thickness' => '3.25 mm Hard Anodised',
     'compatibility' => 'Gas Stove Compatible',
-    'description' => 'Popular Junior Pan (Popular Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Popular Junior Pan (Popular Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -12496,7 +12496,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.96,
     'reviews_count' => 394,
@@ -12540,10 +12540,10 @@ return array (
     'weight' => '1.640 kgs',
     'thickness' => '3.25 mm Hard Anodised',
     'compatibility' => 'Gas Stove Compatible',
-    'description' => 'Popular 5 Ltr Hard-Anodised Pressure Cooker (Popular Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Popular 5 Ltr Hard-Anodised Pressure Cooker (Popular Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -12596,7 +12596,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.95,
     'reviews_count' => 393,
@@ -12640,10 +12640,10 @@ return array (
     'weight' => '1.260 kgs',
     'thickness' => '3.25 mm Hard Anodised',
     'compatibility' => 'Gas Stove Compatible',
-    'description' => 'Popular 3 Ltr Hard-Anodised Pressure Cooker (Popular Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Popular 3 Ltr Hard-Anodised Pressure Cooker (Popular Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -12696,7 +12696,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.94,
     'reviews_count' => 392,
@@ -12740,10 +12740,10 @@ return array (
     'weight' => '1.170 kgs',
     'thickness' => '3.25 mm Hard Anodised',
     'compatibility' => 'Gas Stove Compatible',
-    'description' => 'Popular 2 Ltr Hard-Anodised Pressure Cooker (Popular Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Popular 2 Ltr Hard-Anodised Pressure Cooker (Popular Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -12796,7 +12796,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.93,
     'reviews_count' => 391,
@@ -12840,10 +12840,10 @@ return array (
     'weight' => '2.390 kgs',
     'thickness' => '3.25 mm Hard Anodised',
     'compatibility' => 'Gas Stove Compatible',
-    'description' => 'Marvel 9 Ltr Hard-Anodised Pressure Cooker (Marvel Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Marvel 9 Ltr Hard-Anodised Pressure Cooker (Marvel Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -12896,7 +12896,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.92,
     'reviews_count' => 390,
@@ -12940,10 +12940,10 @@ return array (
     'weight' => '1.810 kgs',
     'thickness' => '3.25 mm Hard Anodised',
     'compatibility' => 'Gas Stove Compatible',
-    'description' => 'Marvel Senior Pan (Marvel Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Marvel Senior Pan (Marvel Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -12996,7 +12996,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.91,
     'reviews_count' => 389,
@@ -13040,10 +13040,10 @@ return array (
     'weight' => '2.220 kgs',
     'thickness' => '3.25 mm Hard Anodised',
     'compatibility' => 'Gas Stove Compatible',
-    'description' => 'Marvel 7.5 Ltr Hard-Anodised Pressure Cooker (Marvel Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Marvel 7.5 Ltr Hard-Anodised Pressure Cooker (Marvel Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -13096,7 +13096,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.9,
     'reviews_count' => 388,
@@ -13140,10 +13140,10 @@ return array (
     'weight' => '1.460 kgs',
     'thickness' => '3.25 mm Hard Anodised',
     'compatibility' => 'Gas Stove Compatible',
-    'description' => 'Marvel Junior Pan (Marvel Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Marvel Junior Pan (Marvel Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -13196,7 +13196,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.89,
     'reviews_count' => 387,
@@ -13240,10 +13240,10 @@ return array (
     'weight' => '1.610 kgs',
     'thickness' => '3.25 mm Hard Anodised',
     'compatibility' => 'Gas Stove Compatible',
-    'description' => 'Marvel 5 Ltr Hard-Anodised Pressure Cooker (Marvel Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Marvel 5 Ltr Hard-Anodised Pressure Cooker (Marvel Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -13296,7 +13296,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.88,
     'reviews_count' => 386,
@@ -13340,10 +13340,10 @@ return array (
     'weight' => '1.260 kgs',
     'thickness' => '3.25 mm Hard Anodised',
     'compatibility' => 'Gas Stove Compatible',
-    'description' => 'Marvel 3 Ltr Hard-Anodised Pressure Cooker (Marvel Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Marvel 3 Ltr Hard-Anodised Pressure Cooker (Marvel Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -13396,7 +13396,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.87,
     'reviews_count' => 385,
@@ -13440,10 +13440,10 @@ return array (
     'weight' => '1.170 kgs',
     'thickness' => '3.25 mm Hard Anodised',
     'compatibility' => 'Gas Stove Compatible',
-    'description' => 'Marvel 2 Ltr Hard-Anodised Pressure Cooker (Marvel Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Marvel 2 Ltr Hard-Anodised Pressure Cooker (Marvel Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -13496,7 +13496,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.86,
     'reviews_count' => 384,
@@ -13540,10 +13540,10 @@ return array (
     'weight' => '2.630 kgs',
     'thickness' => '3.25 mm Hard Anodised',
     'compatibility' => 'Gas Stove & Induction Cooktop Compatible',
-    'description' => 'Popular 12 Ltr Pressure Cooker (Induction Base) (Popular Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Compatible with both Gas Stove & Induction Cooktop. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Popular 12 Ltr Pressure Cooker (Induction Base) (Popular Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Compatible with both Gas Stove & Induction Cooktop. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Compatible with both Gas Stove & Induction Cooktop',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -13597,7 +13597,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Induction Ready',
     ),
     'rating' => 4.85,
@@ -13642,10 +13642,10 @@ return array (
     'weight' => '2.580 kgs',
     'thickness' => '3.25 mm Hard Anodised',
     'compatibility' => 'Gas Stove & Induction Cooktop Compatible',
-    'description' => 'Popular 10 Ltr Pressure Cooker (Induction Base) (Popular Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Compatible with both Gas Stove & Induction Cooktop. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Popular 10 Ltr Pressure Cooker (Induction Base) (Popular Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Compatible with both Gas Stove & Induction Cooktop. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Compatible with both Gas Stove & Induction Cooktop',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -13699,7 +13699,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Induction Ready',
     ),
     'rating' => 4.84,
@@ -13744,10 +13744,10 @@ return array (
     'weight' => '2.000 kgs',
     'thickness' => '3.25 mm Hard Anodised',
     'compatibility' => 'Gas Stove & Induction Cooktop Compatible',
-    'description' => 'Popular Senior Pan Pressure Cooker (Induction Base) (Popular Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Compatible with both Gas Stove & Induction Cooktop. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Popular Senior Pan Pressure Cooker (Induction Base) (Popular Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Compatible with both Gas Stove & Induction Cooktop. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Compatible with both Gas Stove & Induction Cooktop',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -13801,7 +13801,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Induction Ready',
     ),
     'rating' => 4.82,
@@ -13846,10 +13846,10 @@ return array (
     'weight' => '2.240 kgs',
     'thickness' => '3.25 mm Hard Anodised',
     'compatibility' => 'Gas Stove & Induction Cooktop Compatible',
-    'description' => 'Popular 7.5 Ltr Pressure Cooker (Induction Base) (Popular Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Compatible with both Gas Stove & Induction Cooktop. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Popular 7.5 Ltr Pressure Cooker (Induction Base) (Popular Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Compatible with both Gas Stove & Induction Cooktop. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Compatible with both Gas Stove & Induction Cooktop',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -13903,7 +13903,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Induction Ready',
     ),
     'rating' => 4.95,
@@ -13948,10 +13948,10 @@ return array (
     'weight' => '1.640 kgs',
     'thickness' => '3.25 mm Hard Anodised',
     'compatibility' => 'Gas Stove & Induction Cooktop Compatible',
-    'description' => 'Popular Junior Pan Pressure Cooker (Induction Base) (Popular Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Compatible with both Gas Stove & Induction Cooktop. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Popular Junior Pan Pressure Cooker (Induction Base) (Popular Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Compatible with both Gas Stove & Induction Cooktop. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Compatible with both Gas Stove & Induction Cooktop',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -14005,7 +14005,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Induction Ready',
     ),
     'rating' => 4.94,
@@ -14050,10 +14050,10 @@ return array (
     'weight' => '1.640 kgs',
     'thickness' => '3.25 mm Hard Anodised',
     'compatibility' => 'Gas Stove & Induction Cooktop Compatible',
-    'description' => 'Popular 5 Ltr Pressure Cooker (Induction Base) (Popular Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Compatible with both Gas Stove & Induction Cooktop. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Popular 5 Ltr Pressure Cooker (Induction Base) (Popular Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Compatible with both Gas Stove & Induction Cooktop. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Compatible with both Gas Stove & Induction Cooktop',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -14107,7 +14107,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Induction Ready',
     ),
     'rating' => 4.93,
@@ -14152,10 +14152,10 @@ return array (
     'weight' => '1.260 kgs',
     'thickness' => '3.25 mm Hard Anodised',
     'compatibility' => 'Gas Stove & Induction Cooktop Compatible',
-    'description' => 'Popular 3 Ltr Pressure Cooker (Induction Base) (Popular Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Compatible with both Gas Stove & Induction Cooktop. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Popular 3 Ltr Pressure Cooker (Induction Base) (Popular Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Compatible with both Gas Stove & Induction Cooktop. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Compatible with both Gas Stove & Induction Cooktop',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -14209,7 +14209,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Induction Ready',
     ),
     'rating' => 4.92,
@@ -14254,10 +14254,10 @@ return array (
     'weight' => '1.170 kgs',
     'thickness' => '3.25 mm Hard Anodised',
     'compatibility' => 'Gas Stove & Induction Cooktop Compatible',
-    'description' => 'Popular 2 Ltr Pressure Cooker (Induction Base) (Popular Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Compatible with both Gas Stove & Induction Cooktop. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Popular 2 Ltr Pressure Cooker (Induction Base) (Popular Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Compatible with both Gas Stove & Induction Cooktop. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Compatible with both Gas Stove & Induction Cooktop',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -14311,7 +14311,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Induction Ready',
     ),
     'rating' => 4.91,
@@ -14356,10 +14356,10 @@ return array (
     'weight' => '2.390 kgs',
     'thickness' => '3.25 mm Hard Anodised',
     'compatibility' => 'Gas Stove & Induction Cooktop Compatible',
-    'description' => 'Marvel 9 Ltr Pressure Cooker (Induction Base) (Marvel Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Compatible with both Gas Stove & Induction Cooktop. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Marvel 9 Ltr Pressure Cooker (Induction Base) (Marvel Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Compatible with both Gas Stove & Induction Cooktop. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Compatible with both Gas Stove & Induction Cooktop',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -14413,7 +14413,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Induction Ready',
     ),
     'rating' => 4.9,
@@ -14458,10 +14458,10 @@ return array (
     'weight' => '1.810 kgs',
     'thickness' => '3.25 mm Hard Anodised',
     'compatibility' => 'Gas Stove & Induction Cooktop Compatible',
-    'description' => 'Marvel Senior Pan Pressure Cooker (Induction Base) (Marvel Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Compatible with both Gas Stove & Induction Cooktop. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Marvel Senior Pan Pressure Cooker (Induction Base) (Marvel Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Compatible with both Gas Stove & Induction Cooktop. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Compatible with both Gas Stove & Induction Cooktop',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -14515,7 +14515,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Induction Ready',
     ),
     'rating' => 4.88,
@@ -14560,10 +14560,10 @@ return array (
     'weight' => '2.220 kgs',
     'thickness' => '3.25 mm Hard Anodised',
     'compatibility' => 'Gas Stove & Induction Cooktop Compatible',
-    'description' => 'Marvel 7.5 Ltr Pressure Cooker (Induction Base) (Marvel Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Compatible with both Gas Stove & Induction Cooktop. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Marvel 7.5 Ltr Pressure Cooker (Induction Base) (Marvel Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Compatible with both Gas Stove & Induction Cooktop. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Compatible with both Gas Stove & Induction Cooktop',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -14617,7 +14617,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Induction Ready',
     ),
     'rating' => 4.87,
@@ -14662,10 +14662,10 @@ return array (
     'weight' => '1.460 kgs',
     'thickness' => '3.25 mm Hard Anodised',
     'compatibility' => 'Gas Stove & Induction Cooktop Compatible',
-    'description' => 'Marvel Junior Pan Pressure Cooker (Induction Base) (Marvel Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Compatible with both Gas Stove & Induction Cooktop. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Marvel Junior Pan Pressure Cooker (Induction Base) (Marvel Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Compatible with both Gas Stove & Induction Cooktop. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Compatible with both Gas Stove & Induction Cooktop',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -14719,7 +14719,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Induction Ready',
     ),
     'rating' => 4.86,
@@ -14764,10 +14764,10 @@ return array (
     'weight' => '1.610 kgs',
     'thickness' => '3.25 mm Hard Anodised',
     'compatibility' => 'Gas Stove & Induction Cooktop Compatible',
-    'description' => 'Marvel 5 Ltr Pressure Cooker (Induction Base) (Marvel Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Compatible with both Gas Stove & Induction Cooktop. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Marvel 5 Ltr Pressure Cooker (Induction Base) (Marvel Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Compatible with both Gas Stove & Induction Cooktop. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Compatible with both Gas Stove & Induction Cooktop',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -14821,7 +14821,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Induction Ready',
     ),
     'rating' => 4.85,
@@ -14866,10 +14866,10 @@ return array (
     'weight' => '1.260 kgs',
     'thickness' => '3.25 mm Hard Anodised',
     'compatibility' => 'Gas Stove & Induction Cooktop Compatible',
-    'description' => 'Marvel 3 Ltr Pressure Cooker (Induction Base) (Marvel Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Compatible with both Gas Stove & Induction Cooktop. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Marvel 3 Ltr Pressure Cooker (Induction Base) (Marvel Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Compatible with both Gas Stove & Induction Cooktop. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Compatible with both Gas Stove & Induction Cooktop',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -14923,7 +14923,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Induction Ready',
     ),
     'rating' => 4.84,
@@ -14968,10 +14968,10 @@ return array (
     'weight' => '1.170 kgs',
     'thickness' => '3.25 mm Hard Anodised',
     'compatibility' => 'Gas Stove & Induction Cooktop Compatible',
-    'description' => 'Marvel 2 Ltr Pressure Cooker (Induction Base) (Marvel Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Compatible with both Gas Stove & Induction Cooktop. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Marvel 2 Ltr Pressure Cooker (Induction Base) (Marvel Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Compatible with both Gas Stove & Induction Cooktop. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Compatible with both Gas Stove & Induction Cooktop',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -15025,7 +15025,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Induction Ready',
     ),
     'rating' => 4.83,
@@ -15134,7 +15134,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.92,
     'reviews_count' => 150,
@@ -15242,7 +15242,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.9,
     'reviews_count' => 148,
@@ -15350,7 +15350,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.89,
     'reviews_count' => 147,
@@ -15458,7 +15458,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.88,
     'reviews_count' => 146,
@@ -15566,7 +15566,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
       1 => 'Induction Ready',
     ),
     'rating' => 4.92,
@@ -15610,10 +15610,10 @@ return array (
     'weight' => '2.22 kg',
     'thickness' => 'COPPER Motor',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'MAGIC BULLET (15 PCS) 450 W (Bullet & Mini Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'MAGIC BULLET (15 PCS) 450 W (Bullet & Mini Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -15667,7 +15667,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.87,
     'reviews_count' => 190,
@@ -15710,10 +15710,10 @@ return array (
     'weight' => '1.5 kg',
     'thickness' => 'COPPER Motor',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'NUTRI BULLET (2 PCS)(1) 450 W (Bullet & Mini Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'NUTRI BULLET (2 PCS)(1) 450 W (Bullet & Mini Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -15767,7 +15767,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.92,
     'reviews_count' => 210,
@@ -15810,10 +15810,10 @@ return array (
     'weight' => '1.57 kg',
     'thickness' => 'COPPER Motor',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'NUTRI BULLET (2 PCS)(2) 450 W (Bullet & Mini Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'NUTRI BULLET (2 PCS)(2) 450 W (Bullet & Mini Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -15867,7 +15867,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.89,
     'reviews_count' => 192,
@@ -15910,10 +15910,10 @@ return array (
     'weight' => '1.69 kg',
     'thickness' => 'ALUMINIUM Motor',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'BULLET (2 PCS) 450 W (Bullet & Mini Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'BULLET (2 PCS) 450 W (Bullet & Mini Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -15967,7 +15967,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.91,
     'reviews_count' => 194,
@@ -16010,10 +16010,10 @@ return array (
     'weight' => '1.52 kg',
     'thickness' => 'ALUMINIUM Motor',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'EON 1 JAR 450 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'EON 1 JAR 450 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -16067,7 +16067,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.93,
     'reviews_count' => 196,
@@ -16110,10 +16110,10 @@ return array (
     'weight' => '2.16 kg',
     'thickness' => 'ALUMINIUM Motor',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'JIMNY 550 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'JIMNY 550 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -16167,7 +16167,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.85,
     'reviews_count' => 188,
@@ -16210,10 +16210,10 @@ return array (
     'weight' => '2.08 kg',
     'thickness' => 'ALUMINIUM Motor',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'FLARE (2JAR) 550 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'FLARE (2JAR) 550 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -16267,7 +16267,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.83,
     'reviews_count' => 186,
@@ -16310,10 +16310,10 @@ return array (
     'weight' => '2.43 kg',
     'thickness' => 'ALUMINIUM Motor',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'MARUTI 550 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'MARUTI 550 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -16367,7 +16367,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.96,
     'reviews_count' => 184,
@@ -16410,10 +16410,10 @@ return array (
     'weight' => '2.49 kg',
     'thickness' => 'HYBRID Motor',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'CENTRO 550 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'CENTRO 550 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -16467,7 +16467,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.94,
     'reviews_count' => 182,
@@ -16510,10 +16510,10 @@ return array (
     'weight' => '2.52 kg',
     'thickness' => 'HYBRID Motor',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'MINI MAGIC (3 JAR) 550 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'MINI MAGIC (3 JAR) 550 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -16567,7 +16567,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.91,
     'reviews_count' => 179,
@@ -16610,10 +16610,10 @@ return array (
     'weight' => '3 kg',
     'thickness' => 'HYBRID Motor',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'GRAND I 10 550 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'GRAND I 10 550 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -16667,7 +16667,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.89,
     'reviews_count' => 177,
@@ -16710,10 +16710,10 @@ return array (
     'weight' => '3.24 kg',
     'thickness' => 'HYBRID Motor',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'CRYSTAL 550 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'CRYSTAL 550 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -16767,7 +16767,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.87,
     'reviews_count' => 175,
@@ -16810,10 +16810,10 @@ return array (
     'weight' => '3.1 kg',
     'thickness' => 'HYBRID Motor',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'GOLDY 550 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'GOLDY 550 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -16867,7 +16867,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.85,
     'reviews_count' => 173,
@@ -16910,10 +16910,10 @@ return array (
     'weight' => '3.12 kg',
     'thickness' => 'HYBRID Motor',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'SWEETY 550 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'SWEETY 550 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -16967,7 +16967,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.83,
     'reviews_count' => 171,
@@ -17010,10 +17010,10 @@ return array (
     'weight' => '3.05 kg',
     'thickness' => 'HYBRID Motor',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'NANO DLX 550 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'NANO DLX 550 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -17067,7 +17067,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.95,
     'reviews_count' => 168,
@@ -17110,10 +17110,10 @@ return array (
     'weight' => '1.2 kg',
     'thickness' => '3.0 mm',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'Crystal Mixer 550W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Crystal Mixer 550W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -17166,7 +17166,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.88,
     'reviews_count' => 281,
@@ -17209,10 +17209,10 @@ return array (
     'weight' => '1.2 kg',
     'thickness' => '3.0 mm',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'Sweety Mixer 550W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Sweety Mixer 550W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -17265,7 +17265,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.86,
     'reviews_count' => 279,
@@ -17308,10 +17308,10 @@ return array (
     'weight' => '1.2 kg',
     'thickness' => '3.0 mm',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'Goldy Mixer 550W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Goldy Mixer 550W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -17364,7 +17364,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.84,
     'reviews_count' => 277,
@@ -17407,10 +17407,10 @@ return array (
     'weight' => '1.2 kg',
     'thickness' => '3.0 mm',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'Nano Nx Mixer 550W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Nano Nx Mixer 550W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -17463,7 +17463,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.82,
     'reviews_count' => 275,
@@ -17506,10 +17506,10 @@ return array (
     'weight' => '2.98 kg',
     'thickness' => 'HYBRID Motor',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'NEXA 750 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'NEXA 750 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -17563,7 +17563,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.93,
     'reviews_count' => 166,
@@ -17606,10 +17606,10 @@ return array (
     'weight' => '3.01 kg',
     'thickness' => 'HYBRID Motor',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'AMAZE 750 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'AMAZE 750 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -17663,7 +17663,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.9,
     'reviews_count' => 163,
@@ -17706,10 +17706,10 @@ return array (
     'weight' => '3.54 kg',
     'thickness' => 'HYBRID Motor',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'HARRIER (METALIC) 750 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'HARRIER (METALIC) 750 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -17763,7 +17763,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.85,
     'reviews_count' => 158,
@@ -17806,10 +17806,10 @@ return array (
     'weight' => '3.44 kg',
     'thickness' => 'HYBRID Motor',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'SUMO (METALIC) 750 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'SUMO (METALIC) 750 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -17863,7 +17863,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.84,
     'reviews_count' => 157,
@@ -17906,10 +17906,10 @@ return array (
     'weight' => '3.67 kg',
     'thickness' => 'HYBRID Motor',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'IMPULSE (METALIC) 750 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'IMPULSE (METALIC) 750 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -17963,7 +17963,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.82,
     'reviews_count' => 155,
@@ -18006,10 +18006,10 @@ return array (
     'weight' => '3.81 kg',
     'thickness' => 'HYBRID Motor',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'DUSTER (METALIC) 750 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'DUSTER (METALIC) 750 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -18063,7 +18063,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.89,
     'reviews_count' => 147,
@@ -18106,10 +18106,10 @@ return array (
     'weight' => '1.2 kg',
     'thickness' => '3.0 mm',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'Trio Mixer 750W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Trio Mixer 750W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -18162,7 +18162,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.89,
     'reviews_count' => 357,
@@ -18205,10 +18205,10 @@ return array (
     'weight' => '1.2 kg',
     'thickness' => '3.0 mm',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'Brezza Mixer 750W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Brezza Mixer 750W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -18261,7 +18261,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.95,
     'reviews_count' => 273,
@@ -18304,10 +18304,10 @@ return array (
     'weight' => '1.2 kg',
     'thickness' => '3.0 mm',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'Impulse Mixer 750 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Impulse Mixer 750 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -18360,7 +18360,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.91,
     'reviews_count' => 269,
@@ -18403,10 +18403,10 @@ return array (
     'weight' => '1.2 kg',
     'thickness' => '3.0 mm',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'Sumo Mixer 750W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Sumo Mixer 750W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -18459,7 +18459,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.93,
     'reviews_count' => 271,
@@ -18502,10 +18502,10 @@ return array (
     'weight' => '1.2 kg',
     'thickness' => '3.0 mm',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'Duster Mixer 750W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Duster Mixer 750W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -18558,7 +18558,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.89,
     'reviews_count' => 267,
@@ -18601,10 +18601,10 @@ return array (
     'weight' => '3.9 kg',
     'thickness' => 'HYBRID Motor',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'SONET 1000 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'SONET 1000 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -18658,7 +18658,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.87,
     'reviews_count' => 145,
@@ -18701,10 +18701,10 @@ return array (
     'weight' => '4.48 kg',
     'thickness' => 'HYBRID Motor',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'CIAZ 5 JAR 1000 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'CIAZ 5 JAR 1000 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -18758,7 +18758,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.83,
     'reviews_count' => 141,
@@ -18801,10 +18801,10 @@ return array (
     'weight' => '1.2 kg',
     'thickness' => '3.0 mm',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'Ciaz Mixer 1000 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Ciaz Mixer 1000 W (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -18861,7 +18861,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.87,
     'reviews_count' => 265,
@@ -18904,10 +18904,10 @@ return array (
     'weight' => '4.26 kg',
     'thickness' => 'COPPER Motor',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'HOT CHEF 1200 W (Commercial Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'HOT CHEF 1200 W (Commercial Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -18961,7 +18961,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.87,
     'reviews_count' => 130,
@@ -19004,10 +19004,10 @@ return array (
     'weight' => '5.76 kg',
     'thickness' => 'COPPER Motor',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'HOTEL CHEF 1500 W (Commercial Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'HOTEL CHEF 1500 W (Commercial Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -19061,7 +19061,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.85,
     'reviews_count' => 128,
@@ -19104,10 +19104,10 @@ return array (
     'weight' => '1.2 kg',
     'thickness' => '3.0 mm',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'Cyclone Mixer 1500 W (Commercial Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Cyclone Mixer 1500 W (Commercial Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -19162,7 +19162,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.83,
     'reviews_count' => 261,
@@ -19205,10 +19205,10 @@ return array (
     'weight' => '6.31 kg',
     'thickness' => 'COPPER Motor',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'HOTEL CHEF 2000 W (Commercial Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'HOTEL CHEF 2000 W (Commercial Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -19262,7 +19262,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.82,
     'reviews_count' => 125,
@@ -19305,10 +19305,10 @@ return array (
     'weight' => '1.2 kg',
     'thickness' => '3.0 mm',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'Nexa Mixer (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Nexa Mixer (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -19354,7 +19354,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.95,
     'reviews_count' => 363,
@@ -19397,10 +19397,10 @@ return array (
     'weight' => '1.2 kg',
     'thickness' => '3.0 mm',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'Impulse Gold (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Impulse Gold (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -19446,7 +19446,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.93,
     'reviews_count' => 361,
@@ -19489,10 +19489,10 @@ return array (
     'weight' => '1.2 kg',
     'thickness' => '3.0 mm',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'Twister Mixer (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'Twister Mixer (Mixer Grinder Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -19545,7 +19545,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.91,
     'reviews_count' => 359,
@@ -19589,10 +19589,10 @@ return array (
     'weight' => '1.15 kg',
     'thickness' => 'COPPER Motor',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'CANDY PLUS ATT. (BLENDER) 250 W (Hand Blender Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'CANDY PLUS ATT. (BLENDER) 250 W (Hand Blender Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -19645,7 +19645,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.88,
     'reviews_count' => 206,
@@ -19689,10 +19689,10 @@ return array (
     'weight' => '1.12 kg',
     'thickness' => 'COPPER Motor',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'CANDY ATT. (BLENDER) 250 W (Hand Blender Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'CANDY ATT. (BLENDER) 250 W (Hand Blender Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -19745,7 +19745,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.84,
     'reviews_count' => 202,
@@ -19789,10 +19789,10 @@ return array (
     'weight' => '0.85 kg',
     'thickness' => 'COPPER Motor',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'CANDY PLUS (BLENDER) 250 W (Hand Blender Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'CANDY PLUS (BLENDER) 250 W (Hand Blender Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -19845,7 +19845,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.86,
     'reviews_count' => 204,
@@ -19889,10 +19889,10 @@ return array (
     'weight' => '0.83 kg',
     'thickness' => 'COPPER Motor',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'CANDY SADA (BLENDER) 250 W (Hand Blender Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'CANDY SADA (BLENDER) 250 W (Hand Blender Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -19945,7 +19945,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.82,
     'reviews_count' => 200,
@@ -19989,10 +19989,10 @@ return array (
     'weight' => '0.81 kg',
     'thickness' => 'COPPER Motor',
     'compatibility' => '230V ~ 50Hz Single Phase AC',
-    'description' => 'APRILA BEATER 400 W (Hand Blender Series) crafted by Bright Home Appliances. Manufactured to ISO 9001:2015 quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
+    'description' => 'APRILA BEATER 400 W (Hand Blender Series) crafted by Bright Home Appliances. Manufactured to ISI Certified quality control standards. Fuel-efficient heavy-gauge thermal base for Gas Stoves. Ergonomic stay-cool handles with durable riveted support.',
     'benefits' => 
     array (
-      0 => 'Manufactured to ISO 9001:2015 quality control standards',
+      0 => 'Manufactured to ISI Certified quality control standards',
       1 => 'Fuel-efficient heavy-gauge thermal base for Gas Stoves',
       2 => 'Ergonomic stay-cool handles with durable riveted support',
     ),
@@ -20045,7 +20045,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.9,
     'reviews_count' => 208,
@@ -20148,7 +20148,7 @@ return array (
     'iso_certified' => true,
     'certifications' => 
     array (
-      0 => 'ISO 9001:2015',
+      0 => 'ISI Certified',
     ),
     'rating' => 4.95,
     'reviews_count' => 198,

@@ -110,28 +110,28 @@ export class Cookware3DStudio {
     // Material generator
     getMaterials() {
         return {
-            // Shiny 18/10 Surgical Stainless Steel (Mirror polished rim & brushed interior)
+            // Top Layer: Food Grade SS304 (Slightly Golden Metallic Finish)
             steelInner: new THREE.MeshStandardMaterial({
-                color: 0xdedede,
-                metalness: 0.92,
-                roughness: 0.22,
-                envMapIntensity: 1.5,
+                color: 0xf5e5b6,
+                metalness: 0.90,
+                roughness: 0.18,
+                envMapIntensity: 1.8,
                 side: THREE.DoubleSide
             }),
-            // Magnetic 430 Stainless Base
+            // Magnetic 430 Stainless Base (Unchanged steel look)
             steelOuter: new THREE.MeshStandardMaterial({
                 color: 0xcfcfcf,
                 metalness: 0.94,
                 roughness: 0.28,
                 side: THREE.DoubleSide
             }),
-            // Pure Aluminum / Copper Thermal Core (Bright Orange like user's photo!)
+            // Middle Layer: 19500 Aluminium Core (Yellow/Golden Metallic)
             thermalCore: new THREE.MeshStandardMaterial({
-                color: 0xff5a1f, // Exact vibrant orange from user's image!
-                metalness: 0.45,
-                roughness: 0.28,
-                emissive: 0x331100,
-                emissiveIntensity: 0.2,
+                color: 0xf5c518,
+                metalness: 0.78,
+                roughness: 0.22,
+                emissive: 0x6b4e00,
+                emissiveIntensity: 0.24,
                 side: THREE.DoubleSide
             }),
             // Cast Steel Handles
@@ -227,15 +227,14 @@ export class Cookware3DStudio {
         outerMesh.receiveShadow = true;
         cutawayGroup.add(outerMesh);
 
-        // 2. Middle Layer: Thick Pure Aluminum / Copper Thermal Core (Bright Orange!)
-        // Scaled slightly inward and upward to form the middle slice
-        const midPoints = points.map(p => new THREE.Vector2(p.x * 0.985, p.y + 0.12));
+        // 2. Middle Layer: 19500 Aluminium Core (Yellow/Golden Metallic)
+        const midPoints = points.map(p => new THREE.Vector2(p.x * 0.970, p.y + 0.22));
         const midGeo = new THREE.LatheGeometry(midPoints, 64, Math.PI * 0.25, Math.PI * 1.5);
         const midMesh = new THREE.Mesh(midGeo, mats.thermalCore);
         cutawayGroup.add(midMesh);
 
-        // 3. Inner Layer: Food-Grade 18/10 Surgical Stainless Steel Cooking Surface
-        const innerPoints = points.map(p => new THREE.Vector2(p.x * 0.97, p.y + 0.28));
+        // 3. Top Layer: Food Grade SS304 (Slightly Golden Metallic Finish)
+        const innerPoints = points.map(p => new THREE.Vector2(p.x * 0.940, p.y + 0.44));
         const innerGeo = new THREE.LatheGeometry(innerPoints, 64, Math.PI * 0.25, Math.PI * 1.5);
         const innerMesh = new THREE.Mesh(innerGeo, mats.steelInner);
         innerMesh.receiveShadow = true;
@@ -269,10 +268,10 @@ export class Cookware3DStudio {
         expInner.position.y = 4;
         explodedGroup.add(expInner);
 
-        // --- HANDLES (Cast Ergonomic Loop Handles on both sides) ---
+        // --- HANDLES (Authentic flat stamped stainless loop handles matching bright_kadai.jpg) ---
         const handlesGroup = new THREE.Group();
-        this.createLoopHandle(handlesGroup, 12.2, 5.8, Math.PI * 0.05, mats.castHandle, 'LOHAR');
-        this.createLoopHandle(handlesGroup, 12.2, 5.8, Math.PI * 1.05, mats.castHandle, 'LOHAR');
+        this.createLoopHandle(handlesGroup, 12.1, 6.2, Math.PI * 0.05, mats.castHandle, 'BRIGHT');
+        this.createLoopHandle(handlesGroup, 12.1, 6.2, Math.PI * 1.05, mats.castHandle, 'BRIGHT');
 
         kadhaiGroup.add(cutawayGroup);
         kadhaiGroup.add(fullGroup);
@@ -342,33 +341,49 @@ export class Cookware3DStudio {
     }
 
     /**
-     * Create cast loop handles with rivets
+     * Create authentic flat stamped stainless loop handles with dual rivets
      */
     createLoopHandle(parent, radius, height, angle, material, logoText) {
         const handleGroup = new THREE.Group();
 
-        // Curved tubular loop
-        const curve = new THREE.CatmullRomCurve3([
-            new THREE.Vector3(0, 0, 0),
-            new THREE.Vector3(2.5, 0.4, 1.2),
-            new THREE.Vector3(4.8, 0.8, 0),
-            new THREE.Vector3(2.5, 0.4, -1.2),
-            new THREE.Vector3(0, 0, 0)
-        ]);
+        const strapShape = new THREE.Shape();
+        strapShape.moveTo(0, -3.0);
+        strapShape.lineTo(1.5, -2.85);
+        strapShape.quadraticCurveTo(3.9, -2.5, 3.9, 0);
+        strapShape.quadraticCurveTo(3.9, 2.5, 1.5, 2.85);
+        strapShape.lineTo(0, 3.0);
+        strapShape.lineTo(0, 1.95);
+        strapShape.lineTo(1.25, 1.85);
+        strapShape.quadraticCurveTo(2.65, 1.7, 2.65, 0);
+        strapShape.quadraticCurveTo(2.65, -1.7, 1.25, -1.85);
+        strapShape.lineTo(0, -1.95);
+        strapShape.closePath();
 
-        const tubeGeo = new THREE.TubeGeometry(curve, 32, 0.42, 16, false);
-        const tubeMesh = new THREE.Mesh(tubeGeo, material);
-        tubeMesh.castShadow = true;
-        handleGroup.add(tubeMesh);
+        const loopGeo = new THREE.ExtrudeGeometry(strapShape, {
+            depth: 0.24,
+            bevelEnabled: true,
+            bevelThickness: 0.05,
+            bevelSize: 0.05,
+            bevelSegments: 2
+        });
+        loopGeo.rotateX(Math.PI / 2);
 
-        // Mounting base plate & rivets on the pan wall
-        const rivet1 = new THREE.Mesh(new THREE.SphereGeometry(0.35, 16, 16), material);
-        rivet1.position.set(0.2, 0.3, 0.8);
-        handleGroup.add(rivet1);
+        const loopMesh = new THREE.Mesh(loopGeo, material);
+        loopMesh.castShadow = true;
+        loopMesh.rotation.z = 0.24;
+        handleGroup.add(loopMesh);
 
-        const rivet2 = new THREE.Mesh(new THREE.SphereGeometry(0.35, 16, 16), material);
-        rivet2.position.set(0.2, 0.3, -0.8);
-        handleGroup.add(rivet2);
+        // Mounting brackets & rivets flush on the pan rim
+        const plateGeo = new THREE.BoxGeometry(0.42, 0.9, 1.2);
+        [-2.4, 2.4].forEach((zOff) => {
+            const plate = new THREE.Mesh(plateGeo, material);
+            plate.position.set(-0.15, -0.05, zOff);
+            handleGroup.add(plate);
+
+            const rivet = new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 12), material);
+            rivet.position.set(-0.22, -0.05, zOff);
+            handleGroup.add(rivet);
+        });
 
         // Position and orient handle on the kadhai wall
         handleGroup.position.set(Math.cos(angle) * radius, height, Math.sin(angle) * radius);

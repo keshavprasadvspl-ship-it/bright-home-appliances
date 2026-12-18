@@ -23,10 +23,10 @@
         })();
     </script>
 
-    <!-- Fonts (Poppins Headings + Inter Body + accent weights) -->
+    <!-- Fonts (Plus Jakarta Sans Headings + Inter Body — High-Legibility Pair) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Khand:wght@600;700&family=Patrick+Hand&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Open Graph -->
     <meta property="og:title" content="{{ $settings['brand_name'] ?? 'Bright Home Appliances' }}">
@@ -38,23 +38,23 @@
     <style>
         :root {
             --primary-color: {{ $settings['primary_color'] ?? '#E4000F' }};
-            --secondary-color: {{ $settings['secondary_color'] ?? '#252525' }};
-            --accent-color: {{ $settings['accent_color'] ?? '#C4A16A' }};
+            --secondary-color: {{ $settings['secondary_color'] ?? '#27272A' }};
+            --accent-color: {{ $settings['accent_color'] ?? '#FACC15' }};
             --bg-color: {{ $settings['bg_color'] ?? '#FFFFFF' }};
-            --text-color: {{ $settings['text_color'] ?? '#252525' }};
-            --font-heading: '{{ $settings['font_heading'] ?? 'Poppins' }}', sans-serif;
+            --text-color: {{ $settings['text_color'] ?? '#1F2937' }};
+            --font-heading: 'Plus Jakarta Sans', '{{ $settings['font_heading'] ?? 'Poppins' }}', sans-serif;
             --font-body: '{{ $settings['font_body'] ?? 'Inter' }}', sans-serif;
             --model-scale: {{ $settings['model_scale'] ?? 0.78 }};
         }
 
         [data-theme="night"] {
-            --bg-color: #0D0C0B;
-            --text-color: #F5F2EB;
+            --bg-color: #2A2D34;
+            --text-color: #FFFFFF;
         }
 
         [data-theme="bright"] {
-            --bg-color: #FFFBF2;
-            --text-color: #1A120E;
+            --bg-color: #FFFFFF;
+            --text-color: #1F2937;
         }
 
         [data-theme="light"] {
@@ -121,51 +121,9 @@
         </div>
     </section>
 
-    <!-- 2. Announcement Strip -->
-    <div class="bg-[#252525] text-white py-1 px-3 sm:px-4 md:px-5 text-[11px] font-medium border-b border-white/10 flex items-center justify-between sticky top-0 z-910">
-        <div class="w-full max-w-[1320px] mx-auto flex items-center justify-between">
-            <div class="flex items-center gap-2.5 truncate">
-                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#E4000F] text-white uppercase tracking-wider shrink-0">Be Right Buy Bright</span>
-                <span class="text-slate-200 truncate">{{ $settings['announcement'] ?? 'Free Express Shipping Across India on Orders Above ₹999 | 5-Year Replacement Warranty' }}</span>
-            </div>
-            <div class="flex items-center gap-2 md:gap-3 shrink-0 text-slate-300 text-xs">
-                <span class="hidden lg:inline">📞 <a href="tel:{{ $settings['phone'] ?? '+919322233356' }}" class="hover:text-white">{{ $settings['phone'] ?? '+91 9322233356' }}</a></span>
-
-                <!-- 4-Mode Theme Selector (Day / Night / Bright / Light) -->
-                <div class="inline-flex items-center gap-0.5 p-0.5 rounded-full bg-white/10 border border-white/15" role="group" aria-label="Website Theme Selector">
-                    <button type="button" data-theme-option="day" class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide transition-all cursor-pointer {{ ($activeTheme ?? 'day') === 'day' ? 'bg-[#ED1C24] text-white shadow-xs' : 'text-slate-300 hover:text-white' }}" title="Day Mode (Warm Porcelain)">
-                        ☀ Day
-                    </button>
-                    <button type="button" data-theme-option="night" class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide transition-all cursor-pointer {{ ($activeTheme ?? 'day') === 'night' ? 'bg-[#ED1C24] text-white shadow-xs' : 'text-slate-300 hover:text-white' }}" title="Night Mode (Dark Theme)">
-                        🌙 Night
-                    </button>
-                    <button type="button" data-theme-option="bright" class="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide transition-all cursor-pointer {{ ($activeTheme ?? 'day') === 'bright' ? 'bg-[#FFB900] text-[#1A1715] shadow-xs' : 'text-slate-300 hover:text-white' }}" title="Bright Color Theme">
-                        🔥 Bright
-                    </button>
-                    <button type="button" data-theme-option="light" class="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide transition-all cursor-pointer {{ ($activeTheme ?? 'day') === 'light' ? 'bg-white text-[#0F172A] shadow-xs' : 'text-slate-300 hover:text-white' }}" title="Light Minimal Theme">
-                        ✨ Light
-                    </button>
-                </div>
-
-                <!-- Cursor Preference Switcher: Kitchen Spatula Turner vs Default Mouse Pointer -->
-                <button type="button" id="cursor-toggle-btn" class="hidden md:flex px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-[#ED1C24] text-white text-[11px] font-semibold transition-all items-center gap-1.5 cursor-pointer shadow-sm border border-white/15 hover:border-transparent active:scale-95" title="Switch between Culinary Spatula cursor and standard mouse pointer">
-                    <span id="cursor-toggle-icon" class="inline-flex items-center">
-                        <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-1.5 9.5a2 2 0 0 1-2 1.5h-3a2 2 0 0 1-2-1.5L7 3z"/><path d="M10.5 6.5v4M13.5 6.5v4"/><path d="M12 14v7"/></svg>
-                    </span>
-                    <span id="cursor-toggle-label">Spatula Cursor</span>
-                </button>
-
-                <a href="{{ route('admin.dashboard') }}" class="hidden md:flex px-2.5 py-0.5 rounded bg-white/10 hover:bg-[#ED1C24] text-white text-[11px] font-semibold transition-colors items-center gap-1">
-                    <svg class="size-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                    <span>Admin Panel</span>
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <!-- 3. Consolidated Single Sticky Navigation Bar (76px+ Desktop, Compact Mobile) -->
-    <header class="theme-header sticky top-6 left-0 w-full z-900 transition-all duration-300 px-3 sm:px-4 md:px-5 py-2.5 flex flex-col gap-1.5 pointer-events-auto backdrop-blur-md border-b shadow-xs">
-        <div class="w-full max-w-[1320px] mx-auto flex items-center justify-between gap-3">
+    <!-- 2. Clean Consolidated Single Sticky Navigation Bar -->
+    <header class="theme-header sticky top-0 left-0 w-full z-900 transition-all duration-300 px-3 sm:px-4 md:px-5 py-2.5 flex flex-col gap-1.5 pointer-events-auto backdrop-blur-md border-b shadow-xs">
+        <div class="w-full max-w-[1360px] mx-auto flex items-center justify-between gap-2.5">
             <!-- Brand Logo + Kitchen Utensil Icon -->
             <a href="{{ route('home') }}" class="group flex items-center gap-2 shrink-0" aria-label="Bright Home Appliances">
                 <span class="size-8 rounded-lg bg-[#E4000F]/10 border border-[#E4000F]/25 flex items-center justify-center text-[#E4000F] group-hover:bg-[#E4000F] group-hover:text-white transition-all duration-300 shrink-0" title="Bright Cookware Craft">
@@ -179,8 +137,8 @@
                 <img src="{{ asset($settings['logo_url'] ?? '/images/bright_logo.png') }}" alt="{{ $settings['brand_name'] ?? 'Bright Home' }}" class="h-7 md:h-8 w-auto object-contain group-hover:scale-105 transition-transform duration-300">
             </a>
 
-            <!-- Desktop Navigation Links (Consolidated: Home | Cookware | Cookers | Appliances | Collections | About Us | Contact) -->
-            <nav class="hidden xl:flex items-center gap-4 text-[13px] font-semibold tracking-wide font-heading">
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden xl:flex items-center gap-3.5 text-[13px] font-semibold tracking-normal font-heading shrink-0">
                 <a href="{{ route('home') }}" class="transition-colors hover:text-[#E4000F] py-1 {{ request()->routeIs('home') ? 'text-[#E4000F] font-bold border-b-2 border-[#E4000F]' : 'text-[#252525]' }}">Home</a>
 
                 <!-- Cookware Dropdown -->
@@ -271,7 +229,7 @@
                     <div class="absolute left-0 top-full pt-1.5 w-52 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-950">
                         <div class="bg-white rounded-xl shadow-2xl border border-[#252525]/10 py-1.5 overflow-hidden text-xs normal-case font-sans">
                             <a href="{{ route('about.profile') }}" class="block px-4 py-2 hover:bg-red-50 hover:text-[#E4000F] text-[#252525] font-medium transition-colors border-b border-[#F0F0EE]">Company Profile</a>
-                            <a href="{{ route('about.quality') }}" class="block px-4 py-2 hover:bg-red-50 hover:text-[#E4000F] text-[#252525] font-medium transition-colors border-b border-[#F0F0EE]">Quality, ISO &amp; R&amp;D</a>
+                            <a href="{{ route('about.quality') }}" class="block px-4 py-2 hover:bg-red-50 hover:text-[#E4000F] text-[#252525] font-medium transition-colors border-b border-[#F0F0EE]">Quality, ISI &amp; R&amp;D</a>
                             <a href="{{ route('about.team') }}" class="block px-4 py-2 hover:bg-red-50 hover:text-[#E4000F] text-[#252525] font-medium transition-colors border-b border-[#F0F0EE]">Our Team</a>
                             <a href="{{ route('about.portfolio') }}" class="block px-4 py-2 hover:bg-red-50 hover:text-[#E4000F] text-[#252525] font-medium transition-colors">Product Portfolio</a>
                         </div>
@@ -293,14 +251,14 @@
                     </div>
                 </div>
 
-                <!-- Prominent Shop All CTA (per navigation brief) -->
-                <a href="{{ route('catalog') }}" class="px-3.5 py-2 rounded-lg bg-[#E4000F] hover:bg-red-700 text-white font-semibold text-xs transition-all shadow-xs {{ request()->routeIs('catalog') && !request()->has('category') ? 'ring-2 ring-red-400' : '' }}">
-                    Shop All
+                <!-- Explore Catalog CTA -->
+                <a href="{{ route('catalog') }}" class="px-3.5 py-1.5 rounded-lg bg-[#252525] hover:bg-[#E4000F] text-white font-semibold text-xs transition-all shadow-xs {{ request()->routeIs('catalog') && !request()->has('category') ? 'ring-2 ring-[#FACC15]' : '' }}">
+                    Catalog
                 </a>
             </nav>
 
             <!-- Global Search Bar (Desktop) -->
-            <div class="hidden md:block relative flex-1 max-w-xs">
+            <div class="hidden md:block relative flex-1 max-w-[240px] lg:max-w-xs">
                 <form action="{{ route('catalog') }}" method="GET" class="relative" id="global-search-form">
                     <input
                         type="search"
@@ -308,11 +266,11 @@
                         id="global-search-input"
                         value="{{ request('q', '') }}"
                         autocomplete="off"
-                        placeholder="Search products, collections and categories..."
-                        class="w-full pl-9 pr-10 py-2 rounded-lg border border-[#252525]/15 bg-[#F7F5F0] text-xs font-medium placeholder:text-[#686868] focus:outline-none focus:ring-2 focus:ring-[#E4000F] focus:bg-white focus:text-[#252525] transition-all"
+                        placeholder="Search products, series..."
+                        class="w-full pl-9 pr-10 py-1.5 rounded-lg border border-[#252525]/15 bg-white/90 text-xs font-medium placeholder:text-[#686868] focus:outline-none focus:ring-2 focus:ring-[#E4000F] focus:bg-white focus:text-[#252525] transition-all"
                     >
                     <svg class="size-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#686868] pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                    <button type="submit" class="absolute right-1.5 top-1/2 -translate-y-1/2 px-2 py-1 rounded-md bg-[#E4000F] text-white text-[10px] font-bold uppercase cursor-pointer hover:bg-red-700">
+                    <button type="submit" class="absolute right-1.5 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded-md bg-[#E4000F] text-white text-[10px] font-bold uppercase cursor-pointer hover:bg-red-700">
                         Go
                     </button>
                 </form>
@@ -320,8 +278,31 @@
                 <div id="global-search-results" class="hidden absolute left-0 right-0 top-full mt-2 bg-white rounded-xl shadow-2xl border border-[#252525]/10 overflow-hidden z-960 max-h-96 overflow-y-auto"></div>
             </div>
 
-            <!-- Right Side Actions -->
-            <div class="flex items-center gap-2 shrink-0">
+            <!-- Right Side Actions (Theme Selector + Spatula + Admin + Bag + Menu) -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <!-- Theme Selector Pill (Day / Night / Bright / Light) -->
+                <div class="inline-flex items-center gap-0.5 p-0.5 rounded-xl bg-[#27272A]/10 border border-[#27272A]/15" role="group" aria-label="Website Theme Selector">
+                    <button type="button" data-theme-option="day" class="px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wide transition-all cursor-pointer {{ ($activeTheme ?? 'day') === 'day' ? 'bg-[#FACC15] text-[#1F2937] shadow-xs' : 'text-[#27272A] hover:bg-white/60' }}" title="Day Mode (Light Yellow & White)">
+                        ☀ Day
+                    </button>
+                    <button type="button" data-theme-option="night" class="px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wide transition-all cursor-pointer {{ ($activeTheme ?? 'day') === 'night' ? 'bg-[#FACC15] text-[#1F2937] shadow-xs' : 'text-[#27272A] hover:bg-white/60' }}" title="Night Mode (White, Grey & Yellow)">
+                        🌙 Night
+                    </button>
+                    <button type="button" data-theme-option="bright" class="hidden sm:inline-flex px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wide transition-all cursor-pointer {{ ($activeTheme ?? 'day') === 'bright' ? 'bg-[#FACC15] text-[#1F2937] shadow-xs' : 'text-[#27272A] hover:bg-white/60' }}" title="Bright Color Theme">
+                        🔥
+                    </button>
+                    <button type="button" data-theme-option="light" class="hidden sm:inline-flex px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wide transition-all cursor-pointer {{ ($activeTheme ?? 'day') === 'light' ? 'bg-white text-[#0F172A] shadow-xs' : 'text-[#27272A] hover:bg-white/60' }}" title="Light Minimal Theme">
+                        ✨
+                    </button>
+                </div>
+
+                <!-- Cursor Preference Switcher -->
+                <button type="button" id="cursor-toggle-btn" class="hidden lg:inline-flex size-9 rounded-xl bg-white/80 hover:bg-[#27272A] text-[#27272A] hover:text-white items-center justify-center transition-all cursor-pointer border border-[#27272A]/15 shadow-xs" title="Switch Spatula Cursor">
+                    <span id="cursor-toggle-icon" class="inline-flex items-center">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-1.5 9.5a2 2 0 0 1-2 1.5h-3a2 2 0 0 1-2-1.5L7 3z"/><path d="M10.5 6.5v4M13.5 6.5v4"/><path d="M12 14v7"/></svg>
+                    </span>
+                    <span id="cursor-toggle-label" class="sr-only">Spatula Cursor</span>
+                </button>
                 <!-- Admin direct button -->
                 <a href="{{ route('admin.dashboard') }}" title="Admin Panel" class="size-9 rounded-xl bg-slate-100 hover:bg-[#ED1C24] text-slate-700 hover:text-white flex items-center justify-center transition-colors shadow-xs">
                     <svg class="size-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
@@ -604,14 +585,23 @@
                 </div>
             </div>
 
+            <!-- Shipping & Warranty Info Strip (Relocated from Top Announcement Header) -->
+            <div class="mb-6 p-4 rounded-xl bg-white/5 border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+                <div class="flex items-center gap-2.5 text-slate-200 font-medium text-center sm:text-left">
+                    <span class="px-2.5 py-0.5 rounded bg-[#FACC15] text-[#1F2937] font-bold uppercase tracking-wider text-[10px]">Be Right Buy Bright</span>
+                    <span>{{ $settings['announcement'] ?? 'Free Express Shipping Across India on Orders Above ₹999 | 5-Year Replacement Warranty' }}</span>
+                </div>
+                <span class="text-[#FACC15] font-semibold shrink-0">📞 {{ $settings['phone'] ?? '+91 9322233356' }}</span>
+            </div>
+
             <!-- Bottom Badges & Copyright -->
             <div class="pt-6 flex flex-col md:flex-row items-center justify-between text-xs text-slate-400 gap-4">
                 <div class="flex items-center gap-4">
                     <span>© {{ date('Y') }} {{ $settings['brand_name'] ?? 'Bright Home Appliances' }}. All rights reserved.</span>
                     <span class="hidden md:inline">•</span>
-                    <span>ISO 9001:2015 Certified Manufacturing</span>
+                    <span>{{ !empty($settings['isi_number']) ? 'ISI Certified (' . $settings['isi_number'] . ')' : 'ISI Certified' }} Manufacturing</span>
                 </div>
-                <div class="flex items-center gap-4 font-heading text-xs uppercase tracking-wider text-[#C4A16A]">
+                <div class="flex items-center gap-4 font-heading text-xs uppercase tracking-wider text-[#FACC15]">
                     <span>100% Food Grade 304</span>
                     <span>•</span>
                     <span>PFOA-Free Coatings</span>
@@ -622,7 +612,7 @@
         </div>
     </footer>
 
-    <!-- 8. Mobile Fixed Bottom Navigation Bar (Tap-friendly Shopping Experience) -->
+    <!-- 8. Mobile Fixed Bottom Navigation Bar (Tap-friendly Showcase Navigation) -->
     <nav aria-label="Mobile Quick Navigation" class="md:hidden fixed bottom-0 inset-x-0 z-920 bg-white/95 backdrop-blur-md border-t border-[#252525]/15 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] grid grid-cols-5 h-15 text-[10px] font-heading font-semibold text-[#252525]">
         <a href="{{ route('home') }}" class="flex flex-col items-center justify-center gap-0.5 {{ request()->routeIs('home') ? 'text-[#E4000F]' : 'text-[#686868]' }}">
             <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
@@ -630,7 +620,7 @@
         </a>
         <a href="{{ route('catalog') }}" class="flex flex-col items-center justify-center gap-0.5 {{ request()->routeIs('catalog') ? 'text-[#E4000F]' : 'text-[#686868]' }}">
             <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
-            <span>Shop</span>
+            <span>Catalog</span>
         </a>
         <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); setTimeout(() => document.getElementById('mobile-search-input')?.focus(), 250);" class="flex flex-col items-center justify-center gap-0.5 text-[#686868] cursor-pointer">
             <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>

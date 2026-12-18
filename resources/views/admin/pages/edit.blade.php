@@ -402,7 +402,7 @@
         } else if (type === 'banner') {
             snippet = `
 <div class="bg-[#ED1C24] text-white p-6 rounded-2xl text-center space-y-2 my-6 shadow-md">
-    <h3 class="font-heading text-2xl font-extrabold uppercase">BRIGHT HOME APPLIANCES — ISO ACCREDITED</h3>
+    <h3 class="font-heading text-2xl font-extrabold uppercase">BRIGHT HOME APPLIANCES — ISI CERTIFIED QUALITY</h3>
     <p class="text-xs text-white/90">Over 30 years of unwavering commitment to Indian kitchens and homes.</p>
 </div>`;
         }

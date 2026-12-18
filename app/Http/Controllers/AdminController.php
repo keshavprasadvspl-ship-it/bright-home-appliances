@@ -289,7 +289,10 @@ class AdminController extends Controller
             'hero_image_offset_x' => 'nullable|numeric|min:-200|max:200',
             'hero_image_offset_y' => 'nullable|numeric|min:-200|max:200',
 
-            // ISO Certification Section
+            // ISI Certification Section (Use verified client ISI number when supplied)
+            'isi_number' => 'nullable|string|max:60',
+            'isi_title' => 'nullable|string|max:150',
+            'isi_description' => 'nullable|string|max:500',
             'iso_number' => 'nullable|string|max:60',
             'iso_title' => 'nullable|string|max:150',
             'iso_description' => 'nullable|string|max:500',

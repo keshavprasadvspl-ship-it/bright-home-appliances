@@ -110,7 +110,7 @@
                         </label>
                         <label class="inline-flex items-center gap-2 cursor-pointer">
                             <input type="checkbox" name="show_iso_section" value="1" {{ ($settings['show_iso_section'] ?? true) ? 'checked' : '' }} class="accent-red-600 rounded">
-                            <span>ISO Quality Section</span>
+                            <span>ISI Quality Section</span>
                         </label>
                         <label class="inline-flex items-center gap-2 cursor-pointer">
                             <input type="checkbox" name="show_vision_section" value="1" {{ ($settings['show_vision_section'] ?? true) ? 'checked' : '' }} class="accent-red-600 rounded">
@@ -173,11 +173,11 @@
             </div>
         </div>
 
-        <!-- 1B. Homepage Category Banners & ISO Certification -->
+        <!-- 1B. Homepage Category Banners & ISI Certification -->
         <div class="bg-[#1E293B] rounded-2xl border border-slate-800 p-6 md:p-8 space-y-6 shadow-sm">
             <div class="border-b border-slate-800 pb-4">
-                <span class="text-xs font-bold uppercase tracking-wider text-red-400 block mb-1">Homepage Category Sections & ISO</span>
-                <h4 class="text-lg font-bold text-white">Non-Stick, Hard Anodised & Tri-Ply Banners + ISO Certification</h4>
+                <span class="text-xs font-bold uppercase tracking-wider text-red-400 block mb-1">Homepage Category Sections & ISI</span>
+                <h4 class="text-lg font-bold text-white">Non-Stick, Hard Anodised & Tri-Ply Banners + ISI Certification</h4>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -196,23 +196,23 @@
                 <div class="p-4 rounded-xl bg-slate-800/70 border border-slate-700/60 space-y-2">
                     <span class="text-xs font-bold text-amber-400">3. Tri-Ply Banner</span>
                     <input type="text" name="cat_triply_title" value="{{ old('cat_triply_title', $settings['cat_triply_title'] ?? 'Tri-Ply Cookware') }}" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white" placeholder="Title">
-                    <input type="text" name="cat_triply_banner" value="{{ old('cat_triply_banner', $settings['cat_triply_banner'] ?? '/images/triply_kadhai.jpg') }}" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono text-white" placeholder="Banner URL">
+                    <input type="text" name="cat_triply_banner" value="{{ old('cat_triply_banner', $settings['cat_triply_banner'] ?? '/images/bright_kadai.jpg') }}" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono text-white" placeholder="Banner URL">
                     <textarea name="cat_triply_subtitle" rows="2" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-300">{{ old('cat_triply_subtitle', $settings['cat_triply_subtitle'] ?? '') }}</textarea>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-slate-800">
                 <div>
-                    <label class="block text-xs font-semibold uppercase text-slate-300 mb-1.5">ISO Standard Number</label>
-                    <input type="text" name="iso_number" value="{{ old('iso_number', $settings['iso_number'] ?? 'ISO 9001:2015') }}" class="w-full px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white">
+                    <label class="block text-xs font-semibold uppercase text-slate-300 mb-1.5">Verified ISI Certification Number</label>
+                    <input type="text" name="isi_number" value="{{ old('isi_number', $settings['isi_number'] ?? '') }}" placeholder="Enter verified client ISI / CM/L number" class="w-full px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white">
                 </div>
                 <div class="md:col-span-2">
-                    <label class="block text-xs font-semibold uppercase text-slate-300 mb-1.5">ISO Section Headline</label>
-                    <input type="text" name="iso_title" value="{{ old('iso_title', $settings['iso_title'] ?? '') }}" class="w-full px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white">
+                    <label class="block text-xs font-semibold uppercase text-slate-300 mb-1.5">ISI Section Headline</label>
+                    <input type="text" name="isi_title" value="{{ old('isi_title', $settings['isi_title'] ?? '') }}" class="w-full px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white">
                 </div>
                 <div class="md:col-span-3">
-                    <label class="block text-xs font-semibold uppercase text-slate-300 mb-1.5">ISO Quality Description</label>
-                    <textarea name="iso_description" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-slate-300">{{ old('iso_description', $settings['iso_description'] ?? '') }}</textarea>
+                    <label class="block text-xs font-semibold uppercase text-slate-300 mb-1.5">ISI Quality Description</label>
+                    <textarea name="isi_description" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-slate-300">{{ old('isi_description', $settings['isi_description'] ?? '') }}</textarea>
                 </div>
             </div>
         </div>

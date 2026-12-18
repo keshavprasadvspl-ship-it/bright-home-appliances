@@ -24,7 +24,14 @@ class CookwareEnhancementTest extends TestCase
         $response->assertSee('hero-3d-drag-zone', false);
         $response->assertSee('hero-spin-toggle', false);
         $response->assertDontSee('SIGNATURE BRIGHT PRODUCTS');
-        $response->assertSee('ISO 9001:2015');
+        $response->assertDontSee('ISO 9001:2015');
+        $response->assertDontSee('SCROLL DOWN TO DISSECT IN 3D');
+        $response->assertSee('ISI Certified');
+        $response->assertSee('19500 aluminium');
+        $response->assertSee('Food Grade SS304 – Protective Etched Hexagonal Matrix');
+        $response->assertSee('Aluminium Core for Heat Conduction');
+        $response->assertSee('Magnetic SS 430 Induction Base');
+        $response->assertSee('hero-yellow-zone', false);
         $response->assertSee('Tri-Ply 3-Layer Clad');
         $response->assertSee('Non-Stick Coating Stack');
         $response->assertSee('data-theme-option="night"', false);
@@ -129,7 +136,8 @@ class CookwareEnhancementTest extends TestCase
         $detail->assertStatus(200);
         $detail->assertSee('1.2 ltrs');
         $detail->assertSee('1.5 ltrs');
-        $detail->assertSee('ISO 9001:2015');
+        $detail->assertDontSee('ISO 9001:2015');
+        $detail->assertSee('ISI Certified');
         $detail->assertSee('detail-buy-now-btn', false);
         $detail->assertSee('Hover to Zoom');
         $detail->assertDontSee('3D Interactive Model');
@@ -549,13 +557,13 @@ class CookwareEnhancementTest extends TestCase
         // Homepage features visual design brief sections, collections nav, and mobile bottom bar
         $home = $this->get('/')->assertStatus(200);
         $home->assertSee('Be Right Buy Bright')
-            ->assertSee('Shop by Category')
+            ->assertSee('Explore by Construction')
             ->assertSee('Find Your Perfect Collection.')
-            ->assertSee('Popular Products')
-            ->assertSee('Designed Around Quality.')
+            ->assertSee('Signature Bright Cookware')
+            ->assertSee('Designed Around Quality')
             ->assertSee('THE BRIGHT STORY')
             ->assertSee('Connect with Bright')
-            ->assertSee('SHOP ALL PRODUCTS')
+            ->assertSee('Explore Cookware Catalog')
             ->assertSee('Mobile Quick Navigation')
             ->assertSee('Collections');
 

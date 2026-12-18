@@ -127,10 +127,10 @@ class SiteConfigService
 
             // Section 1: Hero Banner
             'banner_title' => 'BRING QUALITY TO EVERY KITCHEN.',
-            'banner_subtitle' => 'Discover thoughtfully designed cookware and appliances for everyday cooking.',
-            'hero_bullet_1' => 'Food Grade SS 304 cooking surface — 100% reaction-free',
-            'hero_bullet_2' => '99.5% pure aluminium thermal core — 25% faster heat, zero hotspots',
-            'hero_bullet_3' => 'Magnetic induction base — Gas, Induction & Dishwasher ready',
+            'banner_subtitle' => 'Discover thoughtfully designed cookware and appliances crafted for healthier everyday cooking.',
+            'hero_bullet_1' => 'Food Grade SS304 – Protective Etched Hexagonal Matrix',
+            'hero_bullet_2' => '19500 aluminium core for faster heat conduction & zero hotspots',
+            'hero_bullet_3' => 'Magnetic 430 induction base — Gas, Induction & Dishwasher ready',
 
             // Section 2: Orbiting Benefits Badges
             'benefits_title' => 'PRECISION CRAFTED FOR INDIAN KITCHENS',
@@ -151,10 +151,10 @@ class SiteConfigService
             // Section 3: 3D Sequence & Dissection Layers
             'layer_1_title' => 'LAYER 1: INDUCTION 430 ARMOR',
             'layer_1_desc' => 'Magnetic 430 stainless steel armor',
-            'layer_2_title' => 'LAYER 2: 99.5% PURE AL CORE',
-            'layer_2_desc' => 'Orange aluminum thermal core',
-            'layer_3_title' => 'LAYER 3: FOOD GRADE 304',
-            'layer_3_desc' => 'Hygienic, zero-reaction steel',
+            'layer_2_title' => 'LAYER 2: 19500 ALUMINIUM CORE',
+            'layer_2_desc' => 'Aluminium Core for Heat Conduction',
+            'layer_3_title' => 'LAYER 3: FOOD GRADE SS304',
+            'layer_3_desc' => 'Food Grade SS304 – Protective Etched Hexagonal Matrix',
 
             // Section 4: Brand Vision & Mission
             'about_vision' => 'The word Bright is synonymous with trust and quality. Providing value on the basis of robust, inclusive business practices.',
@@ -207,10 +207,13 @@ class SiteConfigService
             'hero_image_offset_x' => 0,
             'hero_image_offset_y' => 0,
 
-            // ISO Certification & Quality Section
-            'iso_number' => 'ISO 9001:2015',
-            'iso_title' => 'ISO 9001:2015 Certified Manufacturing & Food-Grade Metallurgy',
-            'iso_description' => 'Every Bright Home cookware vessel is manufactured under certified quality management controls for raw metal purity, hydraulic cladding bond strength, and safe culinary contact.',
+            // ISI Certification & Quality Section (Verified client ISI number configurable in Admin Panel)
+            'isi_number' => '',
+            'isi_title' => 'ISI Certified Manufacturing & Food-Grade Metallurgy',
+            'isi_description' => 'Every Bright Home cookware vessel is manufactured under strict quality management controls for hydraulic cladding bond strength, thermal durability, and safe culinary contact.',
+            'iso_number' => '',
+            'iso_title' => 'ISI Certified Manufacturing & Food-Grade Metallurgy',
+            'iso_description' => 'Every Bright Home cookware vessel is manufactured under strict quality management controls for hydraulic cladding bond strength, thermal durability, and safe culinary contact.',
 
             // Homepage Category Showcase Banners
             'cat_nonstick_title' => 'Non-Stick Cookware',
@@ -220,21 +223,35 @@ class SiteConfigService
             'cat_anodised_subtitle' => 'Thermal-hardened 3.25mm–3.5mm virgin aluminium vessels and pressure cookers engineered for high-flame endurance.',
             'cat_anodised_banner' => '/images/bright_banner_anodized.jpg',
             'cat_triply_title' => 'Tri-Ply Cookware',
-            'cat_triply_subtitle' => 'Surgical SS 304 interior bonded to a 99.5% pure aluminium core and magnetic SS 430 induction armor.',
-            'cat_triply_banner' => '/images/triply_kadhai.jpg',
+            'cat_triply_subtitle' => 'Food Grade SS304 interior bonded to an aluminium core for heat conduction and magnetic SS 430 induction armor.',
+            'cat_triply_banner' => '/images/bright_kadai.jpg',
         ];
     }
 
     /**
-     * Strip legacy S.A.S. branding tokens from loaded configuration, catalog, and CMS strings.
+     * Strip legacy S.A.S. branding, deprecated ISO tokens, and "purity" wording from stored catalog/CMS strings.
      */
     private static function stripSasText(string $text): string
     {
-        if (stripos($text, 's.a.s') === false && stripos($text, 'sas)') === false) {
-            return $text;
+        $clean = $text;
+        if (stripos($clean, 's.a.s') !== false || stripos($clean, 'sas)') !== false) {
+            $clean = preg_replace('/\s*\(\s*S\.?A\.?S\.?\s*\)/i', '', $clean) ?? $clean;
+            $clean = preg_replace('/(?<![A-Za-z])S\.A\.S\.?(?![A-Za-z])\s*/i', '', $clean) ?? $clean;
         }
-        $clean = preg_replace('/\s*\(\s*S\.?A\.?S\.?\s*\)/i', '', $text) ?? $text;
-        $clean = preg_replace('/(?<![A-Za-z])S\.A\.S\.?(?![A-Za-z])\s*/i', '', $clean) ?? $clean;
+        if (stripos($clean, 'iso') !== false) {
+            $clean = preg_replace('/ISO\s*9001\s*:?\s*(?:2015|2000)?/i', 'ISI', $clean) ?? $clean;
+            $clean = preg_replace('/\bISO-certified\b/i', 'ISI-certified', $clean) ?? $clean;
+            $clean = preg_replace('/\bISO\s+CERTIFIED\b/i', 'ISI CERTIFIED', $clean) ?? $clean;
+            $clean = preg_replace('/\bISO\s+ACCREDITED\b/i', 'ISI ACCREDITED', $clean) ?? $clean;
+            $clean = preg_replace('/\bISO\s+quality\b/i', 'ISI quality', $clean) ?? $clean;
+            $clean = preg_replace('/\bQuality,\s*ISO\b/i', 'Quality, ISI', $clean) ?? $clean;
+            $clean = preg_replace('/\bISO\s+standards\b/i', 'ISI quality standards', $clean) ?? $clean;
+        }
+        if (stripos($clean, 'purity') !== false) {
+            $clean = preg_replace('/\braw metal purity\b/i', 'food-grade alloy compliance', $clean) ?? $clean;
+            $clean = preg_replace('/\bfood-contact purity\b/i', 'food-contact compliance', $clean) ?? $clean;
+            $clean = preg_replace('/\bpurity\b/i', 'quality', $clean) ?? $clean;
+        }
         return trim((string) (preg_replace('/\s{2,}/', ' ', $clean) ?? $clean));
     }
 
@@ -258,8 +275,21 @@ class SiteConfigService
 
         foreach ($result as $k => $v) {
             if (is_string($v)) {
-                $result[$k] = self::stripSasText($v);
+                $cleanVal = self::stripSasText($v);
+                if (in_array($k, ['isi_number', 'iso_number'], true) && trim($cleanVal) === 'ISI') {
+                    $cleanVal = '';
+                }
+                $result[$k] = $cleanVal;
             }
+        }
+        if (empty($result['isi_number']) && !empty($result['iso_number'])) {
+            $result['isi_number'] = $result['iso_number'];
+        }
+        if (empty($result['isi_title']) && !empty($result['iso_title'])) {
+            $result['isi_title'] = $result['iso_title'];
+        }
+        if (empty($result['isi_description']) && !empty($result['iso_description'])) {
+            $result['isi_description'] = $result['iso_description'];
         }
 
         return self::$memoryCache['settings'] = $result;
@@ -482,12 +512,13 @@ class SiteConfigService
         ];
         $categoryName = $catDisplayNames[$category] ?? ($product['category_name'] ?? ucfirst($category));
 
-        // Verified ISO & applicable material certifications
+        // Verified ISI & applicable material certifications (no invented ISI numbers)
         $isoCertified = array_key_exists('iso_certified', $product) ? (bool) $product['iso_certified'] : true;
         $certifications = $product['certifications'] ?? [];
+        $isiLabel = 'ISI Certified';
         if (empty($certifications)) {
             if ($isoCertified) {
-                $certifications[] = 'ISO 9001:2015';
+                $certifications[] = $isiLabel;
             }
             if ($category === 'tri-ply' || in_array('tri-ply', $secondaryCategories, true)) {
                 $certifications[] = 'Food Grade SS 304';
@@ -501,6 +532,11 @@ class SiteConfigService
             if ($inductionCompatible) {
                 $certifications[] = 'Induction Ready';
             }
+        } else {
+            $certifications = array_values(array_filter(array_map(function ($cert) {
+                $c = self::stripSasText((string) $cert);
+                return $c === 'ISI' ? 'ISI Certified' : $c;
+            }, $certifications)));
         }
 
         // Coating details for coated / non-stick products
@@ -1547,7 +1583,7 @@ class SiteConfigService
                     🔬
                 </div>
                 <h4 class="font-heading font-bold text-lg text-slate-900 mb-1">Quality & Spectroscopy</h4>
-                <p class="text-xs text-slate-500 leading-relaxed">ISO-certified lab technicians verifying SS 304 food-contact purity, hydraulic burst thresholds and thermal shock endurance.</p>
+                <p class="text-xs text-slate-500 leading-relaxed">ISI-certified lab technicians verifying SS 304 food-contact compliance, hydraulic burst thresholds and thermal shock endurance.</p>
             </div>
             <div class="p-6 rounded-2xl bg-white border border-slate-200 hover:border-red-500/50 hover:shadow-xl transition-all">
                 <div class="size-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-2xl mb-4">
@@ -1695,9 +1731,9 @@ class SiteConfigService
                 'badge' => 'Engineered Precision & Accreditation',
                 'banner_image' => 'https://brighthomeappliances.in/wp-content/uploads/2021/10/bright-about-banner.jpg',
                 'banner_title' => 'QUALITY & R&D',
-                'tagline' => 'ISO 9001:2000 Certified Quality Assurance & In-House Metallurgy Lab',
-                'meta_description' => 'Quality & R&D at Bright Home Appliances. ISO 9001:2000 accredited firm with stringent quality checks on finish, durability, and raw materials.',
-                'lead_quote' => 'We are an ISO 9001:2000 accredited firm working on the principles of quality. Quality is the nucleus of all our endeavors and this is the reason that we follow a well managed quality assurance program at our company.',
+                'tagline' => 'ISI Certified Quality Assurance & In-House Metallurgy Lab',
+                'meta_description' => 'Quality & R&D at Bright Home Appliances. ISI accredited quality standards with stringent checks on finish, durability, and raw materials.',
+                'lead_quote' => 'We operate on strict principles of quality and verified manufacturing standards. Quality is the nucleus of all our endeavors.',
                 'content_html' => '<div class="space-y-12">
     <!-- Quality Assurance Section -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-center bg-white p-6 sm:p-8 md:p-12 rounded-3xl border border-slate-200 shadow-sm">
@@ -1708,7 +1744,7 @@ class SiteConfigService
             <span class="text-xs font-bold uppercase tracking-widest text-[#ED1C24]">Rigorous Standards</span>
             <h3 class="font-heading text-xl sm:text-2xl font-bold text-slate-900 uppercase">Quality Assurance Program</h3>
             <p>
-                We are an ISO 9001:2000 accredited firm working on the principles of quality. Quality is the nucleus of all our endeavors and this is the reason that we follow a well managed quality assurance program at our company. Backed up with a team of quality inspectors, we conduct regular checks of all the finished kitchenware assuring the delivery of only superior quality items to the clients’ end.
+                We are an ISI quality-focused firm working on strict metallurgical principles. Quality is the nucleus of all our endeavors and we follow a comprehensive quality assurance program backed by regular inspection of finished kitchenware.
             </p>
             <p class="font-semibold text-slate-800">
                 We conduct comprehensive quality tests on the following parameters:
@@ -1725,12 +1761,12 @@ class SiteConfigService
         </div>
     </div>
 
-    <!-- ISO Certified Banner Ribbon -->
+    <!-- ISI Certified Banner Ribbon -->
     <div class="bg-[#ED1C24] text-white p-6 sm:p-8 rounded-2xl shadow-xl text-center space-y-2">
         <span class="text-xs font-mono tracking-widest uppercase opacity-80">Certified Standard</span>
-        <h3 class="font-heading text-xl sm:text-3xl font-extrabold uppercase tracking-wider">BRIGHT HOME APPLIANCE IS AN ISO CERTIFIED COMPANY</h3>
+        <h3 class="font-heading text-xl sm:text-3xl font-extrabold uppercase tracking-wider">BRIGHT HOME APPLIANCES — ISI QUALITY STANDARDS</h3>
         <p class="text-xs sm:text-sm text-white/90 max-w-2xl mx-auto font-light">
-            Every product batch conforms strictly to ISO quality criteria, Indian food contact guidelines, and international metallurgical standards.
+            Every product batch conforms strictly to verified ISI quality criteria, Indian food contact guidelines, and rigorous metallurgical testing.
         </p>
     </div>
 
@@ -2217,7 +2253,8 @@ class SiteConfigService
                 'phone' => $settings['phone'] ?? '',
                 'email' => $settings['email'] ?? '',
                 'logo_url' => $settings['logo_url'] ?? '/images/bright_logo.png',
-                'iso_number' => $settings['iso_number'] ?? 'ISO 9001:2015',
+                'isi_number' => $settings['isi_number'] ?? '',
+                'iso_number' => $settings['isi_number'] ?? '',
                 'warranty_years' => (int) ($settings['warranty_years'] ?? 5),
                 'terms' => $settings['invoice_terms'] ?? 'Goods once sold are covered under manufacturer replacement warranty terms.',
             ],
