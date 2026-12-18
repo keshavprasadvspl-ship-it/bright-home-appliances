@@ -281,17 +281,17 @@
             <!-- Right Side Actions (Theme Selector + Spatula + Admin + Bag + Menu) -->
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <!-- Theme Selector Pill (Day / Night / Bright / Light) -->
-                <div class="inline-flex items-center gap-0.5 p-0.5 rounded-xl bg-[#27272A]/10 border border-[#27272A]/15" role="group" aria-label="Website Theme Selector">
-                    <button type="button" data-theme-option="day" class="px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wide transition-all cursor-pointer {{ ($activeTheme ?? 'day') === 'day' ? 'bg-[#FACC15] text-[#1F2937] shadow-xs' : 'text-[#27272A] hover:bg-white/60' }}" title="Day Mode (Light Yellow & White)">
+                <div class="theme-switcher-group inline-flex items-center gap-0.5 p-0.5 rounded-xl" role="group" aria-label="Website Theme Selector">
+                    <button type="button" data-theme-option="day" class="theme-switcher-btn px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wide transition-all cursor-pointer" title="Day Mode (Light Yellow & White)">
                         ☀ Day
                     </button>
-                    <button type="button" data-theme-option="night" class="px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wide transition-all cursor-pointer {{ ($activeTheme ?? 'day') === 'night' ? 'bg-[#FACC15] text-[#1F2937] shadow-xs' : 'text-[#27272A] hover:bg-white/60' }}" title="Night Mode (White, Grey & Yellow)">
+                    <button type="button" data-theme-option="night" class="theme-switcher-btn px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wide transition-all cursor-pointer" title="Night Mode (White, Grey & Yellow)">
                         🌙 Night
                     </button>
-                    <button type="button" data-theme-option="bright" class="hidden sm:inline-flex px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wide transition-all cursor-pointer {{ ($activeTheme ?? 'day') === 'bright' ? 'bg-[#FACC15] text-[#1F2937] shadow-xs' : 'text-[#27272A] hover:bg-white/60' }}" title="Bright Color Theme">
+                    <button type="button" data-theme-option="bright" class="theme-switcher-btn hidden sm:inline-flex px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wide transition-all cursor-pointer" title="Bright Color Theme">
                         🔥
                     </button>
-                    <button type="button" data-theme-option="light" class="hidden sm:inline-flex px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wide transition-all cursor-pointer {{ ($activeTheme ?? 'day') === 'light' ? 'bg-white text-[#0F172A] shadow-xs' : 'text-[#27272A] hover:bg-white/60' }}" title="Light Minimal Theme">
+                    <button type="button" data-theme-option="light" class="theme-switcher-btn hidden sm:inline-flex px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wide transition-all cursor-pointer" title="Light Minimal Theme">
                         ✨
                     </button>
                 </div>
@@ -383,12 +383,12 @@
 
             <!-- Theme Selector Inside Menu -->
             <div class="space-y-1.5 pt-1">
-                <span class="text-xs uppercase font-mono tracking-widest text-[#FFB900] font-bold block">Website Theme</span>
+                <span class="text-xs uppercase font-mono tracking-widest text-[#FACC15] font-bold block">Website Theme</span>
                 <div class="flex flex-wrap gap-2">
-                    <button type="button" data-theme-option="day" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-[#ED1C24] text-xs font-bold cursor-pointer">☀ Day</button>
-                    <button type="button" data-theme-option="night" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-[#ED1C24] text-xs font-bold cursor-pointer">🌙 Night</button>
-                    <button type="button" data-theme-option="bright" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-[#FFB900] hover:text-black text-xs font-bold cursor-pointer">🔥 Bright</button>
-                    <button type="button" data-theme-option="light" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white hover:text-black text-xs font-bold cursor-pointer">✨ Light</button>
+                    <button type="button" data-theme-option="day" class="theme-switcher-btn px-3 py-1 rounded-lg text-xs font-bold cursor-pointer">☀ Day</button>
+                    <button type="button" data-theme-option="night" class="theme-switcher-btn px-3 py-1 rounded-lg text-xs font-bold cursor-pointer">🌙 Night</button>
+                    <button type="button" data-theme-option="bright" class="theme-switcher-btn px-3 py-1 rounded-lg text-xs font-bold cursor-pointer">🔥 Bright</button>
+                    <button type="button" data-theme-option="light" class="theme-switcher-btn px-3 py-1 rounded-lg text-xs font-bold cursor-pointer">✨ Light</button>
                 </div>
             </div>
 

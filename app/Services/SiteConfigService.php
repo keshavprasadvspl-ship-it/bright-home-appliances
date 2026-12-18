@@ -252,6 +252,12 @@ class SiteConfigService
             $clean = preg_replace('/\bfood-contact purity\b/i', 'food-contact compliance', $clean) ?? $clean;
             $clean = preg_replace('/\bpurity\b/i', 'quality', $clean) ?? $clean;
         }
+        if (stripos($clean, '99.5% pure') !== false || stripos($clean, 'orange aluminum') !== false) {
+            $clean = preg_replace('/99\.5%\s*PURE\s*AL\s*CORE/i', '19500 ALUMINIUM CORE', $clean) ?? $clean;
+            $clean = preg_replace('/99\.5%\s*pure\s*aluminium\s*thermal\s*core/i', '19500 aluminium core for heat conduction', $clean) ?? $clean;
+            $clean = preg_replace('/99\.5%\s*pure\s*aluminium\s*core/i', '19500 aluminium core for heat conduction', $clean) ?? $clean;
+            $clean = preg_replace('/Orange\s*aluminum\s*thermal\s*core/i', 'Aluminium Core for Heat Conduction', $clean) ?? $clean;
+        }
         return trim((string) (preg_replace('/\s{2,}/', ' ', $clean) ?? $clean));
     }
 

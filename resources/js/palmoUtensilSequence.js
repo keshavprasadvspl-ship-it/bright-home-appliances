@@ -278,15 +278,25 @@ export class PalmoUtensilSequence {
         this.textures.castIronNormal.wrapT = THREE.RepeatWrapping;
         this.textures.castIronNormal.repeat.set(4, 4);
 
-        // 3. Protective Etched Hexagonal Matrix Maps (Warm Golden SS304 + Crisp Hex Relief)
+        // 3. Protective Etched Hexagonal Matrix Maps (Subtle Warm Golden SS304 + Crisp Hex Relief)
         const hexCanvas = document.createElement('canvas');
         hexCanvas.width = 256;
         hexCanvas.height = 256;
         const hCtx = hexCanvas.getContext('2d');
-        hCtx.fillStyle = '#cfbc8f';
+        hCtx.fillStyle = '#e5dfcf';
         hCtx.fillRect(0, 0, 256, 256);
-        hCtx.strokeStyle = '#fff5d6';
-        hCtx.lineWidth = 2.4;
+        hCtx.strokeStyle = '#d4bd83';
+        hCtx.lineWidth = 2.2;
+
+        // Dark graphite honeycomb non-stick canvas for Frypan Hexa-Grid surface
+        const hexaDarkCanvas = document.createElement('canvas');
+        hexaDarkCanvas.width = 256;
+        hexaDarkCanvas.height = 256;
+        const hdCtx = hexaDarkCanvas.getContext('2d');
+        hdCtx.fillStyle = '#26282c';
+        hdCtx.fillRect(0, 0, 256, 256);
+        hdCtx.strokeStyle = '#ede0be';
+        hdCtx.lineWidth = 2.2;
 
         const hexBumpCanvas = document.createElement('canvas');
         hexBumpCanvas.width = 256;
@@ -301,7 +311,7 @@ export class PalmoUtensilSequence {
         for (let y = 0; y < 270; y += hexR * 1.5) {
             for (let x = 0; x < 270; x += hexR * Math.sqrt(3)) {
                 const ox = (Math.round(y / (hexR * 1.5)) % 2 === 0) ? 0 : (hexR * Math.sqrt(3)) / 2;
-                [hCtx, hbCtx].forEach((ctx) => {
+                [hCtx, hdCtx, hbCtx].forEach((ctx) => {
                     ctx.beginPath();
                     for (let a = 0; a < 6; a++) {
                         const angle = (a * 60) * Math.PI / 180;
@@ -319,6 +329,11 @@ export class PalmoUtensilSequence {
         this.textures.hexaGrid.wrapS = THREE.RepeatWrapping;
         this.textures.hexaGrid.wrapT = THREE.RepeatWrapping;
         this.textures.hexaGrid.repeat.set(9, 9);
+
+        this.textures.hexaDarkGrid = new THREE.CanvasTexture(hexaDarkCanvas);
+        this.textures.hexaDarkGrid.wrapS = THREE.RepeatWrapping;
+        this.textures.hexaDarkGrid.wrapT = THREE.RepeatWrapping;
+        this.textures.hexaDarkGrid.repeat.set(9, 9);
 
         this.textures.hexaBump = new THREE.CanvasTexture(hexBumpCanvas);
         this.textures.hexaBump.wrapS = THREE.RepeatWrapping;
@@ -341,15 +356,15 @@ export class PalmoUtensilSequence {
 
     buildMaterials() {
         this.mats = {
-            // Top Layer: Food Grade SS304 (Slightly Golden Metallic + Protective Etched Hexagonal Matrix)
+            // Top Layer: Food Grade SS304 (Subtle Slightly Golden Metallic + Protective Etched Hexagonal Matrix)
             steelMirrorInner: new THREE.MeshStandardMaterial({
-                color: 0xf6e6b8,
-                metalness: 0.88,
+                color: 0xf4ecd6,
+                metalness: 0.90,
                 roughness: 0.16,
-                envMapIntensity: 2.3,
+                envMapIntensity: 2.1,
                 map: this.textures.hexaGrid,
                 bumpMap: this.textures.hexaBump,
-                bumpScale: 0.045,
+                bumpScale: 0.04,
                 side: THREE.DoubleSide
             }),
 
@@ -415,15 +430,15 @@ export class PalmoUtensilSequence {
                 roughness: 0.35
             }),
 
-            // Laser-Etched Hexa Matrix Material (Golden Metallic SS304 + Etched Hex Ridges)
+            // Laser-Etched Hexa Matrix Material (Dark Charcoal Valleys + Slightly Golden SS304 Hex Ridges)
             hexaMatrix: new THREE.MeshStandardMaterial({
-                color: 0xd4c089,
-                metalness: 0.86,
-                roughness: 0.20,
-                envMapIntensity: 2.2,
-                map: this.textures.hexaGrid,
+                color: 0xffffff,
+                metalness: 0.82,
+                roughness: 0.24,
+                envMapIntensity: 1.9,
+                map: this.textures.hexaDarkGrid,
                 bumpMap: this.textures.hexaBump,
-                bumpScale: 0.055,
+                bumpScale: 0.05,
                 side: THREE.DoubleSide
             })
         };

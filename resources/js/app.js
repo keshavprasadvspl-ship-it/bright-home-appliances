@@ -47,6 +47,7 @@ function initThemeSwitcher() {
             localStorage.setItem('bright_theme', theme);
         } catch (e) {}
         applyThemeUI(theme);
+        window.dispatchEvent(new CustomEvent('bright-theme-changed', { detail: { theme } }));
 
         try {
             await fetch('/api/theme', {
@@ -63,18 +64,8 @@ function initThemeSwitcher() {
     function applyThemeUI(active) {
         buttons.forEach(btn => {
             const val = btn.getAttribute('data-theme-option');
-            btn.classList.remove('bg-[#ED1C24]', 'bg-[#FFB900]', 'bg-white', 'text-white', 'text-[#1A1715]', 'text-[#0F172A]', 'shadow-xs');
-            if (val === active) {
-                if (val === 'bright') {
-                    btn.classList.add('bg-[#FFB900]', 'text-[#1A1715]', 'shadow-xs');
-                } else if (val === 'light') {
-                    btn.classList.add('bg-white', 'text-[#0F172A]', 'shadow-xs');
-                } else {
-                    btn.classList.add('bg-[#ED1C24]', 'text-white', 'shadow-xs');
-                }
-            } else {
-                btn.classList.add('text-slate-300');
-            }
+            btn.classList.remove('bg-[#ED1C24]', 'bg-[#FFB900]', 'bg-white', 'text-white', 'text-[#1A1715]', 'text-[#0F172A]', 'text-slate-300', 'bg-[#FACC15]', 'text-[#1F2937]', 'text-[#27272A]', 'hover:bg-white/60', 'shadow-xs');
+            btn.setAttribute('aria-pressed', val === active ? 'true' : 'false');
         });
     }
 }
