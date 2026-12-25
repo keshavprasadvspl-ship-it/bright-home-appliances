@@ -29,42 +29,42 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                     <div>
                         <label class="block text-xs uppercase font-khand font-bold tracking-wider text-[#1A1715] mb-1">First Name</label>
-                        <input type="text" name="first_name" required value="{{ old('first_name', 'Anand') }}" placeholder="Enter first name" class="w-full px-3.5 py-2 rounded-xl border border-[#1A1715]/20 bg-[#F8F8F4] text-sm focus:outline-none focus:ring-2 focus:ring-[#ED1C24]">
+                        <input type="text" name="first_name" required value="{{ old('first_name', $buyer['first_name'] ?? 'Anand') }}" placeholder="Enter first name" class="w-full px-3.5 py-2 rounded-xl border border-[#1A1715]/20 bg-[#F8F8F4] text-sm focus:outline-none focus:ring-2 focus:ring-[#ED1C24]">
                     </div>
                     <div>
                         <label class="block text-xs uppercase font-khand font-bold tracking-wider text-[#1A1715] mb-1">Last Name</label>
-                        <input type="text" name="last_name" required value="{{ old('last_name', 'Deshmukh') }}" placeholder="Enter last name" class="w-full px-3.5 py-2 rounded-xl border border-[#1A1715]/20 bg-[#F8F8F4] text-sm focus:outline-none focus:ring-2 focus:ring-[#ED1C24]">
+                        <input type="text" name="last_name" required value="{{ old('last_name', $buyer['last_name'] ?? 'Deshmukh') }}" placeholder="Enter last name" class="w-full px-3.5 py-2 rounded-xl border border-[#1A1715]/20 bg-[#F8F8F4] text-sm focus:outline-none focus:ring-2 focus:ring-[#ED1C24]">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                     <div>
                         <label class="block text-xs uppercase font-khand font-bold tracking-wider text-[#1A1715] mb-1">Email for Tracking</label>
-                        <input type="email" name="email" required value="{{ old('email', 'anand@example.com') }}" placeholder="you@example.com" class="w-full px-3.5 py-2 rounded-xl border border-[#1A1715]/20 bg-[#F8F8F4] text-sm focus:outline-none focus:ring-2 focus:ring-[#ED1C24]">
+                        <input type="email" name="email" required value="{{ old('email', $buyer['email'] ?? 'anand@example.com') }}" placeholder="you@example.com" class="w-full px-3.5 py-2 rounded-xl border border-[#1A1715]/20 bg-[#F8F8F4] text-sm focus:outline-none focus:ring-2 focus:ring-[#ED1C24]">
                     </div>
                     <div>
                         <label class="block text-xs uppercase font-khand font-bold tracking-wider text-[#1A1715] mb-1">Phone (for courier SMS)</label>
-                        <input type="tel" name="phone" required value="{{ old('phone', '+91 98200 12345') }}" placeholder="+91 98XXXXXXXX" class="w-full px-3.5 py-2 rounded-xl border border-[#1A1715]/20 bg-[#F8F8F4] text-sm focus:outline-none focus:ring-2 focus:ring-[#ED1C24]">
+                        <input type="tel" name="phone" required value="{{ old('phone', $buyer['phone'] ?? '+91 98200 12345') }}" placeholder="+91 98XXXXXXXX" class="w-full px-3.5 py-2 rounded-xl border border-[#1A1715]/20 bg-[#F8F8F4] text-sm focus:outline-none focus:ring-2 focus:ring-[#ED1C24]">
                     </div>
                 </div>
 
                 <div>
                     <label class="block text-xs uppercase font-khand font-bold tracking-wider text-[#1A1715] mb-1">Street Address &amp; Landmark</label>
-                    <input type="text" name="address" required value="{{ old('address', 'Flat 402, Heritage Residency, 12th Main Road') }}" placeholder="House no., street, landmark" class="w-full px-3.5 py-2 rounded-xl border border-[#1A1715]/20 bg-[#F8F8F4] text-sm focus:outline-none focus:ring-2 focus:ring-[#ED1C24]">
+                    <input type="text" name="address" required value="{{ old('address', $buyer['address'] ?? 'Flat 402, Heritage Residency, 12th Main Road') }}" placeholder="House no., street, landmark" class="w-full px-3.5 py-2 rounded-xl border border-[#1A1715]/20 bg-[#F8F8F4] text-sm focus:outline-none focus:ring-2 focus:ring-[#ED1C24]">
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
                     <div>
                         <label class="block text-xs uppercase font-khand font-bold tracking-wider text-[#1A1715] mb-1">City</label>
-                        <input type="text" name="city" required value="{{ old('city', 'Mumbai') }}" placeholder="City" class="w-full px-3.5 py-2 rounded-xl border border-[#1A1715]/20 bg-[#F8F8F4] text-sm focus:outline-none focus:ring-2 focus:ring-[#ED1C24]">
+                        <input type="text" name="city" required value="{{ old('city', $buyer['city'] ?? 'Mumbai') }}" placeholder="City" class="w-full px-3.5 py-2 rounded-xl border border-[#1A1715]/20 bg-[#F8F8F4] text-sm focus:outline-none focus:ring-2 focus:ring-[#ED1C24]">
                     </div>
                     <div>
                         <label class="block text-xs uppercase font-khand font-bold tracking-wider text-[#1A1715] mb-1">State</label>
-                        <input type="text" name="state" required value="{{ old('state', 'Maharashtra') }}" placeholder="State" class="w-full px-3.5 py-2 rounded-xl border border-[#1A1715]/20 bg-[#F8F8F4] text-sm focus:outline-none focus:ring-2 focus:ring-[#ED1C24]">
+                        <input type="text" name="state" required value="{{ old('state', $buyer['state'] ?? 'Maharashtra') }}" placeholder="State" class="w-full px-3.5 py-2 rounded-xl border border-[#1A1715]/20 bg-[#F8F8F4] text-sm focus:outline-none focus:ring-2 focus:ring-[#ED1C24]">
                     </div>
                     <div>
                         <label class="block text-xs uppercase font-khand font-bold tracking-wider text-[#1A1715] mb-1">PIN Code</label>
-                        <input type="text" name="pincode" required value="{{ old('pincode', '400104') }}" placeholder="400104" class="w-full px-3.5 py-2 rounded-xl border border-[#1A1715]/20 bg-[#F8F8F4] text-sm focus:outline-none focus:ring-2 focus:ring-[#ED1C24]">
+                        <input type="text" name="pincode" required value="{{ old('pincode', $buyer['pincode'] ?? '400104') }}" placeholder="400104" class="w-full px-3.5 py-2 rounded-xl border border-[#1A1715]/20 bg-[#F8F8F4] text-sm focus:outline-none focus:ring-2 focus:ring-[#ED1C24]">
                     </div>
                 </div>
             </div>

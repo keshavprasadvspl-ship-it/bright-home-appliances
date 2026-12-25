@@ -205,6 +205,9 @@
                 </a>
             @endif
             <div class="flex flex-wrap gap-3">
+                <a href="{{ route('buyer.account') }}" class="px-5 py-2.5 bg-[#FEF9C3] text-[#713F12] border border-[#CA8A04]/40 rounded-xl font-khand text-base uppercase tracking-wider font-bold hover:bg-[#FACC15] transition-colors">
+                    👤 Track in My Account
+                </a>
                 <a href="{{ route('warranty') }}" class="px-5 py-2.5 bg-[#EFECE0] text-[#1A1715] rounded-xl font-khand text-base uppercase tracking-wider font-bold hover:bg-[#ED1C24] hover:text-white transition-colors">
                     Register {{ $settings['warranty_years'] ?? 5 }}-Year Warranty
                 </a>

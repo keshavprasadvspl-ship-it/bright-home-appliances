@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CookwareController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\BuyerController;
 
 // SEO XML Sitemap
 Route::get('/sitemap.xml', [CookwareController::class, 'sitemap'])->name('sitemap');
@@ -36,6 +37,17 @@ Route::get('/payment/gateway', [CookwareController::class, 'paymentGateway'])->n
 Route::post('/payment/gateway/complete', [CookwareController::class, 'completePayment'])->name('payment.complete');
 Route::get('/order-confirmation', [CookwareController::class, 'orderConfirmation'])->name('order.confirmation');
 Route::get('/order-invoice/{orderNumber?}', [CookwareController::class, 'orderInvoice'])->name('order.invoice');
+
+// Buyer Account Portal (Order History, Live Tracking, Invoices & My Warranties)
+Route::get('/my-account', [BuyerController::class, 'index'])->name('buyer.account');
+Route::post('/my-account/login', [BuyerController::class, 'login'])->name('buyer.login');
+Route::post('/my-account/register', [BuyerController::class, 'register'])->name('buyer.register');
+Route::post('/my-account/lookup', [BuyerController::class, 'lookup'])->name('buyer.lookup');
+Route::post('/my-account/profile', [BuyerController::class, 'updateProfile'])->name('buyer.profile.update');
+Route::post('/my-account/orders/{orderNumber}/warranty', [BuyerController::class, 'activateOrderWarranty'])->name('buyer.order.warranty');
+Route::post('/my-account/orders/{orderNumber}/reorder', [BuyerController::class, 'reorderOrder'])->name('buyer.order.reorder');
+Route::post('/my-account/orders/{orderNumber}/cancel', [BuyerController::class, 'cancelOrder'])->name('buyer.order.cancel');
+Route::post('/my-account/logout', [BuyerController::class, 'logout'])->name('buyer.logout');
 
 // Catalog & Product JSON APIs
 Route::get('/api/products', [CookwareController::class, 'apiProducts'])->name('api.products');

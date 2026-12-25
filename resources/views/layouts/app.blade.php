@@ -309,6 +309,13 @@
                     </span>
                     <span id="cursor-toggle-label" class="sr-only">Spatula Cursor</span>
                 </button>
+                <!-- Buyer Account / Order History trigger -->
+                <a href="{{ route('buyer.account') }}" title="My Account, Orders & Warranties" class="relative size-9 rounded-xl {{ request()->routeIs('buyer.*') ? 'bg-[#E4000F] text-white' : 'bg-[#FEF9C3] hover:bg-[#E4000F] text-[#713F12] hover:text-white' }} border border-[#CA8A04]/30 flex items-center justify-center transition-colors shadow-xs">
+                    <svg class="size-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                    @if(session('buyer_email') || session('buyer_verified_contact'))
+                        <span class="absolute -top-1 -right-1 size-2.5 rounded-full bg-emerald-500 ring-2 ring-white"></span>
+                    @endif
+                </a>
                 <!-- Admin direct button -->
                 <a href="{{ route('admin.dashboard') }}" title="Admin Panel" class="size-9 rounded-xl bg-slate-100 hover:bg-[#ED1C24] text-slate-700 hover:text-white flex items-center justify-center transition-colors shadow-xs">
                     <svg class="size-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
@@ -418,6 +425,9 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-4 pt-2">
+                <a href="{{ route('buyer.account') }}" data-menu-link class="px-4 py-1.5 rounded-lg bg-[#FACC15] text-[#1F2937] font-heading text-sm font-bold uppercase tracking-wider">
+                    👤 My Orders &amp; Account
+                </a>
                 <a href="{{ route('warranty') }}" data-menu-link class="font-heading text-lg font-bold uppercase tracking-tight hover:text-[#FACC15] transition-colors text-[#FACC15]">
                     Warranty Registration
                 </a>
@@ -574,6 +584,7 @@
                         <li><a href="{{ route('about.quality') }}" class="hover:text-[#E4000F] transition-colors">Quality &amp; R&amp;D</a></li>
                         <li><a href="{{ route('about.team') }}" class="hover:text-[#E4000F] transition-colors font-semibold text-white">Our Team</a></li>
                         <li><a href="{{ route('about.portfolio') }}" class="hover:text-[#E4000F] transition-colors">Product Portfolio</a></li>
+                        <li><a href="{{ route('buyer.account') }}" class="hover:text-[#E4000F] transition-colors font-semibold text-white">My Account &amp; Order History</a></li>
                         <li><a href="{{ route('warranty') }}" class="hover:text-[#E4000F] transition-colors">5-Year Warranty</a></li>
                         <li><a href="{{ route('contact') }}" class="hover:text-[#E4000F] transition-colors">Contact Us</a></li>
                     </ul>

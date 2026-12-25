@@ -207,6 +207,9 @@
                 <a href="{{ route('warranty') }}" class="px-5 py-2.5 bg-[#F8FAFC] hover:bg-[#E8E3DA] text-[#1F2937] font-heading text-sm uppercase tracking-wider font-semibold rounded-xl border border-[#252525]/15 transition-colors">
                     Register Another Product
                 </a>
+                <a href="{{ route('buyer.account', ['tab' => 'warranties']) }}" class="px-5 py-2.5 bg-[#FEF9C3] hover:bg-[#FACC15] text-[#713F12] font-heading text-sm uppercase tracking-wider font-bold rounded-xl border border-[#CA8A04]/40 transition-colors">
+                    My Account &amp; Warranties →
+                </a>
             </div>
         </div>
     @else
@@ -228,18 +231,18 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
                         <label class="block text-xs uppercase font-heading font-bold tracking-wider text-[#1F2937] mb-1.5">Full Customer Name *</label>
-                        <input type="text" name="customer_name" value="{{ old('customer_name') }}" required placeholder="e.g. Ramesh Patel" class="w-full px-4 py-2.5 rounded-xl border border-[#252525]/20 bg-[#F8FAFC] text-sm text-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#E4000F] focus:bg-white">
+                        <input type="text" name="customer_name" value="{{ old('customer_name', trim(($buyer['first_name'] ?? '') . ' ' . ($buyer['last_name'] ?? ''))) }}" required placeholder="e.g. Ramesh Patel" class="w-full px-4 py-2.5 rounded-xl border border-[#252525]/20 bg-[#F8FAFC] text-sm text-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#E4000F] focus:bg-white">
                     </div>
                     <div>
                         <label class="block text-xs uppercase font-heading font-bold tracking-wider text-[#1F2937] mb-1.5">Email Address *</label>
-                        <input type="email" name="email" value="{{ old('email') }}" required placeholder="e.g. ramesh@example.com" class="w-full px-4 py-2.5 rounded-xl border border-[#252525]/20 bg-[#F8FAFC] text-sm text-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#E4000F] focus:bg-white">
+                        <input type="email" name="email" value="{{ old('email', $buyer['email'] ?? '') }}" required placeholder="e.g. ramesh@example.com" class="w-full px-4 py-2.5 rounded-xl border border-[#252525]/20 bg-[#F8FAFC] text-sm text-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#E4000F] focus:bg-white">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
                         <label class="block text-xs uppercase font-heading font-bold tracking-wider text-[#1F2937] mb-1.5">Contact Phone *</label>
-                        <input type="tel" name="phone" value="{{ old('phone') }}" required placeholder="+91 98765 43210" class="w-full px-4 py-2.5 rounded-xl border border-[#252525]/20 bg-[#F8FAFC] text-sm text-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#E4000F] focus:bg-white">
+                        <input type="tel" name="phone" value="{{ old('phone', $buyer['phone'] ?? '') }}" required placeholder="+91 98765 43210" class="w-full px-4 py-2.5 rounded-xl border border-[#252525]/20 bg-[#F8FAFC] text-sm text-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#E4000F] focus:bg-white">
                     </div>
                     <div>
                         <label class="block text-xs uppercase font-heading font-bold tracking-wider text-[#1F2937] mb-1.5">Registered Product Model *</label>

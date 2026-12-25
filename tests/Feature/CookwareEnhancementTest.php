@@ -599,4 +599,192 @@ class CookwareEnhancementTest extends TestCase
         // Clean up duplicated item
         SiteConfigService::deleteProduct((int) $cloned['id']);
     }
+
+    public function test_buyer_account_portal_orders_warranties_and_lookup(): void
+    {
+        $ordersPath = storage_path('app/orders.json');
+        $warrantiesPath = storage_path('app/warranties.json');
+        $buyersPath = storage_path('app/buyers.json');
+
+        $origOrders = file_exists($ordersPath) ? file_get_contents($ordersPath) : null;
+        $origWarranties = file_exists($warrantiesPath) ? file_get_contents($warrantiesPath) : null;
+        $origBuyers = file_exists($buyersPath) ? file_get_contents($buyersPath) : null;
+
+        try {
+            // Seed a sample order belonging to the test buyer
+            $seedOrderNo = 'BRIGHT-BUY901';
+            $seedEmail = 'meera.buyer@example.com';
+            $seedPhone = '+91 98111 22334';
+            SiteConfigService::saveOrder([
+                'order_number' => $seedOrderNo,
+                'customer' => [
+                    'first_name' => 'Meera',
+                    'last_name' => 'Nair',
+                    'email' => $seedEmail,
+                    'phone' => $seedPhone,
+                    'address' => '18 Marine Drive',
+                    'city' => 'Mumbai',
+                    'state' => 'Maharashtra',
+                    'pincode' => '400020',
+                ],
+                'items' => [
+                    ['id' => 1, 'name' => 'Bright Tri-Ply Hexa Series Dosa Tawa (28cm)', 'size' => '28 cm', 'quantity' => 2, 'price' => 2450],
+                ],
+                'subtotal' => 4900,
+                'gst_total' => 525,
+                'shipping' => 0,
+                'total' => 4900,
+                'date' => date('d M Y, h:i A'),
+                'estimated_delivery' => date('d M Y', strtotime('+3 days')),
+                'payment_method' => 'PhonePe (UPI)',
+                'payment_status' => 'paid',
+                'status' => 'shipped',
+            ]);
+
+            // Seed a second pending order for self-serve cancel testing
+            $pendingOrderNo = 'BRIGHT-BUY902';
+            SiteConfigService::saveOrder([
+                'order_number' => $pendingOrderNo,
+                'customer' => [
+                    'first_name' => 'Meera',
+                    'last_name' => 'Nair',
+                    'email' => $seedEmail,
+                    'phone' => $seedPhone,
+                    'address' => '18 Marine Drive',
+                    'city' => 'Mumbai',
+                    'state' => 'Maharashtra',
+                    'pincode' => '400020',
+                ],
+                'items' => [
+                    ['id' => 9, 'name' => 'Bright Hexa-Grid Honeycomb Fry Pan (24cm)', 'size' => '24 cm', 'quantity' => 1, 'price' => 2100],
+                ],
+                'subtotal' => 2100,
+                'gst_total' => 225,
+                'shipping' => 0,
+                'total' => 2100,
+                'date' => date('d M Y, h:i A'),
+                'payment_method' => 'Cash on Delivery',
+                'payment_status' => 'cod_pending',
+                'status' => 'pending',
+            ]);
+
+            // 1. Guest landing renders Sign In, Create Account & Quick Lookup
+            $this->get('/my-account')
+                ->assertStatus(200)
+                ->assertSee('Orders, Tracking & Warranty Portal')
+                ->assertSee('Quick Order & Warranty Lookup');
+
+            // 2. Quick Passwordless Lookup verifies email + order ID and opens dashboard with correct Qty
+            $this->post('/my-account/lookup', [
+                'lookup_email' => $seedEmail,
+                'lookup_secret' => $seedOrderNo,
+            ])->assertRedirect('/my-account');
+
+            $this->get('/my-account')
+                ->assertStatus(200)
+                ->assertSee($seedOrderNo)
+                ->assertSee('SHIPPED')
+                ->assertSee('Qty: 2')
+                ->assertSee('Bright Tri-Ply Hexa Series Dosa Tawa (28cm)');
+
+            // 3. Verified buyer can print invoice for their own past order
+            $this->get('/order-invoice/' . $seedOrderNo)
+                ->assertStatus(200)
+                ->assertSee('TAX INVOICE')
+                ->assertSee($seedOrderNo);
+
+            // 4. 1-Click Buy Again reorders items into Cart and redirects to /cart
+            $this->post('/my-account/orders/' . $seedOrderNo . '/reorder')
+                ->assertRedirect('/cart');
+            $cartJson = $this->getJson('/api/cart')->assertStatus(200)->json('cart');
+            $this->assertGreaterThanOrEqual(2, $cartJson['item_count']);
+
+            // 5. Buyer can cancel pending order, but shipped order cannot be cancelled
+            $this->post('/my-account/orders/' . $pendingOrderNo . '/cancel')->assertRedirect('/my-account');
+            $this->assertEquals('cancelled', SiteConfigService::findOrder($pendingOrderNo)['status']);
+
+            $this->post('/my-account/orders/' . $seedOrderNo . '/cancel')->assertSessionHasErrors('order');
+            $this->assertEquals('shipped', SiteConfigService::findOrder($seedOrderNo)['status']);
+
+            // 6. 1-Click Warranty activation from order item generates printable certificate
+            $this->post('/my-account/orders/' . $seedOrderNo . '/warranty', [
+                'product_name' => 'Bright Tri-Ply Hexa Series Dosa Tawa (28cm)',
+            ])->assertRedirect('/my-account?tab=warranties');
+
+            $this->get('/my-account?tab=warranties')
+                ->assertStatus(200)
+                ->assertSee('Bright Tri-Ply Hexa Series Dosa Tawa (28cm)')
+                ->assertSee($seedOrderNo);
+
+            $certs = SiteConfigService::getWarrantiesForBuyer($seedEmail);
+            $this->assertNotEmpty($certs);
+            $serial = $certs[0]['serial_number'];
+
+            $this->get('/warranty-registration?serial=' . $serial)
+                ->assertStatus(200)
+                ->assertSee('Certificate of Authenticity')
+                ->assertSee($serial);
+
+            // 7. Logout clears buyer session cleanly, then Create Account + Login + Profile update works
+            $this->post('/my-account/logout')->assertRedirect('/my-account');
+            $this->get('/my-account')->assertDontSee($seedOrderNo);
+
+            $this->post('/my-account/register', [
+                'first_name' => 'Meera',
+                'last_name' => 'Nair',
+                'email' => $seedEmail,
+                'phone' => $seedPhone,
+                'password' => 'bright2026',
+                'password_confirmation' => 'bright2026',
+            ])->assertRedirect('/my-account');
+
+            $this->post('/my-account/profile', [
+                'first_name' => 'Meera',
+                'last_name' => 'Nair',
+                'phone' => $seedPhone,
+                'address' => '22 Worli Sea Face',
+                'city' => 'Mumbai',
+                'state' => 'Maharashtra',
+                'pincode' => '400018',
+            ])->assertRedirect('/my-account?tab=profile');
+
+            // Checkout prefills signed-in buyer's saved address and auto-links newly placed guest/COD orders
+            $this->postJson('/api/cart/add', ['product_id' => 9, 'quantity' => 1])->assertStatus(200);
+            $this->get('/checkout')
+                ->assertStatus(200)
+                ->assertSee('22 Worli Sea Face')
+                ->assertSee($seedEmail);
+
+            // Wrong password rejects login cleanly and preserves email
+            $this->post('/my-account/logout');
+            $this->post('/my-account/login', [
+                'email' => $seedEmail,
+                'password' => 'wrongpass',
+            ])->assertSessionHasErrors('login');
+
+            // Valid password logs back in
+            $this->post('/my-account/login', [
+                'email' => $seedEmail,
+                'password' => 'bright2026',
+            ])->assertRedirect('/my-account');
+            $this->get('/my-account')->assertStatus(200)->assertSee($seedOrderNo);
+        } finally {
+            if ($origOrders !== null) {
+                file_put_contents($ordersPath, $origOrders);
+            } elseif (file_exists($ordersPath)) {
+                @unlink($ordersPath);
+            }
+            if ($origWarranties !== null) {
+                file_put_contents($warrantiesPath, $origWarranties);
+            } elseif (file_exists($warrantiesPath)) {
+                @unlink($warrantiesPath);
+            }
+            if ($origBuyers !== null) {
+                file_put_contents($buyersPath, $origBuyers);
+            } elseif (file_exists($buyersPath)) {
+                @unlink($buyersPath);
+            }
+            SiteConfigService::clearMemoryCache();
+        }
+    }
 }

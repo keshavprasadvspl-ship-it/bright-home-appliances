@@ -252,8 +252,12 @@ html[data-theme="light"] #mobile-menu-overlay .theme-switcher-btn[data-theme-opt
 
 [data-theme="night"] main .bg-slate-50,
 [data-theme="night"] main .bg-slate-100,
+[data-theme="night"] main .bg-slate-200,
 [data-theme="night"] main .bg-\[\#F8FAFC\],
+[data-theme="night"] main .bg-\[\#F9FAFB\],
+[data-theme="night"] main .bg-\[\#FEF9E7\],
 [data-theme="night"] main .bg-\[\#FEF9E7\]\/70,
+[data-theme="night"] main .bg-\[\#FEF9C3\],
 [data-theme="night"] main .bg-\[\#F7F5F0\],
 [data-theme="night"] main .bg-\[\#F0F0EE\],
 [data-theme="night"] main .bg-\[\#EFECE0\],
@@ -265,6 +269,21 @@ html[data-theme="light"] #mobile-menu-overlay .theme-switcher-btn[data-theme-opt
 [data-theme="night"] #cart-drawer .bg-red-50 {
     background-color: #3B404A !important;
     color: #FFFFFF !important;
+}
+
+[data-theme="night"] main .text-\[\#713F12\],
+[data-theme="night"] main .text-\[\#854D0E\],
+[data-theme="night"] main .text-\[\#374151\],
+[data-theme="night"] main .text-\[\#4B5563\] {
+    color: #FDE68A !important;
+}
+
+[data-theme="night"] main input:not([type="checkbox"]):not([type="radio"]),
+[data-theme="night"] main select,
+[data-theme="night"] main textarea {
+    background-color: #2A2D34 !important;
+    color: #FFFFFF !important;
+    border-color: rgba(255, 255, 255, 0.22) !important;
 }
 
 [data-theme="night"] main .bg-white\/80,

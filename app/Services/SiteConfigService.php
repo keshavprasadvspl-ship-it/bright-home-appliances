@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Hash;
 
 class SiteConfigService
 {
@@ -2779,6 +2780,148 @@ class SiteConfigService
         }
         self::clearMemoryCache('store:payment_gateways.json');
         return File::put($path, json_encode($gateways, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) !== false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Buyer Accounts, Order History & Warranty Lookup
+    // -------------------------------------------------------------------------
+
+    public static function normalizePhoneDigits(?string $phone): string
+    {
+        $digits = preg_replace('/\D+/', '', (string) $phone);
+        if (strlen($digits) > 10) {
+            return substr($digits, -10);
+        }
+        return $digits;
+    }
+
+    public static function getBuyers(): array
+    {
+        return self::readJsonStore('buyers.json', []);
+    }
+
+    public static function findBuyerByEmail(string $email): ?array
+    {
+        $needle = strtolower(trim($email));
+        if ($needle === '') {
+            return null;
+        }
+        foreach (self::getBuyers() as $buyer) {
+            if (strtolower(trim((string) ($buyer['email'] ?? ''))) === $needle) {
+                return $buyer;
+            }
+        }
+        return null;
+    }
+
+    public static function saveBuyerAccount(array $data): array
+    {
+        $buyers = self::getBuyers();
+        $email = strtolower(trim((string) ($data['email'] ?? '')));
+        $now = date('Y-m-d H:i:s');
+        $existingIdx = null;
+
+        foreach ($buyers as $idx => $b) {
+            if (strtolower(trim((string) ($b['email'] ?? ''))) === $email) {
+                $existingIdx = $idx;
+                break;
+            }
+        }
+
+        $record = $existingIdx !== null ? $buyers[$existingIdx] : [
+            'id' => uniqid('BUY-'),
+            'email' => $email,
+            'created_at' => $now,
+        ];
+
+        foreach (['first_name', 'last_name', 'phone', 'address', 'city', 'state', 'pincode'] as $field) {
+            if (array_key_exists($field, $data)) {
+                $record[$field] = trim((string) $data[$field]);
+            } else {
+                $record[$field] = $record[$field] ?? '';
+            }
+        }
+
+        if (!empty($data['password'])) {
+            $record['password_hash'] = Hash::make((string) $data['password']);
+        }
+        $record['updated_at'] = $now;
+
+        if ($existingIdx !== null) {
+            $buyers[$existingIdx] = $record;
+        } else {
+            array_unshift($buyers, $record);
+        }
+
+        self::writeJsonStore('buyers.json', $buyers);
+        return $record;
+    }
+
+    public static function verifyBuyerPassword(string $email, string $password): ?array
+    {
+        $buyer = self::findBuyerByEmail($email);
+        if (!$buyer || empty($buyer['password_hash'])) {
+            return null;
+        }
+        return Hash::check($password, $buyer['password_hash']) ? $buyer : null;
+    }
+
+    public static function doesOrderBelongToBuyer(array $order, ?string $email = null, ?string $phone = null): bool
+    {
+        $cEmail = strtolower(trim((string) ($order['customer']['email'] ?? '')));
+        $cPhone = self::normalizePhoneDigits($order['customer']['phone'] ?? '');
+
+        $qEmail = strtolower(trim((string) $email));
+        $qPhone = self::normalizePhoneDigits($phone);
+
+        if ($qEmail !== '' && $cEmail !== '' && $cEmail === $qEmail) {
+            return true;
+        }
+        if ($qPhone !== '' && strlen($qPhone) >= 7 && $cPhone !== '' && $cPhone === $qPhone) {
+            return true;
+        }
+        return false;
+    }
+
+    public static function getOrdersForBuyer(?string $email = null, ?string $phone = null): array
+    {
+        return array_values(array_filter(self::getOrders(), fn ($o) => self::doesOrderBelongToBuyer($o, $email, $phone)));
+    }
+
+    public static function doesWarrantyBelongToBuyer(array $warranty, ?string $email = null, ?string $phone = null): bool
+    {
+        $wEmail = strtolower(trim((string) ($warranty['email'] ?? '')));
+        $wPhone = self::normalizePhoneDigits($warranty['phone'] ?? '');
+
+        $qEmail = strtolower(trim((string) $email));
+        $qPhone = self::normalizePhoneDigits($phone);
+
+        if ($qEmail !== '' && $wEmail !== '' && $wEmail === $qEmail) {
+            return true;
+        }
+        if ($qPhone !== '' && strlen($qPhone) >= 7 && $wPhone !== '' && $wPhone === $qPhone) {
+            return true;
+        }
+        return false;
+    }
+
+    public static function getWarrantiesForBuyer(?string $email = null, ?string $phone = null): array
+    {
+        return array_values(array_filter(self::getWarranties(), fn ($w) => self::doesWarrantyBelongToBuyer($w, $email, $phone)));
+    }
+
+    public static function findWarrantyBySerial(string $serial): ?array
+    {
+        $needle = strtoupper(trim($serial));
+        if ($needle === '') {
+            return null;
+        }
+        foreach (self::getWarranties() as $w) {
+            if (strtoupper(trim((string) ($w['serial_number'] ?? ''))) === $needle) {
+                return $w;
+            }
+        }
+        return null;
     }
 
     /**

@@ -185,23 +185,14 @@ class CartController extends Controller
     }
 
     /**
-     * Add to cart
+     * Reusable server-side helper to add a resolved product + variant into session cart.
      */
-    public function add(Request $request)
+    public static function addProductToCart(Request $request, array $product, string $variantId = '', string $selectedSize = '', int $quantity = 1): array
     {
-        $productId = (int) $request->input('product_id');
-        $variantId = trim((string) $request->input('variant_id', ''));
-        $selectedSize = trim((string) $request->input('size', ''));
-        $quantity = max(1, (int) $request->input('quantity', 1));
+        $instance = new self();
+        $quantity = max(1, $quantity);
+        $productId = (int) ($product['id'] ?? 0);
 
-        $products = CookwareController::getProducts();
-        $product = collect($products)->firstWhere('id', $productId);
-
-        if (!$product) {
-            return response()->json(['success' => false, 'message' => 'Cookware not found'], 404);
-        }
-
-        // Resolve selected variant (or default first variant)
         $variants = $product['variants'] ?? [];
         $matchedVariant = null;
         if (!empty($variants)) {
@@ -229,21 +220,21 @@ class CartController extends Controller
         $resolvedWeight = $matchedVariant['weight'] ?? ($product['weight'] ?? '');
 
         $cartKey = $productId . ':' . $resolvedVariantId;
-        $cart = $this->getCart($request);
+        $cart = $instance->getCart($request);
 
         if (isset($cart['items'][$cartKey])) {
             $cart['items'][$cartKey]['quantity'] += $quantity;
         } else {
             $cart['items'][$cartKey] = [
                 'cart_key' => $cartKey,
-                'id' => $product['id'],
+                'id' => $productId,
                 'variant_id' => $resolvedVariantId,
                 'size' => $resolvedSize,
                 'sku' => $resolvedSku,
                 'series' => $product['series'] ?? '',
-                'slug' => $product['slug'],
-                'name' => $product['name'],
-                'category' => $product['category_name'],
+                'slug' => $product['slug'] ?? '',
+                'name' => $product['name'] ?? 'Bright Cookware',
+                'category' => $product['category_name'] ?? ($product['category'] ?? 'Cookware'),
                 'price' => $resolvedPrice,
                 'original_price' => $resolvedOrigPrice,
                 'image' => $resolvedImage,
@@ -253,13 +244,35 @@ class CartController extends Controller
             ];
         }
 
-        $this->calculateCart($cart);
+        $instance->calculateCart($cart);
         $request->session()->put('cart', $cart);
+
+        return ['cart' => $cart, 'size' => $resolvedSize];
+    }
+
+    /**
+     * Add to cart
+     */
+    public function add(Request $request)
+    {
+        $productId = (int) $request->input('product_id');
+        $variantId = trim((string) $request->input('variant_id', ''));
+        $selectedSize = trim((string) $request->input('size', ''));
+        $quantity = max(1, (int) $request->input('quantity', 1));
+
+        $products = CookwareController::getProducts();
+        $product = collect($products)->firstWhere('id', $productId);
+
+        if (!$product) {
+            return response()->json(['success' => false, 'message' => 'Cookware not found'], 404);
+        }
+
+        $added = self::addProductToCart($request, $product, $variantId, $selectedSize, $quantity);
 
         return response()->json([
             'success' => true,
-            'message' => "{$product['name']} ({$resolvedSize}) added to your bag",
-            'cart' => $cart
+            'message' => "{$product['name']} ({$added['size']}) added to your bag",
+            'cart' => $added['cart'],
         ]);
     }
 

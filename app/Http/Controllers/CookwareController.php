@@ -340,6 +340,22 @@ class CookwareController extends Controller
         $registered = false;
         $certificate = null;
         $products = self::getProducts();
+        $buyer = BuyerController::resolveActiveBuyer($request);
+
+        // Allow Buyer Portal / recent registrant to view/print an existing warranty certificate by serial
+        $serialQuery = trim((string) $request->query('serial', ''));
+        if ($serialQuery !== '' && $request->isMethod('get')) {
+            $foundCert = SiteConfigService::findWarrantyBySerial($serialQuery);
+            $lastSerial = $request->session()->get('last_warranty_serial');
+            if ($foundCert && (
+                ($lastSerial && strtoupper($lastSerial) === strtoupper($serialQuery))
+                || \Illuminate\Support\Facades\Auth::check()
+                || ($buyer && SiteConfigService::doesWarrantyBelongToBuyer($foundCert, $buyer['email'] ?? null, $buyer['phone'] ?? null))
+            )) {
+                $registered = true;
+                $certificate = $foundCert;
+            }
+        }
 
         if ($request->isMethod('post')) {
             $data = $request->validate([
@@ -370,9 +386,10 @@ class CookwareController extends Controller
                 'foundry_signature' => 'Quality Assurance Officer, Bright Home Appliances',
             ];
             SiteConfigService::saveWarranty($certificate);
+            $request->session()->put('last_warranty_serial', $certificate['serial_number']);
         }
 
-        return view('warranty', compact('registered', 'certificate', 'products'));
+        return view('warranty', compact('registered', 'certificate', 'products', 'buyer'));
     }
 
     /**
@@ -386,8 +403,9 @@ class CookwareController extends Controller
         }
 
         $gateways = SiteConfigService::getEnabledPaymentGateways();
+        $buyer = BuyerController::resolveActiveBuyer($request);
 
-        return view('checkout', compact('cart', 'gateways'));
+        return view('checkout', compact('cart', 'gateways', 'buyer'));
     }
 
     /**
@@ -464,6 +482,12 @@ class CookwareController extends Controller
         SiteConfigService::saveOrder($order);
         $request->session()->forget('cart');
         $request->session()->put('last_order', $order);
+        if (!$request->session()->has('buyer_email')) {
+            $request->session()->put('buyer_verified_contact', [
+                'email' => strtolower(trim((string) ($data['email'] ?? ''))),
+                'phone' => trim((string) ($data['phone'] ?? '')),
+            ]);
+        }
 
         return redirect()->route('order.confirmation', ['status' => 'success']);
     }
@@ -507,6 +531,12 @@ class CookwareController extends Controller
             $request->session()->forget('cart');
             $request->session()->forget('pending_payment_order');
             $request->session()->put('last_order', $order);
+            if (!$request->session()->has('buyer_email')) {
+                $request->session()->put('buyer_verified_contact', [
+                    'email' => strtolower(trim((string) ($order['customer']['email'] ?? ''))),
+                    'phone' => trim((string) ($order['customer']['phone'] ?? '')),
+                ]);
+            }
 
             return redirect()->route('order.confirmation', ['status' => 'success']);
         }
@@ -551,6 +581,14 @@ class CookwareController extends Controller
             $order = $sessionOrder;
         } elseif ($orderNumber && \Illuminate\Support\Facades\Auth::check()) {
             $order = SiteConfigService::findOrder($orderNumber);
+        } elseif ($orderNumber) {
+            $buyer = BuyerController::resolveActiveBuyer($request);
+            if ($buyer) {
+                $candidate = SiteConfigService::findOrder($orderNumber);
+                if ($candidate && SiteConfigService::doesOrderBelongToBuyer($candidate, $buyer['email'] ?? null, $buyer['phone'] ?? null)) {
+                    $order = $candidate;
+                }
+            }
         }
 
         if (!$order) {
