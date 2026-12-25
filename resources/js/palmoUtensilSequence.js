@@ -982,8 +982,8 @@ export class PalmoUtensilSequence {
         panBotMesh.position.y = -0.02;
         fullGroup.add(panBotMesh);
 
-        // Authentic V-Split Wishbone Riveted Stainless Handle
-        this.addVForkStainlessHandle(root, 11.72, 3.32, 10.95, 3.16);
+        // Authentic V-Split Wishbone Riveted Stainless Handle (hugged cleanly to upper rim)
+        this.addVForkStainlessHandle(root, 11.68, 3.52, 11.05, 3.28);
 
         // Cutaway Group (Distinct 3-Layer Tri-Ply Slice)
         const cutawayGroup = new THREE.Group();
@@ -1018,80 +1018,85 @@ export class PalmoUtensilSequence {
 
     /**
      * Forged Mirror-Stainless V-Split Wishbone Handle with Twin Dome Rivets & Teardrop Hanging Eye
-     * Faithfully replicates the Bright Tri-Ply Hexa Series original handle design.
+     * Zero world-scale drift: bracket, V-fork struts, throat collar, grip bar, and keyhole form one solid unit.
      */
     addVForkStainlessHandle(parent, rimRadius, rimY, innerRivetRadius, innerRivetY) {
         const handleGroup = new THREE.Group();
         const mat = this.mats.mirrorStainlessRim;
 
-        // 1. Curved mounting flange hugging pan outer wall + Twin Outer & Inner Dome Rivets
-        const bracketGeo = new THREE.BoxGeometry(0.42, 0.68, 3.75);
+        // 1. Curved mounting flange overlapping pan wall + Twin Outer & Inner Dome Rivets
+        const bracketGeo = new THREE.BoxGeometry(0.56, 0.72, 3.85);
         const bracketMesh = new THREE.Mesh(bracketGeo, mat);
-        bracketMesh.position.set(rimRadius + 0.08, rimY - 0.12, 0);
+        bracketMesh.position.set(rimRadius - 0.05, rimY - 0.08, 0);
         handleGroup.add(bracketMesh);
 
         const domeGeo = new THREE.SphereGeometry(0.32, 16, 12);
         [-1.38, 1.38].forEach((zPos) => {
-            // Outer bracket dome rivet
             const outerRivet = new THREE.Mesh(domeGeo, mat);
             outerRivet.scale.set(0.75, 0.85, 1.0);
-            outerRivet.position.set(rimRadius + 0.28, rimY - 0.12, zPos);
+            outerRivet.position.set(rimRadius + 0.24, rimY - 0.08, zPos);
             handleGroup.add(outerRivet);
 
-            // Prominent inner cooking-surface dome rivet (visible right inside chevron collar)
             const innerRivet = new THREE.Mesh(domeGeo, mat);
             innerRivet.scale.set(1.05, 0.62, 1.05);
             innerRivet.position.set(innerRivetRadius, innerRivetY, zPos);
             handleGroup.add(innerRivet);
         });
 
-        // 2. Open V-Split Wishbone Fork Struts (leaving signature triangular air gap)
+        // 2. Open V-Split Wishbone Fork Struts (embedded cleanly inside bracket & grip bar, no scale.y bug)
         [-1, 1].forEach((side) => {
             const strutCurve = new THREE.CubicBezierCurve3(
-                new THREE.Vector3(rimRadius + 0.16, rimY - 0.05, side * 1.34),
-                new THREE.Vector3(rimRadius + 1.05, rimY + 0.12, side * 1.18),
-                new THREE.Vector3(rimRadius + 2.15, rimY + 0.42, side * 0.62),
-                new THREE.Vector3(rimRadius + 3.15, rimY + 0.62, side * 0.36)
+                new THREE.Vector3(rimRadius + 0.05, rimY - 0.06, side * 1.35),
+                new THREE.Vector3(rimRadius + 1.00, rimY + 0.14, side * 1.15),
+                new THREE.Vector3(rimRadius + 2.15, rimY + 0.42, side * 0.56),
+                new THREE.Vector3(rimRadius + 3.40, rimY + 0.60, side * 0.28)
             );
-            const strutGeo = new THREE.TubeGeometry(strutCurve, 18, 0.20, 12, false);
+            const strutGeo = new THREE.TubeGeometry(strutCurve, 20, 0.21, 14, false);
             const strutMesh = new THREE.Mesh(strutGeo, mat);
-            strutMesh.scale.y = 0.72;
             strutMesh.castShadow = true;
             handleGroup.add(strutMesh);
         });
 
+        // Forged neck collar seamlessly joining the two V-fork struts into the handle bar
+        const collarGeo = new THREE.CylinderGeometry(0.36, 0.46, 0.85, 16);
+        collarGeo.rotateZ(Math.PI / 2 - 0.115);
+        const collarMesh = new THREE.Mesh(collarGeo, mat);
+        collarMesh.scale.set(1, 0.65, 1.15);
+        collarMesh.position.set(rimRadius + 3.08, rimY + 0.56, 0);
+        handleGroup.add(collarMesh);
+
         // 3. Sculpted Tapered Grip Bar + Triangular Teardrop Hanging Eye Loop
         const barShape = new THREE.Shape();
-        barShape.moveTo(0, -0.52);
+        barShape.moveTo(0, -0.50);
         barShape.lineTo(1.2, -0.42);
-        barShape.lineTo(9.8, -0.56);
-        barShape.quadraticCurveTo(11.6, -0.68, 12.9, -0.30);
-        barShape.quadraticCurveTo(13.5, 0, 12.9, 0.30);
-        barShape.quadraticCurveTo(11.6, 0.68, 9.8, 0.56);
+        barShape.lineTo(9.4, -0.56);
+        barShape.quadraticCurveTo(11.2, -0.68, 12.5, -0.30);
+        barShape.quadraticCurveTo(13.1, 0, 12.5, 0.30);
+        barShape.quadraticCurveTo(11.2, 0.68, 9.4, 0.56);
         barShape.lineTo(1.2, 0.42);
-        barShape.lineTo(0, 0.52);
+        barShape.lineTo(0, 0.50);
         barShape.closePath();
 
-        // Keyhole / Triangular teardrop hanging cutout matching real handle tip
+        // Triangular teardrop hanging cutout matching real handle tip
         const eyeHole = new THREE.Path();
-        eyeHole.moveTo(10.55, -0.34);
-        eyeHole.quadraticCurveTo(12.2, -0.14, 12.6, 0);
-        eyeHole.quadraticCurveTo(12.2, 0.14, 10.55, 0.34);
-        eyeHole.quadraticCurveTo(10.35, 0, 10.55, -0.34);
+        eyeHole.moveTo(10.15, -0.34);
+        eyeHole.quadraticCurveTo(11.8, -0.14, 12.2, 0);
+        eyeHole.quadraticCurveTo(11.8, 0.14, 10.15, 0.34);
+        eyeHole.quadraticCurveTo(9.95, 0, 10.15, -0.34);
         barShape.holes.push(eyeHole);
 
         const barGeo = new THREE.ExtrudeGeometry(barShape, {
-            depth: 0.22,
+            depth: 0.24,
             bevelEnabled: true,
-            bevelThickness: 0.18,
-            bevelSize: 0.14,
+            bevelThickness: 0.16,
+            bevelSize: 0.13,
             bevelSegments: 4,
             curveSegments: 20
         });
         barGeo.rotateX(Math.PI / 2);
 
         const barMesh = new THREE.Mesh(barGeo, mat);
-        barMesh.position.set(rimRadius + 2.85, rimY + 0.68, 0);
+        barMesh.position.set(rimRadius + 2.85, rimY + 0.66, 0);
         barMesh.rotation.z = 0.115;
         barMesh.castShadow = true;
         handleGroup.add(barMesh);
@@ -1459,18 +1464,18 @@ export class PalmoUtensilSequence {
             if (p < pBenefits) {
                 const subP = p / Math.max(0.01, pBenefits);
 
-                const startX = isMobile ? 0 : 5.6;
+                const startX = isMobile ? 0 : 4.1;
                 const startY = isMobile ? -0.4 : -0.15;
                 const curX = startX * (1 - subP);
                 const curY = startY * (1 - subP);
 
                 activeModel.position.set(curX, curY, 0);
-                activeModel.rotation.x = 0.34 + this.userRotX + mouseTiltX + Math.sin(time) * 0.02;
-                activeModel.rotation.y = 0.50 + this.userRotY + mouseTiltY + Math.cos(time * 0.8) * 0.04;
-                activeModel.rotation.z = -0.08 * (1 - subP);
+                activeModel.rotation.x = 0.56 + this.userRotX + mouseTiltX + Math.sin(time) * 0.02;
+                activeModel.rotation.y = 0.78 + this.userRotY + mouseTiltY + Math.cos(time * 0.8) * 0.04;
+                activeModel.rotation.z = -0.06 * (1 - subP);
 
-                // Proportional scale so hero content stays clean
-                const heroScale = (isMobile ? 0.58 : 0.68) * scaleMult;
+                // Proportional scale so hero cooking surface & full V-fork handle fit comfortably in viewport
+                const heroScale = (isMobile ? 0.52 : 0.60) * scaleMult;
                 activeModel.scale.setScalar(heroScale);
 
                 if (this.contactShadowMesh) {

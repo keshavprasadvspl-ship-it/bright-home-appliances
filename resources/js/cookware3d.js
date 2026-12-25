@@ -467,27 +467,31 @@ export class Cookware3DStudio {
         expTop.position.y = 3;
         explodedGroup.add(expBase, expCore, expTop);
 
-        // V-Split Wishbone Mirror Stainless Handle with Twin Dome Rivets & Teardrop Eye
+        // V-Split Wishbone Mirror Stainless Handle with Twin Dome Rivets & Teardrop Eye (Zero scale.y drift)
         const handleGroup = new THREE.Group();
-        const bracket = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.68, 3.75), mats.steelOuter);
-        bracket.position.set(12.24, 0.84, 0);
+        const bracket = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.72, 3.85), mats.steelOuter);
+        bracket.position.set(12.11, 0.88, 0);
         handleGroup.add(bracket);
 
         [-1, 1].forEach((side) => {
             const rivet = new THREE.Mesh(new THREE.SphereGeometry(0.30, 14, 12), mats.steelOuter);
-            rivet.position.set(11.45, 0.82, side * 1.38);
+            rivet.position.set(11.42, 0.82, side * 1.38);
             handleGroup.add(rivet);
 
             const forkCurve = new THREE.CubicBezierCurve3(
-                new THREE.Vector3(12.3, 0.90, side * 1.34),
-                new THREE.Vector3(13.2, 1.05, side * 1.15),
-                new THREE.Vector3(14.3, 1.35, side * 0.62),
-                new THREE.Vector3(15.3, 1.56, side * 0.36)
+                new THREE.Vector3(12.21, 0.90, side * 1.35),
+                new THREE.Vector3(13.16, 1.10, side * 1.15),
+                new THREE.Vector3(14.31, 1.38, side * 0.56),
+                new THREE.Vector3(15.56, 1.56, side * 0.28)
             );
-            const forkMesh = new THREE.Mesh(new THREE.TubeGeometry(forkCurve, 16, 0.20, 12, false), mats.steelOuter);
-            forkMesh.scale.y = 0.72;
+            const forkMesh = new THREE.Mesh(new THREE.TubeGeometry(forkCurve, 18, 0.21, 12, false), mats.steelOuter);
             handleGroup.add(forkMesh);
         });
+
+        const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.46, 0.85, 16), mats.steelOuter);
+        collar.rotation.z = Math.PI / 2 - 0.115;
+        collar.position.set(15.24, 1.52, 0);
+        handleGroup.add(collar);
 
         const barShape = new THREE.Shape();
         barShape.moveTo(0, -0.52);

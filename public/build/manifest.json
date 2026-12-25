@@ -13,7 +13,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-D0-ErcXn.js",
+    "file": "assets/app-BhQnQzAf.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -23,7 +23,7 @@
     ]
   },
   "resources/js/cookware3d.js": {
-    "file": "assets/cookware3d-ADHEM8yk.js",
+    "file": "assets/cookware3d-B2ryOrin.js",
     "name": "cookware3d",
     "src": "resources/js/cookware3d.js",
     "isDynamicEntry": true,
@@ -32,7 +32,7 @@
     ]
   },
   "resources/js/palmoUtensilSequence.js": {
-    "file": "assets/palmoUtensilSequence-QRuhboeZ.js",
+    "file": "assets/palmoUtensilSequence-DDr6Emvm.js",
     "name": "palmoUtensilSequence",
     "src": "resources/js/palmoUtensilSequence.js",
     "isDynamicEntry": true,
