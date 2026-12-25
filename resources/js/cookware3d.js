@@ -393,9 +393,8 @@ export class Cookware3DStudio {
     }
 
     /**
-     * 2. CAST IRON DOSA & ROTI TAWA 3D MODEL
-     * Heavy flat disc with shallow beveled lip, rosewood handle, brass bracket & rivets,
-     * and cutaway revealing dense grey iron core and micro-porous organic seasoning!
+     * 2. BRIGHT TRI-PLY HEXA SERIES DOSA TAWA (28cm • 3.5mm)
+     * Shallow low-rimmed SS430 / 19500 Al / SS304 honeycomb tawa with mirror V-fork handle & rivets
      */
     createTawaModel() {
         const tawaGroup = new THREE.Group();
@@ -404,69 +403,125 @@ export class Cookware3DStudio {
 
         const tawaPoints = [
             new THREE.Vector2(0, 0),
-            new THREE.Vector2(11.5, 0),
-            new THREE.Vector2(13.5, 0.45),
-            new THREE.Vector2(14.0, 1.2),
-            new THREE.Vector2(14.2, 1.5)
+            new THREE.Vector2(10.85, 0),
+            new THREE.Vector2(11.65, 0.28),
+            new THREE.Vector2(12.12, 1.05),
+            new THREE.Vector2(12.26, 1.24)
         ];
 
-        // Cutaway Group (90° opening revealing iron core & seasoning)
+        // Crisp charcoal honeycomb cooking floor material
+        const hexaSurfaceMat = new THREE.MeshStandardMaterial({
+            color: 0x26292e,
+            metalness: 0.78,
+            roughness: 0.28,
+            side: THREE.DoubleSide
+        });
+
+        // Cutaway Group (90° opening revealing SS430 + 19500 Al core + SS304 Hexa top)
         const cutawayGroup = new THREE.Group();
         cutawayGroup.name = 'cutawayGroup';
 
-        // Base grey iron body
-        const tawaBaseGeo = new THREE.LatheGeometry(tawaPoints, 64, Math.PI * 0.25, Math.PI * 1.5);
-        const tawaBaseMesh = new THREE.Mesh(tawaBaseGeo, mats.castIron);
-        tawaBaseMesh.castShadow = true;
-        cutawayGroup.add(tawaBaseMesh);
+        const cutOuterGeo = new THREE.LatheGeometry(tawaPoints, 64, Math.PI * 0.25, Math.PI * 1.5);
+        const cutOuterMesh = new THREE.Mesh(cutOuterGeo, mats.steelOuter);
+        cutOuterMesh.castShadow = true;
+        cutawayGroup.add(cutOuterMesh);
 
-        // Seasoning Patina layer (glossy black top coat)
-        const seasoningPoints = tawaPoints.map(p => new THREE.Vector2(p.x, p.y + 0.1));
-        const seasoningGeo = new THREE.LatheGeometry(seasoningPoints, 64, Math.PI * 0.25, Math.PI * 1.5);
-        const seasoningMat = new THREE.MeshStandardMaterial({
-            color: 0x11100f,
-            metalness: 0.55,
-            roughness: 0.42,
-            side: THREE.DoubleSide
-        });
-        const seasoningMesh = new THREE.Mesh(seasoningGeo, seasoningMat);
-        cutawayGroup.add(seasoningMesh);
+        const corePoints = tawaPoints.map(p => new THREE.Vector2(p.x * 0.975, p.y + 0.16));
+        const cutCoreGeo = new THREE.LatheGeometry(corePoints, 64, Math.PI * 0.25, Math.PI * 1.5);
+        cutawayGroup.add(new THREE.Mesh(cutCoreGeo, mats.thermalCore));
+
+        const topFloorCutGeo = new THREE.CircleGeometry(11.2, 64, Math.PI * 0.25, Math.PI * 1.5);
+        topFloorCutGeo.rotateX(-Math.PI / 2);
+        const topFloorCutMesh = new THREE.Mesh(topFloorCutGeo, hexaSurfaceMat);
+        topFloorCutMesh.position.y = 0.44;
+        cutawayGroup.add(topFloorCutMesh);
 
         // Full closed tawa
         const fullGroup = new THREE.Group();
         fullGroup.name = 'fullGroup';
         const fullGeo = new THREE.LatheGeometry(tawaPoints, 72, 0, Math.PI * 2);
-        const fullMesh = new THREE.Mesh(fullGeo, mats.castIron);
+        const fullMesh = new THREE.Mesh(fullGeo, mats.steelOuter);
+        fullMesh.castShadow = true;
         fullGroup.add(fullMesh);
 
-        // Exploded layers tawa
+        const rimLipGeo = new THREE.TorusGeometry(12.24, 0.16, 16, 72);
+        rimLipGeo.rotateX(Math.PI / 2);
+        const rimLip = new THREE.Mesh(rimLipGeo, mats.steelOuter);
+        rimLip.position.y = 1.22;
+        fullGroup.add(rimLip);
+
+        const topFloorGeo = new THREE.CircleGeometry(11.3, 64);
+        topFloorGeo.rotateX(-Math.PI / 2);
+        const topFloorMesh = new THREE.Mesh(topFloorGeo, hexaSurfaceMat);
+        topFloorMesh.position.y = 0.34;
+        fullGroup.add(topFloorMesh);
+
+        // Exploded 3-layer Tri-Ply view
         const explodedGroup = new THREE.Group();
         explodedGroup.name = 'explodedGroup';
         const expBase = new THREE.Mesh(fullGeo, mats.steelOuter);
         expBase.position.y = -3;
-        const expIron = new THREE.Mesh(fullGeo, mats.castIron);
-        expIron.position.y = 0;
-        const expPatina = new THREE.Mesh(fullGeo, seasoningMat);
-        expPatina.position.y = 3;
-        explodedGroup.add(expBase, expIron, expPatina);
+        const expCore = new THREE.Mesh(fullGeo, mats.thermalCore);
+        expCore.position.y = 0;
+        const expTop = new THREE.Mesh(topFloorGeo.clone(), hexaSurfaceMat);
+        expTop.position.y = 3;
+        explodedGroup.add(expBase, expCore, expTop);
 
-        // Long Ergonomic Rosewood & Brass Handle
+        // V-Split Wishbone Mirror Stainless Handle with Twin Dome Rivets & Teardrop Eye
         const handleGroup = new THREE.Group();
-        const brassBracket = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.8, 3.5), mats.brassHandle);
-        brassBracket.position.set(15.2, 1.2, 0);
-        handleGroup.add(brassBracket);
+        const bracket = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.68, 3.75), mats.steelOuter);
+        bracket.position.set(12.24, 0.84, 0);
+        handleGroup.add(bracket);
 
-        const woodStem = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 1.1, 14, 24), mats.rosewood);
-        woodStem.rotation.z = Math.PI / 2;
-        woodStem.position.set(22.8, 1.4, 0);
-        woodStem.castShadow = true;
-        handleGroup.add(woodStem);
+        [-1, 1].forEach((side) => {
+            const rivet = new THREE.Mesh(new THREE.SphereGeometry(0.30, 14, 12), mats.steelOuter);
+            rivet.position.set(11.45, 0.82, side * 1.38);
+            handleGroup.add(rivet);
 
-        // Brass End Cap
-        const endCap = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 1.2, 24), mats.brassHandle);
-        endCap.rotation.z = Math.PI / 2;
-        endCap.position.set(30.2, 1.4, 0);
-        handleGroup.add(endCap);
+            const forkCurve = new THREE.CubicBezierCurve3(
+                new THREE.Vector3(12.3, 0.90, side * 1.34),
+                new THREE.Vector3(13.2, 1.05, side * 1.15),
+                new THREE.Vector3(14.3, 1.35, side * 0.62),
+                new THREE.Vector3(15.3, 1.56, side * 0.36)
+            );
+            const forkMesh = new THREE.Mesh(new THREE.TubeGeometry(forkCurve, 16, 0.20, 12, false), mats.steelOuter);
+            forkMesh.scale.y = 0.72;
+            handleGroup.add(forkMesh);
+        });
+
+        const barShape = new THREE.Shape();
+        barShape.moveTo(0, -0.52);
+        barShape.lineTo(1.2, -0.42);
+        barShape.lineTo(9.8, -0.56);
+        barShape.quadraticCurveTo(11.6, -0.68, 12.9, -0.30);
+        barShape.quadraticCurveTo(13.5, 0, 12.9, 0.30);
+        barShape.quadraticCurveTo(11.6, 0.68, 9.8, 0.56);
+        barShape.lineTo(1.2, 0.42);
+        barShape.lineTo(0, 0.52);
+        barShape.closePath();
+
+        const eyeHole = new THREE.Path();
+        eyeHole.moveTo(10.55, -0.34);
+        eyeHole.quadraticCurveTo(12.2, -0.14, 12.6, 0);
+        eyeHole.quadraticCurveTo(12.2, 0.14, 10.55, 0.34);
+        eyeHole.quadraticCurveTo(10.35, 0, 10.55, -0.34);
+        barShape.holes.push(eyeHole);
+
+        const barGeo = new THREE.ExtrudeGeometry(barShape, {
+            depth: 0.22,
+            bevelEnabled: true,
+            bevelThickness: 0.18,
+            bevelSize: 0.14,
+            bevelSegments: 4,
+            curveSegments: 20
+        });
+        barGeo.rotateX(Math.PI / 2);
+
+        const barMesh = new THREE.Mesh(barGeo, mats.steelOuter);
+        barMesh.position.set(15.0, 1.62, 0);
+        barMesh.rotation.z = 0.115;
+        barMesh.castShadow = true;
+        handleGroup.add(barMesh);
 
         tawaGroup.add(cutawayGroup, fullGroup, explodedGroup, handleGroup);
 

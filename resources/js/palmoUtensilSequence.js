@@ -62,11 +62,11 @@ export class PalmoUtensilSequence {
                 l3: 'Food Grade SS304 – Protective Etched Hexagonal Matrix'
             },
             tawa: {
-                title: 'Bright Concave Dosa & Roti Tawa (280mm)',
-                desc: '4mm heavy induction base engineered for golden crispy dosas, fluffy phulkas, and parathas with zero center warping and stay-cool ergonomic handle.',
-                l1: 'Precision Lathe Induction Base',
-                l2: '4.0mm Heavy Thermal Alloy Mass',
-                l3: 'Multi-Layer Scratch Resistant Surface'
+                title: 'Bright Tri-Ply Hexa Series Dosa Tawa (28cm)',
+                desc: 'Original 28 cm (3.5 mm) Tri-Ply Hexa Series Dosa Tawa with laser-etched SS304 honeycomb matrix, chevron rim collar, 19500 aluminium core, and riveted V-fork stainless handle.',
+                l1: 'Magnetic SS 430 Base (IS: 14756 • 28cm / 3.5mm)',
+                l2: '19500 Aluminium Core for Heat Conduction',
+                l3: 'Food Grade SS304 – Protective Etched Hexagonal Matrix'
             },
             cooker: {
                 title: 'Bright Tri-Ply Outer Lid Pressure Cooker (3L)',
@@ -352,6 +352,166 @@ export class PalmoUtensilSequence {
         sCtx.fillStyle = sGrad;
         sCtx.fillRect(0, 0, 256, 256);
         this.textures.contactShadow = new THREE.CanvasTexture(shadowCanvas);
+
+        // 5. High-Definition Planar Hexa Tawa Floor & Bump (Crisp Dark Valleys + Reflective Steel Ribs)
+        const tHexCanvas = document.createElement('canvas');
+        tHexCanvas.width = 512;
+        tHexCanvas.height = 512;
+        const thCtx = tHexCanvas.getContext('2d');
+        thCtx.fillStyle = '#25282c';
+        thCtx.fillRect(0, 0, 512, 512);
+
+        const tBumpCanvas = document.createElement('canvas');
+        tBumpCanvas.width = 512;
+        tBumpCanvas.height = 512;
+        const tbCtx = tBumpCanvas.getContext('2d');
+        tbCtx.fillStyle = '#181818';
+        tbCtx.fillRect(0, 0, 512, 512);
+
+        const tR = 16;
+        const tW = tR * Math.sqrt(3);
+        const tH = tR * 1.5;
+        for (let row = -1; row < 512 / tH + 2; row++) {
+            for (let col = -1; col < 512 / tW + 2; col++) {
+                const pxC = col * tW + (row % 2 === 0 ? 0 : tW / 2);
+                const pyC = row * tH;
+
+                [
+                    { ctx: thCtx, style: '#e3e6ea', width: 2.8 },
+                    { ctx: tbCtx, style: '#ffffff', width: 3.4 }
+                ].forEach(({ ctx, style, width }) => {
+                    ctx.strokeStyle = style;
+                    ctx.lineWidth = width;
+                    ctx.beginPath();
+                    for (let a = 0; a < 6; a++) {
+                        const ang = (Math.PI / 3) * a + Math.PI / 6;
+                        const px = pxC + tR * Math.cos(ang);
+                        const py = pyC + tR * Math.sin(ang);
+                        if (a === 0) ctx.moveTo(px, py);
+                        else ctx.lineTo(px, py);
+                    }
+                    ctx.closePath();
+                    ctx.stroke();
+                });
+            }
+        }
+        this.textures.tawaHexaFloor = new THREE.CanvasTexture(tHexCanvas);
+        this.textures.tawaHexaFloor.wrapS = THREE.RepeatWrapping;
+        this.textures.tawaHexaFloor.wrapT = THREE.RepeatWrapping;
+        this.textures.tawaHexaFloor.repeat.set(5.5, 5.5);
+
+        this.textures.tawaHexaFloorBump = new THREE.CanvasTexture(tBumpCanvas);
+        this.textures.tawaHexaFloorBump.wrapS = THREE.RepeatWrapping;
+        this.textures.tawaHexaFloorBump.wrapT = THREE.RepeatWrapping;
+        this.textures.tawaHexaFloorBump.repeat.set(5.5, 5.5);
+
+        // 6. Diagonal-Hatched Chevron Inner Rim Collar Texture (Matches Original Hexa Tawa Rim)
+        const chevCanvas = document.createElement('canvas');
+        chevCanvas.width = 512;
+        chevCanvas.height = 96;
+        const chCtx = chevCanvas.getContext('2d');
+        chCtx.fillStyle = '#2c2f34';
+        chCtx.fillRect(0, 0, 512, 96);
+        chCtx.fillStyle = '#d9dde2';
+        chCtx.fillRect(0, 0, 512, 10);
+        chCtx.fillRect(0, 86, 512, 10);
+        chCtx.strokeStyle = '#e5e9ee';
+        chCtx.lineWidth = 4.5;
+        for (let x = -96; x < 608; x += 14) {
+            chCtx.beginPath();
+            chCtx.moveTo(x, 10);
+            chCtx.lineTo(x + 28, 48);
+            chCtx.lineTo(x, 86);
+            chCtx.stroke();
+        }
+        this.textures.hexaChevronCollar = new THREE.CanvasTexture(chevCanvas);
+        this.textures.hexaChevronCollar.wrapS = THREE.RepeatWrapping;
+        this.textures.hexaChevronCollar.wrapT = THREE.ClampToEdgeWrapping;
+        this.textures.hexaChevronCollar.repeat.set(14, 1);
+
+        // 7. Brushed SS 430 Induction Bottom with Centered Laser Stamp (Bright IS:14756 28cm 3.5mm)
+        const botCanvas = document.createElement('canvas');
+        botCanvas.width = 512;
+        botCanvas.height = 512;
+        const btCtx = botCanvas.getContext('2d');
+        const bcx = 256;
+        const bcy = 256;
+
+        // Radial stainless steel anisotropic sheen + concentric lathe brushing
+        const metalSweep = btCtx.createLinearGradient(0, 0, 512, 512);
+        metalSweep.addColorStop(0, '#cfd4da');
+        metalSweep.addColorStop(0.28, '#eef1f5');
+        metalSweep.addColorStop(0.5, '#c8cdd4');
+        metalSweep.addColorStop(0.74, '#f1f4f8');
+        metalSweep.addColorStop(1, '#cfd4da');
+        btCtx.fillStyle = metalSweep;
+        btCtx.fillRect(0, 0, 512, 512);
+
+        for (let r = 4; r < 252; r += 2) {
+            btCtx.strokeStyle = r % 4 === 0 ? 'rgba(255,255,255,0.20)' : 'rgba(65,72,80,0.12)';
+            btCtx.lineWidth = 1;
+            btCtx.beginPath();
+            btCtx.arc(bcx, bcy, r, 0, Math.PI * 2);
+            btCtx.stroke();
+        }
+
+        // Helper for curved laser-etched arc lettering
+        const drawArcText = (txt, radius, startAng, totalSpan, reverse = false) => {
+            btCtx.save();
+            btCtx.font = 'bold 13px Arial, sans-serif';
+            btCtx.fillStyle = '#474c54';
+            btCtx.textAlign = 'center';
+            btCtx.textBaseline = 'middle';
+            const step = totalSpan / Math.max(1, txt.length - 1);
+            for (let i = 0; i < txt.length; i++) {
+                const ang = reverse ? (startAng - i * step) : (startAng + i * step);
+                btCtx.save();
+                btCtx.translate(bcx + radius * Math.cos(ang), bcy + radius * Math.sin(ang));
+                btCtx.rotate(reverse ? ang - Math.PI / 2 : ang + Math.PI / 2);
+                btCtx.fillText(txt[i], 0, 0);
+                btCtx.restore();
+            }
+            btCtx.restore();
+        };
+
+        drawArcText('SS 304  /  Aluminium 19500  /  SS 430', 102, -Math.PI * 0.86, Math.PI * 0.72, false);
+        drawArcText('ELECTRIC, GAS, HALOGEN, INDUCTION', 102, Math.PI * 0.86, Math.PI * 0.72, true);
+
+        // Center Bright® Wordmark + IS: 14756 + Dimensions
+        btCtx.fillStyle = '#3f444c';
+        btCtx.textAlign = 'center';
+        btCtx.font = 'italic bold 31px Georgia, serif';
+        btCtx.fillText('Bright®', bcx, bcy - 44);
+
+        btCtx.font = 'bold 10px Arial, sans-serif';
+        btCtx.fillText('IS: 14756', bcx + 14, bcy - 22);
+        btCtx.strokeStyle = '#3f444c';
+        btCtx.lineWidth = 1.8;
+        btCtx.strokeRect(bcx - 10, bcy - 14, 34, 18);
+        btCtx.font = 'bold 13px Arial, sans-serif';
+        btCtx.fillText('ISI', bcx + 7, bcy);
+
+        // 4 Stove Icons Row (Electric, Gas, Halogen, Induction)
+        [-42, -14, 14, 42].forEach((ox, idx) => {
+            btCtx.strokeStyle = '#474c54';
+            btCtx.lineWidth = 1.5;
+            btCtx.strokeRect(bcx + ox - 10, bcy + 12, 20, 18);
+            btCtx.beginPath();
+            if (idx === 0) btCtx.arc(bcx + ox, bcy + 21, 5, 0, Math.PI * 2);
+            else if (idx === 1) { btCtx.moveTo(bcx + ox, bcy + 15); btCtx.lineTo(bcx + ox - 4, bcy + 26); btCtx.lineTo(bcx + ox + 4, bcy + 26); btCtx.closePath(); }
+            else if (idx === 2) { btCtx.moveTo(bcx + ox - 5, bcy + 21); btCtx.lineTo(bcx + ox + 5, bcy + 21); }
+            else { btCtx.arc(bcx + ox, bcy + 21, 4, 0, Math.PI * 2); btCtx.moveTo(bcx + ox - 7, bcy + 21); btCtx.lineTo(bcx + ox + 7, bcy + 21); }
+            btCtx.stroke();
+        });
+
+        btCtx.font = 'bold 8.5px Arial, sans-serif';
+        btCtx.fillText('HIGH QUALITY STAINLESS STEEL', bcx, bcy + 44);
+        btCtx.font = 'bold 13px Arial, sans-serif';
+        btCtx.fillText('28 cm    3.5 mm', bcx, bcy + 61);
+        btCtx.font = 'bold 9.5px Arial, sans-serif';
+        btCtx.fillText('06/26 A', bcx, bcy + 75);
+
+        this.textures.tawaBottomStamp = new THREE.CanvasTexture(botCanvas);
     }
 
     buildMaterials() {
@@ -439,6 +599,49 @@ export class PalmoUtensilSequence {
                 map: this.textures.hexaDarkGrid,
                 bumpMap: this.textures.hexaBump,
                 bumpScale: 0.05,
+                side: THREE.DoubleSide
+            }),
+
+            // High-Definition Planar Honeycomb Floor for Hexa Tawa
+            tawaHexaMat: new THREE.MeshStandardMaterial({
+                color: 0xfefcf6,
+                metalness: 0.84,
+                roughness: 0.22,
+                envMapIntensity: 2.0,
+                map: this.textures.tawaHexaFloor,
+                bumpMap: this.textures.tawaHexaFloorBump,
+                bumpScale: 0.055,
+                side: THREE.DoubleSide
+            }),
+
+            // Diagonal Chevron Inner Rim Collar (Matches Original Tawa Photo)
+            hexaChevronCollarMat: new THREE.MeshStandardMaterial({
+                color: 0xffffff,
+                metalness: 0.88,
+                roughness: 0.20,
+                envMapIntensity: 2.1,
+                map: this.textures.hexaChevronCollar,
+                side: THREE.DoubleSide
+            }),
+
+            // Radial Brushed Magnetic SS430 Bottom with Centered Laser Stamp
+            tawaBottomPlateMat: new THREE.MeshStandardMaterial({
+                color: 0xffffff,
+                metalness: 0.86,
+                roughness: 0.22,
+                envMapIntensity: 1.95,
+                map: this.textures.tawaBottomStamp,
+                bumpMap: this.textures.brushedRadial,
+                bumpScale: 0.02,
+                side: THREE.DoubleSide
+            }),
+
+            // High-Luster Mirror Cast Stainless (Rolled Rim, Twin Rivets, V-Fork Wishbone Handle)
+            mirrorStainlessRim: new THREE.MeshStandardMaterial({
+                color: 0xf1f4f8,
+                metalness: 0.96,
+                roughness: 0.11,
+                envMapIntensity: 2.35,
                 side: THREE.DoubleSide
             })
         };
@@ -557,63 +760,104 @@ export class PalmoUtensilSequence {
     }
 
     /**
-     * 2. 3D BRIGHT CONCAVE INDUCTION DOSA TAWA
+     * 2. ORIGINAL BRIGHT TRI-PLY HEXA SERIES DOSA TAWA (28cm • 3.5mm)
+     * 1:1 3D replica built from original product photos:
+     * - Crisp honeycomb floor + diagonal chevron-hatched inner rim collar + mirror rolled lip
+     * - Twin inside dome rivets + forged mirror-stainless V-split wishbone handle + teardrop eye
+     * - Radial brushed SS430 bottom plate with Bright® / IS: 14756 / SS 304 • Al 19500 • SS 430 laser stamp
+     * - Section 3 Tri-Ply Cutaway revealing Bottom SS430 + 19500 Aluminium Core + SS304 Hexagonal Surface
      */
     createTawa3D() {
         const root = new THREE.Group();
         root.name = 'tawa_root';
 
-        const points = [];
-        points.push(new THREE.Vector2(0, 0));
-        points.push(new THREE.Vector2(9.4, 0));
-        points.push(new THREE.Vector2(11.2, 0.45));
-        points.push(new THREE.Vector2(12.0, 1.4));
-        points.push(new THREE.Vector2(12.2, 1.6));
+        // Authentic shallow 28cm Hexa Dosa Tawa profile (12.2 radius, ~1.25 vertical rim wall)
+        const outerPoints = [
+            new THREE.Vector2(0, 0),
+            new THREE.Vector2(10.85, 0),
+            new THREE.Vector2(11.65, 0.28),
+            new THREE.Vector2(12.12, 1.05),
+            new THREE.Vector2(12.26, 1.24)
+        ];
 
-        // Full Mesh
+        // FULL MODE GROUP
         const fullGroup = new THREE.Group();
         fullGroup.name = 'fullGroup';
-        const fullGeo = new THREE.LatheGeometry(points, 72, 0, Math.PI * 2);
-        const fullMesh = new THREE.Mesh(fullGeo, this.mats.curedFinish);
-        fullMesh.castShadow = true;
-        fullMesh.receiveShadow = true;
-        fullGroup.add(fullMesh);
 
-        // Lathe induction ring base
-        const ringGeo = new THREE.RingGeometry(5.0, 9.0, 64);
-        ringGeo.rotateX(Math.PI / 2);
-        const ringMesh = new THREE.Mesh(ringGeo, this.mats.machinedIronRing);
-        ringMesh.position.y = -0.02;
-        fullGroup.add(ringMesh);
+        // Mirror stainless chamfered heel & outer wall
+        const fullShellGeo = new THREE.LatheGeometry(outerPoints, 84, 0, Math.PI * 2);
+        const fullShellMesh = new THREE.Mesh(fullShellGeo, this.mats.mirrorStainlessRim);
+        fullShellMesh.castShadow = true;
+        fullShellMesh.receiveShadow = true;
+        fullGroup.add(fullShellMesh);
 
-        // Handle with flame guard bracket
-        const handleGroup = new THREE.Group();
-        const bracketGeo = new THREE.BoxGeometry(2.4, 0.9, 3.2);
-        const bracketMesh = new THREE.Mesh(bracketGeo, this.mats.castHandle);
-        bracketMesh.position.set(12.4, 1.1, 0);
-        handleGroup.add(bracketMesh);
+        // Brushed Magnetic SS430 Induction Bottom Disc with Centered Laser Stamp
+        const bottomDiscGeo = new THREE.CircleGeometry(10.86, 72);
+        bottomDiscGeo.rotateX(Math.PI / 2);
+        bottomDiscGeo.rotateY(Math.PI / 2);
+        const bottomDiscMesh = new THREE.Mesh(bottomDiscGeo, this.mats.tawaBottomPlateMat);
+        bottomDiscMesh.position.y = -0.02;
+        fullGroup.add(bottomDiscMesh);
 
-        const stemGeo = new THREE.CylinderGeometry(0.85, 0.95, 14.0, 32);
-        stemGeo.rotateZ(Math.PI / 2);
-        const stemMesh = new THREE.Mesh(stemGeo, this.mats.bakeliteHandle);
-        stemMesh.position.set(20.4, 1.6, 0);
-        handleGroup.add(stemMesh);
+        // Rolled Mirror Stainless Steel Rim Lip
+        const lipGeo = new THREE.TorusGeometry(12.24, 0.16, 18, 84);
+        lipGeo.rotateX(Math.PI / 2);
+        const lipMesh = new THREE.Mesh(lipGeo, this.mats.mirrorStainlessRim);
+        lipMesh.position.y = 1.22;
+        fullGroup.add(lipMesh);
 
-        // Cutaway Mesh
+        // Diagonal Chevron-Hatched Inner Collar Band (matching rim edge in top photos)
+        const collarGeo = new THREE.CylinderGeometry(12.08, 11.24, 0.86, 84, 1, true);
+        const collarMesh = new THREE.Mesh(collarGeo, this.mats.hexaChevronCollarMat);
+        collarMesh.position.y = 0.78;
+        fullGroup.add(collarMesh);
+
+        // Crisp Planar Honeycomb Cooking Surface (Zero radial distortion)
+        const floorGeo = new THREE.CircleGeometry(11.28, 72);
+        floorGeo.rotateX(-Math.PI / 2);
+        const floorMesh = new THREE.Mesh(floorGeo, this.mats.tawaHexaMat);
+        floorMesh.position.y = 0.35;
+        floorMesh.receiveShadow = true;
+        fullGroup.add(floorMesh);
+
+        // Signature V-Split Wishbone Stainless Handle with Twin Rivets & Teardrop Eye
+        this.addVForkStainlessHandle(root, 12.16, 0.96, 11.42, 0.82);
+
+        // CUTAWAY MODE GROUP (270° cutaway showcasing Tri-Ply SS304 + 19500 Al Core + SS430)
         const cutawayGroup = new THREE.Group();
         cutawayGroup.name = 'cutawayGroup';
-        const outerGeo = new THREE.LatheGeometry(points, 72, Math.PI * 0.25, Math.PI * 1.5);
-        const outerMesh = new THREE.Mesh(outerGeo, this.mats.curedFinish);
-        cutawayGroup.add(outerMesh);
+        const startA = Math.PI * 0.25;
+        const sweepA = Math.PI * 1.5;
 
-        const midPoints = points.map(p => new THREE.Vector2(p.x * 0.98, p.y + 0.08));
-        const midGeo = new THREE.LatheGeometry(midPoints, 72, Math.PI * 0.25, Math.PI * 1.5);
-        const midMesh = new THREE.Mesh(midGeo, this.mats.thermalCoreOrange);
-        cutawayGroup.add(midMesh);
+        const cutOuterGeo = new THREE.LatheGeometry(outerPoints, 72, startA, sweepA);
+        cutawayGroup.add(new THREE.Mesh(cutOuterGeo, this.mats.steelBrushedOuter));
+
+        const cutBotGeo = new THREE.CircleGeometry(10.85, 64, Math.PI * 0.25, Math.PI * 1.5);
+        cutBotGeo.rotateX(Math.PI / 2);
+        cutBotGeo.rotateY(Math.PI / 2);
+        const cutBotMesh = new THREE.Mesh(cutBotGeo, this.mats.tawaBottomPlateMat);
+        cutBotMesh.position.y = -0.02;
+        cutawayGroup.add(cutBotMesh);
+
+        const corePoints = outerPoints.map(p => new THREE.Vector2(p.x * 0.975, p.y + 0.16));
+        const cutCoreGeo = new THREE.LatheGeometry(corePoints, 72, startA, sweepA);
+        cutawayGroup.add(new THREE.Mesh(cutCoreGeo, this.mats.thermalCoreOrange));
+
+        const cutCollarGeo = new THREE.CylinderGeometry(11.9, 11.1, 0.82, 72, 1, true, startA, sweepA);
+        const cutCollarMesh = new THREE.Mesh(cutCollarGeo, this.mats.hexaChevronCollarMat);
+        cutCollarMesh.position.y = 0.86;
+        cutawayGroup.add(cutCollarMesh);
+
+        const cutFloorGeo = new THREE.CircleGeometry(11.12, 64, Math.PI * 0.25, Math.PI * 1.5);
+        cutFloorGeo.rotateX(-Math.PI / 2);
+        const cutFloorMesh = new THREE.Mesh(cutFloorGeo, this.mats.tawaHexaMat);
+        cutFloorMesh.position.y = 0.44;
+        cutawayGroup.add(cutFloorMesh);
+
+        this.addRealisticCutawayCaps(cutawayGroup, outerPoints, startA, startA + sweepA);
 
         root.add(fullGroup);
         root.add(cutawayGroup);
-        root.add(handleGroup);
 
         fullGroup.visible = true;
         cutawayGroup.visible = false;
@@ -730,16 +974,16 @@ export class PalmoUtensilSequence {
         const innerMesh = new THREE.Mesh(innerGeo, this.mats.hexaMatrix);
         fullGroup.add(innerMesh);
 
-        // Sleek hollow stainless cast handle
-        const handleCurve = new THREE.CubicBezierCurve3(
-            new THREE.Vector3(11.8, 3.6, 0),
-            new THREE.Vector3(16.0, 5.2, 0),
-            new THREE.Vector3(22.0, 6.0, 0),
-            new THREE.Vector3(26.0, 6.2, 0)
-        );
-        const handleGeo = new THREE.TubeGeometry(handleCurve, 24, 0.65, 12, false);
-        const handleMesh = new THREE.Mesh(handleGeo, this.mats.castHandle);
-        fullGroup.add(handleMesh);
+        // Bottom brushed SS430 induction stamp on Fry Pan too
+        const panBotGeo = new THREE.CircleGeometry(8.78, 64);
+        panBotGeo.rotateX(Math.PI / 2);
+        panBotGeo.rotateY(Math.PI / 2);
+        const panBotMesh = new THREE.Mesh(panBotGeo, this.mats.tawaBottomPlateMat);
+        panBotMesh.position.y = -0.02;
+        fullGroup.add(panBotMesh);
+
+        // Authentic V-Split Wishbone Riveted Stainless Handle
+        this.addVForkStainlessHandle(root, 11.72, 3.32, 10.95, 3.16);
 
         // Cutaway Group (Distinct 3-Layer Tri-Ply Slice)
         const cutawayGroup = new THREE.Group();
@@ -770,6 +1014,89 @@ export class PalmoUtensilSequence {
         fullGroup.visible = true;
         cutawayGroup.visible = false;
         return root;
+    }
+
+    /**
+     * Forged Mirror-Stainless V-Split Wishbone Handle with Twin Dome Rivets & Teardrop Hanging Eye
+     * Faithfully replicates the Bright Tri-Ply Hexa Series original handle design.
+     */
+    addVForkStainlessHandle(parent, rimRadius, rimY, innerRivetRadius, innerRivetY) {
+        const handleGroup = new THREE.Group();
+        const mat = this.mats.mirrorStainlessRim;
+
+        // 1. Curved mounting flange hugging pan outer wall + Twin Outer & Inner Dome Rivets
+        const bracketGeo = new THREE.BoxGeometry(0.42, 0.68, 3.75);
+        const bracketMesh = new THREE.Mesh(bracketGeo, mat);
+        bracketMesh.position.set(rimRadius + 0.08, rimY - 0.12, 0);
+        handleGroup.add(bracketMesh);
+
+        const domeGeo = new THREE.SphereGeometry(0.32, 16, 12);
+        [-1.38, 1.38].forEach((zPos) => {
+            // Outer bracket dome rivet
+            const outerRivet = new THREE.Mesh(domeGeo, mat);
+            outerRivet.scale.set(0.75, 0.85, 1.0);
+            outerRivet.position.set(rimRadius + 0.28, rimY - 0.12, zPos);
+            handleGroup.add(outerRivet);
+
+            // Prominent inner cooking-surface dome rivet (visible right inside chevron collar)
+            const innerRivet = new THREE.Mesh(domeGeo, mat);
+            innerRivet.scale.set(1.05, 0.62, 1.05);
+            innerRivet.position.set(innerRivetRadius, innerRivetY, zPos);
+            handleGroup.add(innerRivet);
+        });
+
+        // 2. Open V-Split Wishbone Fork Struts (leaving signature triangular air gap)
+        [-1, 1].forEach((side) => {
+            const strutCurve = new THREE.CubicBezierCurve3(
+                new THREE.Vector3(rimRadius + 0.16, rimY - 0.05, side * 1.34),
+                new THREE.Vector3(rimRadius + 1.05, rimY + 0.12, side * 1.18),
+                new THREE.Vector3(rimRadius + 2.15, rimY + 0.42, side * 0.62),
+                new THREE.Vector3(rimRadius + 3.15, rimY + 0.62, side * 0.36)
+            );
+            const strutGeo = new THREE.TubeGeometry(strutCurve, 18, 0.20, 12, false);
+            const strutMesh = new THREE.Mesh(strutGeo, mat);
+            strutMesh.scale.y = 0.72;
+            strutMesh.castShadow = true;
+            handleGroup.add(strutMesh);
+        });
+
+        // 3. Sculpted Tapered Grip Bar + Triangular Teardrop Hanging Eye Loop
+        const barShape = new THREE.Shape();
+        barShape.moveTo(0, -0.52);
+        barShape.lineTo(1.2, -0.42);
+        barShape.lineTo(9.8, -0.56);
+        barShape.quadraticCurveTo(11.6, -0.68, 12.9, -0.30);
+        barShape.quadraticCurveTo(13.5, 0, 12.9, 0.30);
+        barShape.quadraticCurveTo(11.6, 0.68, 9.8, 0.56);
+        barShape.lineTo(1.2, 0.42);
+        barShape.lineTo(0, 0.52);
+        barShape.closePath();
+
+        // Keyhole / Triangular teardrop hanging cutout matching real handle tip
+        const eyeHole = new THREE.Path();
+        eyeHole.moveTo(10.55, -0.34);
+        eyeHole.quadraticCurveTo(12.2, -0.14, 12.6, 0);
+        eyeHole.quadraticCurveTo(12.2, 0.14, 10.55, 0.34);
+        eyeHole.quadraticCurveTo(10.35, 0, 10.55, -0.34);
+        barShape.holes.push(eyeHole);
+
+        const barGeo = new THREE.ExtrudeGeometry(barShape, {
+            depth: 0.22,
+            bevelEnabled: true,
+            bevelThickness: 0.18,
+            bevelSize: 0.14,
+            bevelSegments: 4,
+            curveSegments: 20
+        });
+        barGeo.rotateX(Math.PI / 2);
+
+        const barMesh = new THREE.Mesh(barGeo, mat);
+        barMesh.position.set(rimRadius + 2.85, rimY + 0.68, 0);
+        barMesh.rotation.z = 0.115;
+        barMesh.castShadow = true;
+        handleGroup.add(barMesh);
+
+        parent.add(handleGroup);
     }
 
     /**
@@ -1046,27 +1373,26 @@ export class PalmoUtensilSequence {
 
     initProductTabs() {
         const tabs = document.querySelectorAll('[data-sequence-product]');
-        tabs.forEach(tab => {
-            const tabKey = tab.getAttribute('data-sequence-product');
-            if (tabKey === this.currentProduct) {
-                tab.classList.remove('bg-white/40', 'text-[#1A1715]');
-                tab.classList.add('bg-[#ED1C24]', 'text-white', 'font-bold');
-            } else {
-                tab.classList.remove('bg-[#ED1C24]', 'text-white', 'font-bold');
-                tab.classList.add('bg-white/40', 'text-[#1A1715]');
-            }
+        const syncAllTabs = (activeKey) => {
+            tabs.forEach(t => {
+                if (t.getAttribute('data-sequence-product') === activeKey) {
+                    t.classList.remove('bg-white/40', 'bg-white/85', 'text-[#1A1715]', 'text-[#1F2937]');
+                    t.classList.add('bg-[#ED1C24]', 'text-white', 'font-bold');
+                } else {
+                    t.classList.remove('bg-[#ED1C24]', 'text-white', 'font-bold');
+                    t.classList.add('bg-white/40', 'text-[#1A1715]');
+                }
+            });
+        };
 
+        syncAllTabs(this.currentProduct);
+
+        tabs.forEach(tab => {
             tab.addEventListener('click', (e) => {
                 e.preventDefault();
                 const prodKey = tab.getAttribute('data-sequence-product');
                 this.switch3DProduct(prodKey);
-
-                tabs.forEach(t => {
-                    t.classList.remove('bg-[#ED1C24]', 'text-white', 'font-bold');
-                    t.classList.add('bg-white/40', 'text-[#1A1715]');
-                });
-                tab.classList.remove('bg-white/40', 'text-[#1A1715]');
-                tab.classList.add('bg-[#ED1C24]', 'text-white', 'font-bold');
+                syncAllTabs(prodKey);
             });
         });
     }

@@ -197,7 +197,15 @@
                         </div>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-3">
+                    <div class="flex flex-wrap items-center justify-end gap-2">
+                        <!-- Live 3D Model Selector (Hero Instant Switch) -->
+                        <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-white/95 backdrop-blur-md border border-black/15 shadow-sm text-[11px]">
+                            <button type="button" data-sequence-product="frypan" class="px-2.5 py-1 rounded-full cursor-pointer transition-all {{ $activeModelKey === 'frypan' ? 'bg-[#ED1C24] text-white font-bold' : 'bg-white/40 text-[#1A1715] hover:bg-black/5 font-semibold' }}">✨ Fry Pan</button>
+                            <button type="button" data-sequence-product="tawa" class="px-2.5 py-1 rounded-full cursor-pointer transition-all {{ $activeModelKey === 'tawa' ? 'bg-[#ED1C24] text-white font-bold' : 'bg-white/40 text-[#1A1715] hover:bg-black/5 font-semibold' }}">🍳 Hexa Tawa 28cm</button>
+                            <button type="button" data-sequence-product="kadhai" class="px-2.5 py-1 rounded-full cursor-pointer transition-all {{ $activeModelKey === 'kadhai' ? 'bg-[#ED1C24] text-white font-bold' : 'bg-white/40 text-[#1A1715] hover:bg-black/5 font-semibold' }}">🍲 Kadai</button>
+                            <button type="button" data-sequence-product="cooker" class="px-2.5 py-1 rounded-full cursor-pointer transition-all {{ $activeModelKey === 'cooker' ? 'bg-[#ED1C24] text-white font-bold' : 'bg-white/40 text-[#1A1715] hover:bg-black/5 font-semibold' }}">💨 Cooker</button>
+                        </div>
+
                         <!-- 360° 3D Roll Controls -->
                         <div id="hero-3d-controls" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-black/15 shadow-sm text-xs font-semibold text-[#1F2937]">
                             <span class="px-1 text-[#B45309] font-bold">⟳ Interactive 3D</span>
@@ -299,7 +307,7 @@
                                     🍲 Tri-Ply Kadai
                                 </button>
                                 <button type="button" data-sequence-product="tawa" class="whitespace-nowrap px-2.5 py-1 rounded-xl font-heading text-[10px] sm:text-[11px] uppercase tracking-wider transition-all cursor-pointer {{ $activeModelKey === 'tawa' ? 'bg-[#ED1C24] text-white font-bold shadow-sm' : 'bg-white/40 text-[#1A1715] hover:bg-white font-semibold' }}">
-                                    🍳 Dosa Tawa
+                                    🍳 Hexa Tawa 28cm
                                 </button>
                                 <button type="button" data-sequence-product="cooker" class="whitespace-nowrap px-2.5 py-1 rounded-xl font-heading text-[10px] sm:text-[11px] uppercase tracking-wider transition-all cursor-pointer {{ $activeModelKey === 'cooker' ? 'bg-[#ED1C24] text-white font-bold shadow-sm' : 'bg-white/40 text-[#1A1715] hover:bg-white font-semibold' }}">
                                     💨 Pressure Cooker
