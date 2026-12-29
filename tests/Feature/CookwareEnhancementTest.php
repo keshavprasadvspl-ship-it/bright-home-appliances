@@ -787,4 +787,94 @@ class CookwareEnhancementTest extends TestCase
             SiteConfigService::clearMemoryCache();
         }
     }
+
+    public function test_admin_product_images_management_and_excel_import_export(): void
+    {
+        $productsPath = SiteConfigService::getProductsPath();
+        $origProductsRaw = file_exists($productsPath) ? file_get_contents($productsPath) : null;
+        $tmpXlsx = storage_path('app/test_import_' . uniqid() . '.xlsx');
+
+        try {
+            $user = new \App\Models\User([
+                'name' => 'Test Admin',
+                'email' => 'admin@brighthome.in',
+            ]);
+            $this->actingAs($user);
+
+            // 1. Products manage page shows Images action & Excel toolbar
+            $this->get('/admin/products')
+                ->assertStatus(200)
+                ->assertSee('Upload / Export Excel')
+                ->assertSee('Manage Product Images');
+
+            // 2. Quick image update, reorder, and removal via POST /admin/products/{id}/images
+            $this->post('/admin/products/1/images', [
+                'existing_images' => ['/images/cast_iron_tawa.jpg', '/images/bright_kadai.jpg'],
+                'primary_image' => '/images/cast_iron_tawa.jpg',
+                'extra_urls' => "/images/tri_ply_cooker.jpg",
+            ])->assertRedirect('/admin/products');
+
+            $updatedProd = SiteConfigService::findProduct(1);
+            $this->assertEquals('/images/cast_iron_tawa.jpg', $updatedProd['image']);
+            $this->assertEquals([
+                '/images/cast_iron_tawa.jpg',
+                '/images/bright_kadai.jpg',
+                '/images/tri_ply_cooker.jpg',
+            ], $updatedProd['images']);
+
+            // Remove one gallery image cleanly
+            $this->post('/admin/products/1/images', [
+                'existing_images' => ['/images/cast_iron_tawa.jpg'],
+            ])->assertRedirect('/admin/products');
+
+            $trimmedProd = SiteConfigService::findProduct(1);
+            $this->assertEquals(['/images/cast_iron_tawa.jpg'], $trimmedProd['images']);
+
+            // 3. Download sample Excel (.xlsx) template & catalog export
+            $tplRes = $this->get('/admin/products/excel-template')->assertStatus(200);
+            $this->assertStringContainsString('bright-products-template.xlsx', (string) $tplRes->headers->get('content-disposition'));
+
+            $expRes = $this->get('/admin/products/excel-export')->assertStatus(200);
+            $this->assertStringContainsString('.xlsx', (string) $expRes->headers->get('content-disposition'));
+
+            // 4. Build a valid .xlsx with 1 new product + 1 updated existing product & upload it
+            $headers = ['id', 'sku', 'name', 'category', 'series', 'product_type', 'price', 'original_price', 'gst_rate', 'induction_compatible', 'image', 'gallery_images', 'description'];
+            $importRows = [
+                ['', 'BHA-XL-901', 'Bright Excel Imported Pan 26cm', 'non-stick', 'Classic Series', 'Fry Pan', 1599, 1999, 5, 'yes', '/images/bright_banner_nonstick.jpg', '/images/bright_banner_nonstick.jpg | /images/cast_iron_tawa.jpg', 'Imported straight from Excel'],
+                [1, '', $updatedProd['name'], $updatedProd['category'], $updatedProd['series'] ?? 'Tri-Ply', $updatedProd['product_type'] ?? 'Kadai', 2799, 3499, 12, 'yes', '/images/bright_kadai.jpg', '/images/bright_kadai.jpg', 'Updated via Excel'],
+            ];
+            \App\Services\SpreadsheetService::writeXlsx($tmpXlsx, $headers, $importRows, 'Products');
+
+            $uploadedFile = new \Illuminate\Http\UploadedFile(
+                $tmpXlsx,
+                'products-batch.xlsx',
+                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                null,
+                true
+            );
+
+            $this->post('/admin/products/excel-import', [
+                'excel_file' => $uploadedFile,
+                'import_mode' => 'upsert',
+            ])->assertRedirect('/admin/products')
+              ->assertSessionHas('success');
+
+            $importedNew = SiteConfigService::findProductBySkuOrSlug('BHA-XL-901');
+            $this->assertNotNull($importedNew);
+            $this->assertEquals('Bright Excel Imported Pan 26cm', $importedNew['name']);
+            $this->assertEquals(1599.0, (float) $importedNew['price']);
+            $this->assertCount(2, $importedNew['images']);
+
+            $afterUpsertOne = SiteConfigService::findProduct(1);
+            $this->assertEquals(2799.0, (float) $afterUpsertOne['price']);
+        } finally {
+            if (file_exists($tmpXlsx)) {
+                @unlink($tmpXlsx);
+            }
+            if ($origProductsRaw !== null) {
+                file_put_contents($productsPath, $origProductsRaw);
+            }
+            SiteConfigService::clearMemoryCache();
+        }
+    }
 }

@@ -100,10 +100,14 @@ Route::prefix('admin')->middleware(AdminAuthMiddleware::class)->group(function (
 
     // Product management
     Route::get('/products', [AdminController::class, 'products'])->name('admin.products');
+    Route::get('/products/excel-template', [AdminController::class, 'downloadProductExcelTemplate'])->name('admin.products.excel-template');
+    Route::get('/products/excel-export', [AdminController::class, 'exportProductsExcel'])->name('admin.products.excel-export');
+    Route::post('/products/excel-import', [AdminController::class, 'importProductsExcel'])->name('admin.products.excel-import');
     Route::get('/products/create', [AdminController::class, 'createProduct'])->name('admin.products.create');
     Route::post('/products', [AdminController::class, 'storeProduct'])->name('admin.products.store');
     Route::get('/products/{id}/edit', [AdminController::class, 'editProduct'])->name('admin.products.edit');
     Route::post('/products/{id}', [AdminController::class, 'updateProduct'])->name('admin.products.update');
+    Route::post('/products/{id}/images', [AdminController::class, 'updateProductImages'])->name('admin.products.images');
     Route::post('/products/{id}/delete', [AdminController::class, 'deleteProduct'])->name('admin.products.delete');
     Route::post('/products/{id}/duplicate', [AdminController::class, 'duplicateProduct'])->name('admin.products.duplicate');
     Route::post('/products/{id}/make-default', [AdminController::class, 'makeDefaultProduct'])->name('admin.products.make-default');

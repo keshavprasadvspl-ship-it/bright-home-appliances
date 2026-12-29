@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Services\SiteConfigService;
+use App\Services\SpreadsheetService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class AdminController extends Controller
 {
@@ -415,7 +417,8 @@ class AdminController extends Controller
     {
         $products = SiteConfigService::getProducts();
         $settings = SiteConfigService::getSettings();
-        return view('admin.products.index', compact('products', 'settings'));
+        $mediaFiles = SiteConfigService::getMediaFiles();
+        return view('admin.products.index', compact('products', 'settings', 'mediaFiles'));
     }
 
     /**
@@ -427,8 +430,9 @@ class AdminController extends Controller
         $categories = SiteConfigService::getCategories(false);
         $seriesList = SiteConfigService::getSeries();
         $productTypes = SiteConfigService::getProductTypes();
+        $mediaFiles = SiteConfigService::getMediaFiles();
         $product = null;
-        return view('admin.products.form', compact('settings', 'categories', 'seriesList', 'productTypes', 'product'));
+        return view('admin.products.form', compact('settings', 'categories', 'seriesList', 'productTypes', 'mediaFiles', 'product'));
     }
 
     /**
@@ -459,7 +463,8 @@ class AdminController extends Controller
         $categories = SiteConfigService::getCategories(false);
         $seriesList = SiteConfigService::getSeries();
         $productTypes = SiteConfigService::getProductTypes();
-        return view('admin.products.form', compact('settings', 'categories', 'seriesList', 'productTypes', 'product'));
+        $mediaFiles = SiteConfigService::getMediaFiles();
+        return view('admin.products.form', compact('settings', 'categories', 'seriesList', 'productTypes', 'mediaFiles', 'product'));
     }
 
     /**
@@ -476,6 +481,465 @@ class AdminController extends Controller
         }
 
         return redirect()->route('admin.products')->with('success', 'Product updated successfully!');
+    }
+
+    /**
+     * Quick Update / Add / Remove Images for a Product right from Product Manage list
+     */
+    public function updateProductImages(Request $request, $id)
+    {
+        $product = SiteConfigService::findProduct($id);
+        if (!$product) {
+            return redirect()->route('admin.products')->with('error', 'Product not found.');
+        }
+
+        $request->validate([
+            'primary_image' => 'nullable|string|max:255',
+            'image_file' => 'nullable|image|mimes:jpg,jpeg,png,webp,gif,svg|max:5120',
+            'gallery_files' => 'nullable|array',
+            'gallery_files.*' => 'nullable|image|mimes:jpg,jpeg,png,webp,gif,svg|max:5120',
+            'extra_urls' => 'nullable|string',
+        ]);
+
+        $images = [];
+        $kept = $request->input('existing_images', []);
+        if (is_array($kept)) {
+            foreach ($kept as $imgUrl) {
+                $clean = trim((string) $imgUrl);
+                if ($clean !== '' && !in_array($clean, $images, true)) {
+                    $images[] = $clean;
+                }
+            }
+        }
+
+        // Typed / picked primary URL takes precedence at slot 0 when provided
+        $typedPrimary = trim((string) $request->input('primary_image', ''));
+        if ($typedPrimary !== '') {
+            $images = array_values(array_filter($images, fn ($item) => $item !== $typedPrimary));
+            array_unshift($images, $typedPrimary);
+        }
+
+        // Uploaded replacement primary image moves to slot 0
+        if ($request->hasFile('image_file') && $request->file('image_file')->isValid()) {
+            $file = $request->file('image_file');
+            $fileName = 'prod_' . time() . '_' . rand(100, 999) . '.' . $file->getClientOriginalExtension();
+            $file->move(public_path('images'), $fileName);
+            $uploadedPrimary = '/images/' . $fileName;
+            $images = array_values(array_filter($images, fn ($item) => $item !== $uploadedPrimary));
+            array_unshift($images, $uploadedPrimary);
+        }
+
+        // Append extra URL lines
+        $extraUrls = trim((string) $request->input('extra_urls', ''));
+        if ($extraUrls !== '') {
+            foreach (explode("\n", str_replace("\r", '', $extraUrls)) as $line) {
+                $clean = trim($line);
+                if ($clean !== '' && !in_array($clean, $images, true)) {
+                    $images[] = $clean;
+                }
+            }
+        }
+
+        // Append newly uploaded gallery files
+        if ($request->hasFile('gallery_files')) {
+            foreach ($request->file('gallery_files') as $gFile) {
+                if ($gFile && $gFile->isValid()) {
+                    $gName = 'gallery_' . time() . '_' . rand(1000, 9999) . '.' . $gFile->getClientOriginalExtension();
+                    $gFile->move(public_path('images'), $gName);
+                    $images[] = '/images/' . $gName;
+                }
+            }
+        }
+
+        $images = array_values(array_unique(array_filter($images)));
+        $primaryImage = $images[0] ?? '/images/bright_kadai.jpg';
+        if (empty($images)) {
+            $images = [$primaryImage];
+        }
+
+        SiteConfigService::saveProduct([
+            'id' => (int) $id,
+            'image' => $primaryImage,
+            'images' => $images,
+        ]);
+
+        return redirect()->route('admin.products')->with('success', 'Images updated for "' . $product['name'] . '" (' . count($images) . ' image(s) active).');
+    }
+
+    /**
+     * Download Sample Excel (.xlsx or .csv) Template for Product Bulk Import
+     */
+    public function downloadProductExcelTemplate(Request $request)
+    {
+        $headers = [
+            'id', 'sku', 'name', 'subtitle', 'category', 'category_name', 'series', 'product_type',
+            'price', 'original_price', 'gst_rate', 'diameter', 'thickness', 'weight',
+            'material', 'compatibility', 'induction_compatible', 'iso_certified',
+            'in_stock', 'show_on_home', 'is_visible', 'model_key', 'badge',
+            'image', 'gallery_images', 'description', 'benefits',
+        ];
+
+        $sampleRows = [
+            [
+                '',
+                'BHA-HX-T28',
+                'Bright Tri-Ply Hexa Series Dosa Tawa 28cm (Sample)',
+                'Laser-etched honeycomb non-stick ridges with 19500 aluminium core',
+                'tri-ply',
+                'Tri-Ply Cookware',
+                'Hexa Series',
+                'Tawa',
+                2450,
+                3190,
+                12,
+                '28 cm',
+                '3.5 mm',
+                '1.35 kg',
+                'SS 304 + 19500 Aluminium + SS 430',
+                'Gas, Induction, Ceramic, Electric',
+                'yes',
+                'yes',
+                'yes',
+                'yes',
+                'yes',
+                'tawa',
+                'Bestseller',
+                '/images/cast_iron_tawa.jpg',
+                '/images/cast_iron_tawa.jpg | /images/bright_kadai.jpg',
+                'Tri-Ply Dosa Tawa crafted with Food Grade SS304 honeycomb surface and riveted V-fork stainless handle.',
+                'Metal Spoon Safe | Induction Compatible | 5-Year Warranty',
+            ],
+            [
+                '',
+                'BHA-NS-K24',
+                'Bright Classic Non-Stick Deep Kadai 24cm (Sample)',
+                'PFOA-free 3-coat non-stick surface on heavy gauge aluminium body',
+                'non-stick',
+                'Non-Stick Cookware',
+                'Classic Series',
+                'Kadai',
+                1650,
+                2150,
+                5,
+                '24 cm (2.4 Litre)',
+                '3.0 mm',
+                '1.1 kg',
+                'Heavy Gauge Virgin Aluminium',
+                'Gas, Ceramic, Electric',
+                'no',
+                'yes',
+                'yes',
+                'no',
+                'yes',
+                'kadhai',
+                'New Launch',
+                '/images/bright_banner_nonstick.jpg',
+                '/images/bright_banner_nonstick.jpg',
+                'Everyday Non-Stick Deep Kadai designed for low-oil Indian curries, tadka, and shallow frying.',
+                '5% GST Slab | PFOA-Free Release Coat | Cool-Touch Handles',
+            ],
+        ];
+
+        $format = strtolower((string) $request->query('format', 'xlsx'));
+        if ($format === 'csv') {
+            return $this->streamCsvDownload('bright-products-template.csv', $headers, $sampleRows);
+        }
+
+        $tmpPath = storage_path('app/tmp_products_template_' . uniqid() . '.xlsx');
+        SpreadsheetService::writeXlsx($tmpPath, $headers, $sampleRows, 'Product Template');
+
+        return response()->download($tmpPath, 'bright-products-template.xlsx', [
+            'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        ])->deleteFileAfterSend(true);
+    }
+
+    /**
+     * Export Full Existing Product Catalog to Excel (.xlsx or .csv)
+     */
+    public function exportProductsExcel(Request $request)
+    {
+        $headers = [
+            'id', 'sku', 'name', 'subtitle', 'category', 'category_name', 'series', 'product_type',
+            'price', 'original_price', 'gst_rate', 'diameter', 'thickness', 'weight',
+            'material', 'compatibility', 'induction_compatible', 'iso_certified',
+            'in_stock', 'show_on_home', 'is_visible', 'model_key', 'badge',
+            'image', 'gallery_images', 'description', 'benefits',
+        ];
+
+        $rows = [];
+        foreach (SiteConfigService::getProducts() as $p) {
+            $rows[] = [
+                (int) ($p['id'] ?? 0),
+                (string) ($p['sku'] ?? ''),
+                (string) ($p['name'] ?? ''),
+                (string) ($p['subtitle'] ?? ''),
+                (string) ($p['category'] ?? 'non-stick'),
+                (string) ($p['category_name'] ?? ''),
+                (string) ($p['series'] ?? ''),
+                (string) ($p['product_type'] ?? ''),
+                (float) ($p['price'] ?? 0),
+                (float) ($p['original_price'] ?? 0),
+                $p['gst_custom_rate'] !== null ? (float) $p['gst_custom_rate'] : (float) ($p['gst_rate'] ?? 12),
+                (string) ($p['diameter'] ?? ''),
+                (string) ($p['thickness'] ?? ''),
+                (string) ($p['weight'] ?? ''),
+                (string) ($p['material'] ?? ''),
+                (string) ($p['compatibility'] ?? ''),
+                !empty($p['induction_compatible']) ? 'yes' : 'no',
+                !empty($p['iso_certified']) ? 'yes' : 'no',
+                ($p['in_stock'] ?? true) ? 'yes' : 'no',
+                !empty($p['show_on_home'] ?? true) ? 'yes' : 'no',
+                !empty($p['is_visible'] ?? true) ? 'yes' : 'no',
+                (string) ($p['model_key'] ?? 'kadhai'),
+                (string) ($p['badge'] ?? ''),
+                (string) ($p['image'] ?? ''),
+                implode(' | ', is_array($p['images'] ?? null) ? $p['images'] : []),
+                (string) ($p['description'] ?? ''),
+                implode(' | ', is_array($p['benefits'] ?? null) ? $p['benefits'] : []),
+            ];
+        }
+
+        $filenameBase = 'bright-products-catalog-' . date('Ymd');
+        $format = strtolower((string) $request->query('format', 'xlsx'));
+        if ($format === 'csv') {
+            return $this->streamCsvDownload($filenameBase . '.csv', $headers, $rows);
+        }
+
+        $tmpPath = storage_path('app/tmp_products_export_' . uniqid() . '.xlsx');
+        SpreadsheetService::writeXlsx($tmpPath, $headers, $rows, 'Bright Products');
+
+        return response()->download($tmpPath, $filenameBase . '.xlsx', [
+            'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        ])->deleteFileAfterSend(true);
+    }
+
+    /**
+     * Bulk Create & Update Products from Uploaded Excel (.xlsx) or CSV (.csv)
+     */
+    public function importProductsExcel(Request $request)
+    {
+        $request->validate([
+            'excel_file' => 'required|file|mimes:xlsx,csv,txt|max:10240',
+            'import_mode' => 'nullable|string|in:upsert,create_only',
+        ]);
+
+        $file = $request->file('excel_file');
+        $mode = $request->input('import_mode', 'upsert');
+
+        try {
+            $parsed = SpreadsheetService::readSpreadsheet(
+                $file->getRealPath(),
+                $file->getClientOriginalExtension()
+            );
+        } catch (\Throwable $e) {
+            return redirect()->route('admin.products')->with('error', 'Could not read Excel/CSV file: ' . $e->getMessage());
+        }
+
+        $rows = $parsed['rows'] ?? [];
+        if (empty($rows)) {
+            return redirect()->route('admin.products')->with('error', 'No product rows were found inside the uploaded spreadsheet.');
+        }
+
+        $categories = SiteConfigService::getCategories(false);
+        $catNameBySlug = [];
+        $catSlugByName = [];
+        foreach ($categories as $cat) {
+            $slugKey = strtolower((string) ($cat['slug'] ?? ''));
+            $nameKey = strtolower((string) ($cat['name'] ?? ''));
+            if ($slugKey !== '') {
+                $catNameBySlug[$slugKey] = $cat['name'];
+                if ($nameKey !== '') {
+                    $catSlugByName[$nameKey] = $cat['slug'];
+                }
+            }
+        }
+
+        $parseBool = static function ($val, bool $default = false): bool {
+            $s = strtolower(trim((string) $val));
+            if ($s === '') {
+                return $default;
+            }
+            if (in_array($s, ['1', 'true', 'yes', 'y', 'show', 'active', 'in_stock', 'on'], true)) {
+                return true;
+            }
+            if (in_array($s, ['0', 'false', 'no', 'n', 'hide', 'inactive', 'out_of_stock', 'off'], true)) {
+                return false;
+            }
+            return $default;
+        };
+
+        $pick = static function (array $row, array $keys, string $default = ''): string {
+            foreach ($keys as $k) {
+                if (isset($row[$k]) && trim((string) $row[$k]) !== '') {
+                    return trim((string) $row[$k]);
+                }
+            }
+            return $default;
+        };
+
+        $created = 0;
+        $updated = 0;
+        $skipped = 0;
+        $warnings = [];
+
+        foreach ($rows as $row) {
+            $rowNum = $row['_row_number'] ?? '?';
+            $name = $pick($row, ['name', 'product_name', 'title']);
+            $priceStr = $pick($row, ['price', 'selling_price', 'rate']);
+            $priceStrClean = preg_replace('/[^\d.]/', '', $priceStr);
+
+            if ($name === '' || $priceStrClean === '' || !is_numeric($priceStrClean)) {
+                $skipped++;
+                if (count($warnings) < 5) {
+                    $warnings[] = "Row {$rowNum}: Skipped (requires valid Name and numeric Price).";
+                }
+                continue;
+            }
+
+            $rawId = $pick($row, ['id', 'product_id']);
+            $sku = $pick($row, ['sku', 'product_sku', 'code']);
+            $slug = Str::slug($name);
+
+            $existing = null;
+            if ($mode === 'upsert') {
+                if ($rawId !== '' && is_numeric($rawId)) {
+                    $existing = SiteConfigService::findProduct((int) $rawId);
+                }
+                if (!$existing) {
+                    $existing = SiteConfigService::findProductBySkuOrSlug($sku, $slug);
+                }
+            }
+
+            $rawCat = $pick($row, ['category', 'category_slug'], $existing['category'] ?? 'non-stick');
+            $catLower = strtolower($rawCat);
+            $catSlug = $catNameBySlug[$catLower] ?? null ? $catLower : ($catSlugByName[$catLower] ?? Str::slug($rawCat));
+            if ($catSlug === 'induction-base' || $catSlug === '') {
+                $catSlug = 'tri-ply';
+            }
+            $catDisplayName = $pick($row, ['category_name'], $catNameBySlug[$catSlug] ?? ucwords(str_replace('-', ' ', $catSlug)));
+
+            $price = (float) $priceStrClean;
+            $origStr = preg_replace('/[^\d.]/', '', $pick($row, ['original_price', 'mrp', 'list_price']));
+            $origPrice = ($origStr !== '' && is_numeric($origStr)) ? (float) $origStr : (float) ($existing['original_price'] ?? round($price * 1.25));
+
+            $gstStr = preg_replace('/[^\d.]/', '', $pick($row, ['gst_rate', 'gst', 'tax_rate']));
+            $gstCustom = ($gstStr !== '' && is_numeric($gstStr)) ? (float) $gstStr : ($existing['gst_custom_rate'] ?? null);
+
+            $primaryImage = $pick($row, ['image', 'primary_image', 'image_url'], $existing['image'] ?? '/images/bright_kadai.jpg');
+            $galleryRaw = $pick($row, ['gallery_images', 'gallery', 'images']);
+            $images = [$primaryImage];
+            if ($galleryRaw !== '') {
+                $parts = preg_split('/[\|\r\n,;]+/', $galleryRaw) ?: [];
+                foreach ($parts as $part) {
+                    $clean = trim($part);
+                    if ($clean !== '' && !in_array($clean, $images, true)) {
+                        $images[] = $clean;
+                    }
+                }
+            } elseif (!empty($existing['images']) && is_array($existing['images'])) {
+                foreach ($existing['images'] as $exImg) {
+                    if ($exImg !== '' && !in_array($exImg, $images, true)) {
+                        $images[] = $exImg;
+                    }
+                }
+            }
+
+            $benefitsRaw = $pick($row, ['benefits', 'highlights']);
+            $benefits = $existing['benefits'] ?? [
+                'Engineered for maximum thermal efficiency',
+                'Durable heavy-duty construction',
+                'Hygienic food-grade surface',
+            ];
+            if ($benefitsRaw !== '') {
+                $bParts = array_values(array_filter(array_map('trim', preg_split('/[\|\r\n]+/', $benefitsRaw) ?: [])));
+                if (!empty($bParts)) {
+                    $benefits = $bParts;
+                }
+            }
+
+            $modelKey = strtolower($pick($row, ['model_key', '3d_model'], $existing['model_key'] ?? 'kadhai'));
+            if (!in_array($modelKey, ['kadhai', 'tawa', 'cooker', 'frypan'], true)) {
+                $modelKey = str_contains(strtolower($name), 'tawa') ? 'tawa'
+                    : (str_contains(strtolower($name), 'cooker') ? 'cooker'
+                    : (str_contains(strtolower($name), 'fry') ? 'frypan' : 'kadhai'));
+            }
+
+            $payload = [
+                'name' => $name,
+                'slug' => $existing['slug'] ?? ($mode === 'create_only' ? ($slug . '-' . rand(100, 999)) : $slug),
+                'subtitle' => $pick($row, ['subtitle', 'tagline'], $existing['subtitle'] ?? ''),
+                'category' => $catSlug,
+                'category_name' => $catDisplayName,
+                'subcategory' => $existing['subcategory'] ?? $catSlug,
+                'secondary_categories' => $existing['secondary_categories'] ?? [],
+                'series' => $pick($row, ['series', 'collection'], $existing['series'] ?? 'Classic Series'),
+                'product_type' => $pick($row, ['product_type', 'type'], $existing['product_type'] ?? 'Cookware'),
+                'sku' => $sku !== '' ? $sku : ($existing['sku'] ?? ''),
+                'material' => $pick($row, ['material'], $existing['material'] ?? 'Stainless Steel'),
+                'price' => $price,
+                'original_price' => $origPrice,
+                'gst_custom_rate' => $gstCustom,
+                'badge' => $pick($row, ['badge'], $existing['badge'] ?? ''),
+                'accent_color' => $existing['accent_color'] ?? '#ED1C24',
+                'accent_tag' => $existing['accent_tag'] ?? 'Authentic Quality',
+                'image' => $primaryImage,
+                'images' => $images,
+                'model_key' => $modelKey,
+                'diameter' => $pick($row, ['diameter', 'size', 'capacity'], $existing['diameter'] ?? 'Standard Size'),
+                'thickness' => $pick($row, ['thickness', 'gauge'], $existing['thickness'] ?? '2.5 mm'),
+                'weight' => $pick($row, ['weight'], $existing['weight'] ?? '1.2 kg'),
+                'compatibility' => $pick($row, ['compatibility', 'stove_compatibility'], $existing['compatibility'] ?? 'Gas, Induction, Ceramic'),
+                'induction_compatible' => $parseBool($pick($row, ['induction_compatible', 'induction']), (bool) ($existing['induction_compatible'] ?? false)),
+                'iso_certified' => $parseBool($pick($row, ['iso_certified', 'isi', 'iso']), (bool) ($existing['iso_certified'] ?? true)),
+                'in_stock' => $parseBool($pick($row, ['in_stock', 'stock']), (bool) ($existing['in_stock'] ?? true)),
+                'show_on_home' => $parseBool($pick($row, ['show_on_home']), (bool) ($existing['show_on_home'] ?? true)),
+                'is_visible' => $parseBool($pick($row, ['is_visible', 'visible']), (bool) ($existing['is_visible'] ?? true)),
+                'description' => $pick($row, ['description', 'details'], $existing['description'] ?? ($name . ' — Quality cookware from Bright Home Appliances.')),
+                'benefits' => $benefits,
+                'layers' => $existing['layers'] ?? [
+                    ['title' => 'Induction 430 Stainless Base', 'desc' => 'Magnetic outer armor resistant to warping.'],
+                    ['title' => '19500 Pure Aluminium Core', 'desc' => 'Thermal conductor spreading radiant heat edge to edge.'],
+                    ['title' => 'Food Grade 304 Surgical Steel', 'desc' => 'Non-reactive, safe, hygienic cooking surface.'],
+                ],
+                'certifications' => $existing['certifications'] ?? ['ISI Certified'],
+                'rating' => $existing['rating'] ?? 4.9,
+                'reviews_count' => $existing['reviews_count'] ?? rand(120, 450),
+            ];
+
+            if ($existing) {
+                $payload['id'] = (int) $existing['id'];
+                SiteConfigService::saveProduct($payload);
+                $updated++;
+            } else {
+                SiteConfigService::saveProduct($payload);
+                $created++;
+            }
+        }
+
+        $msg = "Excel Import Complete: {$created} created, {$updated} updated" . ($skipped > 0 ? ", {$skipped} skipped." : '.');
+        if (!empty($warnings)) {
+            $msg .= ' Note: ' . implode(' ', $warnings);
+        }
+
+        return redirect()->route('admin.products')->with($created + $updated > 0 ? 'success' : 'error', $msg);
+    }
+
+    /**
+     * Stream tabular rows as a UTF-8 CSV download.
+     */
+    protected function streamCsvDownload(string $filename, array $headers, array $rows)
+    {
+        return response()->streamDownload(function () use ($headers, $rows) {
+            $out = fopen('php://output', 'w');
+            fwrite($out, "\xEF\xBB\xBF");
+            fputcsv($out, $headers);
+            foreach ($rows as $row) {
+                fputcsv($out, $row);
+            }
+            fclose($out);
+        }, $filename, [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+        ]);
     }
 
     /**
@@ -652,26 +1116,49 @@ class AdminController extends Controller
             ];
         }
 
-        // Handle uploaded primary image
-        $primaryImage = $validated['image'] ?: '/images/bright_kadai.jpg';
-        if ($request->hasFile('image_file')) {
+        // Handle visual gallery state + uploaded primary/gallery images
+        $primaryInput = trim((string) ($validated['image'] ?? ''));
+        $uploadedPrimary = '';
+        if ($request->hasFile('image_file') && $request->file('image_file')->isValid()) {
             $file = $request->file('image_file');
             $fileName = 'prod_' . time() . '_' . rand(100, 999) . '.' . $file->getClientOriginalExtension();
             $file->move(public_path('images'), $fileName);
-            $primaryImage = '/images/' . $fileName;
+            $uploadedPrimary = '/images/' . $fileName;
         }
 
-        // Handle multiple gallery images (from textarea and/or file uploads)
-        $images = [$primaryImage];
+        $images = [];
+        if ($request->boolean('gallery_managed')) {
+            $kept = $request->input('existing_images', []);
+            if (is_array($kept)) {
+                foreach ($kept as $kImg) {
+                    $clean = trim((string) $kImg);
+                    if ($clean !== '' && !in_array($clean, $images, true)) {
+                        $images[] = $clean;
+                    }
+                }
+            }
+            if ($uploadedPrimary !== '') {
+                $images = array_values(array_filter($images, fn ($item) => $item !== $uploadedPrimary));
+                array_unshift($images, $uploadedPrimary);
+            } elseif ($primaryInput !== '') {
+                $images = array_values(array_filter($images, fn ($item) => $item !== $primaryInput));
+                array_unshift($images, $primaryInput);
+            }
+        } else {
+            $fallbackPrimary = $uploadedPrimary !== '' ? $uploadedPrimary : ($primaryInput !== '' ? $primaryInput : '/images/bright_kadai.jpg');
+            $images[] = $fallbackPrimary;
+        }
+
         if (!empty($validated['gallery_raw'])) {
             $rawImgs = explode("\n", str_replace("\r", "", $validated['gallery_raw']));
             foreach ($rawImgs as $rImg) {
                 $trimmed = trim($rImg);
-                if (!empty($trimmed) && !in_array($trimmed, $images)) {
+                if ($trimmed !== '' && !in_array($trimmed, $images, true)) {
                     $images[] = $trimmed;
                 }
             }
         }
+
         if ($request->hasFile('gallery_files')) {
             foreach ($request->file('gallery_files') as $gFile) {
                 if ($gFile && $gFile->isValid()) {
@@ -680,6 +1167,12 @@ class AdminController extends Controller
                     $images[] = '/images/' . $gName;
                 }
             }
+        }
+
+        $images = array_values(array_unique(array_filter($images)));
+        $primaryImage = $images[0] ?? ($primaryInput !== '' ? $primaryInput : '/images/bright_kadai.jpg');
+        if (empty($images)) {
+            $images = [$primaryImage];
         }
 
         $slug = \Illuminate\Support\Str::slug($validated['name']);
@@ -1047,45 +1540,7 @@ class AdminController extends Controller
      */
     public function media()
     {
-        $imageDir = public_path('images');
-        $files = [];
-        $protectedNames = [
-            'bright_logo.jpg',
-            'bright_logo_header.jpg',
-            'bright_kadai.jpg',
-            'cast_iron_skillet.jpg',
-            'cast_iron_tawa.jpg',
-            'tri_ply_cooker.jpg',
-            'bright_banner_main.jpg',
-            'bright_banner_nonstick.jpg',
-            'bright_banner_anodized.jpg',
-            'bright_banner_triply.jpg',
-        ];
-
-        if (is_dir($imageDir)) {
-            foreach (scandir($imageDir) as $entry) {
-                if ($entry === '.' || $entry === '..') {
-                    continue;
-                }
-                $full = $imageDir . DIRECTORY_SEPARATOR . $entry;
-                if (!is_file($full)) {
-                    continue;
-                }
-                $ext = strtolower(pathinfo($entry, PATHINFO_EXTENSION));
-                if (!in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif', 'svg'], true)) {
-                    continue;
-                }
-                $files[] = [
-                    'name' => $entry,
-                    'url' => '/images/' . $entry,
-                    'size' => filesize($full),
-                    'modified' => date('d M Y, h:i A', filemtime($full)),
-                    'protected' => in_array($entry, $protectedNames, true),
-                ];
-            }
-        }
-
-        usort($files, fn ($a, $b) => strcmp($a['name'], $b['name']));
+        $files = SiteConfigService::getMediaFiles();
 
         return view('admin.media', compact('files'));
     }

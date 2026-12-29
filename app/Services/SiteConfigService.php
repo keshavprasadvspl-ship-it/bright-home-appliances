@@ -2925,6 +2925,78 @@ class SiteConfigService
     }
 
     /**
+     * Find product by SKU or slug (case-insensitive) for Excel upsert matching.
+     */
+    public static function findProductBySkuOrSlug(?string $sku = null, ?string $slug = null): ?array
+    {
+        $skuNeedle = strtolower(trim((string) $sku));
+        $slugNeedle = strtolower(trim((string) $slug));
+        if ($skuNeedle === '' && $slugNeedle === '') {
+            return null;
+        }
+
+        foreach (self::getProducts() as $prod) {
+            if ($skuNeedle !== '' && strtolower(trim((string) ($prod['sku'] ?? ''))) === $skuNeedle) {
+                return $prod;
+            }
+            if ($slugNeedle !== '' && strtolower(trim((string) ($prod['slug'] ?? ''))) === $slugNeedle) {
+                return $prod;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Scan public/images for media library assets.
+     */
+    public static function getMediaFiles(): array
+    {
+        $imageDir = public_path('images');
+        $files = [];
+        $protectedNames = [
+            'bright_logo.jpg',
+            'bright_logo_header.jpg',
+            'bright_logo.png',
+            'bright_emblem.png',
+            'bright_kadai.jpg',
+            'cast_iron_skillet.jpg',
+            'cast_iron_tawa.jpg',
+            'tri_ply_cooker.jpg',
+            'bright_banner_main.jpg',
+            'bright_banner_nonstick.jpg',
+            'bright_banner_anodized.jpg',
+            'bright_banner_triply.jpg',
+        ];
+
+        if (is_dir($imageDir)) {
+            foreach (scandir($imageDir) as $entry) {
+                if ($entry === '.' || $entry === '..') {
+                    continue;
+                }
+                $full = $imageDir . DIRECTORY_SEPARATOR . $entry;
+                if (!is_file($full)) {
+                    continue;
+                }
+                $ext = strtolower(pathinfo($entry, PATHINFO_EXTENSION));
+                if (!in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif', 'svg'], true)) {
+                    continue;
+                }
+                $files[] = [
+                    'name' => $entry,
+                    'url' => '/images/' . $entry,
+                    'size' => filesize($full),
+                    'modified' => date('d M Y, h:i A', filemtime($full)),
+                    'protected' => in_array($entry, $protectedNames, true),
+                ];
+            }
+        }
+
+        usort($files, fn ($a, $b) => strcmp($a['name'], $b['name']));
+
+        return $files;
+    }
+
+    /**
      * Reset to default settings, products, categories, and pages
      */
     public static function resetToDefaults(): void
