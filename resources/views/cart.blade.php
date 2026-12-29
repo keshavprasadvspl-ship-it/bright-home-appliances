@@ -11,7 +11,7 @@
     </div>
 
     @if (empty($cart['items']))
-        <div class="p-16 rounded-3xl bg-white border border-[#1A1715]/10 text-center max-w-lg mx-auto shadow-sm">
+        <div class="p-8 sm:p-16 rounded-3xl bg-white border border-[#1A1715]/10 text-center max-w-lg mx-auto shadow-sm">
             <div class="size-20 rounded-full bg-[#EFECE0] text-[#ED1C24] flex items-center justify-center mx-auto mb-4">
                 <svg class="size-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
             </div>
@@ -25,54 +25,53 @@
             </a>
         </div>
     @else
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
             
             <!-- Items Column -->
             <div class="lg:col-span-7 space-y-4">
-                <div class="p-6 rounded-3xl bg-white border border-[#1A1715]/10 shadow-sm divide-y divide-[#1A1715]/10">
+                <div class="p-4 sm:p-6 rounded-3xl bg-white border border-[#1A1715]/10 shadow-sm divide-y divide-[#1A1715]/10">
                     @foreach ($cart['items'] as $cartKey => $item)
                         @php
                             $itemKey = $item['cart_key'] ?? $cartKey;
                         @endphp
-                        <div class="py-6 first:pt-0 last:pb-0 flex gap-6 items-center">
-                            <a href="{{ route('product.show', $item['slug']) }}" class="size-24 rounded-2xl overflow-hidden bg-[#EFECE0] shrink-0 border border-[#1A1715]/10">
+                        <div class="py-4 sm:py-6 first:pt-0 last:pb-0 flex gap-3 sm:gap-5 items-start sm:items-center">
+                            <a href="{{ route('product.show', $item['slug']) }}" class="size-16 sm:size-24 rounded-xl sm:rounded-2xl overflow-hidden bg-[#EFECE0] shrink-0 border border-[#1A1715]/10">
                                 <img src="{{ asset($item['image']) }}" alt="{{ $item['name'] }}" class="size-full object-cover">
                             </a>
 
                             <div class="flex-1 min-w-0">
-                                <span class="text-xs font-khand uppercase tracking-widest text-[#C49746] font-bold block">
+                                <span class="text-[10px] sm:text-xs font-khand uppercase tracking-widest text-[#C49746] font-bold block">
                                     {{ $item['category'] }} @if(!empty($item['series'])) • {{ $item['series'] }} @endif
                                 </span>
-                                <a href="{{ route('product.show', $item['slug']) }}" class="font-khand text-xl font-bold uppercase text-[#1A1715] hover:underline block leading-tight">
+                                <a href="{{ route('product.show', $item['slug']) }}" class="font-khand text-base sm:text-xl font-bold uppercase text-[#1A1715] hover:underline block leading-tight">
                                     {{ $item['name'] }}
                                 </a>
-                                <p class="text-xs text-[#6E685F] mt-0.5">
+                                <p class="text-[11px] sm:text-xs text-[#6E685F] mt-1 flex flex-wrap items-center gap-1">
                                     @if(!empty($item['size']))
-                                        <span class="inline-block px-2 py-0.5 rounded bg-black/5 border border-black/10 font-semibold mr-1">{{ $item['size'] }}</span>
+                                        <span class="inline-block px-2 py-0.5 rounded bg-black/5 border border-black/10 font-semibold">{{ $item['size'] }}</span>
                                     @endif
                                     @if(!empty($item['sku']))
-                                        <span class="font-mono text-[11px] mr-1">SKU: {{ $item['sku'] }}</span>
+                                        <span class="font-mono text-[10px] sm:text-[11px]">SKU: {{ $item['sku'] }}</span>
                                     @endif
-                                    <span class="inline-block px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-mono text-[10px] font-bold mr-1">GST {{ rtrim(rtrim(number_format((float) ($item['gst_rate'] ?? 12), 2), '0'), '.') }}%</span>
-                                    {{ $item['weight'] ?? '' }}
+                                    <span class="inline-block px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-mono text-[10px] font-bold">GST {{ rtrim(rtrim(number_format((float) ($item['gst_rate'] ?? 12), 2), '0'), '.') }}%</span>
+                                    <span>{{ $item['weight'] ?? '' }}</span>
                                 </p>
 
-                                <div class="flex items-center justify-between mt-4">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
                                     <div class="inline-flex items-center border border-[#1A1715]/20 rounded-lg bg-[#F7F5EE]">
-                                        <button type="button" onclick="updateCartItem('{{ $itemKey }}', {{ $item['quantity'] - 1 }}).then(() => window.location.reload());" class="px-3 py-1 text-sm hover:bg-[#1A1715]/10 rounded-l-lg transition cursor-pointer">−</button>
-                                        <span class="px-3 text-sm font-semibold tabular-nums">{{ $item['quantity'] }}</span>
-                                        <button type="button" onclick="updateCartItem('{{ $itemKey }}', {{ $item['quantity'] + 1 }}).then(() => window.location.reload());" class="px-3 py-1 text-sm hover:bg-[#1A1715]/10 rounded-r-lg transition cursor-pointer">+</button>
+                                        <button type="button" onclick="updateCartItem('{{ $itemKey }}', {{ $item['quantity'] - 1 }}).then(() => window.location.reload());" class="px-2.5 sm:px-3 py-1 text-sm hover:bg-[#1A1715]/10 rounded-l-lg transition cursor-pointer">−</button>
+                                        <span class="px-2.5 sm:px-3 text-xs sm:text-sm font-semibold tabular-nums">{{ $item['quantity'] }}</span>
+                                        <button type="button" onclick="updateCartItem('{{ $itemKey }}', {{ $item['quantity'] + 1 }}).then(() => window.location.reload());" class="px-2.5 sm:px-3 py-1 text-sm hover:bg-[#1A1715]/10 rounded-r-lg transition cursor-pointer">+</button>
                                     </div>
 
-                                    <div class="text-right">
-                                        <span class="font-khand text-2xl font-bold text-[#1A1715]">₹{{ number_format($item['price'] * $item['quantity']) }}</span>
+                                    <div class="text-right flex items-center gap-2">
+                                        <span class="font-khand text-xl sm:text-2xl font-bold text-[#1A1715]">₹{{ number_format($item['price'] * $item['quantity']) }}</span>
+                                        <button type="button" onclick="removeCartItem('{{ $itemKey }}').then(() => window.location.reload());" class="text-[#6E685F] hover:text-red-600 transition p-1.5 cursor-pointer" title="Remove item">
+                                            <svg class="size-4 sm:size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                        </button>
                                     </div>
                                 </div>
                             </div>
-
-                            <button type="button" onclick="removeCartItem('{{ $itemKey }}').then(() => window.location.reload());" class="text-[#6E685F] hover:text-red-600 transition p-2 cursor-pointer" title="Remove item">
-                                <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                            </button>
                         </div>
                     @endforeach
                 </div>
@@ -91,7 +90,7 @@
 
             <!-- Order Summary & Checkout -->
             <div class="lg:col-span-5 space-y-6">
-                <div class="p-8 rounded-3xl bg-white border border-[#1A1715]/10 shadow-lg space-y-6">
+                <div class="p-5 sm:p-8 rounded-3xl bg-white border border-[#1A1715]/10 shadow-lg space-y-6">
                     <h3 class="font-khand text-2xl uppercase font-bold text-[#1A1715]">Order Summary</h3>
 
                     <!-- Promo Code Form -->

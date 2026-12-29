@@ -216,33 +216,33 @@
         </div>
 
         <!-- 2. Navigation Tabs -->
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#252525]/10 pb-3">
-            <div class="flex flex-wrap items-center gap-2">
-                <a href="{{ route('buyer.account', ['tab' => 'orders']) }}" class="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all {{ $activeTab === 'orders' ? 'bg-[#E4000F] text-white shadow-sm' : 'bg-white text-[#1F2937] border border-[#252525]/15 hover:bg-black/5' }}">
-                    📦 Order History ({{ $stats['total_orders'] }})
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[#252525]/10 pb-3">
+            <div class="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2 w-full lg:w-auto">
+                <a href="{{ route('buyer.account', ['tab' => 'orders']) }}" class="text-center px-2 sm:px-4 py-2 rounded-xl text-[10.5px] sm:text-xs font-bold uppercase tracking-wider transition-all {{ $activeTab === 'orders' ? 'bg-[#E4000F] text-white shadow-sm' : 'bg-white text-[#1F2937] border border-[#252525]/15 hover:bg-black/5' }}">
+                    📦 Orders ({{ $stats['total_orders'] }})
                 </a>
-                <a href="{{ route('buyer.account', ['tab' => 'warranties']) }}" class="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all {{ $activeTab === 'warranties' ? 'bg-[#E4000F] text-white shadow-sm' : 'bg-white text-[#1F2937] border border-[#252525]/15 hover:bg-black/5' }}">
-                    🛡️ My Warranties ({{ $stats['active_warranties'] }})
+                <a href="{{ route('buyer.account', ['tab' => 'warranties']) }}" class="text-center px-2 sm:px-4 py-2 rounded-xl text-[10.5px] sm:text-xs font-bold uppercase tracking-wider transition-all {{ $activeTab === 'warranties' ? 'bg-[#E4000F] text-white shadow-sm' : 'bg-white text-[#1F2937] border border-[#252525]/15 hover:bg-black/5' }}">
+                    🛡️ Warranties ({{ $stats['active_warranties'] }})
                 </a>
-                <a href="{{ route('buyer.account', ['tab' => 'profile']) }}" class="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all {{ $activeTab === 'profile' ? 'bg-[#E4000F] text-white shadow-sm' : 'bg-white text-[#1F2937] border border-[#252525]/15 hover:bg-black/5' }}">
-                    ⚙️ Profile &amp; Saved Address
+                <a href="{{ route('buyer.account', ['tab' => 'profile']) }}" class="text-center px-2 sm:px-4 py-2 rounded-xl text-[10.5px] sm:text-xs font-bold uppercase tracking-wider transition-all {{ $activeTab === 'profile' ? 'bg-[#E4000F] text-white shadow-sm' : 'bg-white text-[#1F2937] border border-[#252525]/15 hover:bg-black/5' }}">
+                    ⚙️ Profile
                 </a>
             </div>
 
             @if($activeTab !== 'profile')
-                <form action="{{ route('buyer.account') }}" method="GET" class="flex flex-wrap items-center gap-2">
+                <form action="{{ route('buyer.account') }}" method="GET" class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 w-full lg:w-auto">
                     <input type="hidden" name="tab" value="{{ $activeTab }}">
                     @if($activeTab === 'orders')
-                        <select name="status" onchange="this.form.submit()" class="px-3 py-1.5 rounded-xl border border-[#252525]/15 bg-white text-xs font-semibold text-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#E4000F]">
+                        <select name="status" onchange="this.form.submit()" class="px-3 py-2 sm:py-1.5 rounded-xl border border-[#252525]/15 bg-white text-xs font-semibold text-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#E4000F] w-full sm:w-auto">
                             <option value="">All Statuses</option>
                             @foreach(['pending' => 'Pending', 'confirmed' => 'Confirmed', 'processing' => 'Processing', 'shipped' => 'Shipped', 'delivered' => 'Delivered', 'cancelled' => 'Cancelled'] as $stKey => $stLabel)
                                 <option value="{{ $stKey }}" {{ strtolower($statusFilter) === $stKey ? 'selected' : '' }}>{{ $stLabel }}</option>
                             @endforeach
                         </select>
                     @endif
-                    <div class="relative">
-                        <input type="search" name="q" value="{{ $searchQuery }}" placeholder="{{ $activeTab === 'warranties' ? 'Search serial or cookware...' : 'Search Order ID or item...' }}" class="pl-3 pr-14 py-1.5 rounded-xl border border-[#252525]/15 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-[#E4000F]">
-                        <button type="submit" class="absolute right-1 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded-lg bg-[#252525] text-white text-[10px] font-bold uppercase cursor-pointer">Go</button>
+                    <div class="relative flex-1 sm:w-56">
+                        <input type="search" name="q" value="{{ $searchQuery }}" placeholder="{{ $activeTab === 'warranties' ? 'Search serial or cookware...' : 'Search Order ID or item...' }}" class="w-full pl-3 pr-14 py-2 sm:py-1.5 rounded-xl border border-[#252525]/15 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-[#E4000F]">
+                        <button type="submit" class="absolute right-1 top-1/2 -translate-y-1/2 px-2.5 py-1 sm:py-0.5 rounded-lg bg-[#252525] text-white text-[10px] font-bold uppercase cursor-pointer">Go</button>
                     </div>
                 </form>
             @endif
@@ -324,10 +324,10 @@
 
                             <!-- 4-Step Delivery Progress Timeline -->
                             @if($stStep > 0)
-                                <div class="grid grid-cols-4 gap-2 text-center py-2 px-3 rounded-xl bg-[#F8FAFC] border border-[#252525]/10 text-[10px] sm:text-xs">
+                                <div class="grid grid-cols-4 gap-1 sm:gap-2 text-center py-2 px-2 sm:px-3 rounded-xl bg-[#F8FAFC] border border-[#252525]/10 text-[9.5px] sm:text-xs leading-tight">
                                     @foreach([1 => 'Order Placed', 2 => 'Confirmed / QC', 3 => 'Shipped', 4 => 'Delivered'] as $idx => $label)
                                         <div class="flex flex-col items-center gap-1">
-                                            <span class="size-5 rounded-full flex items-center justify-center font-bold text-[10px] {{ $stStep >= $idx ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-500' }}">
+                                            <span class="size-4.5 sm:size-5 rounded-full flex items-center justify-center font-bold text-[9.5px] sm:text-[10px] {{ $stStep >= $idx ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-500' }}">
                                                 {{ $stStep >= $idx ? '✓' : $idx }}
                                             </span>
                                             <span class="font-semibold {{ $stStep >= $idx ? 'text-[#1F2937]' : 'text-[#686868]' }}">{{ $label }}</span>

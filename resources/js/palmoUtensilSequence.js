@@ -1465,7 +1465,7 @@ export class PalmoUtensilSequence {
                 const subP = p / Math.max(0.01, pBenefits);
 
                 const startX = isMobile ? 0 : 4.1;
-                const startY = isMobile ? -0.4 : -0.15;
+                const startY = isMobile ? -1.45 : -0.15;
                 const curX = startX * (1 - subP);
                 const curY = startY * (1 - subP);
 
@@ -1474,12 +1474,12 @@ export class PalmoUtensilSequence {
                 activeModel.rotation.y = 0.78 + this.userRotY + mouseTiltY + Math.cos(time * 0.8) * 0.04;
                 activeModel.rotation.z = -0.06 * (1 - subP);
 
-                // Proportional scale so hero cooking surface & full V-fork handle fit comfortably in viewport
-                const heroScale = (isMobile ? 0.52 : 0.60) * scaleMult;
+                // Proportional scale so hero cooking surface & full V-fork handle fit comfortably on mobile & desktop
+                const heroScale = (isMobile ? 0.44 : 0.60) * scaleMult;
                 activeModel.scale.setScalar(heroScale);
 
                 if (this.contactShadowMesh) {
-                    this.contactShadowMesh.position.set(curX, -5.8, 0);
+                    this.contactShadowMesh.position.set(curX, isMobile ? -6.4 : -5.8, 0);
                     this.contactShadowMesh.material.opacity = 0.60;
                 }
 
@@ -1495,12 +1495,12 @@ export class PalmoUtensilSequence {
             } else if (p >= pBenefits && p < pCutaway) {
                 const subP = (p - pBenefits) / Math.max(0.01, pCutaway - pBenefits);
 
-                activeModel.position.set(0, isMobile ? -0.9 : -1.2, 0);
+                activeModel.position.set(0, isMobile ? -0.45 : -1.2, 0);
                 activeModel.rotation.x = 0.38 + this.userRotX + mouseTiltX;
                 activeModel.rotation.y = 0.50 + this.userRotY + (subP * Math.PI * 1.25) + mouseTiltY;
                 activeModel.rotation.z = Math.sin(subP * Math.PI) * 0.06;
 
-                const orbitScale = (isMobile ? 0.60 : 0.70) * scaleMult;
+                const orbitScale = (isMobile ? 0.46 : 0.70) * scaleMult;
                 activeModel.scale.setScalar(orbitScale);
 
                 if (this.contactShadowMesh) {
@@ -1522,7 +1522,7 @@ export class PalmoUtensilSequence {
             } else {
                 const subP = (p - pCutaway) / Math.max(0.01, 1 - pCutaway);
 
-                activeModel.position.set(0, isMobile ? -0.1 : -0.15, 1.4);
+                activeModel.position.set(0, isMobile ? 0.25 : -0.15, 1.4);
 
                 const targetRotX = 0.48 + this.userRotX + mouseTiltX;
                 const targetRotY = 0.68 + this.userRotY + mouseTiltY + (subP * 0.25);
@@ -1530,8 +1530,8 @@ export class PalmoUtensilSequence {
                 activeModel.rotation.y = targetRotY;
                 activeModel.rotation.z = 0;
 
-                // Reduced cutaway scale so top description & bottom switcher bar never overlap
-                const cutawayScale = (isMobile ? 0.64 : 0.72) * scaleMult;
+                // Reduced cutaway scale so top description & bottom switcher bar + mobile bottom nav never overlap
+                const cutawayScale = (isMobile ? 0.48 : 0.72) * scaleMult;
                 activeModel.scale.setScalar(cutawayScale);
 
                 if (this.contactShadowMesh) {
@@ -1601,8 +1601,8 @@ export class PalmoUtensilSequence {
         const b3 = this.badges[2];
         const b4 = this.badges[3];
 
-        const xMult = isMobile ? 0.55 : 1.0;
-        const yMult = isMobile ? 0.65 : 1.0;
+        const xMult = isMobile ? 0.42 : 1.0;
+        const yMult = isMobile ? 0.50 : 1.0;
 
         // Positioned inside top-[30vh]..bottom-8 container so top headline is NEVER overlapped
         // Badge 1 (Upper Left of pan)

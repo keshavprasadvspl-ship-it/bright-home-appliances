@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="{{ $activeTheme ?? 'day' }}" class="h-full scroll-smooth antialiased">
+<html lang="en" data-theme="{{ $activeTheme ?? 'day' }}" class="h-full scroll-smooth antialiased overflow-x-clip">
 @php
     $seoBrand = $settings['brand_name'] ?? 'Bright Home Appliances';
     $seoTitle = trim($__env->yieldContent('title')) ?: ($seoBrand . ' — Tri-Ply Cookware, Dosa Tawa & Pressure Cookers');
@@ -117,7 +117,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
 </head>
-<body class="min-h-full flex flex-col font-sans selection:bg-[#E4000F] selection:text-white pb-16 md:pb-0">
+<body class="min-h-full flex flex-col font-sans selection:bg-[#E4000F] selection:text-white pb-20 md:pb-0 overflow-x-clip">
 
     <!-- 1. Palmo-Style Signature Split-Curtain Loader -->
     <section id="palmo-loader" aria-label="Loading Page" class="fixed inset-0 z-9999 flex items-center justify-center overflow-hidden pointer-events-auto bg-[#1A1715]">
@@ -144,19 +144,19 @@
     </section>
 
     <!-- 2. Clean Consolidated Single Sticky Navigation Bar -->
-    <header class="theme-header sticky top-0 left-0 w-full z-900 transition-all duration-300 px-3 sm:px-4 md:px-5 py-2.5 flex flex-col gap-1.5 pointer-events-auto backdrop-blur-md border-b shadow-xs">
-        <div class="w-full max-w-[1360px] mx-auto flex items-center justify-between gap-2.5">
+    <header class="theme-header sticky top-0 left-0 w-full z-900 transition-all duration-300 px-2.5 sm:px-4 md:px-5 py-2 sm:py-2.5 flex flex-col gap-1.5 pointer-events-auto backdrop-blur-md border-b shadow-xs">
+        <div class="w-full max-w-[1360px] mx-auto flex items-center justify-between gap-1.5 sm:gap-2.5">
             <!-- Brand Logo + Kitchen Utensil Icon -->
-            <a href="{{ route('home') }}" class="group flex items-center gap-2 shrink-0" aria-label="Bright Home Appliances">
-                <span class="size-8 rounded-lg bg-[#E4000F]/10 border border-[#E4000F]/25 flex items-center justify-center text-[#E4000F] group-hover:bg-[#E4000F] group-hover:text-white transition-all duration-300 shrink-0" title="Bright Cookware Craft">
-                    <svg class="size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <a href="{{ route('home') }}" class="group flex items-center gap-1.5 sm:gap-2 shrink-0 min-w-0" aria-label="Bright Home Appliances">
+                <span class="size-7 sm:size-8 rounded-lg bg-[#E4000F]/10 border border-[#E4000F]/25 flex items-center justify-center text-[#E4000F] group-hover:bg-[#E4000F] group-hover:text-white transition-all duration-300 shrink-0" title="Bright Cookware Craft">
+                    <svg class="size-4 sm:size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="10" cy="12" r="7"/>
                         <circle cx="10" cy="12" r="3" opacity="0.5"/>
                         <path d="M17 12h5"/>
                         <path d="M8 7.5l4-4" stroke-width="1.6"/>
                     </svg>
                 </span>
-                <img src="{{ asset($settings['logo_url'] ?? '/images/bright_logo.png') }}" alt="{{ $settings['brand_name'] ?? 'Bright Home' }}" class="h-7 md:h-8 w-auto object-contain group-hover:scale-105 transition-transform duration-300">
+                <img src="{{ asset($settings['logo_url'] ?? '/images/bright_logo.png') }}" alt="{{ $settings['brand_name'] ?? 'Bright Home' }}" class="h-6 sm:h-7 md:h-8 w-auto object-contain group-hover:scale-105 transition-transform duration-300">
             </a>
 
             <!-- Streamlined Desktop Navigation Links (6 Clean Top-Level Items) -->
@@ -284,15 +284,15 @@
                 <div id="global-search-results" class="hidden absolute left-0 right-0 top-full mt-2 bg-white rounded-xl shadow-2xl border border-[#252525]/10 overflow-hidden z-960 max-h-96 overflow-y-auto"></div>
             </div>
 
-            <!-- Right Side Actions (Theme Selector + Spatula + Admin + Bag + Menu) -->
-            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <!-- Right Side Actions (Theme Selector + Spatula + Account + Admin + Bag + Menu) -->
+            <div class="flex items-center gap-1 sm:gap-2 shrink-0">
                 <!-- Theme Selector Pill (Day / Night / Bright / Light) -->
                 <div class="theme-switcher-group inline-flex items-center gap-0.5 p-0.5 rounded-xl" role="group" aria-label="Website Theme Selector">
-                    <button type="button" data-theme-option="day" class="theme-switcher-btn px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wide transition-all cursor-pointer" title="Day Mode (Light Yellow & White)">
-                        ☀ Day
+                    <button type="button" data-theme-option="day" class="theme-switcher-btn px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wide transition-all cursor-pointer whitespace-nowrap" title="Day Mode (Light Yellow & White)">
+                        ☀ <span class="hidden sm:inline">Day</span>
                     </button>
-                    <button type="button" data-theme-option="night" class="theme-switcher-btn px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wide transition-all cursor-pointer" title="Night Mode (White, Grey & Yellow)">
-                        🌙 Night
+                    <button type="button" data-theme-option="night" class="theme-switcher-btn px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wide transition-all cursor-pointer whitespace-nowrap" title="Night Mode (White, Grey & Yellow)">
+                        🌙 <span class="hidden sm:inline">Night</span>
                     </button>
                     <button type="button" data-theme-option="bright" class="theme-switcher-btn hidden sm:inline-flex px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wide transition-all cursor-pointer" title="Bright Color Theme">
                         🔥
@@ -310,31 +310,31 @@
                     <span id="cursor-toggle-label" class="sr-only">Spatula Cursor</span>
                 </button>
                 <!-- Buyer Account / Order History trigger -->
-                <a href="{{ route('buyer.account') }}" title="My Account, Orders & Warranties" class="relative size-9 rounded-xl {{ request()->routeIs('buyer.*') ? 'bg-[#E4000F] text-white' : 'bg-[#FEF9C3] hover:bg-[#E4000F] text-[#713F12] hover:text-white' }} border border-[#CA8A04]/30 flex items-center justify-center transition-colors shadow-xs">
-                    <svg class="size-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                <a href="{{ route('buyer.account') }}" title="My Account, Orders & Warranties" class="relative size-8 sm:size-9 rounded-xl {{ request()->routeIs('buyer.*') ? 'bg-[#E4000F] text-white' : 'bg-[#FEF9C3] hover:bg-[#E4000F] text-[#713F12] hover:text-white' }} border border-[#CA8A04]/30 flex items-center justify-center transition-colors shadow-xs">
+                    <svg class="size-4 sm:size-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
                     @if(session('buyer_email') || session('buyer_verified_contact'))
                         <span class="absolute -top-1 -right-1 size-2.5 rounded-full bg-emerald-500 ring-2 ring-white"></span>
                     @endif
                 </a>
-                <!-- Admin direct button -->
-                <a href="{{ route('admin.dashboard') }}" title="Admin Panel" class="size-9 rounded-xl bg-slate-100 hover:bg-[#ED1C24] text-slate-700 hover:text-white flex items-center justify-center transition-colors shadow-xs">
+                <!-- Admin direct button (Desktop/Tablet header; reachable via Footer/Menu on narrow mobile) -->
+                <a href="{{ route('admin.dashboard') }}" title="Admin Panel" class="hidden sm:flex size-9 rounded-xl bg-slate-100 hover:bg-[#ED1C24] text-slate-700 hover:text-white items-center justify-center transition-colors shadow-xs">
                     <svg class="size-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                 </a>
 
                 <!-- Cart / Bag Trigger -->
-                <button type="button" data-open-cart aria-label="Open Cart Bag" class="group relative size-9 rounded-xl bg-[#1A1715] text-white flex items-center justify-center transition-all duration-300 hover:bg-[#ED1C24] cursor-pointer shadow-xs active:scale-95">
-                    <svg class="size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <button type="button" data-open-cart aria-label="Open Cart Bag" class="group relative size-8 sm:size-9 rounded-xl bg-[#1A1715] text-white flex items-center justify-center transition-all duration-300 hover:bg-[#ED1C24] cursor-pointer shadow-xs active:scale-95">
+                    <svg class="size-4 sm:size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
                         <line x1="3" y1="6" x2="21" y2="6"/>
                         <path d="M16 10a4 4 0 0 1-8 0"/>
                     </svg>
-                    <span class="cart-count-badge absolute -top-1.5 -right-1.5 size-5 bg-[#ED1C24] text-white text-[11px] font-bold rounded-full items-center justify-center border-2 border-white shadow-sm {{ session('cart.item_count', 0) > 0 ? 'flex' : 'hidden' }}">
+                    <span class="cart-count-badge absolute -top-1.5 -right-1.5 size-4.5 sm:size-5 bg-[#ED1C24] text-white text-[10px] sm:text-[11px] font-bold rounded-full items-center justify-center border-2 border-white shadow-sm {{ session('cart.item_count', 0) > 0 ? 'flex' : 'hidden' }}">
                         {{ session('cart.item_count', 0) }}
                     </span>
                 </button>
 
                 <!-- Fullscreen Menu Toggle -->
-                <button type="button" id="nav-menu-toggle" aria-expanded="false" aria-label="Toggle navigation menu" class="relative px-3.5 py-1.5 bg-[#1A1715] text-white rounded-xl font-heading text-xs sm:text-sm uppercase tracking-wider font-semibold cursor-pointer overflow-hidden transition-colors hover:bg-[#ED1C24] active:scale-95">
+                <button type="button" id="nav-menu-toggle" aria-expanded="false" aria-label="Toggle navigation menu" class="relative px-2.5 sm:px-3.5 py-1.5 bg-[#1A1715] text-white rounded-xl font-heading text-[11px] sm:text-sm uppercase tracking-wider font-semibold cursor-pointer overflow-hidden transition-colors hover:bg-[#ED1C24] active:scale-95">
                     <span class="grid">
                         <span class="menu-open-text col-start-1 row-start-1 transition-all duration-300 transform translate-y-0 opacity-100">Menu</span>
                         <span class="menu-close-text col-start-1 row-start-1 transition-all duration-300 transform translate-y-full opacity-0 text-[#FFB900]">Close</span>
@@ -653,9 +653,9 @@
                 {{ session('cart.item_count', 0) }}
             </span>
         </button>
-        <a href="{{ route('contact') }}" class="flex flex-col items-center justify-center gap-0.5 {{ request()->routeIs('contact') || request()->routeIs('bulk.order') ? 'text-[#E4000F]' : 'text-[#686868]' }}">
-            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
-            <span>Enquiry</span>
+        <a href="{{ route('buyer.account') }}" class="flex flex-col items-center justify-center gap-0.5 {{ request()->routeIs('buyer.*') ? 'text-[#E4000F]' : 'text-[#686868]' }}">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            <span>Account</span>
         </a>
     </nav>
 

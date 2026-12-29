@@ -148,12 +148,12 @@
     <!-- Main 2-Column Layout: Left Category Sidebar + Right Product Grid -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
 
-        <!-- LEFT SIDEBAR: Responsive Collapsible Category & Filter Navigation -->
-        <aside id="catalog-sidebar" class="hidden lg:block lg:col-span-3 space-y-4 lg:sticky lg:top-24">
+        <!-- LEFT SIDEBAR: Responsive Mobile Slide-Over Filter Drawer & Desktop Sticky Sidebar -->
+        <aside id="catalog-sidebar" class="hidden lg:block fixed inset-0 z-960 bg-black/55 backdrop-blur-xs p-3 sm:p-5 overflow-y-auto lg:static lg:bg-transparent lg:backdrop-blur-none lg:p-0 lg:z-auto lg:overflow-visible lg:col-span-3 space-y-4 lg:sticky lg:top-24">
             <div class="rounded-2xl bg-white border border-black/10 shadow-sm overflow-hidden">
-                <div class="p-4 border-b border-black/10 flex items-center justify-between bg-[#EFECE0]">
-                    <h2 class="font-heading text-base font-extrabold uppercase tracking-wider text-[#1A1715]">Categories</h2>
-                    <button type="button" id="mobile-sidebar-close" class="lg:hidden text-xs font-bold text-[#ED1C24] cursor-pointer">Done ✕</button>
+                <div class="p-4 border-b border-black/10 flex items-center justify-between bg-[#EFECE0] sticky top-0 z-10 lg:static">
+                    <h2 class="font-heading text-base font-extrabold uppercase tracking-wider text-[#1A1715]">Categories &amp; Filters</h2>
+                    <button type="button" id="mobile-sidebar-close" class="lg:hidden px-3 py-1 rounded-lg bg-[#252525] text-white text-xs font-bold cursor-pointer">Apply &amp; Close ✕</button>
                 </div>
 
                 <nav class="p-2.5 space-y-1 text-xs sm:text-sm" aria-label="Product Category Navigation">
@@ -515,14 +515,14 @@ document.addEventListener('DOMContentLoaded', function () {
                     </h3>
                     <p class="text-xs text-[#686868] mt-1 line-clamp-2 leading-snug">${esc(p.subtitle || p.description)}</p>
                 </div>
-                <div class="pt-2.5 mt-2.5 border-t border-[#F0F0EE] flex items-center justify-between gap-2">
-                    <div>
-                        <span class="font-heading text-lg font-bold text-[#252525]">₹${Number(p.price).toLocaleString('en-IN')}</span>
+                <div class="pt-2.5 mt-2.5 border-t border-[#F0F0EE] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <div class="min-w-0">
+                        <span class="font-heading text-base sm:text-lg font-bold text-[#252525]">₹${Number(p.price).toLocaleString('en-IN')}</span>
                         ${origHtml}
                     </div>
-                    <div class="flex items-center gap-1.5">
-                        <a href="/cookware/${esc(p.slug)}" class="px-2.5 py-1.5 bg-[#F7F5F0] hover:bg-[#E8E3DA] text-[#252525] text-xs font-medium rounded-lg border border-[#252525]/10 transition-colors">Sizes</a>
-                        <button type="button" data-add-to-cart data-product-id="${p.id}" class="px-3 py-1.5 bg-[#E4000F] hover:bg-red-700 text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer">+ Bag</button>
+                    <div class="grid grid-cols-2 sm:flex items-center gap-1.5 shrink-0 w-full sm:w-auto">
+                        <a href="/cookware/${esc(p.slug)}" class="text-center px-2 sm:px-2.5 py-1.5 bg-[#F7F5F0] hover:bg-[#E8E3DA] text-[#252525] text-[11px] sm:text-xs font-semibold rounded-lg border border-[#252525]/10 transition-colors">Sizes</a>
+                        <button type="button" data-add-to-cart data-product-id="${p.id}" class="px-2 sm:px-3 py-1.5 bg-[#E4000F] hover:bg-red-700 text-white text-[11px] sm:text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap">+ Bag</button>
                     </div>
                 </div>
             </div>
