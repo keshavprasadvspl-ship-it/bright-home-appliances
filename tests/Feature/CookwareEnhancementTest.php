@@ -886,10 +886,12 @@ class CookwareEnhancementTest extends TestCase
         $origReviews = file_exists($reviewsPath) ? file_get_contents($reviewsPath) : null;
 
         try {
-            // 1. Cursor change button removed + tight 1280px max width + HTML & XML Sitemaps
+            // 1. Cursor change button + header theme switcher + header admin settings button removed; Menu keeps all 4 theme options; tight 1280px max width
             $this->get('/')
                 ->assertStatus(200)
                 ->assertDontSee('id="cursor-toggle-btn"', false)
+                ->assertDontSee('class="theme-switcher-group', false)
+                ->assertDontSee('title="Admin Panel"', false)
                 ->assertDontSee('max-w-[1600px]', false)
                 ->assertSee('max-w-[1280px]', false);
 

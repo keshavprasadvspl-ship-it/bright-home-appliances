@@ -284,34 +284,14 @@
                 <div id="global-search-results" class="hidden absolute left-0 right-0 top-full mt-2 bg-white rounded-xl shadow-2xl border border-[#252525]/10 overflow-hidden z-960 max-h-96 overflow-y-auto"></div>
             </div>
 
-            <!-- Right Side Actions (Theme Selector + Spatula + Account + Admin + Bag + Menu) -->
-            <div class="flex items-center gap-1 sm:gap-2 shrink-0">
-                <!-- Theme Selector Pill (Day / Night / Bright / Light) -->
-                <div class="theme-switcher-group inline-flex items-center gap-0.5 p-0.5 rounded-xl" role="group" aria-label="Website Theme Selector">
-                    <button type="button" data-theme-option="day" class="theme-switcher-btn px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wide transition-all cursor-pointer whitespace-nowrap" title="Day Mode (Light Yellow & White)">
-                        ☀ <span class="hidden sm:inline">Day</span>
-                    </button>
-                    <button type="button" data-theme-option="night" class="theme-switcher-btn px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wide transition-all cursor-pointer whitespace-nowrap" title="Night Mode (White, Grey & Yellow)">
-                        🌙 <span class="hidden sm:inline">Night</span>
-                    </button>
-                    <button type="button" data-theme-option="bright" class="theme-switcher-btn hidden sm:inline-flex px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wide transition-all cursor-pointer" title="Bright Color Theme">
-                        🔥
-                    </button>
-                    <button type="button" data-theme-option="light" class="theme-switcher-btn hidden sm:inline-flex px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wide transition-all cursor-pointer" title="Light Minimal Theme">
-                        ✨
-                    </button>
-                </div>
-
+            <!-- Right Side Actions (Account + Bag + Menu) -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <!-- Buyer Account / Order History trigger -->
                 <a href="{{ route('buyer.account') }}" title="My Account, Orders & Warranties" class="relative size-8 sm:size-9 rounded-xl {{ request()->routeIs('buyer.*') ? 'bg-[#E4000F] text-white' : 'bg-[#FEF9C3] hover:bg-[#E4000F] text-[#713F12] hover:text-white' }} border border-[#CA8A04]/30 flex items-center justify-center transition-colors shadow-xs">
                     <svg class="size-4 sm:size-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
                     @if(session('buyer_email') || session('buyer_verified_contact'))
                         <span class="absolute -top-1 -right-1 size-2.5 rounded-full bg-emerald-500 ring-2 ring-white"></span>
                     @endif
-                </a>
-                <!-- Admin direct button (Desktop/Tablet header; reachable via Footer/Menu on narrow mobile) -->
-                <a href="{{ route('admin.dashboard') }}" title="Admin Panel" class="hidden sm:flex size-9 rounded-xl bg-slate-100 hover:bg-[#ED1C24] text-slate-700 hover:text-white items-center justify-center transition-colors shadow-xs">
-                    <svg class="size-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                 </a>
 
                 <!-- Cart / Bag Trigger -->
@@ -388,13 +368,13 @@
             </div>
 
             <!-- Theme Selector Inside Menu -->
-            <div class="space-y-1.5 pt-1">
+            <div class="space-y-2 pt-1">
                 <span class="text-xs uppercase font-mono tracking-widest text-[#FACC15] font-bold block">Website Theme</span>
                 <div class="flex flex-wrap gap-2">
-                    <button type="button" data-theme-option="day" class="theme-switcher-btn px-3 py-1 rounded-lg text-xs font-bold cursor-pointer">☀ Day</button>
-                    <button type="button" data-theme-option="night" class="theme-switcher-btn px-3 py-1 rounded-lg text-xs font-bold cursor-pointer">🌙 Night</button>
-                    <button type="button" data-theme-option="bright" class="theme-switcher-btn px-3 py-1 rounded-lg text-xs font-bold cursor-pointer">🔥 Bright</button>
-                    <button type="button" data-theme-option="light" class="theme-switcher-btn px-3 py-1 rounded-lg text-xs font-bold cursor-pointer">✨ Light</button>
+                    <button type="button" data-theme-option="day" class="theme-switcher-btn px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wide cursor-pointer transition-all">☀ Day</button>
+                    <button type="button" data-theme-option="night" class="theme-switcher-btn px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wide cursor-pointer transition-all">🌙 Night</button>
+                    <button type="button" data-theme-option="bright" class="theme-switcher-btn px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wide cursor-pointer transition-all">🔥 Bright</button>
+                    <button type="button" data-theme-option="light" class="theme-switcher-btn px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wide cursor-pointer transition-all">✨ Light</button>
                 </div>
             </div>
 
