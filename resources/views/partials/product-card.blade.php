@@ -5,11 +5,10 @@
     $isCompact = !empty($compact);
 @endphp
 <div class="product-showcase-card flex flex-col justify-between bg-white {{ $isCompact ? 'rounded-xl' : 'rounded-xl' }} border border-[#252525]/10 overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 group">
-    <!-- Top Image (1:1 Square Format) -->
-    <div class="relative w-full aspect-square {{ $isCompact ? 'p-2' : 'p-3' }} bg-[#F7F5F0] overflow-hidden flex items-center justify-center">
-        <div class="product-card-circle-bg" style="background-color: {{ $product['accent_color'] ?? '#E4000F' }}; opacity: 0.08;"></div>
-        <a href="{{ route('product.show', $product['slug']) }}" class="relative z-10 size-full flex items-center justify-center">
-            <img src="{{ asset($product['image'] ?? '/images/bright_kadai.jpg') }}" alt="{{ $product['name'] }}" loading="lazy" decoding="async" class="size-full object-contain rounded-lg transform group-hover:scale-105 transition-transform duration-500">
+    <!-- Top Image (Full-Width & Full-Height Edge-to-Edge) -->
+    <div class="relative w-full aspect-square bg-[#F7F5F0] overflow-hidden flex items-center justify-center">
+        <a href="{{ route('product.show', $product['slug']) }}" class="relative z-10 size-full block">
+            <img src="{{ asset($product['image'] ?? '/images/bright_kadai.jpg') }}" alt="{{ $product['name'] }}" loading="lazy" decoding="async" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
         </a>
 
         <!-- Top Left Badges (Champagne Gold #C4A16A accent for Collection + Brand Red) -->

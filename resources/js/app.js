@@ -1,10 +1,8 @@
 // LOHAR & CO. - Artisanal Heirloom Cookware Interactive Engine
 import './bootstrap';
-import { CustomKarchiCursor } from './customCursor';
 
 let studio3d = null;
 let utensilSequence = null;
-let customKarchiCursor = null;
 
 document.addEventListener('DOMContentLoaded', () => {
     initThemeSwitcher();
@@ -19,7 +17,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initAddToCartListeners();
     initSizzleAudio();
     initHandleCustomizer();
-    initCustomKarchiCursor();
 });
 
 /**

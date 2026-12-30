@@ -4,7 +4,7 @@
 @section('meta_desc', $page['meta_description'] ?? 'Meet the passionate team, master engineers and founders behind Bright Home Appliances.')
 
 @section('content')
-<div class="w-full max-w-[1600px] mx-auto px-3 sm:px-4 md:px-5 py-4 md:py-6">
+<div class="w-full max-w-[1280px] mx-auto px-3 sm:px-4 md:px-5 py-4 md:py-6">
     
     <!-- Breadcrumb -->
     <nav class="flex items-center gap-2 text-xs text-slate-500 uppercase font-heading tracking-wider mb-4">

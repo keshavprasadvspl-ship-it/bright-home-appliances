@@ -32,12 +32,14 @@
             'price' => $firstSchemaPrice,
             'availability' => ($product['in_stock'] ?? true) ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
         ],
-        'aggregateRating' => [
-            '@type' => 'AggregateRating',
-            'ratingValue' => (string) ($product['rating'] ?? 4.9),
-            'reviewCount' => (int) ($product['reviews_count'] ?? 150),
-        ],
     ];
+    if (($ratingSummary['count'] ?? 0) > 0 && !empty($ratingSummary['average'])) {
+        $productJsonLd['aggregateRating'] = [
+            '@type' => 'AggregateRating',
+            'ratingValue' => (string) $ratingSummary['average'],
+            'reviewCount' => (int) $ratingSummary['count'],
+        ];
+    }
     $breadcrumbProductLd = [
         '@context' => 'https://schema.org',
         '@type' => 'BreadcrumbList',
@@ -73,7 +75,7 @@
     $coating = $product['coating_details'] ?? null;
 @endphp
 
-<div class="w-full max-w-[1600px] mx-auto px-3 sm:px-4 md:px-5 py-4 md:py-5">
+<div class="w-full max-w-[1280px] mx-auto px-3 sm:px-4 md:px-5 py-4 md:py-5">
 
     <!-- Breadcrumb -->
     <nav class="flex flex-wrap items-center gap-2 text-xs text-[#6E685F] uppercase font-khand tracking-wider mb-3.5">
@@ -95,22 +97,22 @@
         <!-- Left: Product Image Gallery & Specs -->
         <div class="lg:col-span-7 space-y-3.5">
 
-            <!-- Gallery Wrapper: Left Vertical Supporting Thumbnails + Main Stage -->
+            <!-- Gallery Wrapper: Left Vertical Supporting Thumbnails + Full-Bleed Main Stage -->
             <div class="flex flex-col sm:flex-row gap-3 items-stretch">
                 @if(count($galleryImages) > 0)
-                    <div class="order-2 sm:order-1 flex flex-row sm:flex-col gap-2 sm:w-18 shrink-0 overflow-x-auto sm:overflow-y-auto sm:max-h-[360px] pb-1 sm:pb-0 scrollbar-thin" aria-label="Product supporting images">
+                    <div class="order-2 sm:order-1 flex flex-row sm:flex-col gap-2 sm:w-18 shrink-0 overflow-x-auto sm:overflow-y-auto sm:max-h-[460px] pb-1 sm:pb-0 scrollbar-thin" aria-label="Product supporting images">
                         @foreach($galleryImages as $index => $img)
-                            <button type="button" data-gallery-thumb="{{ asset($img) }}" title="View image {{ $index + 1 }}" class="gallery-thumb-btn size-14 sm:size-16 rounded-xl overflow-hidden bg-white border-2 p-1 transition-all duration-200 cursor-pointer shrink-0 shadow-xs hover:border-[#ED1C24] {{ $index === 0 ? 'border-[#ED1C24] ring-2 ring-red-400/50' : 'border-slate-200 opacity-80 hover:opacity-100' }}">
-                                <img src="{{ asset($img) }}" alt="{{ $product['name'] }} view {{ $index + 1 }}" loading="lazy" decoding="async" class="size-full object-cover rounded-lg">
+                            <button type="button" data-gallery-thumb="{{ asset($img) }}" title="View image {{ $index + 1 }}" class="gallery-thumb-btn size-14 sm:size-16 rounded-xl overflow-hidden bg-white border-2 transition-all duration-200 cursor-pointer shrink-0 shadow-xs hover:border-[#ED1C24] {{ $index === 0 ? 'border-[#ED1C24] ring-2 ring-red-400/50' : 'border-slate-200 opacity-80 hover:opacity-100' }}">
+                                <img src="{{ asset($img) }}" alt="{{ $product['name'] }} view {{ $index + 1 }}" loading="lazy" decoding="async" class="w-full h-full object-cover">
                             </button>
                         @endforeach
                     </div>
                 @endif
 
                 <div class="order-1 sm:order-2 flex-1 min-w-0">
-                    <!-- Main Photo Container with Interactive Hover Magnifier Zoom -->
-                    <div id="product-photo-container" class="relative w-full aspect-[4/3] max-h-[360px] rounded-2xl overflow-hidden bg-[#EFECE0] border-2 border-[#1A1715]/15 shadow-lg p-3 sm:p-4 flex items-center justify-center group cursor-zoom-in">
-                        <img id="main-product-img" src="{{ asset($defaultVariant['image'] ?? $galleryImages[0]) }}" alt="{{ $product['name'] }}" class="size-full object-contain rounded-xl transition-transform duration-150 ease-out will-change-transform select-none">
+                    <!-- Main Photo Container Full Width & Height with Hover Magnifier Zoom -->
+                    <div id="product-photo-container" class="relative w-full aspect-[4/3] sm:aspect-square lg:aspect-[4/3] max-h-[460px] rounded-2xl overflow-hidden bg-[#EFECE0] border border-[#1A1715]/15 shadow-lg flex items-center justify-center group cursor-zoom-in">
+                        <img id="main-product-img" src="{{ asset($defaultVariant['image'] ?? $galleryImages[0]) }}" alt="{{ $product['name'] }}" class="w-full h-full object-cover transition-transform duration-150 ease-out will-change-transform select-none">
 
                         <div class="absolute top-4 left-4 flex flex-col gap-1.5 z-10 pointer-events-none items-start">
                             @if(!empty($product['series']))
@@ -250,17 +252,26 @@
                 <h1 class="text-title-md text-[#1A1715]">{{ $product['name'] }}</h1>
                 <p class="text-sm text-[#52525B] mt-1.5 leading-relaxed">{{ $product['subtitle'] ?? '' }}</p>
 
-                <!-- Rating, SKU & Compact Certifications -->
+                <!-- Verified Buyer Rating, SKU & Compact Certifications -->
                 <div class="flex flex-wrap items-center justify-between gap-2 mt-2">
-                    <div class="flex items-center gap-1.5">
+                    <a href="#verified-reviews" class="flex items-center gap-1.5 hover:opacity-85 transition-opacity">
+                        @php
+                            $vCount = (int) ($ratingSummary['count'] ?? 0);
+                            $vAvg = (float) ($ratingSummary['average'] ?? 0);
+                            $filledStars = $vCount > 0 ? (int) round($vAvg) : 0;
+                        @endphp
                         <div class="flex text-amber-500">
-                            @for ($i = 0; $i < 5; $i++)
-                                <svg class="size-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            @for ($i = 1; $i <= 5; $i++)
+                                <svg class="size-3.5 {{ $i <= $filledStars ? 'fill-current text-amber-500' : 'fill-current text-slate-300' }}" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
                             @endfor
                         </div>
-                        <span class="text-xs font-bold text-[#1A1715]">{{ $product['rating'] ?? 4.9 }}</span>
-                        <span class="text-[11px] text-[#6E685F]">({{ $product['reviews_count'] ?? 150 }})</span>
-                    </div>
+                        @if($vCount > 0)
+                            <span class="text-xs font-bold text-[#1A1715]">{{ number_format($vAvg, 1) }}</span>
+                            <span class="text-[11px] text-[#6E685F]">({{ $vCount }} Verified {{ $vCount === 1 ? 'Review' : 'Reviews' }})</span>
+                        @else
+                            <span class="text-[11px] font-semibold text-[#6E685F]">Verified Buyers Only • Be First to Rate</span>
+                        @endif
+                    </a>
                     <span class="text-[11px] font-mono text-[#6E685F]">SKU: <strong id="detail-sku" class="text-[#1A1715]">{{ $defaultVariant['sku'] ?? $product['sku'] ?? '' }}</strong></span>
                 </div>
 
@@ -406,6 +417,181 @@
             @endif
         </div>
     </div>
+
+    <!-- Verified-Buyer-Only Ratings & Reviews -->
+    <section id="verified-reviews" class="mt-12 pt-10 border-t border-[#1A1715]/10 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase tracking-wider mb-1.5">
+                    ✓ Verified Buyers Only
+                </span>
+                <h2 class="text-title-md text-[#1A1715]">CUSTOMER RATINGS &amp; REVIEWS</h2>
+            </div>
+            <a href="{{ route('buyer.account') }}" class="text-xs font-bold text-[#E4000F] hover:underline">Manage Your Orders in My Account →</a>
+        </div>
+
+        @if(session('success'))
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+                ✅ {{ session('success') }}
+            </div>
+        @endif
+
+        @if($errors->has('review') || $errors->has('rating') || $errors->has('comment'))
+            <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold space-y-1">
+                @foreach($errors->all() as $err)
+                    <p>⚠️ {{ $err }}</p>
+                @endforeach
+            </div>
+        @endif
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Left Summary Box -->
+            <div class="lg:col-span-4 p-5 rounded-2xl bg-white border border-[#1A1715]/10 shadow-xs space-y-4">
+                <div class="flex items-center gap-4">
+                    <div class="text-center">
+                        <span class="font-heading text-4xl font-extrabold text-[#1A1715] block leading-none">
+                            {{ ($ratingSummary['count'] ?? 0) > 0 ? number_format((float) $ratingSummary['average'], 1) : '—' }}
+                        </span>
+                        <span class="text-[11px] font-semibold text-[#6E685F]">out of 5</span>
+                    </div>
+                    <div class="space-y-1">
+                        <div class="flex text-amber-500">
+                            @for ($s = 1; $s <= 5; $s++)
+                                <svg class="size-4 {{ $s <= round((float) ($ratingSummary['average'] ?? 0)) ? 'fill-current text-amber-500' : 'fill-current text-slate-300' }}" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            @endfor
+                        </div>
+                        <p class="text-xs font-semibold text-[#1A1715]">{{ $ratingSummary['count'] ?? 0 }} Verified Purchase {{ ($ratingSummary['count'] ?? 0) === 1 ? 'Review' : 'Reviews' }}</p>
+                    </div>
+                </div>
+
+                <div class="space-y-1.5 pt-2 border-t border-[#1A1715]/10 text-xs">
+                    @foreach([5, 4, 3, 2, 1] as $starKey)
+                        @php
+                            $cVal = $ratingSummary['distribution'][$starKey] ?? 0;
+                            $pct = ($ratingSummary['count'] ?? 0) > 0 ? round(($cVal / $ratingSummary['count']) * 100) : 0;
+                        @endphp
+                        <div class="flex items-center gap-2">
+                            <span class="w-8 font-bold text-[#1A1715]">{{ $starKey }} ★</span>
+                            <div class="flex-1 h-2 rounded-full bg-slate-100 overflow-hidden">
+                                <span class="block h-full bg-amber-400 rounded-full" style="width: {{ $pct }}%"></span>
+                            </div>
+                            <span class="w-7 text-right text-[#6E685F] font-mono">{{ $cVal }}</span>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+
+            <!-- Right Form (Verified Buyers Only) + Reviews Feed -->
+            <div class="lg:col-span-8 space-y-5">
+                @if(!empty($verifiedPurchaseOrder))
+                    <form action="{{ route('product.review', $product['slug']) }}" method="POST" class="p-5 sm:p-6 rounded-2xl bg-white border border-emerald-500/30 shadow-xs space-y-4">
+                        @csrf
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="font-heading text-lg font-bold text-[#1A1715]">Write a Verified Review</h3>
+                            <span class="text-[11px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">
+                                ✓ Verified Purchase (#{{ $verifiedPurchaseOrder['order_number'] }})
+                            </span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-[#1A1715] mb-1">Your Rating *</label>
+                                <select name="rating" required class="w-full px-3.5 py-2 rounded-xl border border-[#1A1715]/20 bg-[#F8FAFC] text-sm font-bold text-[#1A1715]">
+                                    <option value="5" {{ old('rating', 5) == 5 ? 'selected' : '' }}>★★★★★ 5 Stars — Excellent</option>
+                                    <option value="4" {{ old('rating') == 4 ? 'selected' : '' }}>★★★★☆ 4 Stars — Very Good</option>
+                                    <option value="3" {{ old('rating') == 3 ? 'selected' : '' }}>★★★☆☆ 3 Stars — Good</option>
+                                    <option value="2" {{ old('rating') == 2 ? 'selected' : '' }}>★★☆☆☆ 2 Stars — Fair</option>
+                                    <option value="1" {{ old('rating') == 1 ? 'selected' : '' }}>★☆☆☆☆ 1 Star — Poor</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-[#1A1715] mb-1">Review Title</label>
+                                <input type="text" name="title" value="{{ old('title') }}" placeholder="e.g. Great heat distribution!" class="w-full px-3.5 py-2 rounded-xl border border-[#1A1715]/20 bg-[#F8FAFC] text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-[#1A1715] mb-1">Your Experience *</label>
+                            <textarea name="comment" rows="3" required minlength="5" placeholder="Share how this cookware performs in your kitchen..." class="w-full px-3.5 py-2 rounded-xl border border-[#1A1715]/20 bg-[#F8FAFC] text-sm">{{ old('comment') }}</textarea>
+                        </div>
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#E4000F] hover:bg-red-700 text-white font-heading text-xs uppercase tracking-wider font-bold cursor-pointer">
+                            Submit Verified Review
+                        </button>
+                    </form>
+                @elseif(!empty($buyer))
+                    <div class="p-5 rounded-2xl bg-[#FEF9E7] border border-[#FACC15]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h3 class="font-heading text-base font-bold text-[#1F2937]">Reviews Are Restricted to Verified Buyers</h3>
+                            <p class="text-xs text-[#4B5563] mt-0.5">
+                                Signed in as <strong>{{ $buyer['email'] }}</strong> — no completed order for this cookware was found under your account yet. Purchase this product to unlock rating &amp; reviewing.
+                            </p>
+                        </div>
+                        <span class="px-3 py-1.5 rounded-lg bg-white text-[11px] font-bold text-[#713F12] border border-[#CA8A04]/40 shrink-0">Verified Buyers Only</span>
+                    </div>
+                @else
+                    <form action="{{ route('product.review', $product['slug']) }}" method="POST" class="p-5 sm:p-6 rounded-2xl bg-[#FEF9E7] border border-[#FACC15]/60 space-y-3">
+                        @csrf
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-heading text-base font-bold text-[#1F2937]">Bought This Product? Verify &amp; Review</h3>
+                                <p class="text-[11px] text-[#4B5563]">Only verified buyers with a real Order ID containing this product can submit ratings and reviews.</p>
+                            </div>
+                            <a href="{{ route('buyer.account') }}" class="text-xs font-bold text-[#E4000F] hover:underline">Sign In →</a>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <input type="email" name="reviewer_email" value="{{ old('reviewer_email') }}" required placeholder="Order Email *" class="px-3 py-2 rounded-xl border border-[#252525]/20 bg-white text-xs">
+                            <input type="text" name="order_number" value="{{ old('order_number') }}" required placeholder="Order ID (e.g. BRIGHT-XXXXXX) *" class="px-3 py-2 rounded-xl border border-[#252525]/20 bg-white text-xs font-mono">
+                            <select name="rating" required class="px-3 py-2 rounded-xl border border-[#252525]/20 bg-white text-xs font-bold">
+                                <option value="5">★★★★★ 5 Stars</option>
+                                <option value="4">★★★★☆ 4 Stars</option>
+                                <option value="3">★★★☆☆ 3 Stars</option>
+                                <option value="2">★★☆☆☆ 2 Stars</option>
+                                <option value="1">★☆☆☆☆ 1 Star</option>
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <input type="text" name="title" value="{{ old('title') }}" placeholder="Review Headline" class="px-3 py-2 rounded-xl border border-[#252525]/20 bg-white text-xs">
+                            <input type="text" name="comment" value="{{ old('comment') }}" required minlength="5" placeholder="Write your genuine product review *" class="sm:col-span-2 px-3 py-2 rounded-xl border border-[#252525]/20 bg-white text-xs">
+                        </div>
+                        <button type="submit" class="px-5 py-2 rounded-xl bg-[#252525] hover:bg-[#E4000F] text-white font-heading text-xs uppercase tracking-wider font-bold cursor-pointer">
+                            Verify Purchase &amp; Post Review
+                        </button>
+                    </form>
+                @endif
+
+                <!-- Verified Reviews List -->
+                @if(!empty($verifiedReviews))
+                    <div class="space-y-3">
+                        @foreach($verifiedReviews as $rev)
+                            <div class="p-4 sm:p-5 rounded-2xl bg-white border border-[#1A1715]/10 shadow-xs space-y-2">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2">
+                                        <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold text-xs">{{ (int) ($rev['rating'] ?? 5) }} ★</span>
+                                        @if(!empty($rev['title']))
+                                            <strong class="text-sm text-[#1A1715]">{{ $rev['title'] }}</strong>
+                                        @endif
+                                    </div>
+                                    <span class="text-[10px] font-bold uppercase text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                                        ✓ Verified Buyer
+                                    </span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-[#4C5462] leading-relaxed">{{ $rev['comment'] }}</p>
+                                <div class="text-[11px] text-[#6E685F] flex flex-wrap items-center gap-2 pt-1">
+                                    <strong class="text-[#1A1715]">{{ $rev['reviewer_name'] ?? 'Verified Customer' }}</strong>
+                                    @if(!empty($rev['reviewer_city']))
+                                        <span>• {{ $rev['reviewer_city'] }}</span>
+                                    @endif
+                                    <span>• {{ $rev['created_label'] ?? ($rev['created_at'] ?? '') }}</span>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                @else
+                    <div class="p-6 rounded-2xl bg-white border border-[#1A1715]/10 text-center text-xs text-[#6E685F]">
+                        No verified customer reviews have been submitted for this product yet.
+                    </div>
+                @endif
+            </div>
+        </div>
+    </section>
 
     <!-- Compare Similar Cookware Across Other Series -->
     @if(!empty($seriesAlternatives) && count($seriesAlternatives) > 0)

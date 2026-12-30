@@ -877,4 +877,113 @@ class CookwareEnhancementTest extends TestCase
             SiteConfigService::clearMemoryCache();
         }
     }
+
+    public function test_full_bleed_images_sitemap_tight_width_no_cursor_btn_and_verified_buyer_reviews(): void
+    {
+        $ordersPath = storage_path('app/orders.json');
+        $reviewsPath = storage_path('app/reviews.json');
+        $origOrders = file_exists($ordersPath) ? file_get_contents($ordersPath) : null;
+        $origReviews = file_exists($reviewsPath) ? file_get_contents($reviewsPath) : null;
+
+        try {
+            // 1. Cursor change button removed + tight 1280px max width + HTML & XML Sitemaps
+            $this->get('/')
+                ->assertStatus(200)
+                ->assertDontSee('id="cursor-toggle-btn"', false)
+                ->assertDontSee('max-w-[1600px]', false)
+                ->assertSee('max-w-[1280px]', false);
+
+            $this->get('/sitemap')
+                ->assertStatus(200)
+                ->assertSee('Bright Home Appliances Site Map')
+                ->assertSee('/sitemap.xml');
+
+            $this->get('/sitemap.xml')
+                ->assertStatus(200)
+                ->assertSee('/sitemap', false)
+                ->assertSee('/my-account', false);
+
+            // 2. Full width & height product images in catalog and product page
+            $prod = SiteConfigService::findProduct(1);
+            $this->get('/cookware')
+                ->assertStatus(200)
+                ->assertSee('w-full h-full object-cover', false);
+
+            $this->get('/cookware/' . $prod['slug'])
+                ->assertStatus(200)
+                ->assertSee('w-full h-full object-cover', false)
+                ->assertSee('Verified Buyers Only');
+
+            // 3. Unverified non-buyer cannot submit rating or review (rejected with 403 / error)
+            $this->postJson('/cookware/' . $prod['slug'] . '/review', [
+                'rating' => 5,
+                'title' => 'Fake Review',
+                'comment' => 'Trying to submit without buying.',
+                'reviewer_email' => 'faker@example.com',
+                'order_number' => 'BRIGHT-FAKE99',
+            ])->assertStatus(403);
+
+            $this->assertEmpty(SiteConfigService::getReviews((int) $prod['id']));
+
+            // 4. Real verified buyer who bought this product CAN submit rating & review
+            $orderNo = 'BRIGHT-REV701';
+            SiteConfigService::saveOrder([
+                'order_number' => $orderNo,
+                'customer' => [
+                    'first_name' => 'Kiran',
+                    'last_name' => 'Desai',
+                    'email' => 'kiran.buyer@example.com',
+                    'phone' => '9876543210',
+                    'city' => 'Pune',
+                ],
+                'items' => [
+                    ['id' => (int) $prod['id'], 'slug' => $prod['slug'], 'name' => $prod['name'], 'quantity' => 1, 'price' => $prod['price'] ?? 2000],
+                ],
+                'total' => 2000,
+                'status' => 'delivered',
+                'payment_status' => 'paid',
+            ]);
+
+            $this->post('/cookware/' . $prod['slug'] . '/review', [
+                'rating' => 5,
+                'title' => 'Solid Tri-Ply Performance',
+                'comment' => 'Heats evenly and cleans up easily after cooking.',
+                'reviewer_email' => 'kiran.buyer@example.com',
+                'order_number' => $orderNo,
+            ])->assertRedirect('/cookware/' . $prod['slug'] . '#verified-reviews')
+              ->assertSessionHas('success');
+
+            $savedReviews = SiteConfigService::getReviews((int) $prod['id']);
+            $this->assertCount(1, $savedReviews);
+            $this->assertTrue($savedReviews[0]['verified_purchase']);
+
+            // Another product that Kiran did NOT buy stays blocked for Kiran
+            $otherProd = SiteConfigService::findProduct(2);
+            $this->postJson('/cookware/' . $otherProd['slug'] . '/review', [
+                'rating' => 1,
+                'comment' => 'Never bought this other item',
+                'reviewer_email' => 'kiran.buyer@example.com',
+                'order_number' => $orderNo,
+            ])->assertStatus(403);
+
+            // Product page renders the verified review
+            $this->get('/cookware/' . $prod['slug'])
+                ->assertStatus(200)
+                ->assertSee('Solid Tri-Ply Performance')
+                ->assertSee('Kiran D.')
+                ->assertSee('(1 Verified Review)');
+        } finally {
+            if ($origOrders !== null) {
+                file_put_contents($ordersPath, $origOrders);
+            } elseif (file_exists($ordersPath)) {
+                @unlink($ordersPath);
+            }
+            if ($origReviews !== null) {
+                file_put_contents($reviewsPath, $origReviews);
+            } elseif (file_exists($reviewsPath)) {
+                @unlink($reviewsPath);
+            }
+            SiteConfigService::clearMemoryCache();
+        }
+    }
 }

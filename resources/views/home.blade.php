@@ -125,7 +125,7 @@
         <div class="relative w-full pointer-events-auto z-10" style="margin-top: -100vh;">
             
             <!-- SECTION 1: HERO (Transparent over z-2 WebGL canvas so 3D object has zero white veil) -->
-            <section id="Hero" class="min-h-[calc(100vh-100px)] w-full px-3 sm:px-4 md:px-5 bg-transparent flex flex-col justify-between py-2.5 md:py-4 relative max-w-[1320px] mx-auto">
+            <section id="Hero" class="min-h-[calc(100vh-100px)] w-full px-3 sm:px-4 md:px-5 bg-transparent flex flex-col justify-between py-2.5 md:py-4 relative max-w-[1280px] mx-auto">
 
                 <!-- Interactive 360° Drag Hitbox over 3D Cookware Stage -->
                 <div id="hero-3d-drag-zone"
@@ -222,7 +222,7 @@
             </section>
 
             <!-- SECTION 2: BENEFITS (Compact 120vh sticky orbit) -->
-            <section id="benefits" class="relative w-full px-3 sm:px-4 md:px-5 max-w-[1600px] mx-auto" style="height: 120vh;">
+            <section id="benefits" class="relative w-full px-3 sm:px-4 md:px-5 max-w-[1280px] mx-auto" style="height: 120vh;">
                 
                 <!-- Section Sticky Header -->
                 <div class="sticky top-0 h-screen w-full flex flex-col justify-between overflow-hidden pointer-events-none pt-20 sm:pt-24 md:pt-[96px] pb-20 md:pb-5">
@@ -299,7 +299,7 @@
                          style="touch-action: pan-y;"></div>
 
                     <!-- Bottom Zone: Mobile 3-Layer Legend + Single-Row Product Switcher + Progress -->
-                    <div class="w-full max-w-[1600px] mx-auto z-20 space-y-2">
+                    <div class="w-full max-w-[1280px] mx-auto z-20 space-y-2">
                         <!-- Mobile 3-Layer Legend Strip (Replaces desktop-only SVG leader callouts) -->
                         <div class="md:hidden grid grid-cols-3 gap-1.5 text-[9.5px] leading-tight">
                             <div class="px-2 py-1.5 rounded-lg bg-white/90 border border-[#B45309]/30 shadow-xs">
@@ -405,7 +405,7 @@
         };
     @endphp
     <section id="category-showcases" class="relative z-20 w-full py-8 md:py-10 bg-white">
-        <div class="w-full max-w-[1320px] mx-auto px-3 sm:px-4 md:px-5 space-y-6">
+        <div class="w-full max-w-[1280px] mx-auto px-3 sm:px-4 md:px-5 space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                 <div>
                     <span class="text-xs font-bold uppercase tracking-widest text-[#CA8A04] block mb-1">Explore by Construction</span>
@@ -423,7 +423,7 @@
                              alt="{{ $sec['title'] }}"
                              loading="lazy"
                              decoding="async"
-                             class="size-full {{ $sec['slug'] === 'tri-ply' ? 'object-contain p-3 pb-16' : 'object-cover' }} transition-transform duration-700 ease-out group-hover:scale-105">
+                             class="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
 
                         <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/15 group-hover:from-black/90 transition-all duration-500"></div>
 
@@ -541,7 +541,7 @@
     <!-- ========================================================================= -->
     @if(!empty($settings['show_layer_section'] ?? true))
     <section id="layer-visualization" class="w-full py-8 md:py-10 px-3 sm:px-4 md:px-5 bg-white border-y border-black/10">
-        <div class="w-full max-w-[1600px] mx-auto space-y-6">
+        <div class="w-full max-w-[1280px] mx-auto space-y-6">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div>
                     <span class="text-[11px] font-bold uppercase tracking-widest text-[#ED1C24] block">COOKWARE CONSTRUCTION & COATING SCIENCE</span>
@@ -790,7 +790,7 @@
 
     <!-- 6. Features & Metallurgy Section -->
     <section class="w-full py-8 md:py-10 px-3 sm:px-4 md:px-5 bg-white border-t border-black/10">
-        <div class="w-full max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-10 items-center">
+        <div class="w-full max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-10 items-center">
             
             <div class="lg:col-span-6 relative aspect-video md:aspect-[16/10] rounded-2xl overflow-hidden shadow-xl border-2 border-[#1A1715]">
                 <img src="{{ asset('images/bright_banner_anodized.jpg') }}" alt="Bright Cookware Hard Anodized Line" loading="lazy" decoding="async" class="size-full object-cover">

@@ -145,7 +145,7 @@
 
     <!-- 2. Clean Consolidated Single Sticky Navigation Bar -->
     <header class="theme-header sticky top-0 left-0 w-full z-900 transition-all duration-300 px-2.5 sm:px-4 md:px-5 py-2 sm:py-2.5 flex flex-col gap-1.5 pointer-events-auto backdrop-blur-md border-b shadow-xs">
-        <div class="w-full max-w-[1360px] mx-auto flex items-center justify-between gap-1.5 sm:gap-2.5">
+        <div class="w-full max-w-[1280px] mx-auto flex items-center justify-between gap-1.5 sm:gap-2.5">
             <!-- Brand Logo + Kitchen Utensil Icon -->
             <a href="{{ route('home') }}" class="group flex items-center gap-1.5 sm:gap-2 shrink-0 min-w-0" aria-label="Bright Home Appliances">
                 <span class="size-7 sm:size-8 rounded-lg bg-[#E4000F]/10 border border-[#E4000F]/25 flex items-center justify-center text-[#E4000F] group-hover:bg-[#E4000F] group-hover:text-white transition-all duration-300 shrink-0" title="Bright Cookware Craft">
@@ -302,13 +302,6 @@
                     </button>
                 </div>
 
-                <!-- Cursor Preference Switcher -->
-                <button type="button" id="cursor-toggle-btn" class="hidden lg:inline-flex size-9 rounded-xl bg-white/80 hover:bg-[#27272A] text-[#27272A] hover:text-white items-center justify-center transition-all cursor-pointer border border-[#27272A]/15 shadow-xs" title="Switch Spatula Cursor">
-                    <span id="cursor-toggle-icon" class="inline-flex items-center">
-                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-1.5 9.5a2 2 0 0 1-2 1.5h-3a2 2 0 0 1-2-1.5L7 3z"/><path d="M10.5 6.5v4M13.5 6.5v4"/><path d="M12 14v7"/></svg>
-                    </span>
-                    <span id="cursor-toggle-label" class="sr-only">Spatula Cursor</span>
-                </button>
                 <!-- Buyer Account / Order History trigger -->
                 <a href="{{ route('buyer.account') }}" title="My Account, Orders & Warranties" class="relative size-8 sm:size-9 rounded-xl {{ request()->routeIs('buyer.*') ? 'bg-[#E4000F] text-white' : 'bg-[#FEF9C3] hover:bg-[#E4000F] text-[#713F12] hover:text-white' }} border border-[#CA8A04]/30 flex items-center justify-center transition-colors shadow-xs">
                     <svg class="size-4 sm:size-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
@@ -541,7 +534,7 @@
 
     <!-- 7. Brand Footer (Deep Charcoal #252525) -->
     <footer class="bg-[#252525] text-white border-t border-white/10 pt-10 pb-8 mt-10 w-full px-3 sm:px-4 md:px-5">
-        <div class="w-full max-w-[1320px] mx-auto">
+        <div class="w-full max-w-[1280px] mx-auto">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-white/10">
                 <!-- Brand Info -->
                 <div class="space-y-4 md:col-span-1">
@@ -587,6 +580,8 @@
                         <li><a href="{{ route('buyer.account') }}" class="hover:text-[#E4000F] transition-colors font-semibold text-white">My Account &amp; Order History</a></li>
                         <li><a href="{{ route('warranty') }}" class="hover:text-[#E4000F] transition-colors">5-Year Warranty</a></li>
                         <li><a href="{{ route('contact') }}" class="hover:text-[#E4000F] transition-colors">Contact Us</a></li>
+                        <li><a href="{{ route('sitemap.html') }}" class="hover:text-[#E4000F] transition-colors">Site Map</a></li>
+                        <li><a href="{{ route('sitemap') }}" target="_blank" class="hover:text-[#E4000F] transition-colors text-xs text-slate-400">XML Sitemap</a></li>
                     </ul>
                 </div>
 

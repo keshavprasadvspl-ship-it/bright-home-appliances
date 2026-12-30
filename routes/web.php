@@ -6,13 +6,15 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\BuyerController;
 
-// SEO XML Sitemap
+// SEO XML & Human-Readable HTML Sitemaps
 Route::get('/sitemap.xml', [CookwareController::class, 'sitemap'])->name('sitemap');
+Route::get('/sitemap', [CookwareController::class, 'sitemapHtml'])->name('sitemap.html');
 
 // Main navigation routes
 Route::get('/', [CookwareController::class, 'index'])->name('home');
 Route::get('/cookware', [CookwareController::class, 'catalog'])->name('catalog');
 Route::get('/cookware/{slug}', [CookwareController::class, 'show'])->name('product.show');
+Route::post('/cookware/{slug}/review', [CookwareController::class, 'submitReview'])->name('product.review');
 Route::get('/story', [CookwareController::class, 'story'])->name('story');
 Route::get('/seasoning-guide', [CookwareController::class, 'seasoning'])->name('seasoning');
 Route::get('/heirloom-recipes', [CookwareController::class, 'recipes'])->name('recipes');

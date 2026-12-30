@@ -56,7 +56,7 @@
 @endpush
 
 @section('content')
-<div class="w-full max-w-[1320px] mx-auto px-3 sm:px-4 md:px-5 py-4 md:py-5">
+<div class="w-full max-w-[1280px] mx-auto px-3 sm:px-4 md:px-5 py-4 md:py-5">
     <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-[#686868] mb-3">
         <a href="{{ route('home') }}" class="hover:text-[#E4000F] transition-colors">Home</a>
         <span>/</span>
@@ -491,9 +491,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
         return `
         <div class="product-showcase-card flex flex-col justify-between bg-white rounded-xl border border-[#252525]/10 overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 group">
-            <div class="relative w-full aspect-square bg-[#F7F5F0] p-3 overflow-hidden flex items-center justify-center">
-                <a href="/cookware/${esc(p.slug)}" class="relative z-10 size-full flex items-center justify-center">
-                    <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" decoding="async" class="size-full object-contain rounded-lg transform group-hover:scale-105 transition-transform duration-500">
+            <div class="relative w-full aspect-square bg-[#F7F5F0] overflow-hidden flex items-center justify-center">
+                <a href="/cookware/${esc(p.slug)}" class="relative z-10 size-full block">
+                    <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" decoding="async" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
                 </a>
                 <div class="absolute top-2.5 left-2.5 z-20 flex flex-col gap-1 items-start">
                     ${p.series ? `<span class="px-2 py-0.5 rounded-md bg-[#252525]/90 text-[#C4A16A] border border-[#C4A16A]/35 text-[10px] uppercase tracking-wider font-bold">${esc(p.series)}</span>` : ''}

@@ -364,7 +364,12 @@
                                                 @if(!empty($item['price'])) • ₹{{ number_format((float)$item['price']) }} each @endif
                                             </p>
                                         </div>
-                                        <div class="shrink-0">
+                                        <div class="shrink-0 flex flex-wrap items-center gap-1.5">
+                                            @if($st !== 'cancelled' && $st !== 'payment_failed' && !empty($item['slug']))
+                                                <a href="{{ route('product.show', $item['slug']) }}#verified-reviews" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-[#252525] text-[#1F2937] hover:text-white text-[11px] font-bold transition-colors">
+                                                    ⭐ Rate &amp; Review
+                                                </a>
+                                            @endif
                                             @if($existingSerial)
                                                 <a href="{{ route('warranty', ['serial' => $existingSerial]) }}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-[11px] font-bold transition-colors">
                                                     🛡️ Active ({{ $existingSerial }}) — Print Certificate

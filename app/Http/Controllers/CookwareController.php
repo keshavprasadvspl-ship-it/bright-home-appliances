@@ -269,7 +269,7 @@ class CookwareController extends Controller
     /**
      * Product Details
      */
-    public function show($slug)
+    public function show(Request $request, $slug)
     {
         $products = self::getProducts();
         $product = collect($products)->firstWhere('slug', $slug);
@@ -303,7 +303,98 @@ class CookwareController extends Controller
                 && ($p['series'] ?? '') !== ($product['series'] ?? '');
         }));
 
-        return view('product', compact('product', 'related', 'seriesAlternatives'));
+        // Verified-Buyer-Only Reviews & Purchase Eligibility
+        $buyer = BuyerController::resolveActiveBuyer($request);
+        $verifiedPurchaseOrder = $buyer
+            ? SiteConfigService::findVerifiedPurchaseOrderForProduct($product, $buyer['email'] ?? null, $buyer['phone'] ?? null)
+            : null;
+        $verifiedReviews = SiteConfigService::getReviews((int) $product['id']);
+        $ratingSummary = SiteConfigService::getProductRatingSummary((int) $product['id']);
+
+        return view('product', compact('product', 'related', 'seriesAlternatives', 'buyer', 'verifiedPurchaseOrder', 'verifiedReviews', 'ratingSummary'));
+    }
+
+    /**
+     * Submit Verified-Buyer-Only Product Rating & Review
+     */
+    public function submitReview(Request $request, $slug)
+    {
+        $product = SiteConfigService::findProduct($slug);
+        if (!$product) {
+            abort(404, 'Cookware not found');
+        }
+
+        $data = $request->validate([
+            'rating' => 'required|integer|min:1|max:5',
+            'title' => 'nullable|string|max:120',
+            'comment' => 'required|string|min:5|max:1000',
+            'reviewer_email' => 'nullable|email|max:120',
+            'order_number' => 'nullable|string|max:60',
+        ]);
+
+        $buyer = BuyerController::resolveActiveBuyer($request);
+        $email = $buyer['email'] ?? ($data['reviewer_email'] ?? null);
+        $phone = $buyer['phone'] ?? null;
+        $orderNo = $data['order_number'] ?? null;
+
+        $verifiedOrder = SiteConfigService::findVerifiedPurchaseOrderForProduct($product, $email, $phone, $orderNo);
+
+        if (!$verifiedOrder) {
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Only verified buyers who purchased this product can submit a rating and review.',
+                ], 403);
+            }
+
+            return redirect()->to(route('product.show', $product['slug']) . '#verified-reviews')
+                ->withInput()
+                ->withErrors(['review' => 'Only verified buyers who purchased "' . $product['name'] . '" can submit a rating and review. Please enter a valid Order ID & Email from your purchase or sign in to My Account.']);
+        }
+
+        // Persist buyer verified contact if verified inline via Order ID + Email
+        if (!$buyer && !empty($data['reviewer_email'])) {
+            $request->session()->put('buyer_verified_contact', [
+                'email' => strtolower(trim($data['reviewer_email'])),
+                'phone' => (string) ($verifiedOrder['customer']['phone'] ?? ''),
+            ]);
+        }
+
+        $reviewerName = trim(((string) ($verifiedOrder['customer']['first_name'] ?? 'Verified')) . ' ' . substr((string) ($verifiedOrder['customer']['last_name'] ?? ''), 0, 1));
+        if ($reviewerName === '') {
+            $reviewerName = 'Verified Buyer';
+        } elseif (!empty($verifiedOrder['customer']['last_name'])) {
+            $reviewerName .= '.';
+        }
+
+        SiteConfigService::saveVerifiedReview([
+            'product_id' => (int) $product['id'],
+            'product_slug' => $product['slug'],
+            'product_name' => $product['name'],
+            'order_number' => $verifiedOrder['order_number'],
+            'reviewer_name' => $reviewerName,
+            'reviewer_city' => trim((string) ($verifiedOrder['customer']['city'] ?? '')),
+            'reviewer_email' => strtolower(trim((string) ($verifiedOrder['customer']['email'] ?? $email))),
+            'rating' => (int) $data['rating'],
+            'title' => trim((string) ($data['title'] ?? '')),
+            'comment' => trim((string) $data['comment']),
+            'verified_purchase' => true,
+        ]);
+
+        return redirect()->to(route('product.show', $product['slug']) . '#verified-reviews')
+            ->with('success', 'Thank you! Your verified buyer review has been published.');
+    }
+
+    /**
+     * Human-Readable Site Map Page
+     */
+    public function sitemapHtml()
+    {
+        $products = self::getProducts();
+        $categories = SiteConfigService::getCategories(true);
+        $seriesList = SiteConfigService::getSeries();
+
+        return view('pages.sitemap', compact('products', 'categories', 'seriesList'));
     }
 
     /**
@@ -721,6 +812,7 @@ class CookwareController extends Controller
 
         $addUrl(route('home'), 'daily', '1.0');
         $addUrl(route('catalog'), 'daily', '0.95');
+        $addUrl(route('sitemap.html'), 'weekly', '0.75');
 
         foreach ($categories as $cat) {
             if (!empty($cat['slug']) && $cat['slug'] !== 'induction-base') {
@@ -733,7 +825,7 @@ class CookwareController extends Controller
             }
         }
 
-        foreach (['about.profile', 'about.quality', 'about.team', 'about.portfolio', 'warranty', 'contact', 'bulk.order', 'seasoning', 'recipes'] as $infoRoute) {
+        foreach (['about.profile', 'about.quality', 'about.team', 'about.portfolio', 'story', 'warranty', 'buyer.account', 'contact', 'bulk.order', 'seasoning', 'recipes'] as $infoRoute) {
             $addUrl(route($infoRoute), 'monthly', '0.70');
         }
 

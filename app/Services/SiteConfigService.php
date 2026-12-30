@@ -658,6 +658,10 @@ class SiteConfigService
         $product['gst_custom_rate'] = $customGst;
         $product['gst_rate'] = self::resolveProductGstRate($product);
 
+        $ratingSummary = self::getProductRatingSummary((int) ($product['id'] ?? 0));
+        $product['verified_rating'] = $ratingSummary['average'];
+        $product['verified_reviews_count'] = $ratingSummary['count'];
+
         return $product;
     }
 
@@ -2994,6 +2998,125 @@ class SiteConfigService
         usort($files, fn ($a, $b) => strcmp($a['name'], $b['name']));
 
         return $files;
+    }
+
+    // -------------------------------------------------------------------------
+    // Verified-Buyer-Only Product Ratings & Reviews
+    // -------------------------------------------------------------------------
+
+    public static function getReviews(?int $productId = null): array
+    {
+        $all = self::readJsonStore('reviews.json', []);
+        if ($productId === null) {
+            return $all;
+        }
+        return array_values(array_filter($all, fn ($r) => (int) ($r['product_id'] ?? 0) === $productId));
+    }
+
+    public static function getProductRatingSummary(int $productId): array
+    {
+        $reviews = self::getReviews($productId);
+        $count = count($reviews);
+        $dist = [5 => 0, 4 => 0, 3 => 0, 2 => 0, 1 => 0];
+        $sum = 0;
+
+        foreach ($reviews as $rev) {
+            $stars = max(1, min(5, (int) ($rev['rating'] ?? 5)));
+            $sum += $stars;
+            $dist[$stars]++;
+        }
+
+        return [
+            'average' => $count > 0 ? round($sum / $count, 1) : null,
+            'count' => $count,
+            'distribution' => $dist,
+        ];
+    }
+
+    /**
+     * Confirm whether a customer (via signed-in buyer session OR Order Number + Email/Phone)
+     * actually purchased this product in a non-cancelled, non-failed order.
+     */
+    public static function findVerifiedPurchaseOrderForProduct(
+        array $product,
+        ?string $email = null,
+        ?string $phone = null,
+        ?string $orderNumber = null
+    ): ?array {
+        $prodId = (int) ($product['id'] ?? 0);
+        $prodNameLower = strtolower(trim((string) ($product['name'] ?? '')));
+        $qOrder = strtoupper(trim((string) $orderNumber));
+
+        $orderContainsProduct = static function (array $order) use ($prodId, $prodNameLower): bool {
+            $st = strtolower((string) ($order['status'] ?? 'pending'));
+            $paySt = strtolower((string) ($order['payment_status'] ?? 'pending'));
+            if ($st === 'cancelled' || $st === 'payment_failed' || $paySt === 'failed') {
+                return false;
+            }
+            foreach (($order['items'] ?? []) as $item) {
+                $iId = (int) ($item['id'] ?? 0);
+                $iName = strtolower(trim((string) ($item['name'] ?? '')));
+                if ($prodId > 0 && $iId > 0 && $iId === $prodId) {
+                    return true;
+                }
+                if ($prodNameLower !== '' && $iName !== '' && ($iName === $prodNameLower || str_starts_with($iName, $prodNameLower) || str_starts_with($prodNameLower, $iName))) {
+                    return true;
+                }
+            }
+            return false;
+        };
+
+        $orders = self::getOrders();
+
+        if ($qOrder !== '') {
+            foreach ($orders as $order) {
+                if (strtoupper(trim((string) ($order['order_number'] ?? ''))) === $qOrder) {
+                    if (self::doesOrderBelongToBuyer($order, $email, $phone) && $orderContainsProduct($order)) {
+                        return $order;
+                    }
+                    return null;
+                }
+            }
+            return null;
+        }
+
+        if (trim((string) $email) === '' && self::normalizePhoneDigits($phone) === '') {
+            return null;
+        }
+
+        foreach ($orders as $order) {
+            if (self::doesOrderBelongToBuyer($order, $email, $phone) && $orderContainsProduct($order)) {
+                return $order;
+            }
+        }
+
+        return null;
+    }
+
+    public static function saveVerifiedReview(array $review): array
+    {
+        $reviews = self::getReviews();
+        $prodId = (int) ($review['product_id'] ?? 0);
+        $orderNo = strtoupper(trim((string) ($review['order_number'] ?? '')));
+        $now = date('Y-m-d H:i:s');
+
+        foreach ($reviews as $idx => $existing) {
+            if ((int) ($existing['product_id'] ?? 0) === $prodId && strtoupper(trim((string) ($existing['order_number'] ?? ''))) === $orderNo) {
+                $reviews[$idx] = array_merge($existing, $review, [
+                    'updated_at' => $now,
+                ]);
+                self::writeJsonStore('reviews.json', $reviews);
+                return $reviews[$idx];
+            }
+        }
+
+        $review['id'] = uniqid('REV-');
+        $review['created_at'] = $now;
+        $review['created_label'] = date('d M Y');
+        array_unshift($reviews, $review);
+        self::writeJsonStore('reviews.json', $reviews);
+
+        return $review;
     }
 
     /**

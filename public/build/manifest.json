@@ -4,7 +4,7 @@
     "name": "three-vendor"
   },
   "resources/css/app.css": {
-    "file": "assets/app-BoIHQ14L.css",
+    "file": "assets/app-B6bu8DZy.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -13,7 +13,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-BHCnlR6K.js",
+    "file": "assets/app-DBFxNY92.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
